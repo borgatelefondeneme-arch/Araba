@@ -2,6 +2,7 @@
    Tek bir resimden göz kırpma, konuşma, baş hareketi ve kamera derinliği üretir. */
 window.K = window.K || {};
 {
+  const azHareket = window.matchMedia('(prefers-reduced-motion: reduce)');
   const DUYGU = ['sakin', 'mutlu', 'ofkeli', 'uzgun', 'saskin', 'sinsi'];
   const kis = (x, a, b) => Math.min(b, Math.max(a, x));
   const kar = (a, b, t) => a + (b - a) * t;
@@ -41,8 +42,8 @@ window.K = window.K || {};
     vec4 L=uY[n],R=uY[n+1],M=uY[n+2],C=uY[n+3]; float ek=uY[n+4].x;
     float w=smoothstep(C.y+.13,C.y-.12,p.y); vec2 nk=vec2(C.x,C.y+.06); vec2 q=p-nk; float a=uBas.z*w; q=vec2(q.x*cos(a)*1.+q.y*1.505*sin(a),(q.y*1.505*cos(a)-q.x*sin(a))/1.505); p=nk+q-uBas.xy*w; p.y+=uBas.w*(1.-w*.4)*smoothstep(1.02,.55,p.y);
     float fx=(p.x-C.x)/(C.z*1.05), fy=(p.y-(C.y+C.w)*.5)/((C.y-C.w)*.62); float fm=max(0.,1.-fx*fx)*max(0.,1.-fy*fy); p-=uYuz*fm;
-    vec4 ic=vec4(0); float open=uAgiz*(C.y-C.w)*.1; float gap=M.z-M.y;
-    if(open>.0004){ vec4 K=uY[n+4]; float lx=clamp((p.x-M.x)/M.w,-1.15,1.15); float cz=(K.y-K.x)*.5*lx+((K.x+K.y)*.5-M.y)*lx*lx; p.y-=cz*(1.-smoothstep(.02,.09,abs(p.y-M.y-cz)));
+    vec4 ic=vec4(0); float gap=M.z-M.y; float acik=smoothstep(.004,.018,gap); float open=uAgiz*(C.y-C.w)*.1*(1.-.5*acik);
+    if(open>.0004){ vec4 K=uY[n+4]; float lx=clamp((p.x-M.x)/M.w,-1.15,1.15); float cz=(K.y-K.x)*.5*lx+((K.x+K.y)*.5-M.y)*lx*lx*(1.-.6*acik); p.y-=cz*(1.-smoothstep(.02,.09,abs(p.y-M.y-cz)));
       float kay=cz*(1.-smoothstep(.02,.09,abs(p.y-M.y)));
       float dx=(p.x-M.x)/(M.w*mix(.62,.84,uAgiz)); float hx=max(0.,1.-dx*dx); float pr=mix(hx,sqrt(hx),.4); float yU=M.y-open*pr*.14, yL=M.z+open*pr; float jx=smoothstep(1.,.3,abs(p.x-C.x)/(C.z*.95));
       if(p.y>yL){ float s=open*mix(pr,jx,smoothstep(0.,.045,p.y-yL))*(1.-smoothstep(C.y-.015,C.y+.075,p.y)); p.y-=s; }
@@ -89,7 +90,7 @@ window.K = window.K || {};
     };
     kur();
     const doku = new Map(); let sayac = 0;
-    const EN_COK = 26;
+    const EN_COK = 20;
     const dokuYap = (kaynak, mip = true) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, kaynak); if (mip) gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; };
     const resim = yol => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('resim yüklenemedi: ' + yol)); i.src = yol; });
     function al(yol) {
@@ -102,7 +103,7 @@ window.K = window.K || {};
     const sabit = new Set();
     const ortalama = i => { const c = document.createElement('canvas'); c.width = c.height = 6; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(i, 0, 0, 6, 6); const v = x.getImageData(0, 0, 6, 6).data; let r = 0, g = 0, b = 0, m = 0, mr = 0, mg = 0, mb = 0; for (let k = 0; k < v.length; k += 4) { r += v[k]; g += v[k + 1]; b += v[k + 2]; const l = v[k] * .3 + v[k + 1] * .59 + v[k + 2] * .11; if (l > m) { m = l; mr = v[k]; mg = v[k + 1]; mb = v[k + 2]; } } const n = v.length / 4 * 255; return { r: r / n, g: g / n, b: b / n, par: [mr / 255, mg / 255, mb / 255] }; };
 
-    let G = 0, Y = 0, oran = .5, sabitB = null;
+    let G = 0, Y = 0, oran = .5, sabitB = null, altYer = 0;
     function boyut() { if (sabitB) { if (G !== sabitB[0] || Y !== sabitB[1]) { tuval.width = G = sabitB[0]; tuval.height = Y = sabitB[1]; oran = G / Y; yaziKirli = true; } return; } const w = tuval.clientWidth || tuval.width, h = tuval.clientHeight || tuval.height, d = Math.min(window.devicePixelRatio || 1, dpr); const W = Math.round(w * d), H = Math.round(h * d); if (W && H && (W !== G || H !== Y)) { tuval.width = G = W; tuval.height = Y = H; oran = W / H; yaziKirli = true; } }
 
     /* --- yazı katmanı: altyazı, üst yazı, telefon ve mektup --- */
@@ -186,7 +187,8 @@ window.K = window.K || {};
       for (const q of kisiler.values()) { if (q.gecis < 1) q.gecis = Math.min(1, q.gecis + dt / .22); q.kirp -= dt; if (q.kirp < 0) { q.kirpT = 0; q.kirp = 2.2 + ((Math.sin(now * 91.7 + q.s) + 1) * 1.7); if (Math.sin(now * 13 + q.s) > .75) q.kirp = .32; } if (q.kirpT != null) { q.kirpT += dt; const t = q.kirpT; q.goz = t < .07 ? t / .07 : t < .11 ? 1 : t < .22 ? 1 - (t - .11) / .11 : 0; if (t > .22) { q.kirpT = null; q.goz = 0; } } if (K.sahne._goz != null) q.goz = K.sahne._goz; }
       const { pl, h, sure, yon } = S; const u = now - S.bas, ue = now - S.efBas, il = kis(u / Math.max(sure, 1), 0, 1.4), ef = pl.efekt || 'yok'; const md = D(`mekan/${h.m}.webp`), or = md && md.ort || { r: .4, g: .4, b: .4, par: [.6, .6, .6] }; const lum = or.r * .3 + or.g * .59 + or.b * .11, k0 = .2, tn = kis(.74 + lum * .75, .78, 1.06); const ton = [or.r, or.g, or.b].map(v => tn * kar(1, kis(v / Math.max(lum, .05), .5, 1.7), k0)), kenar = or.par.map(v => v * .5);
       let sar = 0, flas = 0, kar_ = 0, zEk = 0, renk = 1; if (ef === 'carpma') { zEk = -.16 * Math.exp(-ue * 9) + .02 * Math.sin(ue * 40) * Math.exp(-ue * 8); sar = .011 * Math.exp(-ue * 5); flas = .35 * Math.exp(-ue * 16); } if (ef === 'flas') flas = Math.exp(-ue * 5); if (ef === 'sarsinti') sar = .013 * Math.max(0, 1 - ue / 1.6); if (ef === 'kalp') { const f = ue % 1.05; zEk = .022 * (Math.exp(-f * 12) + .7 * Math.exp(-Math.max(0, f - .24) * 12) * (f > .24)); } if (ef === 'karart') kar_ = yum(sure * .62, sure, ue); if (S.don) { const d = now - S.don; renk = 1 - .75 * yum(0, .5, d); zEk += .05 * cikis(d / 3); }
-      const hiz = ef === 'yavas' ? 1.7 : 1; const sx = sar * Math.sin(now * 71), sy = sar * Math.cos(now * 83); const el = .0016; const ex = gurultu(now * .6, 1) * el + sx, ey = gurultu(now * .5, 2) * el + sy;
+      if (azHareket.matches) { sar = 0; flas *= .2; zEk *= .25; }
+      const hiz = ef === 'yavas' ? 1.7 : azHareket.matches ? .3 : 1; const sx = sar * Math.sin(now * 71), sy = sar * Math.cos(now * 83); const el = .0016; const ex = gurultu(now * .6, 1) * el + sx, ey = gurultu(now * .5, 2) * el + sy;
       const itme = 1 + .055 * il * hiz + zEk, kay = yon * (.014 - .03 * il) * hiz;
       if (pl.t === 'yer') { const z = 1.05 + .10 * il; arka(h.m, { z: z + zEk, x: .5 + yon * (.05 - .09 * il), y: .5, par: [yon * (.03 - .055 * il), -.012 + .02 * il], koyu: 1.02, renk }); }
       else if (pl.t === 'esya') {
@@ -213,7 +215,8 @@ window.K = window.K || {};
     return {
       tuval, gl, plan, ciz, boyut, sabitle(w, h) { sabitB = w ? [w, h] : null; boyut(); }, hazirla: (pl, bul) => yukle(pl, bul).catch(() => null),
       agiz: v => { agizH = kis(v, 0, 1); }, dondur: b => { if (S) S.don = b ? performance.now() / 1000 : false; },
-      altyazi(a) { if (!a) { if (yazi.alt) { yazi.alt = null; yaziKirli = true; } return; } const y = S && S.pl.cekim === 'ikili' && S.h.k2 ? .492 : S && S.pl.cekim === 'gozler' ? .85 : .775; if (!yazi.alt || yazi.alt.metin !== a.metin || yazi.alt.aktif !== a.aktif || yazi.alt.y !== y) { yazi.alt = { y, ...a }; yaziKirli = true; } },
+      altYeri(v) { altYer = v || 0; },
+      altyazi(a) { if (!a) { if (yazi.alt) { yazi.alt = null; yaziKirli = true; } return; } const y = altYer || (S && S.pl.cekim === 'ikili' && S.h.k2) ? altYer || .492 : S && S.pl.cekim === 'gozler' ? .85 : .775; if (!yazi.alt || yazi.alt.metin !== a.metin || yazi.alt.aktif !== a.aktif || yazi.alt.y !== y) { yazi.alt = { y, ...a }; yaziKirli = true; } },
       ustYazi(m, alfa = 1) { if (!m) { if (yazi.ust) { yazi.ust = null; yaziKirli = true; } } else { yazi.ust = { metin: m, alfa }; yaziKirli = true; } },
       jenerik(b, alt, alfa = 1) { yazi.jenerik = b ? { baslik: b, alt, alfa } : null; yaziKirli = true; },
       isim(n, alfa = 1) { if (!n) { if (yazi.isim) { yazi.isim = null; yaziKirli = true; } } else { const a = Math.round(kis(alfa, 0, 1) * 10) / 10; if (!yazi.isim || yazi.isim.alfa !== a || yazi.isim.ad !== n.ad) { yazi.isim = { ...n, alfa: a }; yaziKirli = true; } } },

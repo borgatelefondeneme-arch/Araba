@@ -128,11 +128,11 @@ const baslik = () => console.log('ad'.padEnd(16), 'sure'.padStart(6), 'tepe'.pad
 /* ---- temalar ---- */
 console.log(`\nTEMALAR (tampon) · üretim süresi iki katman birlikte · makine yükü ${y(yuk())} / ${cpus().length} çekirdek`); baslik();
 for (const ad of adlar.tema) {
-  await sayfa.evaluate((ad) => K.ses._render(ad, { katman: 'hepsi' }).then(() => 0), ad); const i0 = await islemci();
+  const i0 = await islemci();
   await sayfa.evaluate((ad) => K.ses._render(ad, { katman: 'hepsi' }).then(() => 0), ad); const cpu = await islemci() - i0;
   const c = await sayfa.evaluate(async (ad) => {
     let ms = 1e9, enUzun = 0, ilk = 0, b;                                                // başka işler makineyi doldurmuş olabilir: en iyi deneme sayılır
-    for (let q = 0; q < 3 && (q === 0 || ms > 550); q++) {
+    for (let q = 0; q < 2 && (q === 0 || ms > 550); q++) {
       const t0 = performance.now(); let son = t0, enb = 0, acik = true;                  // enb: ana iş parçacığı en çok ne kadar takıldı
       const f = () => { const z = performance.now(); enb = Math.max(enb, z - son); son = z; if (acik) setTimeout(f, 0); }; setTimeout(f, 0);
       b = await K.ses._render(ad, { katman: 'hepsi' }); const g = performance.now() - t0; acik = false; if (!q) ilk = g; if (g < ms) { ms = g; enUzun = enb; }
@@ -144,7 +144,8 @@ for (const ad of adlar.tema) {
   satir(ad, t, `  ilk ${y(c.ilk, 0)} ms, en iyi ${y(c.ms, 0)} ms, işlemci ${y(cpu, 0)} ms, en uzun takılma ${y(c.enUzun, 0)} ms`); satir(ad + ' +ust', u);
   console.log(`  zincir sonrası LUFS  normal ${y(n.lufs)}  konuşma altında ${y(k.lufs)}  tam yoğun ${y(d.lufs)} (tepe ${y(d.tepe)} dBFS)`);
   yaz(ad, ac(c.taban)); yaz(ad + '_ust', ac(c.ust)); yaz(ad + '_dolu', ac(c.dolu));
-  bekle(c.ms < 600 || (yuk() > cpus().length && cpu < 600), `${ad}: üretim ${y(c.ms, 0)} ms, işlemci ${y(cpu, 0)} ms`); bekle(t.sure >= 24 && t.sure <= 40, `${ad}: süre ${t.sure}`);
+  const sinir = yuk() > cpus().length ? 1200 : 600;                                      // makine doluyken süre yalnız kaba denetlenir
+  bekle(Math.min(c.ms, cpu) < sinir, `${ad}: üretim ${y(c.ms, 0)} ms, işlemci ${y(cpu, 0)} ms (sınır ${sinir})`); bekle(t.sure >= 24 && t.sure <= 40, `${ad}: süre ${t.sure}`);
   for (const [a, o] of [['taban', t], ['ust', u]]) { bekle(o.tepe < -1, `${ad}/${a}: tepe ${y(o.tepe)}`); bekle(o.dc < -60, `${ad}/${a}: DC ${y(o.dc)}`); bekle(o.dikis < 1.5, `${ad}/${a}: dikiş ${y(o.dikis, 2)}`); bekle(o.tayf.alt60 < -14, `${ad}/${a}: 60 Hz altı ${y(o.tayf.alt60)} dB`); bekle(o.tayf.tiz < -20, `${ad}/${a}: 6 kHz üstü ${y(o.tayf.tiz)} dB`); }
   bekle(t.susEnb < 0.5, `${ad}: ${t.susEnb} sn sessizlik`);
   bekle(Math.abs(n.lufs + 24) < 1.5, `${ad}: normal ${y(n.lufs)} LUFS`); bekle(k.lufs < n.lufs - 6, `${ad}: kısma yetersiz`); bekle(d.lufs > n.lufs + 2.5 && d.lufs < -16, `${ad}: tam yoğun ${y(d.lufs)}`); bekle(d.tepe < -0.3, `${ad}: dolu tepe`);

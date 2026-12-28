@@ -318,43 +318,53 @@
       return tepeyeGetir(ucYumusat(y, 0.0015, 0.4));
     });
 
-    // Yaylı topluluğu → {l, r}. titrek: yay titretme hızı, kabar: ortada yükselme
-    function yayli(m, sure, o) {
+    // Yaylı topluluğu → {l, r}. ms: tek perde ya da akor dizisi (akor tek tampona yazılır, ucuzdur).
+    // titrek: yay titretme hızı, kabar: ortada yükselme, art: sona doğru yükselme
+    function yayli(ms, sure, o) {
       o = o || {};
-      const an = [m, sure.toFixed(2), o.atak, o.birak, o.titrek, o.tini, o.kabar, o.vib, o.ses, o.art].join();
-      return al('yy' + an, function () {
-        const atak = o.atak || 0.35, birak = o.birak || 0.6, ses = o.ses || 4, n = Math.round((sure + birak) * OH);
-        const y = { l: new Float32Array(n), r: new Float32Array(n) }, T = tab(o.tini || 'yay', m), R = zar(m * 131 + ses);
-        const f = hz(m) * T_BOY / OH, blok = 64, vd = o.vib === undefined ? 8 : o.vib;
-        for (let v = 0; v < ses; v++) {
-          const Y = v & 1 ? y.r : y.l, yay = ((v / (ses - 1)) * 2 - 1) * 8 + (R() - 0.5) * 3;
-          const baz = f * Math.pow(2, yay / 1200), vh = (4.5 + R() * 1.3) * TAU, vp = R() * TAU, dp = R() * TAU, tp = R();
-          let ph = R() * T_BOY, e0 = 0, vurma = -1, vk = 1;
-          for (let b = 0; b < n; b += blok) {
-            const son = Math.min(n, b + blok), z = son / OH;
-            let e = z < atak ? Math.sin(z / atak * Math.PI / 2) : 1;
-            if (o.kabar) e *= 1 - o.kabar + o.kabar * Math.sin(Math.min(1, z / sure) * Math.PI);
-            if (o.art) e *= 1 - o.art + o.art * Math.pow(Math.min(1, z / sure), 1.6);
-            if (z > sure) { const q = Math.max(0, 1 - (z - sure) / birak); e *= q * q; }
-            if (o.titrek) {
-              const q = z * o.titrek + tp * 0.35, k = Math.floor(q);
-              if (k !== vurma) { vurma = k; vk = 0.72 + R() * 0.28; }
-              e *= vk * (0.38 + 0.62 * Math.pow(Math.sin((q - k) * Math.PI), 0.7));
-            }
-            const inc = baz * (1 + (vd * Math.min(1, z / 0.8) * Math.sin(vp + z * vh) + 2.5 * Math.sin(dp + z * 1.7)) * 0.000578);
-            const de = (e - e0) / (son - b);
-            for (let i = b; i < son; i++) {
-              const j = ph | 0;
-              Y[i] += e0 * (T[j] + (T[j + 1] - T[j]) * (ph - j));
-              e0 += de; ph += inc; if (ph >= T_BOY) ph -= T_BOY;
-            }
-            e0 = e;
-          }
+      const pl = typeof ms === 'number' ? [ms] : ms;
+      return al('yy' + [pl, sure.toFixed(2), o.atak, o.birak, o.titrek, o.tini, o.kabar, o.vib, o.ses, o.art].join(), function () {
+        const atak = o.atak || 0.35, birak = o.birak || 0.6, ses = o.ses || 4, n = Math.round((sure + birak) * OH), blok = 64, B = Math.ceil(n / blok);
+        const y = { l: new Float32Array(n), r: new Float32Array(n) }, vd = o.vib === undefined ? 8 : o.vib, zarf = new Float32Array(B);
+        for (let q = 0; q < B; q++) {                                          // ortak zarf bir kez hesaplanır
+          const z = Math.min(n, (q + 1) * blok) / OH;
+          let e = z < atak ? Math.sin(z / atak * Math.PI / 2) : 1;
+          if (o.kabar) e *= 1 - o.kabar + o.kabar * Math.sin(Math.min(1, z / sure) * Math.PI);
+          if (o.art) e *= 1 - o.art + o.art * Math.pow(Math.min(1, z / sure), 1.6);
+          if (z > sure) { const k = Math.max(0, 1 - (z - sure) / birak); e *= k * k; }
+          zarf[q] = e;
         }
-        const g = 1.1 / Math.sqrt(ses / 2);
-        for (let i = 0; i < n; i++) { y.l[i] *= g; y.r[i] *= g; }
+        pl.forEach(function (m, s) {
+          const T = tab(o.tini || 'yay', m), R = zar(m * 131 + ses), f = hz(m) * T_BOY / OH, g = 1.1 / Math.sqrt(ses / 2);
+          const pan = pl.length > 1 ? (s / (pl.length - 1) - 0.5) * 0.7 : 0;     // akorda pes sola, tiz sağa yaslanır
+          for (let v = 0; v < ses; v++) {
+            const sag = (v + s) & 1, Y = sag ? y.r : y.l, yay = ((v / (ses - 1)) * 2 - 1) * 8 + (R() - 0.5) * 3, gv = g * (sag ? 1 + pan : 1 - pan);
+            const baz = f * Math.pow(2, yay / 1200), vh = (4.5 + R() * 1.3) * TAU, vp = R() * TAU, dp = R() * TAU, tp = R();
+            let ph = R() * T_BOY, e0 = 0, vurma = -1, vk = 1;
+            for (let q = 0; q < B; q++) {
+              const b = q * blok, son = Math.min(n, b + blok), z = son / OH;
+              let e = zarf[q] * gv;
+              if (o.titrek) {
+                const u = z * o.titrek + tp * 0.35, k = Math.floor(u);
+                if (k !== vurma) { vurma = k; vk = 0.72 + R() * 0.28; }
+                e *= vk * (0.38 + 0.62 * Math.pow(Math.sin((u - k) * Math.PI), 0.7));
+              }
+              const inc = baz * (1 + (vd * Math.min(1, z / 0.8) * Math.sin(vp + z * vh) + 2.5 * Math.sin(dp + z * 1.7)) * 0.000578);
+              ph = tara(Y, T, b, son, ph, inc, e0, (e - e0) / (son - b));
+              e0 = e;
+            }
+          }
+        });
         return y;
       });
+    }
+    function tara(Y, T, b, son, ph, inc, e, de) {                              // tablo okuyucu: en sıcak döngü
+      for (let i = b; i < son; i++) {
+        const j = ph | 0, a = T[j];
+        Y[i] += e * (a + (T[j + 1] - a) * (ph - j));
+        e += de; ph += inc; if (ph >= T_BOY) ph -= T_BOY;
+      }
+      return ph;
     }
     // Kısa yay (spiccato)
     const kisaYay = (m) => al('ky' + m, function () {
@@ -539,7 +549,7 @@
   /* ------------------------------------------------------------------ */
 
   // İki katmanın paylaştığı yaylı dokuları: bir kez üretilir
-  const YUMUSAK = { atak: 0.8, birak: 1.2, kabar: 0.4, tini: 'yayAcik' }, SALLANAN = { atak: 0.45, birak: 0.8, kabar: 0.3, tini: 'yayAcik' };
+  const YUMUSAK = { atak: 0.8, birak: 1, kabar: 0.4, tini: 'yayAcik', ses: 3 }, SALLANAN = { atak: 0.45, birak: 0.7, kabar: 0.3, tini: 'yayAcik', ses: 3 };
 
   const TEMALAR = {
 
@@ -567,15 +577,11 @@
         t.kanal = 'ney';
         yield* C.solo(t, 'ney', ezgi('A4:1 D5:1 A5:1.5 G5:.5 | G5/F5:1.5 E5:.5 F5:.5 G5:.5 D5:1 | E5:1.5 F5:.5 E5:.5 C#5:.5 Bb4:.5 C#5:.5 | D5:3 R:1', 16), 0.36, -0.12, 1.05);
         t.kanal = 'yayli';
-        for (let o = 0; o < 8; o++) for (const m of perdeler(this.akor[o]).slice(0, 3)) {
-          nota(t, C.yayli(m, 4.2, YUMUSAK), o * 4, 0.05, (m - 57) / 40, 0.6); yield;
-        }
+        for (let o = 0; o < 8; o++) { nota(t, C.yayli(perdeler(this.akor[o]), 4, YUMUSAK), o * 4, 0.045, 0, 0.6); yield; }
       },
       *ust(t, C) {
         t.kanal = 'yayli';
-        for (let o = 0; o < 8; o++) for (const m of perdeler(this.akor[o])) {
-          nota(t, C.yayli(m, 4.2, YUMUSAK), o * 4, 0.12, (m - 58) / 30, 0.6); yield;
-        }
+        for (let o = 0; o < 8; o++) { nota(t, C.yayli(perdeler(this.akor[o]), 4, YUMUSAK), o * 4, 0.12, 0, 0.6); yield; }
         t.kanal = 'cello';                                                    // karşı ezgi, piyanonun altında iner
         yield* C.solo(t, 'cello', ezgi('D3:3 E3:1 | F3:3 D3:1 | Bb2:2 D3:1 F3:1 | E3:2 C#3:2 | D3:3 F3:1 | G3:2 Bb3:1 A3:1 | G3:2 E3:2 | D3:4'), 0.3, 0.25, 0.7);
         t.kanal = 'keman';
@@ -605,15 +611,11 @@
         t.kanal = 'keman';
         yield* C.solo(t, 'keman', ezgi('B4:3 E5:2 F#5:1 | A5:4 G5:1 F#5:1 | G5:3 E5:2 G5:1 | B5:5 A5:1 | C6:3 B5:2 A5:1 | A5:2 F#5:2 D#5:2 | F#5/E5:6 | E5:2 R:4', 48), 0.22, 0.12, 0.9);
         t.kanal = 'yayli';
-        for (let o = 0; o < 16; o++) for (const m of perdeler(this.akor[o]).slice(1)) {
-          nota(t, C.yayli(m, 2.1, SALLANAN), o * 6, 0.055, (m - 59) / 30, 0.6); yield;
-        }
+        for (let o = 0; o < 16; o++) { nota(t, C.yayli(perdeler(this.akor[o]), 2, SALLANAN), o * 6, 0.05, 0, 0.6); yield; }
       },
       *ust(t, C) {
         t.kanal = 'yayli';
-        for (let o = 0; o < 16; o++) for (const m of perdeler(this.akor[o])) {
-          nota(t, C.yayli(m, 2.1, SALLANAN), o * 6, 0.115, (m - 57) / 28, 0.55); yield;
-        }
+        for (let o = 0; o < 16; o++) { nota(t, C.yayli(perdeler(this.akor[o]), 2, SALLANAN), o * 6, 0.115, 0, 0.55); yield; }
         t.kanal = 'keman';
         yield* C.solo(t, 'keman', ezgi('B5:12 | G5:6 | B5:5 A5:1 | A5:6 | G5:6 | A5:6 | F#5:4 D#5:2 | B5:3 E5:2 F#5:1 | A5:4 G5:1 F#5:1 | G5:3 E5:2 G5:1 | B5:5 A5:1 | C6:3 B5:2 A5:1 | A5:2 F#5:2 D#5:2 | E5:8 R:4'), 0.16, -0.3, 1);
         t.kanal = 'cello';
@@ -640,9 +642,7 @@
         t.kanal = 'saat';
         for (let i = 0; i < 48; i++) nota(t, C.vur('tik', i & 1), i, i & 1 ? 0.15 : 0.2, i & 1 ? 0.35 : -0.35, 0.4);
         t.kanal = 'titrek';
-        for (let o = 0; o < 12; o++) for (const m of perdeler(this.akor[o])) {
-          nota(t, C.yayli(m, 2.45, { atak: 0.25, birak: 0.35, titrek: 12.8, kabar: 0.45, vib: 3 }), o * 4, 0.12, (m - 65) / 16, 0.45); yield;
-        }
+        for (let o = 0; o < 12; o++) { nota(t, C.yayli(perdeler(this.akor[o]), 2.45, { atak: 0.25, birak: 0.35, titrek: 12.8, kabar: 0.45, vib: 3 }), o * 4, 0.12, 0, 0.45); yield; }
         t.kanal = 'cello';
         yield* C.solo(t, 'cello', ezgi('D3:1.5 Eb3:.5 F#3:1 Eb3:1 | D3:4 | D3:1.5 Eb3:.5 F#3:1 G3:1 | A3:2 Bb3:2 | A3:1.5 G3:.5 F#3:1 Eb3:1 | D3:3 C3:1 | Bb2:1.5 C3:.5 D3:1 G3:1 | C#3:3 R:1'), 0.4, -0.1, 0.6);
         t.kanal = 'keman';
@@ -731,9 +731,7 @@
       *taban(t, C) {
         t.kanal = 'dem';
         const D = ['E2 B2 E3', 'E2 B2 E3', 'E2 C3 A3', 'E2 B2 G#3', 'E2 C3 F3', 'E2 C3 A3', 'E2 C3 F3', 'E2 B2 E3'];
-        for (let o = 0; o < 8; o++) for (const m of perdeler(D[o])) {
-          nota(t, C.yayli(m, 4.3, { atak: 1.4, birak: 1.6, vib: 5 }), o * 4, m < 45 ? 0.15 : 0.11, (m - 48) / 30, 0.4); yield;
-        }
+        for (let o = 0; o < 8; o++) { nota(t, C.yayli(perdeler(D[o]), 4.3, { atak: 1.4, birak: 1.6, vib: 5 }), o * 4, 0.125, 0, 0.4); yield; }
         t.kanal = 'can';
         for (const x of ezgi('B5:1 C6:1 G#5:2 | A5:1.5 F5:.5 E5:2 | B5:1 C6:1 E6:2 | D6:1 C6:1 B5:2 | C6:1 B5:1 G#5:1 F5:1 | A5:3 G#5:1 | F5:1.5 G#5:.5 E5:2')) {
           nota(t, C.can(x.m), x.b, 0.27, 0.15, 1.1); yield;
@@ -1116,7 +1114,7 @@
   /* Yankı ve tampona dökme                                               */
   /* ------------------------------------------------------------------ */
 
-  const YANKI_BOY = 2.2, YH = OH / 2, ETIKET = 44100;
+  const YANKI_BOY = 2, YH = OH / 2, ETIKET = 44100;
   let yankiVeri = null;
   function yankiKur() {          // üretilmiş oda: ilk yansımalar + tizi gittikçe kapanan kuyruk
     if (yankiVeri) return yankiVeri;
