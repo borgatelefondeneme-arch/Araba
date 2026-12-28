@@ -27,8 +27,11 @@ def whoosh(d=0.6, lo=300, hi=5000):
     n = int(d * SR); t = np.linspace(0, 1, n); x = rng.standard_normal((2, n)).astype(np.float32); o = np.zeros_like(x); K = 14
     for k in range(K): c = lo * (hi / lo) ** (k / (K - 1)); b = sosfilt(butter(2, [c * .8, min(c * 1.25, SR * .45)], 'band', fs=SR, output='sos'), x); w = np.exp(-((t - (k / (K - 1)) * .75 - .1) / .13) ** 2); o += b * w
     e = np.sin(np.pi * np.clip(t, 0, 1)) ** 1.5; o *= e; return o / (np.abs(o).max() + 1e-6)
-def boom(d=1.4, f0=95, f1=34):
-    n = int(d * SR); t = np.arange(n) / SR; f = f1 + (f0 - f1) * np.exp(-t * 9); y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 3.2); c = rng.standard_normal(n) * np.exp(-t * 60) * .35; y = np.tanh((y + c) * 1.6); return np.stack([y, y]).astype(np.float32)
+def boom(d=1.4, f0=95, f1=34): # bas gövde + telefon hoparlöründe de duyulan orta katman
+    n = int(d * SR); t = np.arange(n) / SR; f = f1 + (f0 - f1) * np.exp(-t * 9); y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 3.2); c = rng.standard_normal(n) * np.exp(-t * 60) * .35
+    f2 = 90 + 110 * np.exp(-t * 14); y2 = np.sin(2 * np.pi * np.cumsum(f2) / SR) * np.exp(-t * 9) * .55; y = np.tanh((y + y2 + c) * 2.6)
+    m = np.stack([sosfilt(butter(2, [320, 3200], 'band', fs=SR, output='sos'), rng.standard_normal(n)) for _ in range(2)]); m = m / np.abs(m).max() * np.exp(-t * 13); h = np.stack([sosfilt(butter(2, 4000, 'high', fs=SR, output='sos'), rng.standard_normal(n)) for _ in range(2)]); h = h / np.abs(h).max() * np.exp(-t * 7) * .35
+    return (np.stack([y, y]) * .8 + m * .95 + h).astype(np.float32)
 def riser(d=1.6):
     n = int(d * SR); t = np.linspace(0, 1, n); x = rng.standard_normal((2, n)).astype(np.float32); o = np.zeros_like(x); 
     for k in range(12): c = 400 * 18 ** (k / 11); o += sosfilt(butter(2, [c * .85, min(c * 1.2, 20000)], 'band', fs=SR, output='sos'), x) * np.exp(-((t - k / 11) / .16) ** 2)
@@ -48,17 +51,22 @@ LAY = [('eng_idle.wav', 900), ('eng_low.wav', 2500), ('eng_mid.wav', 4500), ('en
 for s in T['shots']:
     p = os.path.join(clips, s['clip'] + '.json')
     if not os.path.exists(p): continue
-    R = json.load(open(p)); dur = s['n'] / T['fps']; last = -1; g0 = s.get('fxg', 0)
+    R = json.load(open(p)); dur = s['n'] / T['fps']; last = -1; yakin = {}; g0 = s.get('fxg', 0)
     log = np.array(R['log'][:s['n']] or [[0, 0, 1, 0]], float); kk = lambda t: log[min(len(log) - 1, int(t * T['fps'])), 2]
     for t, k in R['events']:
         if t > dur: continue
         if k == 'star':
             if t - last < .06: continue
             last = t
+        dd = 0
+        if k in ('bump', 'power', 'jump', 'crash', 'land'): # aynı anda üst üste binen aynı sesler
+            yakin[k] = [q for q in yakin.get(k, []) if t - q < .08]; dd = len(yakin[k])
+            if dd >= 2: continue
+            yakin[k].append(t)
         r = .55 + .45 * min(1, kk(t)) if kk(t) < .95 else 1
-        if k == 'shock': add(fx, rate(load(SFX + 'crash2.wav'), .6), s['at'] + t, db(-6 + g0)); add(fx, boom(1.6), s['at'] + t, db(-6 + g0)); continue
+        if k == 'shock': add(fx, rate(load(SFX + 'crash2.wav'), .6), s['at'] + t, db(-6 + g0)); add(fx, load(SFX + 'crash2.wav'), s['at'] + t, db(-7 + g0)); add(fx, boom(1.6), s['at'] + t, db(-6 + g0)); continue
         if k == 'nearMiss': add(fx, whoosh(.35, 700, 6000), s['at'] + t - .12, db(-9 + g0)); add(fx, rate(load(SFX + 'tires.mp3'), 1.3), s['at'] + t, db(-14 + g0)); continue
-        if k in MAP: f, g = MAP[k]; j = 1 + (rng.random() - .5) * .08; add(fx, rate(load(SFX + f), r * j), s['at'] + t, db(g + g0))
+        if k in MAP: f, g = MAP[k]; j = 1 + (rng.random() - .5) * .08; add(fx, rate(load(SFX + f), r * j), s['at'] + t, db(g + g0 - 6 * dd))
     if s.get('eng', 0) is None or log[:, 0].max() < 1: continue
     # motor: audio.js'teki 4 katmanlı kayıt karışımı
     n = int(dur * SR); ft = np.arange(len(log)) / T['fps']; tt = np.arange(n) / SR; v = log[:, 0]; rp = np.zeros(len(v)); g = next((i for i, x in enumerate(GE) if v[0] <= x), 5); rpm = 4200.
@@ -70,7 +78,7 @@ for s in T['shots']:
     for (f, c), ww in zip(LAY, w): y = load(SFX + f)[:, int(.15 * SR):-int(.15 * SR)]; ph = np.cumsum(np.clip(r / c, .35, 1.5)) % (y.shape[1] - 1); i0 = ph.astype(int); fr = ph - i0; e += (y[:, i0] * (1 - fr) + y[:, np.minimum(i0 + 1, y.shape[1] - 1)] * fr) * np.sqrt(ww)
     y = load(SFX + 'road.wav'); e += y[:, np.arange(n) % y.shape[1]] * .5; f = int(.03 * SR); e[:, :f] *= np.linspace(0, 1, f); e[:, -f:] *= np.linspace(1, 0, f); bo = np.interp(tt, ft, log[:, 1]) * .35 + 1; add(eng, e * bo, s['at'], db(-15 + s.get('eng', 0)))
     if s.get('siren') is not None: # oyunun siren sesi; [baş, son] verilirse yaklaşır
-        ph = np.floor(tt / .45) % 2; fr = np.where(ph > 0, 960., 680.); k = int(.03 * SR); fr = np.convolve(np.pad(fr, (k, k), 'edge'), np.ones(k) / k, 'same')[k:-k][:n]; q = np.sign(np.sin(2 * np.pi * np.cumsum(fr) / SR)); q = filt(q[None], 1800, 'low', 2)[0]; q[:f] *= np.linspace(0, 1, f); q[-f:] *= np.linspace(1, 0, f); add(fx, np.stack([q, q]) * db(-25 + np.linspace(*(s['siren'] if isinstance(s['siren'], list) else [s['siren']] * 2), n)), s['at'])
+        ph = np.floor((tt + s['at']) / .4137931) % 2; fr = np.where(ph > 0, 987.8, 659.3); k = int(.03 * SR); fr = np.convolve(np.pad(fr, (k, k), 'edge'), np.ones(k) / k, 'same')[k:-k][:n]; q = np.sign(np.sin(2 * np.pi * np.cumsum(fr) / SR)); q = filt(q[None], 1800, 'low', 2)[0]; q[:f] *= np.linspace(0, 1, f); q[-f:] *= np.linspace(1, 0, f); add(fx, np.stack([q, q]) * db(-25 + np.linspace(*(s['siren'] if isinstance(s['siren'], list) else [s['siren']] * 2), n)), s['at'])
 for h in A.get('hits', []):
     if h['k'] in SYN: y = SYN[h['k']](**({'d': h['d']} if 'd' in h else {})); add(fx, y, h['at'] - (y.shape[1] / SR if h['k'] in ('riser', 'cym') else (.3 * y.shape[1] / SR * 1.6 if h['k'] == 'whoosh' else 0)), db(h.get('g', -8)), h.get('pan', 0))
     else: f, g = MAP[h['k']]; add(fx, rate(load(SFX + f), h.get('r', 1)), h['at'], db(h.get('g', g)), h.get('pan', 0))
