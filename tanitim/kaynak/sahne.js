@@ -153,7 +153,7 @@ class RaceStage {
     const tu = t.update.bind(t); t.update = (dist, dt, time) => { // gerçek güncelleme; yalnızca arkada kalanların silinmesi geciktirilir
       const keep = []; for (let i = t.active.length - 1; i >= 0; i--) { const e = t.active[i]; if (e.z < dist - 24.5 && e.z > dist - behind && !(e.fly && e.fly.t > 2.4)) { keep.push(e); t.active.splice(i, 1); } }
       tu(dist, dt, time);
-      for (const e of t.active) { if (e.kind === 'crates' && e.obj && e._v !== e.obj) { e._v = e.obj; e.obj.children.forEach((c, j) => { c.visible = e.one === undefined || j === e.one; }); } if (e.fly && e.fv) { /* şok dalgası kendi değerini yazdıysa geri al */ if (!e._f) { e._f = 1; Object.assign(e.fly, e.fv); } } }
+      for (const e of t.active) { if (e.ry !== undefined && e.obj && !e._ry) { e._ry = 1; e.obj.rotation.y = e.ry; } if (e.kind === 'crates' && e.obj && e._v !== e.obj) { e._v = e.obj; e.obj.children.forEach((c, j) => { c.visible = e.one === undefined || j === e.one; }); } if (e.fly && e.fv) { /* şok dalgası kendi değerini yazdıysa geri al */ if (!e._f) { e._f = 1; Object.assign(e.fly, e.fv); } } }
       for (const e of keep) { const o = e.obj; if (!o) continue; if (e.kind === 'traffic' && e.speed > 0 && e.alive) e.z += e.speed * dt; if (e.fly) { e.fly.t += dt; e.fly.vy -= 25 * dt; o.position.x += e.fly.vx * dt; o.position.y = Math.max(0, o.position.y + e.fly.vy * dt); o.position.z -= e.fly.vz * dt; o.rotation.x += e.fly.rx * dt; o.rotation.z += e.fly.rz * dt; } else if (e.collectT > 0) o.visible = false; else o.position.z = -e.z; t.active.push(e); }
     };
     // dünya: kameranın baktığı yöne göre kaç parça kurulacağı
