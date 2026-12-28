@@ -1,6 +1,6 @@
 // KayKit (CC0) modellerini oyunun kullandığı tek ikili pakete dönüştürür.
 //   node tools/pack-models.mjs <kaykit klasörü>
-// Çıktı: assets/modeller.bin + modeller.json, assets/dunya.png, assets/karakter.png
+// Çıktı: assets/modeller-veri.json (köşe verisi) + modeller.json (dizin), assets/dunya.png, assets/karakter.png
 // - Sabit modeller: tek doku atlası (dunya.png), nicemlenmiş köşe verisi
 // - Karakterler: tüm parçaları tek ızgarada, tek doku atlası (karakter.png)
 // - Animasyonlar: 30 kare/sn kemik matrisleri (yarım hassasiyet), GPU'da okunur
@@ -241,6 +241,6 @@ for (const n of ['Mage', 'Barbarian', 'Rogue', 'Rogue_Hooded', 'Skeleton_Warrior
   const a = rig(await load(n)), b = rig(await load(n.startsWith('Skel') ? 'Skeleton_Minion' : 'Knight')); let d = 0;
   for (const k of BONES) for (let i = 0; i < 16; i++) d = Math.max(d, Math.abs(a.inv[k].elements[i] - b.inv[k].elements[i])); console.log('bağlama farkı', n, d.toFixed(4));
 }
-fs.writeFileSync(path.join(OUT, 'modeller.bin'), Buffer.concat(chunks));
+fs.writeFileSync(path.join(OUT, 'modeller-veri.json'), JSON.stringify({ b64: Buffer.concat(chunks).toString('base64') })); // metin olarak: her barındırıcı sunar ve sıkıştırır
 fs.writeFileSync(path.join(OUT, 'modeller.json'), JSON.stringify(manifest));
-console.log('modeller.bin', (offset / 1e6).toFixed(2), 'MB', Object.keys(manifest.s).length, 'sabit', Object.keys(manifest.c).length, 'karakter');
+console.log('modeller', (offset / 1e6).toFixed(2), 'MB', Object.keys(manifest.s).length, 'sabit', Object.keys(manifest.c).length, 'karakter');
