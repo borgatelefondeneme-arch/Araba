@@ -70,3 +70,10 @@ Ayarlar ekranının altındaki sürüm yazısına arka arkaya 5 kez dokun, açı
 - Ses efektleri: ElevenLabs Sound Effects ile bu oyun için üretildi (`public/sfx`). Motor sesi 4 devir kaydının vites kutusu benzetimiyle karıştırılmasıdır.
 - Çevre modelleri (`public/env`): Grab3D, CC0. Gökyüzü ve zemin dokuları (`public/sky`, `public/tex`): Poly Haven, CC0.
 - Uygulama simgesi ve köy yolu arka planı: yapay zekâ ile üretildi (`public/img`).
+
+## Sinema grafikleri
+12 teknik `public/js/gfx.js` (malzemeler, parçacıklar, ışık hüzmeleri) ve `public/js/post.js` (Ultra kalitedeki son işleme) içinde:
+yordamsal gürültü, kabartma (lastik izi), pürüzlülük (buz, ıslak yol), temas kararması, HDR gökyüzü, yumuşak gölge, düzlem yansıması (göl, ıslak yol), karın içten parlaması, savrulan parçacıklar, hacimsel ışık, hareket bulanıklığı, renk düzeltme.
+
+- **Ultra**: hepsi. **Orta** (telefon): gerçek yansıma yerine gökyüzü yansıması, hareket bulanıklığı yalnızca yolda, kararma ve ağaç gölgeleri hazır lekelerle. **Düşük**: en hafif hâl.
+- Gökyüzleri Poly Haven HDRI'lerinden (CC0) `tools/gok.py` ile pişirilir: `<bölge>.jpg` renk, `<bölge>_g.jpg` parlaklık.

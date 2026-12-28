@@ -6,6 +6,7 @@ import { buildCar, spinWheels, raceModel } from './cars.js';
 import { applyMods, animateMods } from './mods.js';
 import { ROAD, makeBlobShadow, makeLabel } from './textures.js';
 import { sfx, engineStart, engineSet, engineStop } from './audio.js';
+import { GU, Spray, Tracks, headBeams } from './gfx.js';
 
 const $ = (id) => document.getElementById(id);
 const G = 30;
@@ -21,13 +22,17 @@ export class Race {
     this.world = new World(engine, level.theme, opts.seed);
     this.scene = this.world.scene;
     this.track = new TrackView(this.scene, level, opts.seed);
-    engine.renderer.toneMapping = THREE.NeutralToneMapping; engine.renderer.toneMappingExposure = this.world.T.exposure;
-    engine.setBloom(this.world.T.bloom);
+    // sinema görünümü: bölgeye özel renk, parlama, güneş huzmesi (gfx.js / post.js)
+    const T = this.world.T; engine.renderer.toneMapping = THREE.CustomToneMapping; engine.renderer.toneMappingExposure = T.look * 16 + T.exposure;
+    this.fx = { look: T.look, exposure: T.exposure, bloom: T.bloom, bloomT: T.bloomT ?? 1.15, vig: 0.24, sunDir: this.world.sunDir, shafts: T.shafts, boxes: [], shutter: 1 };
+    this.tracks = new Tracks(); GU.uTr.value = this.tracks.tex; GU.uTD0.value = this.tracks.d0; GU.uTD1.value = this.tracks.d1;
+    this.spray = new Spray(this.scene, level.theme, engine.quality, this.world.sunDir, this.world.sunCol);
     this.camera = new THREE.PerspectiveCamera(62, engine.aspect, 0.3, 6000);
     // oyuncu arabası
     this.car = buildCar(raceModel(carDef.type), color, { finish: opts.custom?.finish, merge: true });
     if (!engine.quality.propShadows) this.car.traverse(o => { if (o.isMesh) o.castShadow = o.geometry.index ? o.geometry.index.count < 30000 : true; }); this.scene.add(this.car);
     try { applyMods(this.car, opts.custom || {}, opts.upg || {}); } catch (e) { console.warn('mods', e); }
+    if (T.head && !engine.quality.lite) this.beams = headBeams(this.car, T.head * (T.night ? 0.42 : 0.3));
     if (this.world.T.night) { // gece farları
       const hl = new THREE.SpotLight(0xfff1d6, 60, 70, 0.45, 0.6, 1.2); hl.position.set(0, 0.9, -this.car.userData.halfL); hl.target.position.set(0, 0, -this.car.userData.halfL - 25);
       this.car.add(hl); this.car.add(hl.target);
@@ -83,7 +88,7 @@ export class Race {
 
     // takılma olursa kaliteyi kendiliğinden düşür
     engine.onSlow = (n) => {
-      if (n === 1) { this.world.sun.castShadow = false; }
+      if (n === 1) { this.world.sun.castShadow = false; if (this.spray.air) this.spray.air.visible = false; if (this.world.cones) this.world.cones.visible = false; if (this.beams) this.beams.traverse(o => { o.layers.set(5); }); }
       else if (n === 2) { engine.quality.range = Math.min(engine.quality.range, 150); engine.quality.props = Math.min(engine.quality.props, 0.35); engine.quality.grass = 0; this.world.chunks.clear(); this.world.lastKey = ''; opts.onDegrade?.(); }
       else if (n === 3 && engine.pr > 0.6) { engine.pr = 0.6; engine.resize(); }
     };
@@ -97,7 +102,7 @@ export class Race {
   addRemote(p) {
     const car = buildCar(p.model || 'hatchback', p.color || 'orig', { lite: true });
     const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeLabel(p.name, '#ffffff'), depthTest: false, transparent: true }));
-    label.scale.set(2.8, 0.7, 1); label.position.y = car.userData.height + 1.2; car.userData.label = label; label.renderOrder = 10; car.add(label);
+    label.scale.set(2.8, 0.7, 1); label.position.y = car.userData.height + 1.2; car.userData.label = label; label.renderOrder = 10; label.layers.set(1); car.add(label);
     car.visible = false; this.scene.add(car);
     this.remotes.set(p.id, { id: p.id, name: p.name, color: p.color, car, d: 0, x: 0, y: 0, s: 0, rd: 0, rx: 0, has: false, finished: false });
     this.hudMarkers();
@@ -296,6 +301,7 @@ export class Race {
     this.updateCamera(dt);
     this.updateWind(dt);
     this.world.update(-this.dist, this.camera, dt);
+    this.updateFx(dt, vx);
     engineSet(this.speed, this.nitroT > 0);
     if (!this.autoGas) $('hud').classList.toggle('nogas', this.state === 'run' && !this.gas);
     this.hud(dt);
@@ -411,7 +417,7 @@ export class Race {
     list.slice(0, 4).forEach((r, i) => {
       const car = buildCar(r.model, r.color, { lite: true }); this.scene.add(car);
       const lane = [0, 2, 1, 0][i], d = [6, 6, 14, 22][i], nm = r.name || names[(this.level.n + i) % names.length];
-      const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeLabel(nm, ['#ffd54f', '#80d8ff', '#ff8a80', '#b9f6ca'][i]), depthTest: false, transparent: true })); label.scale.set(2.6, 0.65, 1); label.position.y = car.userData.height + 1.1; label.renderOrder = 10; car.add(label);
+      const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeLabel(nm, ['#ffd54f', '#80d8ff', '#ff8a80', '#b9f6ca'][i]), depthTest: false, transparent: true })); label.scale.set(2.6, 0.65, 1); label.position.y = car.userData.height + 1.1; label.renderOrder = 10; label.layers.set(1); car.add(label);
       const fl = new THREE.Mesh(new THREE.ConeGeometry(0.16, 1.3, 10), new THREE.MeshBasicMaterial({ color: 0x3d8bff, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false })); fl.rotation.x = Math.PI / 2; fl.position.set(0, 0.35, car.userData.halfL + 0.7); fl.visible = false; car.add(fl);
       this.rivals.push({ car, label, flame: fl, nitroT: 0, nitroCd: 6 + i * 3, name: nm, d, x: ROAD.lanes[lane], tx: ROAD.lanes[lane], speed: 0, skill: 0.9 + i * 0.025 + (this.level.n / 40) * 0.06, slowT: 0, think: 0, hw: car.userData.halfW, hl: car.userData.halfL, spin: 0, ov: 1 });
     });
@@ -532,8 +538,31 @@ export class Race {
     this.windGeo.attributes.position.needsUpdate = true;
   }
 
+  // lastik izleri, savrulan kar/toz, hareket bulanıklığı için araç hızları
+  updateFx(dt, vx) {
+    const T = this.tracks, S = this.spray, z = -this.dist, ground = this.y < 0.05 && !this.onRamp, amt = this.nitroT > 0 ? 1.7 : 1, theme = this.level.theme;
+    const skid = this.nitroT > 0 ? 0.85 : this.boostT > 0 ? 0.6 : Math.min(0.8, Math.max(0, Math.abs(vx) - 5) * 0.16) + (this.state === 'finish' ? 0.7 : 0);
+    if (this.dist > 0.2) T.put(0, this.dist - this.halfL * 0.6, this.x, ground, theme === 'snow' ? 0 : skid);
+    if (ground && this.speed > 4) S.wheels(this.x, z, this.halfL, this.speed, dt, amt + Math.min(1.2, Math.abs(vx) * 0.12), -vx * 0.12);
+    if (this.airT > 0.12 && this.y <= 0) S.burst(this.x, 0, z, this.speed, 34, 1.1); this.airT = this.y > 0.05 ? (this.airT || 0) + dt : 0;
+    this.rivals.forEach((a, i) => { if (Math.abs(a.d - this.dist) > 190) return; if (i < 4) T.put(i + 1, a.d - a.hl * 0.6, a.x, true, 0); const dz = a.d - this.dist; if (dz > -6 && dz < 60 && a.speed > 4) S.wheels(a.x, -a.d, a.hl, a.speed, dt, 0.5); });
+    this.police.forEach((p, i) => { if (Math.abs(p.d - this.dist) < 190) { T.put(5 + i, p.d - p.hl * 0.6, p.x, true, 0); if (this.dist - p.d < 4 && p.speed > 4) S.wheels(p.x, -p.d, p.hl, p.speed, dt, 0.5); } });
+    let ri = 1; for (const r of this.remotes.values()) { if (r.has && ri < 8) T.put(ri, r.rd - 1.2, r.rx, !(r.y > 0.05), 0); ri++; }
+    S.update(dt, this.camera, this.engine.renderer.domElement.height, this.time);
+    const lv = this.engine.post ? this.engine.post.level : -1; GU.uCar.value.set(this.x, this.dist + this.halfL, this.y, this.speed); GU.uBlur.value = lv > 0 ? 0 : this.speed / 95 * (this.nitroT > 0 ? 1.6 : 1); if (this.beams) this.beams.visible = this.car.visible;
+    if (lv < 1) return;
+    const B = this.fx.boxes; let n = 0; this.fx.shutter = this.nitroT > 0 ? 1.7 : 1;
+    const box = (o, hw, h, hl, back) => { const p = o.position, u = o.userData, v = B[n] ||= { c: new THREE.Vector3(), h: new THREE.Vector3(), v: new THREE.Vector3() }; const q = u._pp ||= p.clone(); if (o.visible) { v.v.subVectors(p, q); if (v.v.lengthSq() > 100) v.v.set(0, 0, 0); v.c.set(p.x, p.y + h / 2 + 0.04, p.z + back / 2); v.h.set(hw, h / 2 + 0.02, hl + back / 2); n++; } q.copy(p); };
+    const flip = this.trick ? 0.8 : 0; box(this.car, this.halfW + 0.3 + flip, (this.car.userData.height || 1.4) + 0.4 + flip, this.halfL + 0.3, this.nitroT > 0 ? 1.4 : 0.2);
+    for (const a of [...this.rivals, ...this.police]) if (n < 8 && Math.abs(a.d - this.dist) < 80) box(a.car, a.hw + 0.25, (a.car.userData.height || 1.4) + 0.3, a.hl + 0.3, 0.2);
+    for (const r of this.remotes.values()) if (n < 8 && r.has) box(r.car, r.car.userData.halfW + 0.25, (r.car.userData.height || 1.4) + 0.3, r.car.userData.halfL + 0.3, 0.2);
+    for (const e of this.track.active) if (n < 8 && e.obj && e.kind === 'traffic' && (e.speed > 3 || e.fly) && e.z - this.dist < 60) box(e.obj, (e.hw || 1) + 0.25, (e.h || 1.4) + 0.4, (e.hl || 2) + 0.3, 0.2);
+    B.length = n;
+  }
+
   render(dt) {
-    this.engine.render(this.scene, this.camera, dt);
+    const post = this.engine.post; if (this.world.planar) this.world.reflect(this.camera, [this.spray.o, this.wind, this.blob, ...(this.spray.air ? [this.spray.air] : [])], !!post && post.level > 1);
+    this.engine.render(this.scene, this.camera, dt, this.fx);
     if (this.mirrorRT && this.state !== 'countdown') this.drawMirror();
   }
   drawMirror() {
@@ -541,7 +570,7 @@ export class Race {
     if ((this.mirrorN++ % 3) === 0) {
       const mc = this.mirrorCam; mc.position.set(this.x, 1.7 + this.y, -this.dist + 0.3); mc.lookAt(this.x * 0.6, 1.1, -this.dist + 45);
       const au = R.shadowMap.autoUpdate; R.shadowMap.autoUpdate = false;
-      R.setRenderTarget(this.mirrorRT); R.render(this.scene, mc); R.setRenderTarget(null);
+      const ro = GU.uRefOn.value; GU.uRefOn.value = 0; R.setRenderTarget(this.mirrorRT); R.render(this.scene, mc); R.setRenderTarget(null); GU.uRefOn.value = ro;
       R.shadowMap.autoUpdate = au;
     }
     const fr = document.getElementById('mirror').getBoundingClientRect();
@@ -561,9 +590,10 @@ export class Race {
     const R = this.engine.renderer;
     this.world.update(-this.dist, this.camera, 0); this.track.update(this.dist, 0, 0); this.track.writeStars(); this.updateCamera(0.016);
     const tmp = this.track.warmObjects();
+    if (this.engine.post) R.setRenderTarget(this.engine.post.rt); // derleme, gerçekten çizilecek hedef için yapılsın
     const hid = [...this.remotes.values()].map(r => r.car).filter(c => !c.visible); for (const c of hid) { c.visible = true; c.position.set(0, 0, -this.dist - 12); }
     if (R.compileAsync) await R.compileAsync(this.scene, this.camera); else R.compile(this.scene, this.camera);
-    this.engine.render(this.scene, this.camera);
+    R.setRenderTarget(null); this.render(0);
     this.track.releaseWarm(tmp);
     for (const c of hid) c.visible = false;
   }
@@ -573,7 +603,7 @@ export class Race {
     this.engine.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.unbindInput(); engineStop(); sfx.sirenStop?.();
     for (const a of [...this.rivals, ...this.police]) this.scene.remove(a.car);
-    this.track.dispose(); this.world.dispose();
+    this.track.dispose(); this.world.dispose(); this.spray.dispose(); this.tracks.dispose(); if (this.beams) { this.beams.userData.geo.dispose(); this.beams.userData.mat.dispose(); }
     $('hud').classList.add('hidden'); $('touch').classList.add('hidden'); $('countdown').textContent = ''; $('countdown').classList.remove('waiting'); $('countdown').dataset.w = ''; $('police-glow').className = 'police-glow'; $('police-glow').style.opacity = 0;
     this.mirrorRT?.dispose();
   }

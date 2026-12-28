@@ -1,15 +1,13 @@
-// Renderer, son işleme (bloom) ve kalite ayarları
+// Renderer, son işleme ve kalite ayarları
 import * as THREE from 'three';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { Post } from './post.js';
+import { initShadows } from './gfx.js';
 
 const QUALITY = {
-  // props: dekor yoğunluğu, range: görüş mesafesi (m), propShadows: ağaç/ev gölgesi, grass: çim/ayçiçeği yoğunluğu
+  // props: dekor yoğunluğu, range: görüş mesafesi (m), propShadows: ağaç/ev gölgesi, grass: çim/ayçiçeği yoğunluğu, fx: sinema son işlemesi + gerçek yansıma
   low: { pr: 0.8, shadows: 0, bloom: false, props: 0.22, range: 140, aa: false, propShadows: false, grass: 0, normals: false, lite: true },
   medium: { pr: 1.25, shadows: 1024, bloom: false, props: 0.55, range: 210, aa: false, propShadows: false, grass: 0.4, normals: false },
-  high: { pr: 2, shadows: 2048, bloom: true, props: 1, range: 340, aa: true, propShadows: true, grass: 1, normals: true },
+  high: { pr: 2, shadows: 2048, bloom: true, props: 1, range: 340, aa: true, propShadows: true, grass: 1, normals: true, fx: true },
 };
 
 export class Engine {
@@ -22,10 +20,8 @@ export class Engine {
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.7;
     r.shadowMap.enabled = this.quality.shadows > 0; r.shadowMap.type = THREE.PCFShadowMap;
-    this.composer = new EffectComposer(r);
-    this.renderPass = new RenderPass(new THREE.Scene(), new THREE.PerspectiveCamera());
-    this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.3, 0.5, 0.9);
-    this.composer.addPass(this.renderPass); this.composer.addPass(this.bloom); this.composer.addPass(new OutputPass());
+    initShadows(!!this.quality.fx);
+    if (this.quality.fx) this.post = new Post(r);
     this.pr = Math.min(devicePixelRatio || 1, this.quality.pr);
     this.resize(); addEventListener('resize', () => this.resize());
     this.fpsAcc = 0; this.fpsN = 0; this.adaptT = 0;
@@ -35,16 +31,14 @@ export class Engine {
   resize() {
     const c = this.renderer.domElement, w = c.clientWidth || innerWidth, h = c.clientHeight || innerHeight; // tuvalin gerçek boyutu (iOS ana ekran uygulamasında tam ekran)
     this.renderer.setPixelRatio(this.pr); this.renderer.setSize(w, h, false);
-    this.composer.setPixelRatio(this.pr); this.composer.setSize(w, h);
-    this.bloom.setSize(w * this.pr / 2, h * this.pr / 2);
+    this.post?.setSize(w * this.pr, h * this.pr);
     this.aspect = w / h;
     if (this.onResize) this.onResize(w, h);
   }
-  setBloom(strength) { this.bloom.strength = strength; this.bloom.enabled = strength > 0; }
-  render(scene, camera) {
-    // bloom kapalıyken ek tam ekran geçişleri yapmadan doğrudan çiz (mobilde büyük kazanç)
-    if (this.quality.bloom && this.bloom.enabled) { this.renderPass.scene = scene; this.renderPass.camera = camera; this.composer.render(); }
-    else this.renderer.render(scene, camera);
+  // fx: yarışın sinema ayarları (yoksa garaj/menü: doğrudan çizim)
+  render(scene, camera, dt = 1 / 60, fx = null) {
+    if (fx && this.post && this.post.level >= 0) this.post.render(scene, camera, dt, fx);
+    else { if (fx) camera.layers.enable(1); this.renderer.render(scene, camera); }
     // uyarlanabilir çözünürlük: gerçek kare süresini ölç; sadece düşür (iniş-çıkış takılma yaratır)
     const now = performance.now();
     if (!this.fpsT0) { this.fpsT0 = now; this.fpsN = 0; return; }
@@ -53,6 +47,8 @@ export class Engine {
       const fps = this.fpsN * 1000 / (now - this.fpsT0); this.fpsT0 = now; this.fpsN = 0;
       this.lastFps = fps;
       const cap = Math.min(devicePixelRatio || 1, this.quality.pr);
+      // yavaşsa önce sinema efektlerini sırayla kapat (yansıma+kararma, bulanıklık, hepsi), çözünürlük sonra
+      if (fps < 45 && this.post && this.post.level >= 0 && this.pr <= 1.5 && now - (this.lastChange || 0) > 2400) { this.lastChange = now; this.post.level--; this.goodN = 0; return; }
       if (now - (this.lastChange || 0) < 8000) return; // çözünürlüğü sık değiştirme (her değişim kısa bir takılma yapar)
       if (fps < 45 && this.pr > 0.75) { this.lastChange = now; if (this.raised) this.prLocked = true; this.pr = Math.max(0.75, this.pr - 0.25); this.resize(); this.goodN = 0; }
       // akıcıysa netliği geri yükselt (iki ölçüm üst üste iyi olmalı; iniş-çıkış olursa kilitlenir)

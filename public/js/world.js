@@ -3,14 +3,16 @@ import * as THREE from 'three';
 import { makeFacadeTexture, makeWindowTexture, makeSignTexture, ROAD, rng } from './textures.js';
 import { PropInstancer, preloadProps, THEME_PROPS, OBSTACLE_PROPS, propReady, setPropQuality } from './env.js';
 import { assetURL } from './assets.js';
+import { GU, LAKES, Contacts, Planar, lakeR, lampCones, linearFog, patch, skyDome, skyEnv } from './gfx.js';
 
-// Gökyüzü: Poly Haven CC0 HDRI'lerden üretilmiş fotoğraflar (public/sky). u,v: güneşin görüntüdeki yeri
+// Gökyüzü: Poly Haven CC0 HDRI'lerden pişirildi (tools/gok.py): <ad>.jpg renk, <ad>_g.jpg parlaklık. u: güneşin görüntüdeki yatay yeri, el: yüksekliği (derece),
+// az: güneşin oyundaki yönü [x, z] (-z ileri), horizon: ufuk rengi (doğrusal), look: renk düzeltme sırası, head: far şiddeti, lamp: sokak lambası ışığı
 export const THEMES = {
-  village: { sky: 'village', u: 0.595, v: 0.234, horizon: 0xc4ccd6, fogD: 0.0028, sun: 0xfff0d8, sunI: 3.2, hemiS: 0xcfe4ff, hemiG: 0x5a6b3a, hemiI: 0.5, env: 0.9, exposure: 1.0, ground: 'leafy_grass', groundTint: 0xe6f0d0, hills: { near: 18, far: 90 }, bloom: 0 },
-  forest: { sky: 'forest', u: 0.596, v: 0.445, horizon: 0xd6dde0, fogD: 0.0034, sun: 0xffd2a0, sunI: 2.8, hemiS: 0xffe2c4, hemiG: 0x2f4020, hemiI: 0.5, env: 0.85, exposure: 1.0, ground: 'forest_floor', groundTint: 0xffffff, hills: { near: 26, far: 140 }, bloom: 0 },
-  desert: { sky: 'desert', u: 0.600, v: 0.450, horizon: 0xd9e2e4, fogD: 0.0026, sun: 0xfff1dc, sunI: 3.6, hemiS: 0xfff0d8, hemiG: 0xb88a50, hemiI: 0.5, env: 0.9, exposure: 0.95, ground: 'aerial_sand', groundTint: 0xf3dcb4, hills: { near: 10, far: 70, dunes: true }, bloom: 0 },
-  snow: { sky: 'snow', u: 0.582, v: 0.372, horizon: 0xdadce0, fogD: 0.0042, sun: 0xeef4ff, sunI: 2.0, hemiS: 0xe6efff, hemiG: 0xb8c4d0, hemiI: 0.6, env: 1.0, exposure: 1.0, ground: 'snow_02', groundTint: 0xffffff, hills: { near: 30, far: 240 }, bloom: 0 },
-  city: { sky: 'city', night: true, u: 0.599, v: 0.406, horizon: 0x1a2230, fogD: 0.0050, sun: 0x9fb4ff, sunI: 0.6, hemiS: 0x2a3a70, hemiG: 0x101018, hemiI: 0.45, env: 0.5, exposure: 1.05, ground: 'grass_path_2', groundTint: 0x7a8a7a, hills: { near: 0, far: 0 }, bloom: 0.8 },
+  village: { sky: 'village', look: 0, u: 0.595, el: 44, az: [-0.94, -0.35], horizon: [0.40, 0.46, 0.58], fogD: 0.0026, sun: 0xffecd0, sunI: 3.9, hemiS: 0xcfe4ff, hemiG: 0x5a6b3a, hemiI: 0.35, env: 0.95, exposure: 1.12, ground: 'leafy_grass', groundTint: 0xdcecc0, hills: { near: 18, far: 90 }, bloom: 0.16, shafts: 0 },
+  forest: { sky: 'forest', look: 1, u: 0.596, el: 21, az: [-0.72, -0.69], horizon: [0.40, 0.42, 0.40], fogD: 0.0036, sun: 0xffc27a, sunI: 4.4, hemiS: 0xffe2c4, hemiG: 0x2f4020, hemiI: 0.35, env: 1.0, exposure: 1.2, ground: 'forest_floor', groundTint: 0xffffff, hills: { near: 26, far: 140 }, bloom: 0.18, shafts: 0.2, head: 0.25 },
+  desert: { sky: 'desert', look: 2, u: 0.600, el: 20, az: [-0.90, -0.44], horizon: [0.62, 0.60, 0.54], fogD: 0.0024, sun: 0xffd9a0, sunI: 4.6, hemiS: 0xfff0d8, hemiG: 0xb88a50, hemiI: 0.3, env: 0.85, exposure: 1.05, ground: 'aerial_sand', groundTint: 0xffe9c4, hills: { near: 10, far: 70, dunes: true }, bloom: 0.15, shafts: 0.1 },
+  snow: { sky: 'snow', look: 3, u: 0.639, el: 15, az: [-0.40, -0.92], horizon: [0.34, 0.37, 0.47], fogD: 0.0038, sun: 0xffcfa0, sunI: 4.4, hemiS: 0xb8d0ff, hemiG: 0x8fa4c8, hemiI: 0.35, env: 0.95, exposure: 1.12, ground: 'snow_02', groundTint: 0xffffff, hills: { near: 30, far: 240 }, bloom: 0.17, shafts: 0.14, head: 0.7, lamp: [2.6, 1.5, 0.62], cone: 0.10 },
+  city: { sky: 'city', look: 4, night: true, u: 0.599, el: 17, az: [-0.80, -0.60], horizon: [0.030, 0.042, 0.075], fogD: 0.0046, sun: 0x9fb4ff, sunI: 1.3, hemiS: 0x5468b4, hemiG: 0x3a3034, hemiI: 1.35, env: 1.7, exposure: 1.55, ground: 'grass_path_2', groundTint: 0x7a8a7a, hills: { near: 0, far: 0 }, bloom: 0.5, bloomT: 0.75, shafts: 0, head: 0.6, lamp: [15, 9.4, 4.4], cone: 0.34 },
 };
 
 // ---------- önden yükleme (gökyüzü, dokular, modeller) ----------
@@ -25,18 +27,19 @@ const loaded = {};
 export async function preloadWorld(theme, quality) {
   if (quality) setPropQuality(quality);
   const T = THEMES[theme];
-  const [sky, gd, gn, gr, ad, an, ar] = await Promise.all([
-    loadTex(`sky/${T.sky}.jpg`, true),
+  const [sky, gain, gd, gn, gr, ad, an, ar] = await Promise.all([
+    loadTex(`sky/${T.sky}.jpg`, true), loadTex(`sky/${T.sky}_g.jpg`),
     loadTex(`tex/${T.ground}_diff.jpg`, true), loadTex(`tex/${T.ground}_nor_gl.jpg`), loadTex(`tex/${T.ground}_rough.jpg`),
     loadTex('tex/asphalt_02_diff.jpg', true), loadTex('tex/asphalt_02_nor_gl.jpg'), loadTex('tex/asphalt_02_rough.jpg'),
   ]);
-  loaded[theme] = { sky, gd, gn, gr, ad, an, ar };
+  loaded[theme] = { sky, gain, gd, gn, gr, ad, an, ar };
   await preloadProps([...THEME_PROPS[theme], ...OBSTACLE_PROPS]);
 }
 
 // ---------- arazi yüksekliği (z yönünde 1200 m periyodik) ----------
 const PERIOD = 1200;
-function terrainH(hills, x, z, seed) {
+const LAKE_Y = -0.3; // su yüzeyi
+function terrainH(hills, x, z, seed, lakes) {
   const ax = Math.abs(x); if (!hills || (!hills.near && !hills.far)) return 0;
   const w = (k) => (2 * Math.PI * k) / PERIOD, sx = x > 0 ? 1.7 : 0.6;
   const n1 = 0.5 + 0.25 * Math.sin(w(3) * z + sx + seed) + 0.15 * Math.sin(w(7) * z + x * 0.021) + 0.1 * Math.sin(w(13) * z + x * 0.05 + seed * 2);
@@ -44,6 +47,7 @@ function terrainH(hills, x, z, seed) {
   const s = (a, b, t) => { const k = Math.min(1, Math.max(0, (t - a) / (b - a))); return k * k * (3 - 2 * k); };
   let h = hills.near * s(16, 90, ax) * n1 + hills.far * s(120, 420, ax) * n2;
   if (hills.dunes) h += 2.2 * s(14, 40, ax) * (Math.sin(x * 0.09 + w(17) * z) * 0.5 + 0.5) * Math.sin(w(23) * z + x * 0.03);
+  const lk = lakeR(lakes, x, -z); if (lk < 3) h = h * s(1.02, 2.1, lk) - 1.1 * (1 - s(0.84, 1.07, lk)); // göl çanağı
   return h;
 }
 
@@ -89,20 +93,18 @@ export class World {
     this.engine = engine; this.theme = theme; this.T = THEMES[theme]; this.seed = seed;
     const T = this.T, L = loaded[theme] || {}, q = engine.quality;
     const scene = this.scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(T.horizon, T.fogD);
-    // gökyüzü ve yansımalar
-    const el = (0.5 - T.v) * Math.PI, az = (T.u - 0.5) * Math.PI * 2;
-    const wantAz = Math.atan2(-0.35, -0.94); // güneş solda, hafif önde
-    this.skyRot = az - wantAz;
-    const lightEl = T.night ? 0.9 : Math.max(el, THREE.MathUtils.degToRad(28));
-    this.sunDir = new THREE.Vector3(Math.cos(lightEl) * Math.cos(wantAz), Math.sin(lightEl), Math.cos(lightEl) * Math.sin(wantAz)).normalize();
+    scene.fog = linearFog(T.horizon, T.fogD); this.lakes = LAKES[theme]; this.t = 0;
+    (GU.uLk.value).forEach((v, i) => { const l = this.lakes?.[i]; l ? v.set(...l) : v.set(0, 0, 0, 0); });
+    GU.uLamp.value.set(...(T.lamp || [0, 0, 0])); GU.uHead.value.set(1, 0.9, 0.72).multiplyScalar(T.head || 0); GU.uRefOn.value = 0; GU.uBlur.value = 0;
+    // gökyüzü, güneş ve yansımalar (gerçek parlaklık değerleriyle)
+    const wantAz = Math.atan2(T.az[1], T.az[0]), el = THREE.MathUtils.degToRad(T.el); this.skyRot = (T.u - 0.5) * Math.PI * 2 - wantAz;
+    this.sunDir = new THREE.Vector3(Math.cos(el) * Math.cos(wantAz), Math.sin(el), Math.cos(el) * Math.sin(wantAz)).normalize(); this.sunCol = new THREE.Color(T.sun).multiplyScalar(T.sunI);
     if (L.sky) {
-      L.sky.mapping = THREE.EquirectangularReflectionMapping;
-      scene.background = L.sky; scene.backgroundRotation.set(0, this.skyRot, 0);
-      const pm = new THREE.PMREMGenerator(engine.renderer);
-      this.envRT = pm.fromEquirectangular(L.sky); scene.environment = this.envRT.texture; scene.environmentRotation.set(0, this.skyRot, 0);
-      scene.environmentIntensity = T.env; pm.dispose();
-    } else { scene.background = new THREE.Color(T.horizon); }
+      for (const t of [L.sky, L.gain]) if (t && t.minFilter !== THREE.LinearFilter) { t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; t.wrapS = THREE.RepeatWrapping; t.needsUpdate = true; }
+      const gain = L.gain || new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); gain.needsUpdate = true;
+      this.envRT = skyEnv(engine.renderer, L.sky, gain); scene.environment = this.envRT.texture; scene.environmentRotation.set(0, this.skyRot, 0); scene.environmentIntensity = T.env;
+      this.dome = skyDome(L.sky, gain, this.skyRot, { dir: this.sunDir, col: this.sunCol }, scene.fog); scene.add(this.dome); scene.background = null;
+    } else { scene.background = new THREE.Color(...T.horizon); }
     // ışıklar
     this.hemi = new THREE.HemisphereLight(T.hemiS, T.hemiG, T.hemiI); scene.add(this.hemi);
     const sun = this.sun = new THREE.DirectionalLight(T.sun, T.sunI);
@@ -110,7 +112,7 @@ export class World {
     if (sun.castShadow) {
       sun.shadow.mapSize.set(q.shadows, q.shadows);
       const c = sun.shadow.camera; c.left = -40; c.right = 40; c.top = 60; c.bottom = -40; c.near = 1; c.far = 220;
-      sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
+      sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.05; sun.shadow.radius = 1;
     }
     scene.add(sun); scene.add(sun.target);
     // arazi (tepeler ve dağlar)
@@ -119,42 +121,46 @@ export class World {
     const rt = roadTextures(L, theme), RL = 600;
     for (const t of [rt.map, rt.normal, rt.rough]) if (t) t.repeat.set(1, RL / ROAD.texLen);
     const road = this.road = new THREE.Mesh(new THREE.PlaneGeometry(ROAD.halfWidth * 2, RL), new THREE.MeshStandardMaterial({
-      map: rt.map, normalMap: q.lite ? null : rt.normal, roughnessMap: q.lite ? null : rt.rough, normalScale: new THREE.Vector2(0.9, 0.9), roughness: theme === 'city' ? 0.55 : 1, metalness: theme === 'city' ? 0.1 : 0 }));
+      map: rt.map, normalMap: q.lite ? null : rt.normal, roughnessMap: q.fx ? rt.rough : null, normalScale: new THREE.Vector2(0.9, 0.9), roughness: theme === 'city' ? 0.55 : 1, metalness: 0 })); patch(road.material, 'road', theme, q); if (!q.fx) { rt.map.anisotropy = q.lite ? 2 : 4; if (rt.normal) rt.normal.anisotropy = 2; }
     road.rotation.x = -Math.PI / 2; road.position.y = 0.01; road.receiveShadow = true; scene.add(road); this.roadLen = RL;
     // kaldırım taşı (bordür)
-    const curbMat = new THREE.MeshStandardMaterial({ color: theme === 'snow' ? 0xdfe6ee : 0xb9b6ae, roughness: 0.8 });
+    const curbMat = new THREE.MeshStandardMaterial({ color: theme === 'snow' ? 0xcfdcee : theme === 'city' ? 0x7d7f86 : 0xa9a498, roughness: 0.8 });
     this.curbs = [-1, 1].map(s => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.16, RL), curbMat); m.position.set(s * (ROAD.halfWidth + 0.1), 0.06, 0); m.receiveShadow = true; scene.add(m); return m; });
     // metal korkuluk: 2 sürekli kiriş + sık direk (çok ucuz)
     const railMat = new THREE.MeshStandardMaterial({ color: 0xc7ccd2, metalness: 0.85, roughness: 0.32 });
     this.rails = theme === 'village' ? [] : [-1, 1].map(s => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.32, RL), railMat); m.position.set(s * 6.78, 0.62, 0); m.castShadow = true; scene.add(m); return m; });
     const pg = new THREE.BoxGeometry(0.12, 0.75, 0.12); pg.translate(0, 0.375, 0);
     this.posts = new THREE.InstancedMesh(pg, new THREE.MeshStandardMaterial({ color: 0x7d838a, metalness: 0.6, roughness: 0.5 }), 400); this.posts.count = 0; this.posts.frustumCulled = false; scene.add(this.posts);
+    // göller
+    this.lakeMesh = []; if (this.lakes) { const lm = patch(new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, roughness: 0.05, depthWrite: true }), 'lake', theme, q); this.lakeMat = lm; for (const [c, cx, rx, rs] of this.lakes) { const m = new THREE.Mesh(new THREE.PlaneGeometry(rx * 2.4, rs * 2.4), lm); m.rotation.x = -Math.PI / 2; m.position.set(cx, LAKE_Y, -c); m.receiveShadow = true; m.renderOrder = 1; m.userData.c = c; m.userData.r = rs; scene.add(m); this.lakeMesh.push(m); } }
+    if (q.fx && (this.lakes || theme === 'city')) { const w = Math.min(960, Math.round(innerWidth * 0.6)); this.planar = new Planar(w, Math.max(200, Math.round(w / engine.aspect))); this.refN = 0; }
+    this.contacts = new Contacts(scene, this.sunDir, !q.propShadows && !T.night);
     // dekor
     this.props = new PropInstancer(scene, Math.round(70 * q.props));
     for (const n of THEME_PROPS[theme]) this.props.ensure(n); // tüm örnek kümeleri baştan (yarış ortasında oluşturma takılması olmasın)
     this.buildSigns();
     if (theme === 'city') this.buildCityBlocks();
     this.chunks = new Map(); this.chunkLen = 40; this.lastKey = '';
-    if (T.night) this.buildLampGlow();
+    if (T.lamp) { this.buildLampGlow(); if (!q.lite) this.cones = lampCones(scene, T.cone); }
   }
 
   buildTerrain(L) {
-    const T = this.T, W = 1000, LEN = PERIOD * 2, lite = this.engine.quality.lite, SX = lite ? 56 : 100, SZ = lite ? 120 : 240;
+    const T = this.T, W = 1000, LEN = PERIOD * 2, lite = this.engine.quality.lite, q = this.engine.quality, SX = lite ? 56 : q.fx ? 180 : 120, SZ = lite ? 160 : q.fx ? 480 : 300;
     const g = new THREE.PlaneGeometry(W, LEN, SX, SZ); g.rotateX(-Math.PI / 2);
     const p = g.attributes.position, uv = g.attributes.uv;
     for (let i = 0; i < p.count; i++) {
       let x = p.getX(i); const z = p.getZ(i);
       // yol kenarına daha sık köşe noktası
       const ax = Math.abs(x); if (ax < 100) x = Math.sign(x) * (ax * ax / 100);
-      p.setX(i, x); p.setY(i, terrainH(T.hills, x, z, this.seed % 7) - 0.04);
-      uv.setXY(i, x / 9, z / 9);
+      p.setX(i, x); p.setY(i, terrainH(T.hills, x, z, this.seed % 7, this.lakes) - 0.04);
+      uv.setXY(i, x / 9.0226, z / 9.0226); // 1200 m'de tam sayı tekrar: arazi kayınca doku zıplamaz
     }
     g.computeVertexNormals();
-    const mat = new THREE.MeshStandardMaterial({ map: L.gd || null, normalMap: this.engine.quality.lite ? null : L.gn || null, roughnessMap: this.engine.quality.lite ? null : L.gr || null, color: L.gd ? T.groundTint : 0x6d8a4a, roughness: 1, normalScale: new THREE.Vector2(1.2, 1.2) });
-    for (const t of [L.gd, L.gn, L.gr]) if (t) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; }
+    const mat = new THREE.MeshStandardMaterial({ map: L.gd || null, normalMap: this.engine.quality.lite ? null : L.gn || null, roughnessMap: q.fx ? L.gr || null : null, color: L.gd ? T.groundTint : 0x6d8a4a, roughness: 1, normalScale: new THREE.Vector2(1.2, 1.2) }); patch(mat, 'ground', this.theme, q);
+    for (const t of [L.gd, L.gn, L.gr]) if (t) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = q.fx ? 8 : 4; }
     this.terrain = new THREE.Mesh(g, mat); this.terrain.receiveShadow = true; this.scene.add(this.terrain);
   }
-  heightAt(x, z) { return terrainH(this.T.hills, x, z, this.seed % 7); }
+  heightAt(x, z) { return terrainH(this.T.hills, x, z, this.seed % 7, this.lakes); }
 
   buildSigns() {
     const S = this.scene, th = this.theme;
@@ -180,9 +186,9 @@ export class World {
   }
   buildLampGlow() {
     const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
-    const g = x.createRadialGradient(32, 32, 2, 32, 32, 32); g.addColorStop(0, 'rgba(255,240,200,1)'); g.addColorStop(0.3, 'rgba(255,200,120,0.5)'); g.addColorStop(1, 'rgba(255,180,90,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+    const g = x.createRadialGradient(32, 32, 2, 32, 32, 32); g.addColorStop(0, 'rgba(255,240,200,1)'); g.addColorStop(0.14, 'rgba(255,220,150,0.75)'); g.addColorStop(0.35, 'rgba(255,190,110,0.22)'); g.addColorStop(1, 'rgba(255,180,90,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64);
     this.glowGeo = new THREE.BufferGeometry(); this.glowGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(600 * 3), 3));
-    this.glow = new THREE.Points(this.glowGeo, new THREE.PointsMaterial({ map: new THREE.CanvasTexture(c), size: 3.2, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: true }));
+    this.glow = new THREE.Points(this.glowGeo, new THREE.PointsMaterial({ map: new THREE.CanvasTexture(c), size: this.T.night ? 3.2 : 1.7, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: true }));
     this.glow.frustumCulled = false; this.scene.add(this.glow);
   }
 
@@ -190,7 +196,7 @@ export class World {
   chunkProps(k) {
     const r = rng(this.seed * 31 + k * 977 + 13), th = this.theme, items = [], z0 = -k * this.chunkLen, CL = this.chunkLen, q = this.engine.quality.props;
     const pick = (a) => a[Math.floor(r() * a.length)];
-    const P = (name, x, z, h, ry = r() * 6.28) => items.push({ name, x, z, h, ry, y: this.heightAt(x, z) });
+    const P = (name, x, z, h, ry = r() * 6.28) => { if (Math.abs(x) > 8.5 && lakeR(this.lakes, x, -z) < 1.1) return; items.push({ name, x, z, h, ry, y: this.heightAt(x, z) }); }; // göle dekor koyma
     const H = (name) => { const pr = { 'oak-tree': [7, 10], 'apple-tree': [4.5, 6], 'cypress-tree': [9, 13], 'olive-tree': [4, 5.5], 'bush': [1.2, 2], 'pine-tree': [9, 14], 'spruce-tree': [10, 16], 'birch-tree': [9, 12], 'autumn-tree': [7, 9], 'snowy-pine-tree': [9, 14], 'cactus': [3, 5], 'barrel-cactus': [1, 1.4], 'palm-tree': [8, 11], 'rocky-outcrop': [5, 9], 'boulder-rock-set': [1.6, 3], 'small-rock-set': [0.6, 1], 'grass-clump': [0.5, 0.9], 'sunflower': [1.6, 2.1], 'tree-stump': [0.6, 0.8] }[name] || [1, 1]; return pr[0] + r() * (pr[1] - pr[0]); };
     const side = () => (r() < 0.5 ? -1 : 1);
     const far = (a, b) => a + Math.pow(r(), 1.4) * (b - a);
@@ -252,10 +258,10 @@ export class World {
     for (let k = minK; k <= maxK; k++) if (!this.chunks.has(k)) this.chunks.set(k, this.chunkProps(k));
     for (const k of this.chunks.keys()) if (k < minK - 1 || k > maxK + 1) this.chunks.delete(k);
     const m = new THREE.Matrix4(), qt = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), pos = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1);
-    this.props.begin();
+    this.props.begin(); const CT = this.contacts, nearK = Math.min(maxK, minK + 5); CT.begin();
     const signN = this.signInst.map(() => 0); let poleN = 0, postN = 0; const bN = (this.bVariants || []).map(() => 0); const glows = [];
-    for (let k = minK; k <= maxK; k++) for (const it of this.chunks.get(k) || []) {
-      if (it.name) this.props.add(it.name, it.x, it.y || 0, it.z, it.h, it.ry);
+    for (let k = minK; k <= maxK; k++) { if (k === nearK) this.props.mark(); for (const it of this.chunks.get(k) || []) {
+      if (it.name) { this.props.add(it.name, it.x, it.y || 0, it.z, it.h, it.ry); if (k <= nearK) this.contact(it); }
       else if (it.post) { if (postN < 400) { m.makeTranslation(it.x, 0, it.z); this.posts.setMatrixAt(postN++, m); } }
       else if (it.glow) glows.push(it.x, it.y, it.z);
       else if (it.sign !== undefined) {
@@ -265,8 +271,9 @@ export class World {
       } else if (it.block !== undefined) {
         const b = this.bVariants[it.block]; if (bN[it.block] >= 60) continue; qt.setFromAxisAngle(up, it.ry); pos.set(it.x, 0, it.z); m.compose(pos, qt, one); b.im.setMatrixAt(bN[it.block]++, m);
       }
-    }
-    this.props.end();
+    } }
+    this.props.end(); CT.end();
+    if (this.cones) { let n = 0; for (let i = 0; i < glows.length && n < 40; i += 3) this.cones.setMatrixAt(n++, m.makeTranslation(glows[i], glows[i + 1] - 0.1, glows[i + 2])); this.cones.count = n; this.cones.instanceMatrix.needsUpdate = true; }
     this.signInst.forEach((im, i) => { im.count = signN[i]; im.instanceMatrix.needsUpdate = true; });
     this.poles.count = poleN; this.poles.instanceMatrix.needsUpdate = true;
     this.posts.count = postN; this.posts.instanceMatrix.needsUpdate = true;
@@ -274,7 +281,23 @@ export class World {
     if (this.glow) { const a = this.glowGeo.attributes.position; a.array.fill(0); a.array.set(glows.slice(0, 1800)); a.needsUpdate = true; this.glowGeo.setDrawRange(0, Math.min(600, glows.length / 3)); }
   }
 
+  // ağaç/ev dibindeki temas gölgesi
+  contact(it) {
+    const t = propReady(it.name); if (!t || it.name === 'grass-clump' || it.name === 'sunflower') return; const k = it.h / t.size.y, tree = /tree|cactus|bush/.test(it.name), r = Math.max(t.size.x, t.size.z) * k * (tree ? 0.42 : 0.68), y = it.y || 0;
+    this.contacts.add(it.x, y, it.z, Math.max(0.5, r), it.h, (this.heightAt(it.x + 1, it.z) - y), (this.heightAt(it.x, it.z + 1) - y), tree);
+  }
+  // gerçek yansıma: göl görünürken ya da ıslak şehir yolunda (iki karede bir)
+  reflect(camera, hide, on) {
+    const P = this.planar; if (!P) return; let show = this.theme === 'city', pz = camera.position.z;
+    for (const m of this.lakeMesh) if (m.visible && m.position.z - m.userData.r < pz + 10 && m.position.z + m.userData.r > pz - 230) show = true;
+    if (!on || !show) { GU.uRefOn.value = 0; return; }
+    if (this.refN++ % 2 === 0 || !GU.uRefOn.value) { this.props.limit(true); P.render(this.engine.renderer, this.scene, camera, this.lakes ? LAKE_Y : 0.01, [this.road, ...this.lakeMesh, this.contacts.a, ...(this.contacts.b ? [this.contacts.b] : []), ...(this.lakes ? [] : [this.terrain]), ...hide], 240); this.props.limit(false); }
+    GU.uRefOn.value = 1;
+  }
+
   update(pz, camera, dt) {
+    this.t += dt; GU.uTime.value = this.t % 1000;
+    for (const m of this.lakeMesh) { m.position.z = -m.userData.c - Math.round((-pz + 60 - m.userData.c) / PERIOD) * PERIOD; m.visible = Math.abs(m.position.z - pz + 90) < 420; }
     this.terrain.position.z = Math.round(pz / PERIOD) * PERIOD;
     this.road.position.z = Math.round(pz / 12) * 12 - this.roadLen / 2 + 120;
     for (const c of this.curbs) c.position.z = this.road.position.z;
@@ -286,13 +309,13 @@ export class World {
   }
 
   dispose() {
-    this.envRT?.dispose();
+    this.envRT?.dispose(); this.contacts.dispose(); this.planar?.dispose(); GU.uRefOn.value = 0; GU.uRef.value = null; if (this.dome) { this.dome.geometry.dispose(); this.dome.material.dispose(); } for (const m of this.lakeMesh) m.geometry.dispose(); this.lakeMat?.dispose(); if (this.cones) { this.cones.geometry.dispose(); this.cones.material.dispose(); }
     // örnekleme tamponları ve bu dünyaya ait doku/malzemeler (paylaşılan model malzemeleri hariç)
     this.scene.traverse(o => {
       if (o.isInstancedMesh) o.dispose();
       if ((o.isInstancedMesh && !o.userData.shared) || o === this.glow) { const m = o.material; if (m && !m.userData?.shared) { for (const k of ['map', 'emissiveMap']) if (m[k] && !m[k].userData?.shared) m[k].dispose(); } }
     });
     this.glowGeo?.dispose(); this.poles?.geometry.dispose();
-    this.terrain.geometry.dispose(); this.road.material.map?.dispose(); this.road.material.normalMap?.dispose(); this.road.material.roughnessMap?.dispose();
+    this.terrain.geometry.dispose(); this.terrain.material.dispose(); this.road.material.map?.dispose(); this.road.material.normalMap?.dispose(); this.road.material.roughnessMap?.dispose();
   }
 }

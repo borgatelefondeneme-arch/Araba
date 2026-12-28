@@ -106,7 +106,7 @@ export class Showroom {
     cam.position.set(Math.sin(a) * d * ce, ty + Math.sin(this.el) * d, Math.cos(a) * d * ce);
     cam.lookAt(0, ty, 0);
     cam.setViewOffset(W, H, W / 2 - (z.x + z.w / 2), H / 2 - (z.y + z.h / 2), W, H);
-    this.engine.renderer.toneMappingExposure = 0.9; this.engine.setBloom(0);
+    this.engine.renderer.toneMappingExposure = 0.9;
   }
   render(dt) { this.engine.render(this.scene, this.camera, dt); }
 }

@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { loadGLTF, toFloat } from './cars.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { patch } from './gfx.js';
 
 // h: hedef yükseklik aralığı (m). Grab3D modelleri (CC0).
 export const PROPS = {
@@ -43,6 +44,8 @@ export function loadProp(name) {
     // tabanı (0,0,0)'a, merkezi eksene getir
     const base = new THREE.Matrix4().makeTranslation(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2);
     for (const pt of parts) pt.local.premultiply(base);
+    // yaprak ve kar: ışık içinden süzülür (8. madde)
+    if (!Q.lite && /tree|bush|grass|sunflower|snow|chalet/.test(name)) for (const m of new Set(parts.map(p => p.material))) if (m.isMeshStandardMaterial && !m.transparent) patch(m, 'leaf', '', Q);
     return { name, parts: bakeSolids(parts), size, root };
   });
   cache.set(name, p); p.catch(() => cache.delete(name));
@@ -98,6 +101,8 @@ export class PropInstancer {
     const set = { t, meshes, cap, n: 0 }; this.sets.set(name, set); return set;
   }
   begin() { for (const s of this.sets.values()) s.n = 0; }
+  mark() { for (const s of this.sets.values()) s.near = s.n; } // yakın örneklerin sayısı (yansımada yalnızca bunlar çizilir)
+  limit(on) { for (const s of this.sets.values()) for (const mm of s.meshes) mm.im.count = on ? Math.min(s.n, s.near ?? s.n) : s.n; }
   add(name, x, y, z, height, ry = 0) {
     const s = this.ensure(name); if (!s || s.n >= s.cap) return false;
     const k = height / s.t.size.y;

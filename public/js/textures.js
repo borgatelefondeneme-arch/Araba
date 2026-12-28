@@ -147,7 +147,7 @@ export function makeCheckerTexture() {
   for (let y = 0; y < 4; y++) for (let x = 0; x < 16; x++) { ctx.fillStyle = (x + y) % 2 ? '#111' : '#fafafa'; ctx.fillRect(x * 16, y * 16, 16, 16); }
   const t = tex(c); t.magFilter = THREE.NearestFilter; return t;
 }
-export { rng };
+export { rng, fbm };
 
 // Yol levhaları (gerçek levha oranları; piktogramlar renkli emoji ile çocuk dostu)
 export function makeSignTexture(kind, text) {
