@@ -70,5 +70,5 @@
     async function indir() { let d = null; try { d = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch { } if (!d) return kopyala(); try { await d.save({ filename: `${D.baslik} ${Y.length}. bölüm.txt`, data: metin() }); bildir('Senaryo kaydedildi.'); } catch (e) { if (e && e.code !== 'declined') kopyala(); } }
     ciz(); if (plan > 0 && liste.children[plan]) requestAnimationFrame(() => liste.children[plan].scrollIntoView({ block: 'center' })); return k;
   }
-  K.senaryo = { ac };
+  K.senaryo = { ac, adlar: { mekanAd, nesneAd, DAD } };
 }
