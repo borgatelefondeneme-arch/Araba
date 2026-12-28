@@ -7,7 +7,7 @@
   "tema": "ask",
   "sesli": {
     "1": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13],
-    "1a": [2, 7, 10, 11],
+    "1a": [0, 1, 2, 4, 5, 6, 7, 9, 10, 11, 13],
     "1b": []
   },
   "kadro": [
@@ -281,7 +281,8 @@
           "soz": "Benim torunum burada çay mı içiyor?",
           "cekim": "cokyakin",
           "mekan": "lokanta",
-          "muzik": "gerilim"
+          "muzik": "gerilim",
+          "kz": [0.06, 0.37, 0.77, 1.14, 1.34, 1.46]
         },
         {
           "t": "soz",
@@ -291,7 +292,8 @@
           "cekim": "ikili",
           "karsi": "Halil",
           "karsiDuygu": "ofkeli",
-          "mekan": "lokanta"
+          "mekan": "lokanta",
+          "kz": [0.06, 0.89, 1.57, 2.09, 2.33, 2.45]
         },
         {
           "t": "soz",
@@ -320,7 +322,8 @@
           "yazi": "Beni unutma",
           "kim": "Cemre",
           "soz": "Dede, kesmişler bunu. Aslı böyleymiş.",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kz": [0.06, 0.35, 1.03, 1.51, 1.75]
         },
         {
           "t": "soz",
@@ -329,7 +332,8 @@
           "soz": "Biliyorum.",
           "cekim": "cokyakin",
           "mekan": "lokanta",
-          "efekt": "carpma"
+          "efekt": "carpma",
+          "kz": [0.07]
         },
         {
           "t": "soz",
@@ -339,7 +343,8 @@
           "cekim": "yakin",
           "karsi": "Halil",
           "karsiDuygu": "sakin",
-          "mekan": "lokanta"
+          "mekan": "lokanta",
+          "kz": [0.07, 0.37]
         },
         {
           "t": "soz",
@@ -368,7 +373,8 @@
           "duygu": "uzgun",
           "soz": "Bir de bana sor kaç metre.",
           "cekim": "cokyakin",
-          "mekan": "lokanta"
+          "mekan": "lokanta",
+          "kz": [0.18, 0.41, 0.59, 0.94, 1.26, 1.56]
         },
         {
           "t": "esya",
@@ -411,7 +417,8 @@
           "karsiDuygu": "uzgun",
           "mekan": "lokanta",
           "efekt": "karart",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kz": [0.07, 0.45, 0.63, 1.53, 1.99, 2.41]
         }
       ],
       "son": {

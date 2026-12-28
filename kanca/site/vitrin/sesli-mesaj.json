@@ -7,7 +7,7 @@
   "tema": "gizem",
   "sesli": {
     "1": [0, 2, 3, 4, 5, 7, 10, 11, 13],
-    "1a": [1, 2, 3, 5, 6, 7, 9, 12],
+    "1a": [0, 1, 2, 3, 4, 5, 6, 7, 9, 11, 12, 13],
     "1b": []
   },
   "kadro": [
@@ -272,7 +272,8 @@
           "soz": "Kıstın mı altını? Koku merdivene vurmuş.",
           "cekim": "cokyakin",
           "mekan": "kapi",
-          "muzik": "gizem"
+          "muzik": "gizem",
+          "kz": [0.06, 0.43, 0.55, 1.76, 2.06, 2.67]
         },
         {
           "t": "soz",
@@ -283,7 +284,7 @@
           "karsi": "Deniz",
           "karsiDuygu": "sakin",
           "mekan": "kapi",
-          "kz": [0.06, 0.47, 0.71, 1.82, 2.08, 2.52]
+          "kz": [0.06, 0.53, 0.86, 1.72, 2.22, 2.61]
         },
         {
           "t": "soz",
@@ -313,7 +314,8 @@
           "soz": "Diyaliz çarşambaydı. Perşembe benimdi.",
           "cekim": "cokyakin",
           "mekan": "kapi",
-          "efekt": "kalp"
+          "efekt": "kalp",
+          "kz": [0.06, 0.59, 2.08, 2.66]
         },
         {
           "t": "soz",
@@ -344,7 +346,7 @@
           "kim": "Deniz",
           "soz": "Teki bende. Öbürü sizin çekmecede, değil mi?",
           "muzik": "huzun",
-          "kz": [0.06, 0.37, 1.76, 2.14, 2.52, 3.46, 3.8]
+          "kz": [0.07, 0.29, 1.18, 1.52, 1.82, 2.76, 3.06]
         },
         {
           "t": "soz",
@@ -386,7 +388,8 @@
           "cekim": "gogus",
           "karsi": "Defne",
           "mekan": "kapi",
-          "muzik": "gizem"
+          "muzik": "gizem",
+          "kz": [0.07, 0.31, 0.99, 1.36, 1.74, 2.76, 3.26]
         },
         {
           "t": "soz",
@@ -408,7 +411,8 @@
           "karsiDuygu": "saskin",
           "mekan": "kapi",
           "efekt": "karart",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kz": [0.07, 0.39, 1.13, 1.77, 2.69]
         }
       ],
       "son": {

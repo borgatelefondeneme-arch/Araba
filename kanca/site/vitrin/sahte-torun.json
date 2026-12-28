@@ -7,7 +7,7 @@
   "tema": "komedi",
   "sesli": {
     "1": [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 13],
-    "1a": [6, 8, 9, 10, 13],
+    "1a": [0, 5, 6, 7, 8, 9, 10, 13],
     "1b": []
   },
   "kadro": [
@@ -293,7 +293,8 @@
           "cekim": "cokyakin",
           "karsi": "Mualla",
           "mekan": "yali",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kz": [0.07, 0.47, 0.74, 1.68, 2.06, 2.31]
         },
         {
           "t": "soz",
@@ -344,7 +345,8 @@
           "cekim": "ikili",
           "karsi": "Mualla",
           "karsiDuygu": "ofkeli",
-          "mekan": "yali"
+          "mekan": "yali",
+          "kz": [0.06, 0.43, 0.67, 0.93, 1.54]
         },
         {
           "t": "soz",
@@ -362,7 +364,8 @@
           "duygu": "ofkeli",
           "soz": "Beceriksizim diye mi tutmuş beni?",
           "cekim": "cokyakin",
-          "mekan": "yali"
+          "mekan": "yali",
+          "kz": [0.07, 0.86, 1.04, 1.14, 1.49]
         },
         {
           "t": "soz",

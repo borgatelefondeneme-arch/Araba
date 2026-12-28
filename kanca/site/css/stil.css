@@ -129,3 +129,5 @@ select,input[type=text],.duzen textarea{min-height:44px;width:100%;border-radius
 @media(max-height:500px) and (min-aspect-ratio:1/1){.arka{display:block}.kol{width:auto;aspect-ratio:9/16}.kart,.yaziyor{position:fixed;padding-inline:max(20px,calc(50vw - 300px))}.sonda .ust,.yazimda .ust{position:fixed;padding-top:4px;background:none}.sonda .dilim,.sonda .satir p,.yazimda .satir p{visibility:hidden}.kart,.yaziyor{padding-top:16px}.kunye h1{font-size:40px!important}.kunye{padding-bottom:16px!important}main{grid-template-columns:44% 56%}}
 @media(max-height:640px){.kart,.yaziyor{padding-top:64px;gap:9px}.secim{min-height:54px;font-size:17px}.kart h2{font-size:28px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.dilim .simdi::after{animation-duration:var(--s,3s)!important}.adimlar .simdi::after,.bekle::after,.bekliyor i{animation-duration:2.4s!important}}
+
+.perde header claude-share{margin-left:auto}.paylas{min-height:44px;padding:0 16px;border-radius:14px;background:rgba(33,7,15,.55);color:#fff6ea;font-weight:700;border:0}
