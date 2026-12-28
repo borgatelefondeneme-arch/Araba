@@ -1,0 +1,564 @@
+{
+  "id": "sahte-torun",
+  "baslik": "Sahte Torun",
+  "slogan": "Bu evde herkes rol yapıyor. En iyisi babaanne.",
+  "ozet": "Dolandırıcı Mert, düğme zengini Mualla Hanım'ın yirmi sekiz yıldır kayıp torunu Kemal olarak yalıya girer. Mualla Hanım ilk kâse çorbada anlar ama kovmaz. Bir sahtekâr tam da ona lazımdır.",
+  "tur": "komedi",
+  "tema": "komedi",
+  "kadro": [
+    {
+      "ad": "Mert",
+      "oyuncu": "e_haki",
+      "rol": "Dolandırıcı. İşini ciddiye alır, köşeye sıkışınca daha hızlı konuşur.",
+      "istek": "Parayı alıp cumaya kalmadan çıkmak.",
+      "sir": "Yurtta büyüdü. Kimseye babaanne demedi, o yüzden kapıda prova yaptı.",
+      "ses": "orta",
+      "unvan": "Dolandırıcı"
+    },
+    {
+      "ad": "Mualla",
+      "oyuncu": "k_nine",
+      "rol": "Mahmutpaşa'da tezgâhla başlamış düğme fabrikatörü. Yalıda hırkayla oturur, az konuşur, hep son sözü söyler.",
+      "istek": "Kendi evinde kendi aklıyla ölmek.",
+      "sir": "Gerçek Kemal'i üç yıl önce buldu. Kemal eve dönmek istemedi.",
+      "ses": "yasli",
+      "unvan": "Düğme zengini babaanne"
+    },
+    {
+      "ad": "Handan",
+      "oyuncu": "k_sari",
+      "rol": "Mualla'nın yeğeni, fabrikanın genel müdürü. Herkese siz der, tehdidi bile kibardır.",
+      "istek": "Halasına vasi olup fabrikayı satmak.",
+      "sir": "Mert'i o tuttu. Kemal'in yaşını da bilerek yanlış söyledi.",
+      "ses": "orta",
+      "unvan": "Mualla'nın yeğeni"
+    },
+    {
+      "ad": "Tolga",
+      "oyuncu": "e_kobalt",
+      "rol": "Handan'ın kardeşi. Yalının tek hakiki işsizi.",
+      "istek": "Ablasından aferin, halasından harçlık.",
+      "sir": "Çorbaya hap katıldığını gördü, sustu.",
+      "ses": "orta",
+      "unvan": "Handan'ın kardeşi"
+    },
+    {
+      "ad": "Kemal",
+      "oyuncu": "e_siyah",
+      "rol": "Gerçek torun, kırk yaşında. Sol kulağı duymaz, sağ kulağıyla piyano akort eder.",
+      "istek": "Rahat bırakılmak.",
+      "sir": "Babaannesinin yolladığı bütün mektupları açmadan sakladı.",
+      "ses": "kalin",
+      "unvan": "Kayıp torun"
+    }
+  ],
+  "yay": [
+    {
+      "no": 1,
+      "baslik": "Ayakkabını Çıkar",
+      "olay": "Mert yalıya kayıp torun Kemal diye girer. Mualla onu tek bir fısıltıyla yakalar ama kovmaz: evden biri çorbasına hap katıyor, bunu bulmak için kandan olmayan biri lazım.",
+      "kanca": "Mert'i tutan Handan'dan mesaj gelir: \"Yuttu mu?\" Mualla mesajı Mert'e okutur."
+    },
+    {
+      "no": 2,
+      "baslik": "İki Patron",
+      "olay": "Handan'ın hesabı ortaya çıkar: haptan dalgınlaşan, üstüne sahte torunu yutan kadına bunak raporu alınacaktır. Mert artık iki tarafın da adamıdır.",
+      "kanca": "Doktor sabah kapıda olacak. Gerçek Kemal de üç yıl sonra ilk kez arar."
+    },
+    {
+      "no": 3,
+      "baslik": "Bugün Günlerden Ne",
+      "olay": "Mualla doktora tarihi, dolar kurunu ve doktorun ceketinde eksik düğmeyi söyler. Handan son sorusunu sorar: \"Peki bu adam kim?\"",
+      "kanca": "Mualla \"torunum\" der, bir de üstüne kan testi ister."
+    },
+    {
+      "no": 4,
+      "baslik": "Bir Tel Saç",
+      "olay": "Testi geçmek için gerçek Kemal'in saçı lazımdır. Mert ile Mualla, piyano alıcısı numarası yapıp Kemal'in çalıştığı tiyatro kulisine sızar.",
+      "kanca": "Kemal başını kaldırmadan konuşur: \"Hanımefendi, bu sefer kimi getirdiniz?\""
+    },
+    {
+      "no": 5,
+      "baslik": "Kapıyı Kim Kapattı",
+      "olay": "Mert, Kemal'in kaybolmadığını öğrenir: Mualla gelinini kapıya koymuş, kadın da oğlunu alıp gitmiştir. Mert ilk kez Mualla'ya babaanne demez.",
+      "kanca": "Mualla yirmi sekiz yıldır o kapıyı kilitlemeden yattığını söyler. Handan kapı ardında dinler, Kemal'in adresini de duyar."
+    },
+    {
+      "no": 6,
+      "baslik": "İki Kemal",
+      "olay": "Handan gerçek Kemal'i paraya ikna edip sofraya getirir. Masada iki Kemal, bir tencere çorba vardır.",
+      "kanca": "Mualla ikisinin de sol kulağına aynı şeyi fısıldar. Yalnız Mert güler."
+    },
+    {
+      "no": 7,
+      "baslik": "Biliyordum, Bilmiyordum",
+      "olay": "Mert dolandırıcılıktan gözaltına alınır, Handan vesayet davasını açar. Mualla karakola bir termos çorba getirir, ilk yudumu kendi içer.",
+      "kanca": "Avukat uyarır: \"Biliyordum derseniz suç ortağısınız. Bilmiyordum derseniz bunaksınız.\""
+    },
+    {
+      "no": 8,
+      "baslik": "Prova",
+      "olay": "Duruşmadan önceki gece Mert suçu üstlenmeye, Mualla bunak rolü yapmaya karar verir. İkisi de ötekini kurtarmak için prova yapar, ikisi de ötekine söylemez.",
+      "kanca": "Handan'ın tanık listesinde Kemal'in adı vardır."
+    },
+    {
+      "no": 9,
+      "baslik": "On Bir Hata",
+      "olay": "Mualla hâkime baştan beri bildiğini, Mert'in ilk gün yaptığı on bir hatayı tek tek sayarak ispatlar. Neden sustuğunu söylemek için gerçek torununun onu istemediğini herkesin içinde anlatır.",
+      "kanca": "Hâkim Kemal'e döner: \"Bu hanım neyiniz olur?\""
+    },
+    {
+      "no": 10,
+      "baslik": "Beş Yıl",
+      "olay": "Kemal \"babaannem\" der, Tolga hapları anlatır. Kandırılan yoksa dolandırıcılık da yoktur. Mualla Mert'i evlat edinmek ister; kanun beş yıl aynı evde yaşamayı şart koşar. Mert ayakkabısını çıkarır.",
+      "kanca": "Zil çalar. Kapının ardında bir adam prova yapıyor: \"Babaanne… Yok. Babaannem!\""
+    }
+  ],
+  "bolumler": {
+    "1": {
+      "baslik": "Ayakkabını Çıkar",
+      "planlar": [
+        {
+          "t": "soz",
+          "kim": "Mert",
+          "duygu": "sinsi",
+          "soz": "Babaanne… Yok. Babaannem! Hah, bu.",
+          "cekim": "cokyakin",
+          "mekan": "kapi",
+          "muzik": "komedi"
+        },
+        {
+          "t": "soz",
+          "kim": "Mualla",
+          "duygu": "sakin",
+          "soz": "Kemal mi? Ayakkabını çıkar.",
+          "cekim": "gogus",
+          "karsi": "Mert",
+          "karsiDuygu": "saskin",
+          "mekan": "kapi",
+          "muzik": "sus"
+        },
+        {
+          "t": "soz",
+          "kim": "Handan",
+          "duygu": "sinsi",
+          "soz": "Kemal Bey demek. Yirmi sekiz yıl sonra, çorba saatinde.",
+          "cekim": "ikili",
+          "karsi": "Mert",
+          "karsiDuygu": "mutlu",
+          "mekan": "yali",
+          "muzik": "komedi"
+        },
+        {
+          "t": "soz",
+          "kim": "Mualla",
+          "duygu": "sakin",
+          "soz": "Eğil, kulağına diyeceğim. Çorba içer misin?",
+          "cekim": "yakin",
+          "karsi": "Mert",
+          "mekan": "yali"
+        },
+        {
+          "t": "soz",
+          "kim": "Mert",
+          "duygu": "mutlu",
+          "soz": "Dibini sıyırırım babaannem.",
+          "cekim": "gogus",
+          "karsi": "Mualla",
+          "mekan": "yali"
+        },
+        {
+          "t": "yer",
+          "mekan": "yali",
+          "yazi": "Bir kâse sonra"
+        },
+        {
+          "t": "soz",
+          "kim": "Mualla",
+          "duygu": "sakin",
+          "soz": "Demin sol kulağına fısıldadım. Kemal'in o kulağı duymazdı.",
+          "cekim": "cokyakin",
+          "karsi": "Mert",
+          "karsiDuygu": "mutlu",
+          "mekan": "yali",
+          "efekt": "carpma",
+          "muzik": "sus"
+        },
+        {
+          "t": "soz",
+          "kim": "Mert",
+          "duygu": "saskin",
+          "soz": "Açıldı babaannem, şükür.",
+          "cekim": "yakin",
+          "karsi": "Mualla",
+          "mekan": "yali"
+        },
+        {
+          "t": "soz",
+          "kim": "Mualla",
+          "duygu": "sakin",
+          "soz": "Yaşı da kırk olacaktı.",
+          "cekim": "ikili",
+          "karsi": "Mert",
+          "karsiDuygu": "saskin",
+          "mekan": "yali"
+        },
+        {
+          "t": "soz",
+          "kim": "Mert",
+          "duygu": "mutlu",
+          "soz": "Genç gösteriyorum.",
+          "cekim": "cokyakin",
+          "mekan": "yali"
+        },
+        {
+          "t": "soz",
+          "kim": "Mualla",
+          "duygu": "uzgun",
+          "soz": "Kanımdan olan çorbama hap katıyor. Bir de sahtesini deneyeceğim.",
+          "cekim": "yakin",
+          "karsi": "Mert",
+          "karsiDuygu": "saskin",
+          "mekan": "yali",
+          "muzik": "gizem"
+        },
+        {
+          "t": "soz",
+          "kim": "Mert",
+          "duygu": "saskin",
+          "soz": "Hangi çorbana?",
+          "cekim": "cokyakin",
+          "mekan": "yali",
+          "muzik": "sus"
+        },
+        {
+          "t": "esya",
+          "esya": "telefon",
+          "kimden": "Handan Hanım",
+          "yazi": "Yuttu mu?",
+          "efekt": "carpma",
+          "muzik": "gerilim"
+        },
+        {
+          "t": "soz",
+          "kim": "Mualla",
+          "duygu": "sinsi",
+          "soz": "Gözlüğüm yanımda değil. Oku hele, kimmiş?",
+          "cekim": "cokyakin",
+          "karsi": "Mert",
+          "karsiDuygu": "saskin",
+          "mekan": "yali",
+          "muzik": "komedi"
+        }
+      ],
+      "son": {
+        "soru": "Mualla Hanım ekranı görmedi. Belki de gördü. Mert mesajı nasıl okusun?",
+        "a": {
+          "etiket": "Doğrusunu okusun",
+          "yon": "Mert kendisini Handan'ın tuttuğunu ele verir. Mualla kızmaz, kaça satıldığını sorar ve cevabı birlikte yazarlar."
+        },
+        "b": {
+          "etiket": "Bir şey uydursun",
+          "yon": "Mert iki taraftan da kazanmaya kalkar. Mualla yutmuş görünür, Handan gece odasına gelip asıl işi söyler."
+        }
+      },
+      "hatirla": "Mert, kayıp torun Kemal diye yalıya girdi; Mualla sahte olduğunu sol kulak ve yaş hatasından anladı ama kovmadı, çorbasına hap katan akrabasını bulmak için onu istiyor. Mert'i eve sokan Handan \"Yuttu mu?\" diye yazdı ve Mualla mesajı Mert'e okutuyor; hap katılan çorbayı da Mert içti."
+    },
+    "1a": {
+      "baslik": "Kaça Satıldım",
+      "planlar": [
+        {
+          "t": "soz",
+          "kim": "Mert",
+          "duygu": "uzgun",
+          "soz": "'Yuttu mu' diyor. Handan Hanım yazmış.",
+          "cekim": "cokyakin",
+          "karsi": "Mualla",
+          "mekan": "yali",
+          "muzik": "sus"
+        },
+        {
+          "t": "esya",
+          "esya": "telefon",
+          "kimden": "Handan Hanım",
+          "yazi": "Yuttu. Tabağı da yaladı.",
+          "kim": "Mualla",
+          "soz": "Yaz: Yuttu, tabağı da yaladı.",
+          "muzik": "komedi"
+        },
+        {
+          "t": "soz",
+          "kim": "Mualla",
+          "duygu": "sakin",
+          "soz": "Kaça satıldım?",
+          "cekim": "yakin",
+          "karsi": "Mert",
+          "karsiDuygu": "uzgun",
+          "mekan": "yali",
+          "muzik": "sus"
+        },
+        {
+          "t": "soz",
+          "kim": "Mert",
+          "duygu": "uzgun",
+          "soz": "Elli bin.",
+          "cekim": "gogus",
+          "karsi": "Mualla",
+          "mekan": "yali"
+        },
+        {
+          "t": "soz",
+          "kim": "Mualla",
+          "duygu": "ofkeli",
+          "soz": "Şu avize iki yüz bin. Ben elli miyim?",
+          "cekim": "cokyakin",
+          "mekan": "yali",
+          "efekt": "carpma",
+          "muzik": "komedi"
+        },
+        {
+          "t": "soz",
+          "kim": "Mert",
+          "duygu": "saskin",
+          "soz": "Ayıp olur diye pazarlık etmedim.",
+          "cekim": "ikili",
+          "karsi": "Mualla",
+          "karsiDuygu": "ofkeli",
+          "mekan": "yali"
+        },
+        {
+          "t": "soz",
+          "kim": "Mualla",
+          "duygu": "sinsi",
+          "soz": "Dört sahte Kemal geldi, yaşını hepsi bildi. Seni yakalanasın diye yollamış.",
+          "cekim": "yakin",
+          "karsi": "Mert",
+          "mekan": "yali"
+        },
+        {
+          "t": "soz",
+          "kim": "Mert",
+          "duygu": "ofkeli",
+          "soz": "Kötü olduğum için mi tutmuş beni?",
+          "cekim": "cokyakin",
+          "mekan": "yali"
+        },
+        {
+          "t": "soz",
+          "kim": "Mualla",
+          "duygu": "sakin",
+          "soz": "Sahte torunu yutana bunak derler. Raporu hazırdır.",
+          "cekim": "gogus",
+          "karsi": "Mert",
+          "karsiDuygu": "saskin",
+          "mekan": "yali",
+          "muzik": "gizem"
+        },
+        {
+          "t": "soz",
+          "kim": "Mert",
+          "duygu": "sakin",
+          "soz": "Uykum geldi benim… Gerçeğini hiç aramadın mı?",
+          "cekim": "yakin",
+          "karsi": "Mualla",
+          "mekan": "yali",
+          "muzik": "sus"
+        },
+        {
+          "t": "soz",
+          "kim": "Mualla",
+          "duygu": "uzgun",
+          "soz": "Buldum. Üç yıl önce çay içtik. Bana 'hanımefendi' dedi.",
+          "cekim": "cokyakin",
+          "mekan": "yali",
+          "muzik": "huzun"
+        },
+        {
+          "t": "bakis",
+          "kim": "Mert",
+          "duygu": "uzgun",
+          "karsi": "Mualla",
+          "karsiDuygu": "uzgun",
+          "mekan": "yali",
+          "cekim": "gozler",
+          "efekt": "yavas"
+        },
+        {
+          "t": "esya",
+          "esya": "telefon",
+          "kimden": "Kemal (hakiki)",
+          "yazi": "arıyor…",
+          "efekt": "carpma",
+          "muzik": "gerilim"
+        },
+        {
+          "t": "soz",
+          "kim": "Mualla",
+          "duygu": "saskin",
+          "soz": "Üç yıldır bir kere aramadı. Sen aç oğlum, ben açamam.",
+          "cekim": "cokyakin",
+          "karsi": "Mert",
+          "karsiDuygu": "saskin",
+          "mekan": "yali",
+          "efekt": "kalp",
+          "muzik": "sus"
+        }
+      ],
+      "son": {
+        "soru": "Hattın ucunda gerçek torun var. O dönerse Mert'e bu evde yer kalmaz. Mert telefona ne desin?",
+        "a": {
+          "etiket": "\"Babaannen seni bekliyor\"",
+          "yon": "Mert kendi yerini gözden çıkarır, Kemal'i yalıya çağırır. Kemal gelir ama Handan'ın avukatıyla, tanık olarak."
+        },
+        "b": {
+          "etiket": "\"Kemal benim, siz kimsiniz?\"",
+          "yon": "Mert paniğe kapılıp gerçek Kemal'e Kemal'lik taslar. Kemal ilk kez güler, telefonu kapatmaz; Handan'ın kendisini de aradığını söyler."
+        }
+      },
+      "hatirla": "Mert, Handan'ı ele verdi; Mualla onun bilerek beceriksiz bir sahte torun olarak yollandığını, amacın kendisine bunak raporu almak olduğunu anlattı. Mualla gerçek Kemal'i üç yıl önce bulmuş, Kemal ona \"hanımefendi\" demiş; şimdi Kemal ilk kez arıyor, haplı çorbayı içen Mert'in uykusu bastırıyor."
+    },
+    "1b": {
+      "baslik": "Vitamin",
+      "planlar": [
+        {
+          "t": "soz",
+          "kim": "Mert",
+          "duygu": "mutlu",
+          "soz": "Bankadan babaannem. Kredim çıkmış.",
+          "cekim": "cokyakin",
+          "mekan": "yali",
+          "muzik": "komedi"
+        },
+        {
+          "t": "soz",
+          "kim": "Mualla",
+          "duygu": "sinsi",
+          "soz": "Gece on birde mi? Çalışkan bankaymış. Çorbamı getir de yat.",
+          "cekim": "ikili",
+          "karsi": "Mert",
+          "karsiDuygu": "mutlu",
+          "mekan": "yali"
+        },
+        {
+          "t": "ic",
+          "kim": "Mert",
+          "duygu": "uzgun",
+          "soz": "Yirmi sekiz yıllık pijama. Daha dün ütülenmiş.",
+          "mekan": "yatakodasi",
+          "cekim": "yakin",
+          "muzik": "huzun"
+        },
+        {
+          "t": "soz",
+          "kim": "Handan",
+          "duygu": "sinsi",
+          "soz": "Halam benim elimden içmiyor. Torununun elinden içer.",
+          "cekim": "gogus",
+          "karsi": "Mert",
+          "karsiDuygu": "saskin",
+          "mekan": "yatakodasi",
+          "muzik": "gizem"
+        },
+        {
+          "t": "esya",
+          "esya": "zarf",
+          "kim": "Handan",
+          "soz": "Paranızın yarısı. Her akşam iki vitamin, çorbasına."
+        },
+        {
+          "t": "soz",
+          "kim": "Mert",
+          "duygu": "saskin",
+          "soz": "Vitaminse ben niye esniyorum?",
+          "cekim": "cokyakin",
+          "mekan": "yatakodasi",
+          "muzik": "sus"
+        },
+        {
+          "t": "soz",
+          "kim": "Handan",
+          "duygu": "sakin",
+          "soz": "Yarın doktor gelecek. Biraz dalgın görünsün yeter.",
+          "cekim": "yakin",
+          "karsi": "Mert",
+          "mekan": "yatakodasi",
+          "muzik": "gerilim"
+        },
+        {
+          "t": "soz",
+          "kim": "Mert",
+          "duygu": "ofkeli",
+          "soz": "Ben torunluğa geldim. Bu başka iş.",
+          "cekim": "ikili",
+          "karsi": "Handan",
+          "karsiDuygu": "sakin",
+          "mekan": "yatakodasi"
+        },
+        {
+          "t": "soz",
+          "kim": "Handan",
+          "duygu": "sinsi",
+          "soz": "Bu akşamkini kattım. Tepsiyi siz götürdünüz ya.",
+          "cekim": "cokyakin",
+          "mekan": "yatakodasi",
+          "efekt": "carpma"
+        },
+        {
+          "t": "soz",
+          "kim": "Mualla",
+          "duygu": "mutlu",
+          "soz": "Nerede kaldın? Ben artık tek başıma içmem.",
+          "cekim": "gogus",
+          "karsi": "Mert",
+          "karsiDuygu": "saskin",
+          "mekan": "yali",
+          "muzik": "huzun"
+        },
+        {
+          "t": "soz",
+          "kim": "Handan",
+          "duygu": "mutlu",
+          "soz": "Soğutmayın halacığım. Torununuz elleriyle getirdi.",
+          "cekim": "yakin",
+          "karsi": "Mualla",
+          "mekan": "yali",
+          "muzik": "gerilim"
+        },
+        {
+          "t": "bakis",
+          "kim": "Mert",
+          "duygu": "saskin",
+          "karsi": "Mualla",
+          "karsiDuygu": "sakin",
+          "mekan": "yali",
+          "cekim": "gozler",
+          "efekt": "kalp",
+          "muzik": "sus"
+        },
+        {
+          "t": "soz",
+          "kim": "Mualla",
+          "duygu": "sakin",
+          "soz": "Torunum ne derse o olur. İçeyim mi?",
+          "cekim": "cokyakin",
+          "karsi": "Mert",
+          "karsiDuygu": "saskin",
+          "mekan": "yali",
+          "efekt": "karart"
+        }
+      ],
+      "son": {
+        "soru": "Kaşık havada, Handan kapıda. \"İçme\" derse Mert'in foyası da çıkar. Mert ne yapsın?",
+        "a": {
+          "etiket": "\"İçme\" desin",
+          "yon": "Mert ilk kez doğruyu söyler ve kendini de yakar. Handan polisi arar; Mualla kaşığı bırakıp \"Oturun, hepiniz\" der."
+        },
+        "b": {
+          "etiket": "Kâseyi devirsin",
+          "yon": "Mert sakarlığa vurur, çorba halıya gider. Mualla kimin safında olduğunu anlar, Handan da şüphelenir; sabah doktor gelene dek ikisine birden oynar."
+        }
+      },
+      "hatirla": "Mert mesajı banka diye uydurdu; Handan ona para ve hap verdi, amacı yarın gelecek doktora halasını dalgın göstermek. Bu akşamki çorba haplı ve tepsiyi Mert taşıdı; Mualla kaşığı kaldırmış, Handan'ın önünde Mert'e \"İçeyim mi?\" diye soruyor."
+    }
+  }
+}

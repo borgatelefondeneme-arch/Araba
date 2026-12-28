@@ -1,0 +1,5 @@
+// Test için küçük dosya sunucusu: node sunucu.mjs [port]
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+const kok = new URL('../', import.meta.url).pathname; const T = { html: 'text/html; charset=utf-8', js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', json: 'application/json', webp: 'image/webp', png: 'image/png', mp3: 'audio/mpeg', wasm: 'application/wasm', bin: 'application/octet-stream' };
+export const baslat = (port = 0) => new Promise(ok => { const s = http.createServer((q, r) => { const y = path.normalize(decodeURIComponent(q.url.split('?')[0])); const f = path.join(kok, y.endsWith('/') ? y + 'index.html' : y); if (!f.startsWith(kok)) return r.writeHead(403).end(); fs.readFile(f, (e, b) => { if (e) return r.writeHead(404).end(); r.writeHead(200, { 'content-type': T[f.split('.').pop()] || 'application/octet-stream', 'cache-control': 'no-store' }); r.end(b); }); }); s.listen(port, '127.0.0.1', () => ok({ s, url: `http://127.0.0.1:${s.address().port}/` })); });
+if (process.argv[1] === new URL(import.meta.url).pathname) baslat(+process.argv[2] || 8123).then(x => console.log(x.url));

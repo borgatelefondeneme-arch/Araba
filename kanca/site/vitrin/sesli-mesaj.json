@@ -1,0 +1,556 @@
+{
+  "id": "sesli-mesaj",
+  "baslik": "Sesli Mesaj",
+  "slogan": "Kırk gece konuştu. Kırkıncı gece cevap geldi.",
+  "ozet": "Defne, ölen annesinin numarasına her gece sesli mesaj bırakıyor; faturasını da kendi ödüyor. Annesinin kırkında helvayı yakıyor, onu da anlatıyor. Bu kez annesinin numarasından cevap geliyor.",
+  "tur": "sir",
+  "tema": "gizem",
+  "kadro": [
+    {
+      "ad": "Defne",
+      "oyuncu": "k_zumrut",
+      "rol": "Nermin'in kızı. Lafı kısa keser, canı yanınca alay eder.",
+      "istek": "Annesinden bir cümle daha duymak.",
+      "sir": "Kırk gecedir annesine mesaj bıraktığını kimseye söylemedi, bir tek teyzesi biliyor.",
+      "ses": "ince",
+      "unvan": "Annesini yeni kaybetti"
+    },
+    {
+      "ad": "Nalan",
+      "oyuncu": "k_bordo",
+      "rol": "Defne'nin teyzesi. İyi evlenmiş, derli toplu; her acıya bir açıklaması var.",
+      "istek": "Defne'nin o telefonu hiç açmaması.",
+      "sir": "Defne'yi o doğurdu. Ablası Nermin bebeği kendi üstüne aldı.",
+      "ses": "orta",
+      "unvan": "Defne'nin teyzesi"
+    },
+    {
+      "ad": "Deniz",
+      "oyuncu": "k_gozluk",
+      "rol": "Nermin'in otuz yedi yıl önce elinden alınan ilk kızı. Sakin, ölçülü; en ağır lafı en alçak sesle söyler.",
+      "istek": "Annesinin mezarını görmek ve bu evde adının geçmesi.",
+      "sir": "Kırk gecedir Defne'nin bütün mesajlarını dinliyor; annesinin öldüğünü de öyle öğrendi.",
+      "ses": "orta",
+      "unvan": "Kapıdaki kadın"
+    },
+    {
+      "ad": "Nermin",
+      "oyuncu": "k_nine",
+      "rol": "Anne. Kırk gün önce öldü; sesi telefonda kaldı.",
+      "istek": "Kızlarının birbirini bulması.",
+      "sir": "Son gece iki kayıt yaptı. İkincisini yanlış kişiye gönderdi.",
+      "ses": "yasli",
+      "unvan": "Defne'nin annesi"
+    }
+  ],
+  "yay": [
+    {
+      "no": 1,
+      "baslik": "Altını Kıs",
+      "olay": "Defne annesinin kırkında helvayı yakar, annesinin numarasına anlatır; o numaradan cevap gelir. Hastanede kayboldu denen telefon, teyzesi Nalan'ın çantasında çalar.",
+      "kanca": "Telefon Defne'nin elindeyken aynı numaradan yeni mesaj düşer: \"Kapıdayım.\""
+    },
+    {
+      "no": 2,
+      "baslik": "Perşembe",
+      "olay": "Kapıdaki Deniz, Nermin'in elinden alınan ilk kızıdır. Nermin üç yıldır her perşembe diyaliz deyip onunla buluşmuştur; öldüğünü ona kimse söylememiştir.",
+      "kanca": "Telefonun şifresi Deniz'in doğum günüdür. İçindeki 3 dakika 40 saniyelik kayıt \"Teyzen yanındaysa kapat\" diye başlar."
+    },
+    {
+      "no": 3,
+      "baslik": "Üç Kırk",
+      "olay": "Defne kaydı dinler. Nermin iki kızından köydeki sandığı birlikte açmalarını ister; söz \"Defne, sen de aslında\" derken süre biter.",
+      "kanca": "Bir ikinci kayıt vardır ve Nermin onu o gece yanlış kişiye göndermiştir."
+    },
+    {
+      "no": 4,
+      "baslik": "Sandık",
+      "olay": "Defne ile Deniz köy evinin avlusunda sandığı açar. Patiğin öbür teki ve Deniz'in saklandığı yeri dedelerine bildiren bir mektup çıkar.",
+      "kanca": "Mektuptaki el yazısı on beş yaşındaki Nalan'ındır."
+    },
+    {
+      "no": 5,
+      "baslik": "Yanlış Kişi",
+      "olay": "İkinci kayıt baştan beri Nalan'ın telefonundadır. Nalan siler; Deniz yedekten yalnız dokuz saniyesini kurtarır.",
+      "kanca": "Dokuz saniyede Nermin'in sesi: \"Defne'yi ben doğurmadım.\""
+    },
+    {
+      "no": 6,
+      "baslik": "Misafir",
+      "olay": "Defne evi, anahtarı ve annesinin hırkasını öz kızı saydığı Deniz'e bırakıp gider. Yanına yalnız annesinin telefonunu alır.",
+      "kanca": "Boş evde kalan Deniz o numaraya ilk sesli mesajını bırakır; bu kez dinleyen Defne'dir."
+    },
+    {
+      "no": 7,
+      "baslik": "Refakatçi",
+      "olay": "Deniz, Defne'nin doğduğu hastanenin kaydına ulaşır. O gece Nermin'in adı doğum yapan değil, refakatçi hanesinde yazılıdır.",
+      "kanca": "Doğum yapanın adı: Nalan."
+    },
+    {
+      "no": 8,
+      "baslik": "Fazla Tabak",
+      "olay": "Defne bildiğini söylemez; her akşam teyzesini sofraya çağırıp onun söylemesini bekler. Nalan'ın yirmi beş yıllık kocası da o sofradadır ve hiçbir şey bilmez.",
+      "kanca": "Nalan sofradan kalkıp gider. Gece Nermin'in telefonuna bir sesli mesaj düşer: \"Abla, söyleyemedim.\""
+    },
+    {
+      "no": 9,
+      "baslik": "Görüldü",
+      "olay": "Defne mesajı dinler, mavi tik düşer; Nalan ablasının telefonunu kimin dinlediğini anlar. Kapıya gelir, bu kez içerideki açmaz.",
+      "kanca": "Nalan sildiği kaydı kapının ardından ezbere okur: \"Bu sefer vermiyoruz, dedi ablam.\""
+    },
+    {
+      "no": 10,
+      "baslik": "Bu Sefer Vermiyoruz",
+      "olay": "Defne kapıyı açar. Nermin, Deniz'i elinden aldıkları için Nalan'ın bebeğini kimseye bırakmamıştır. Elli ikisinde üç kadın helvayı birlikte kavurur; bu kez yanmaz.",
+      "kanca": "Nermin'in telefonuna, öldüğünü bilmeyen birinden mesaj düşer: \"Nermin, kız artık babasını tanısın.\""
+    }
+  ],
+  "bolumler": {
+    "1": {
+      "baslik": "Altını Kıs",
+      "planlar": [
+        {
+          "t": "soz",
+          "kim": "Defne",
+          "duygu": "uzgun",
+          "soz": "Anne, helvanı yaktım. Kırkında rezil ettim seni.",
+          "cekim": "cokyakin",
+          "mekan": "mutfak",
+          "muzik": "huzun"
+        },
+        {
+          "t": "esya",
+          "esya": "telefon",
+          "kimden": "Annem",
+          "yazi": "Altını kıs. Başından ayrılma.",
+          "efekt": "kalp",
+          "muzik": "gizem"
+        },
+        {
+          "t": "soz",
+          "kim": "Defne",
+          "duygu": "saskin",
+          "soz": "Teyze… Annem yazdı.",
+          "cekim": "yakin",
+          "mekan": "mutfak"
+        },
+        {
+          "t": "soz",
+          "kim": "Nalan",
+          "duygu": "sakin",
+          "soz": "Kızım, kırk gecedir ölüye mesaj atıyorsun. Numarayı başkasına vermişlerdir.",
+          "cekim": "gogus",
+          "karsi": "Defne",
+          "karsiDuygu": "saskin",
+          "mekan": "mutfak"
+        },
+        {
+          "t": "soz",
+          "kim": "Defne",
+          "duygu": "ofkeli",
+          "soz": "Faturasını ben ödüyorum. Hem bu laf onun.",
+          "cekim": "ikili",
+          "karsi": "Nalan",
+          "karsiDuygu": "sakin",
+          "mekan": "mutfak"
+        },
+        {
+          "t": "soz",
+          "kim": "Nalan",
+          "duygu": "ofkeli",
+          "soz": "Hastanede kaybolmadı mı telefonu? Bulan eğleniyordur. Sil.",
+          "cekim": "yakin",
+          "karsi": "Defne",
+          "mekan": "mutfak"
+        },
+        {
+          "t": "esya",
+          "esya": "telefon",
+          "kimden": "Annem",
+          "yazi": "Aranıyor…",
+          "muzik": "sus"
+        },
+        {
+          "t": "soz",
+          "kim": "Defne",
+          "duygu": "saskin",
+          "soz": "Teyze… Çantan çalıyor.",
+          "cekim": "cokyakin",
+          "mekan": "mutfak"
+        },
+        {
+          "t": "esya",
+          "esya": "telefon",
+          "kimden": "Kuzum",
+          "yazi": "arıyor…",
+          "efekt": "carpma"
+        },
+        {
+          "t": "bakis",
+          "kim": "Defne",
+          "duygu": "uzgun",
+          "karsi": "Nalan",
+          "karsiDuygu": "saskin",
+          "mekan": "mutfak",
+          "cekim": "gozler",
+          "efekt": "yavas",
+          "muzik": "gerilim"
+        },
+        {
+          "t": "soz",
+          "kim": "Defne",
+          "duygu": "ofkeli",
+          "soz": "Beraber aradık biz bunu. Hastaneyi ayağa kaldırdın.",
+          "cekim": "yakin",
+          "karsi": "Nalan",
+          "karsiDuygu": "uzgun",
+          "mekan": "mutfak"
+        },
+        {
+          "t": "soz",
+          "kim": "Nalan",
+          "duygu": "uzgun",
+          "soz": "Sakladım, evet. Ama ben yazmadım. Şifresini bile bilmiyorum.",
+          "cekim": "yakin",
+          "karsi": "Defne",
+          "mekan": "mutfak",
+          "muzik": "sus"
+        },
+        {
+          "t": "esya",
+          "esya": "telefon",
+          "kimden": "Annem",
+          "yazi": "Kapıdayım.",
+          "efekt": "carpma",
+          "muzik": "gizem"
+        },
+        {
+          "t": "soz",
+          "kim": "Nalan",
+          "duygu": "saskin",
+          "soz": "Açma. Annen açmadı, sen de açma.",
+          "cekim": "cokyakin",
+          "karsi": "Defne",
+          "mekan": "mutfak",
+          "efekt": "karart"
+        }
+      ],
+      "son": {
+        "soru": "Kapıda annesinin adıyla yazan biri var, elinde teyzesinin sakladığı telefon. Defne önce hangisini açsın?",
+        "a": {
+          "etiket": "Kapıyı açsın",
+          "yon": "Defne teyzesini dinlemez, kapıyı açar. Karşısındaki kadın annesinin cümlesiyle konuşur ve teyzesini adıyla tanır."
+        },
+        "b": {
+          "etiket": "Telefonu açsın",
+          "yon": "Defne zili çalar halde bırakır, annesinin telefonunun şifresini çözmeye oturur. Şifreyi kapıdaki yollar."
+        }
+      },
+      "hatirla": "Nermin'in kırkında, onun numarasından Defne'ye cevap geldi; kayıp denen telefon Nalan'ın çantasından çıktı. Telefon Defne'nin elinde ve şifreli, kapıda aynı numaradan yazan biri var, Nalan kapıyı açtırmak istemiyor."
+    },
+    "1a": {
+      "baslik": "Perşembe Benimdi",
+      "planlar": [
+        {
+          "t": "soz",
+          "kim": "Deniz",
+          "duygu": "sakin",
+          "soz": "Kıstın mı altını? Koku merdivene vurmuş.",
+          "cekim": "cokyakin",
+          "mekan": "kapi",
+          "muzik": "gizem"
+        },
+        {
+          "t": "soz",
+          "kim": "Defne",
+          "duygu": "saskin",
+          "soz": "Telefon benim elimde. Sen nereden yazıyorsun?",
+          "cekim": "ikili",
+          "karsi": "Deniz",
+          "karsiDuygu": "sakin",
+          "mekan": "kapi"
+        },
+        {
+          "t": "soz",
+          "kim": "Deniz",
+          "duygu": "sakin",
+          "soz": "Onun hattı bende de açık. Bir perşembe bağladık.",
+          "cekim": "gogus",
+          "karsi": "Defne",
+          "mekan": "kapi"
+        },
+        {
+          "t": "soz",
+          "kim": "Defne",
+          "duygu": "ofkeli",
+          "soz": "Perşembeleri diyalize girerdi annem.",
+          "cekim": "yakin",
+          "karsi": "Deniz",
+          "mekan": "kapi",
+          "muzik": "sus"
+        },
+        {
+          "t": "soz",
+          "kim": "Deniz",
+          "duygu": "uzgun",
+          "soz": "Diyaliz salıydı. Perşembe benimdi.",
+          "cekim": "cokyakin",
+          "mekan": "kapi",
+          "efekt": "kalp"
+        },
+        {
+          "t": "soz",
+          "kim": "Nalan",
+          "duygu": "ofkeli",
+          "soz": "Deniz. Hani gelmeyecektin bu kapıya?",
+          "cekim": "gogus",
+          "karsi": "Deniz",
+          "karsiDuygu": "sakin",
+          "mekan": "kapi",
+          "muzik": "gerilim"
+        },
+        {
+          "t": "soz",
+          "kim": "Deniz",
+          "duygu": "ofkeli",
+          "soz": "Sen de haber verecektin. Öldüğünü Defne'nin sesinden öğrendim.",
+          "cekim": "ikili",
+          "karsi": "Nalan",
+          "karsiDuygu": "uzgun",
+          "mekan": "kapi"
+        },
+        {
+          "t": "esya",
+          "esya": "patik",
+          "kim": "Deniz",
+          "soz": "Teki bende. Öbürü sizin çekmecede, değil mi?",
+          "muzik": "huzun"
+        },
+        {
+          "t": "soz",
+          "kim": "Defne",
+          "duygu": "saskin",
+          "soz": "O benim patiğim.",
+          "cekim": "yakin",
+          "karsi": "Deniz",
+          "mekan": "kapi",
+          "muzik": "sus"
+        },
+        {
+          "t": "soz",
+          "kim": "Deniz",
+          "duygu": "uzgun",
+          "soz": "Otuz yedi yıllık o. Annemiz atmaya kıyamamış.",
+          "cekim": "cokyakin",
+          "karsi": "Defne",
+          "mekan": "kapi",
+          "efekt": "carpma"
+        },
+        {
+          "t": "bakis",
+          "kim": "Defne",
+          "duygu": "saskin",
+          "karsi": "Deniz",
+          "karsiDuygu": "uzgun",
+          "mekan": "kapi",
+          "cekim": "gozler",
+          "efekt": "yavas",
+          "muzik": "huzun"
+        },
+        {
+          "t": "soz",
+          "kim": "Deniz",
+          "duygu": "sakin",
+          "soz": "O telefonda sana kayıt var. Şifresi bende.",
+          "cekim": "gogus",
+          "karsi": "Defne",
+          "mekan": "kapi",
+          "muzik": "gizem"
+        },
+        {
+          "t": "soz",
+          "kim": "Deniz",
+          "duygu": "uzgun",
+          "soz": "Ama önce mezarını göster. Yerini söyleyen olmadı.",
+          "cekim": "yakin",
+          "karsi": "Defne",
+          "mekan": "kapi"
+        },
+        {
+          "t": "soz",
+          "kim": "Nalan",
+          "duygu": "uzgun",
+          "soz": "Gitme kızım. Otur, anlatacağım. Hepsini.",
+          "cekim": "cokyakin",
+          "karsi": "Defne",
+          "karsiDuygu": "saskin",
+          "mekan": "kapi",
+          "efekt": "karart",
+          "muzik": "sus"
+        }
+      ],
+      "son": {
+        "soru": "Deniz şifreyi ancak mezar başında verecek. Teyzesi kırk gün sonra ilk kez konuşmaya razı. Defne kimin yanında kalsın?",
+        "a": {
+          "etiket": "Deniz'le mezara gitsin",
+          "yon": "Gece vakti iki kardeş mezarlık yoluna çıkar. Deniz toprağın başında annesiyle ilk kez vedalaşır, şifreyi söyler; eve döndüklerinde Nalan gitmiştir."
+        },
+        "b": {
+          "etiket": "Teyzesiyle otursun",
+          "yon": "Defne kapıyı Deniz'in yüzüne kapatır, Nalan'la mutfağa döner. Nalan yarısını anlatır, asıl yerde susar; Defne sustuğu yeri fark eder."
+        }
+      },
+      "hatirla": "Kapıdaki Deniz, Nermin'in otuz yedi yıl önceki ilk kızı çıktı; annesiyle her perşembe buluşuyormuş, öldüğünü Defne'nin sesli mesajlarından öğrenmiş. Telefonda Defne'ye bırakılmış bir kayıt var, şifresi Deniz'de; Deniz karşılığında mezarı görmek istiyor, Nalan ise her şeyi anlatmaya söz veriyor."
+    },
+    "1b": {
+      "baslik": "On İki Nisan",
+      "planlar": [
+        {
+          "t": "soz",
+          "kim": "Defne",
+          "duygu": "ofkeli",
+          "soz": "Zil çalsın. Kaç gecedir uğraşıyorsun bununla?",
+          "cekim": "cokyakin",
+          "karsi": "Nalan",
+          "mekan": "mutfak",
+          "muzik": "gerilim"
+        },
+        {
+          "t": "soz",
+          "kim": "Nalan",
+          "duygu": "uzgun",
+          "soz": "Her gece. Sen uyuyunca.",
+          "cekim": "yakin",
+          "karsi": "Defne",
+          "mekan": "mutfak"
+        },
+        {
+          "t": "esya",
+          "esya": "telefon",
+          "kimden": "Annemin telefonu",
+          "yazi": "Yanlış şifre",
+          "kim": "Defne",
+          "soz": "Benim doğum günüm değil.",
+          "efekt": "sarsinti"
+        },
+        {
+          "t": "soz",
+          "kim": "Nalan",
+          "duygu": "sakin",
+          "soz": "İlk onu denedim ben de. Açılır sandım.",
+          "cekim": "ikili",
+          "karsi": "Defne",
+          "karsiDuygu": "uzgun",
+          "mekan": "mutfak",
+          "muzik": "huzun"
+        },
+        {
+          "t": "soz",
+          "kim": "Defne",
+          "duygu": "ofkeli",
+          "soz": "Ne var içinde? Neyi duymayayım ben?",
+          "cekim": "yakin",
+          "karsi": "Nalan",
+          "mekan": "mutfak"
+        },
+        {
+          "t": "soz",
+          "kim": "Nalan",
+          "duygu": "uzgun",
+          "soz": "Son gece sana bir şey kaydetti. Adımı duydum, gerisini duymadım.",
+          "cekim": "gogus",
+          "karsi": "Defne",
+          "mekan": "mutfak",
+          "muzik": "sus"
+        },
+        {
+          "t": "esya",
+          "esya": "telefon",
+          "kimden": "Annem",
+          "yazi": "1204. Benim doğum günüm.",
+          "efekt": "carpma",
+          "muzik": "gizem"
+        },
+        {
+          "t": "soz",
+          "kim": "Defne",
+          "duygu": "saskin",
+          "soz": "On iki nisan… Teyze, kim doğdu o gün?",
+          "cekim": "cokyakin",
+          "karsi": "Nalan",
+          "mekan": "mutfak"
+        },
+        {
+          "t": "soz",
+          "kim": "Nalan",
+          "duygu": "uzgun",
+          "soz": "Ablamın ilk göz ağrısı.",
+          "cekim": "yakin",
+          "karsi": "Defne",
+          "karsiDuygu": "saskin",
+          "mekan": "mutfak",
+          "efekt": "kalp"
+        },
+        {
+          "t": "esya",
+          "esya": "telefon",
+          "kimden": "Ses kaydı",
+          "yazi": "Kuzuma. 3 dk 40 sn",
+          "muzik": "sus"
+        },
+        {
+          "t": "ic",
+          "kim": "Nermin",
+          "duygu": "mutlu",
+          "soz": "Kuzum. Yaktın helvamı, değil mi? Yanığını hep ben yerdim.",
+          "mekan": "hastane",
+          "cekim": "yakin",
+          "muzik": "huzun"
+        },
+        {
+          "t": "bakis",
+          "kim": "Defne",
+          "duygu": "mutlu",
+          "karsi": "Nalan",
+          "karsiDuygu": "uzgun",
+          "mekan": "mutfak",
+          "cekim": "gozler",
+          "efekt": "yavas"
+        },
+        {
+          "t": "ic",
+          "kim": "Nermin",
+          "duygu": "sakin",
+          "soz": "Şimdi beni iyi dinle. Teyzen yanındaysa kapat.",
+          "mekan": "hastane",
+          "cekim": "cokyakin",
+          "efekt": "carpma",
+          "muzik": "sus"
+        },
+        {
+          "t": "soz",
+          "kim": "Nalan",
+          "duygu": "uzgun",
+          "soz": "Kapatacak mısın?",
+          "cekim": "cokyakin",
+          "karsi": "Defne",
+          "karsiDuygu": "saskin",
+          "mekan": "mutfak",
+          "efekt": "karart"
+        }
+      ],
+      "son": {
+        "soru": "Annesi teyzesinin duymasını istemedi. Teyzesi karşısında, kırk gecedir bu kaydı bekliyor. Defne ne yapsın?",
+        "a": {
+          "etiket": "Kapatsın, yalnız dinlesin",
+          "yon": "Defne telefonu alıp yatak odasına kapanır, annesinin vasiyetini tek başına dinler. Kapının önünde teyzesi, merdivende Deniz bekler; ikisi ilk kez yüz yüze gelir."
+        },
+        "b": {
+          "etiket": "Teyzesinin yanında dinlesin",
+          "yon": "Defne kapatmaz. Nalan, ablasının sesinden kendi yaptığını dinlemek zorunda kalır ve kayıt bitmeden bir cümleyi ondan önce söyler."
+        }
+      },
+      "hatirla": "Kapıdaki yabancı şifreyi yolladı: 1204, kendi doğum günü; Nalan onun Nermin'in ilk çocuğu olduğunu ağzından kaçırdı. Nermin'in son gece Defne'ye bıraktığı 3 dakika 40 saniyelik kayıt \"Teyzen yanındaysa kapat\" diye başlıyor, kapıdaki kadın hâlâ merdivende."
+    }
+  }
+}

@@ -1,0 +1,560 @@
+{
+  "id": "yarim-tarif",
+  "baslik": "Yarım Tarif",
+  "slogan": "Kırk yıllık küslük iki harfe bakıyor.",
+  "ozet": "Dar bir sokakta karşı karşıya iki lokanta: Kısmet ile Nasip. Aynı yemeğin tarifi kırk yıldır ikiye bölünmüş, malzemesi birinde, ölçüsü ötekinde. Cemre, dedesi için her şafak karşı mutfağa gizlice giriyor. Karşı mutfağın sahibi de bunu biliyor.",
+  "tur": "ask",
+  "tema": "ask",
+  "kadro": [
+    {
+      "ad": "Cemre",
+      "oyuncu": "k_kot",
+      "rol": "Kısmet Lokantası'nın torunu, ocağın başındaki asıl el. Sokakta büyümüş, lafı hazır.",
+      "istek": "Dedesine istediği son yemeği tam tadında yedirmek.",
+      "sir": "Dedesinin sandığından kâğıdın yarısını izinsiz aldı.",
+      "ses": "ince",
+      "unvan": "Kısmet Lokantası'nın aşçısı"
+    },
+    {
+      "ad": "Yusuf",
+      "oyuncu": "e_siyah",
+      "rol": "Nasip Lokantası'nın torunu. Yıllar sonra döndü, mutfakta bile ceketli. Az söyler, gerisini bekletir.",
+      "istek": "Babaannesinin düğünü bitince dükkânı satıp gitmek.",
+      "sir": "Tam tarif elinde olursa dükkân iki katına gidecek.",
+      "ses": "orta",
+      "unvan": "Karşı lokantanın torunu"
+    },
+    {
+      "ad": "Halil",
+      "oyuncu": "e_dede",
+      "rol": "Kısmet'in ustası, Cemre'nin dedesi. Nigâr'ın adını duyunca elindekini kırar.",
+      "istek": "Nigâr'la yapamadığı düğünün yemeğini bir kez daha yemek.",
+      "sir": "Mektubun aslını on iki yıldır biliyor. Karşıya geçemedi.",
+      "ses": "yasli",
+      "unvan": "Cemre'nin dedesi"
+    },
+    {
+      "ad": "Nigâr",
+      "oyuncu": "k_nine",
+      "rol": "Nasip'in kurucusu, Yusuf'un babaannesi. Kırk yıldır karşı kaldırıma bakmadan kepenk açtı.",
+      "istek": "Ömrünün sonunda birinin onu seçmesi.",
+      "sir": "Mektubunu Halil'in yırtıp geri yolladığını sanıyor.",
+      "ses": "yasli",
+      "unvan": "Yusuf'un babaannesi"
+    },
+    {
+      "ad": "Rıza",
+      "oyuncu": "e_patron",
+      "rol": "İki dükkânın da mal sahibi. Kırk yıl önce aynı mutfağın çırağıydı.",
+      "istek": "Nigâr'la evlenmek ve geçmişin kapalı kalması.",
+      "sir": "Mektubu o taşıdı, o kesti. Kalan parçası hâlâ cüzdanında.",
+      "ses": "kalin",
+      "unvan": "Sokağın mal sahibi"
+    }
+  ],
+  "yay": [
+    {
+      "no": 1,
+      "baslik": "Üçüncü Sabah",
+      "olay": "Cemre tarifin öbür yarısı için gizlice karşı lokantaya girer, Yusuf onu çayla karşılar. İki yarı yan yana gelince arkadaki \"Beni unut\", \"Beni unutma\" olur.",
+      "kanca": "Kâğıt yırtılmamış, makasla kesilmiştir. Cemre'nin dedesi de karşıdaki ışığı görür, yola çıkar."
+    },
+    {
+      "no": 2,
+      "baslik": "Dört Metre",
+      "olay": "Halil'in \"unutma\"yı on iki yıldır bildiği, karşıya geçemediği anlaşılır. Nigâr pazar günü evlenecek, Yusuf pazartesi dükkânı satacaktır.",
+      "kanca": "Nigâr düğün yemeği olarak Halil'le yapamadıkları düğünün yemeğini istemiştir."
+    },
+    {
+      "no": 3,
+      "baslik": "Bir Şey Eksik",
+      "olay": "Cemre ile Yusuf iki yarıyı birleştirip ayvalı kapamayı gizlice pişirir, tadı tutmaz. Kâğıdın altı da kesiktir; son malzeme orada yazılıdır.",
+      "kanca": "Kesiğin kenarında ne Halil'in ne Nigâr'ın olan, üçüncü bir el yazısı vardır."
+    },
+    {
+      "no": 4,
+      "baslik": "İlk Lokma",
+      "olay": "Cemre adını saklayıp Nigâr'ın avlusuna düğün aşçısı diye gider. Nigâr ilk lokmada kaşığı bırakır, kimin torunu olduğunu söyler.",
+      "kanca": "\"Mektubumu yırtıp bana geri yolladı deden. Bir de yemek mi yollamış?\""
+    },
+    {
+      "no": 5,
+      "baslik": "Damat",
+      "olay": "Nigâr'ın evleneceği adamın Rıza olduğu ortaya çıkar. Kırk yıl önce iki dükkân tekken o mutfağın çırağıdır.",
+      "kanca": "Yusuf, imza için uğradığı masada Rıza'nın cüzdanındaki kesik kâğıt şeridi görür."
+    },
+    {
+      "no": 6,
+      "baslik": "Karşıya Geçen",
+      "olay": "Halil bayramlığını giyip karşıya geçer, Nigâr'ın kapısına kadar gelir; damadın sesini duyunca tencereyi eşiğe bırakıp döner.",
+      "kanca": "Tencere ertesi sabah geri gelir. Yıkanmıştır, içinde Nigâr'ın kırk yıldır sakladığı nişan yüzüğü vardır."
+    },
+    {
+      "no": 7,
+      "baslik": "Rehin",
+      "olay": "Cemre satış sözleşmesini Yusuf'un önüne koyar. Yusuf vazgeçmek ister ama aldığı kapora babaannesinin borçlarına gitmiştir.",
+      "kanca": "Rıza şeridi Cemre'ye uzatır: düğüne kadar susarsa iki dükkân da onlarındır."
+    },
+    {
+      "no": 8,
+      "baslik": "Çırak",
+      "olay": "Rıza anlatır: on sekiz yaşında Nigâr'a âşıktı, mektubu taşıyan oydu, makas elindeydi. O günden beri kimseyle evlenmedi.",
+      "kanca": "\"Ben kırk yıl bekledim. O dört metre yürüyemedi. Hangimiz hak etti?\""
+    },
+    {
+      "no": 9,
+      "baslik": "Düğün Yemeği",
+      "olay": "Cemre ile Yusuf düğün sabahı eksiksiz tarifi pişirir. Tabak Nigâr'ın önüne, nikâh memurundan önce gelir.",
+      "kanca": "Nigâr ayağa kalkar, salona sorar: \"Bunun altını kim kesti?\""
+    },
+    {
+      "no": 10,
+      "baslik": "Çay Koydum",
+      "olay": "Rıza \"Ben\" der. Nigâr ne onunla evlenir ne Halil'in koluna girer: iki tabelayı indirtir, dükkânı kendi adıyla birleştirir, sonra karşı kaldırıma seslenir: \"Gel, çay koydum.\" Yusuf bileti yırtar, ceketi çıkarır.",
+      "kanca": "Eski tabelanın arkasından aynı makasla kesilmiş ikinci bir mektup düşer. Üstünde Cemre'nin annesinin adı vardır."
+    }
+  ],
+  "bolumler": {
+    "1": {
+      "baslik": "Üçüncü Sabah",
+      "planlar": [
+        {
+          "t": "soz",
+          "kim": "Yusuf",
+          "duygu": "sakin",
+          "soz": "Üç sabahtır giriyorsun. Bu sefer çay koydum.",
+          "cekim": "cokyakin",
+          "mekan": "lokanta",
+          "muzik": "ask"
+        },
+        {
+          "t": "soz",
+          "kim": "Cemre",
+          "duygu": "saskin",
+          "soz": "Kapın açıktı. Tuz alıp çıkacaktım.",
+          "cekim": "ikili",
+          "karsi": "Yusuf",
+          "karsiDuygu": "sakin",
+          "mekan": "lokanta"
+        },
+        {
+          "t": "soz",
+          "kim": "Yusuf",
+          "duygu": "sinsi",
+          "soz": "Açık bıraktım. Tuz rafta, aradığın bende.",
+          "cekim": "gogus",
+          "karsi": "Cemre",
+          "mekan": "lokanta"
+        },
+        {
+          "t": "esya",
+          "esya": "mektup",
+          "yazi": "3, yarım, 1 buçuk, kırk dakika",
+          "kim": "Yusuf",
+          "soz": "Babaannemin yarısı. Hep ölçü, malzeme yok."
+        },
+        {
+          "t": "soz",
+          "kim": "Cemre",
+          "duygu": "uzgun",
+          "soz": "Dedem üç haftadır ağzına lokma koymuyor. Bir bunu istiyor.",
+          "cekim": "yakin",
+          "karsi": "Yusuf",
+          "mekan": "lokanta"
+        },
+        {
+          "t": "soz",
+          "kim": "Yusuf",
+          "duygu": "ofkeli",
+          "soz": "Babaannemin adını duyunca bardak kıran deden mi?",
+          "cekim": "yakin",
+          "karsi": "Cemre",
+          "karsiDuygu": "ofkeli",
+          "mekan": "lokanta"
+        },
+        {
+          "t": "esya",
+          "esya": "mektup",
+          "yazi": "kuzu, ayva, tarçın, nar ekşisi",
+          "kim": "Cemre",
+          "soz": "O işte. Malzeme bizde, kırk yıldır tuzunu tutturamadı."
+        },
+        {
+          "t": "soz",
+          "kim": "Yusuf",
+          "duygu": "sakin",
+          "soz": "Arkasını çevirsene.",
+          "cekim": "cokyakin",
+          "mekan": "lokanta",
+          "muzik": "gizem"
+        },
+        {
+          "t": "esya",
+          "esya": "mektup",
+          "yazi": "Beni unut",
+          "kim": "Cemre",
+          "soz": "'Beni unut' yazmış dedeme. Dedem atamamış."
+        },
+        {
+          "t": "soz",
+          "kim": "Yusuf",
+          "duygu": "saskin",
+          "soz": "Bizimkinde iki harf var.",
+          "cekim": "cokyakin",
+          "karsi": "Cemre",
+          "mekan": "lokanta",
+          "muzik": "sus"
+        },
+        {
+          "t": "esya",
+          "esya": "mektup",
+          "yazi": "Beni unutma",
+          "kim": "Yusuf",
+          "soz": "Unut… ma.",
+          "efekt": "carpma"
+        },
+        {
+          "t": "bakis",
+          "kim": "Cemre",
+          "duygu": "saskin",
+          "karsi": "Yusuf",
+          "karsiDuygu": "uzgun",
+          "mekan": "lokanta",
+          "cekim": "gozler",
+          "efekt": "yavas",
+          "muzik": "ask"
+        },
+        {
+          "t": "soz",
+          "kim": "Cemre",
+          "duygu": "saskin",
+          "soz": "Yırtık değil bu. Makasla kesmişler.",
+          "cekim": "yakin",
+          "karsi": "Yusuf",
+          "mekan": "lokanta",
+          "muzik": "gerilim"
+        },
+        {
+          "t": "esya",
+          "esya": "telefon",
+          "kimden": "Dedem",
+          "yazi": "KIZIM NERDESİN KARŞIDA IŞIK VAR BAKMAYA GİDİYORUM",
+          "kim": "Yusuf",
+          "soz": "Arka kapı da açık.",
+          "efekt": "kalp"
+        }
+      ],
+      "son": {
+        "soru": "Dede yolda, kâğıt masada, çay sıcak. Cemre ne yapsın?",
+        "a": {
+          "etiket": "Kalsın, dedesini beklesin",
+          "yon": "Halil kırk yıldır girmediği kapıdan girer. Cemre birleşen kâğıdı önüne koyar; Halil'in cevabı ikisinin de beklemediği cevaptır."
+        },
+        "b": {
+          "etiket": "Arka kapıdan çıksın",
+          "yon": "Cemre yarısını Yusuf'a rehin bırakıp onunkini alır, saklanır. Kapı ardından önce dedesinin sırrını, sonra Yusuf'unkini duyar."
+        }
+      },
+      "hatirla": "Cemre ile Yusuf tarifin iki yarısını birleştirdi; arkadaki \"Beni unut\" notu aslında \"Beni unutma\"ymış ve kâğıt makasla kesilmiş. Halil üç haftadır yemek yemiyor, yalnız bu yemeği istiyor; şimdi ışığı görmüş, karşı lokantaya geliyor."
+    },
+    "1a": {
+      "baslik": "M'nin Bacağı",
+      "planlar": [
+        {
+          "t": "soz",
+          "kim": "Halil",
+          "duygu": "ofkeli",
+          "soz": "Benim torunum burada çay mı içiyor?",
+          "cekim": "cokyakin",
+          "mekan": "lokanta",
+          "muzik": "gerilim"
+        },
+        {
+          "t": "soz",
+          "kim": "Cemre",
+          "duygu": "sinsi",
+          "soz": "Şekersiz dede. Otur, sana da koyalım.",
+          "cekim": "ikili",
+          "karsi": "Halil",
+          "karsiDuygu": "ofkeli",
+          "mekan": "lokanta"
+        },
+        {
+          "t": "soz",
+          "kim": "Halil",
+          "duygu": "ofkeli",
+          "soz": "Kırk yıldır girmedim ben bu kapıdan.",
+          "cekim": "gogus",
+          "karsi": "Cemre",
+          "mekan": "lokanta"
+        },
+        {
+          "t": "soz",
+          "kim": "Yusuf",
+          "duygu": "sakin",
+          "soz": "Girdiniz Halil Usta. Terlikle.",
+          "cekim": "yakin",
+          "karsi": "Halil",
+          "karsiDuygu": "saskin",
+          "mekan": "lokanta",
+          "muzik": "komedi"
+        },
+        {
+          "t": "esya",
+          "esya": "mektup",
+          "yazi": "Beni unutma",
+          "kim": "Cemre",
+          "soz": "Dede, kesmişler bunu. Aslı böyleymiş.",
+          "muzik": "sus"
+        },
+        {
+          "t": "soz",
+          "kim": "Halil",
+          "duygu": "sakin",
+          "soz": "Biliyorum.",
+          "cekim": "cokyakin",
+          "mekan": "lokanta",
+          "efekt": "carpma"
+        },
+        {
+          "t": "soz",
+          "kim": "Cemre",
+          "duygu": "saskin",
+          "soz": "Neyi biliyorsun?",
+          "cekim": "yakin",
+          "karsi": "Halil",
+          "karsiDuygu": "sakin",
+          "mekan": "lokanta"
+        },
+        {
+          "t": "soz",
+          "kim": "Halil",
+          "duygu": "uzgun",
+          "soz": "On iki yıl önce gözlük aldım. Meğer M'nin bacağı bizde kalmış.",
+          "cekim": "yakin",
+          "karsi": "Cemre",
+          "mekan": "lokanta",
+          "muzik": "huzun"
+        },
+        {
+          "t": "soz",
+          "kim": "Cemre",
+          "duygu": "ofkeli",
+          "soz": "Yol dört metre dede! On iki yılda geçemedin mi?",
+          "cekim": "ikili",
+          "karsi": "Halil",
+          "karsiDuygu": "uzgun",
+          "mekan": "lokanta"
+        },
+        {
+          "t": "soz",
+          "kim": "Halil",
+          "duygu": "uzgun",
+          "soz": "Bir de bana sor kaç metre.",
+          "cekim": "cokyakin",
+          "mekan": "lokanta"
+        },
+        {
+          "t": "esya",
+          "esya": "zarf",
+          "kim": "Yusuf",
+          "soz": "Geç kaldınız usta. Babaannem pazar günü evleniyor.",
+          "efekt": "carpma",
+          "muzik": "sus"
+        },
+        {
+          "t": "soz",
+          "kim": "Cemre",
+          "duygu": "uzgun",
+          "soz": "Bunu üç hafta önce dağıtmışlar. Dede, sen üç haftadır yemiyorsun.",
+          "cekim": "yakin",
+          "karsi": "Halil",
+          "karsiDuygu": "uzgun",
+          "mekan": "lokanta"
+        },
+        {
+          "t": "bakis",
+          "kim": "Halil",
+          "duygu": "uzgun",
+          "karsi": "Cemre",
+          "karsiDuygu": "uzgun",
+          "mekan": "lokanta",
+          "cekim": "gozler",
+          "efekt": "yavas",
+          "muzik": "huzun"
+        },
+        {
+          "t": "soz",
+          "kim": "Halil",
+          "duygu": "sakin",
+          "soz": "Yak şu kâğıdı. Kız mutlu olsun.",
+          "cekim": "cokyakin",
+          "karsi": "Cemre",
+          "karsiDuygu": "uzgun",
+          "mekan": "lokanta",
+          "efekt": "karart",
+          "muzik": "sus"
+        }
+      ],
+      "son": {
+        "soru": "Kâğıt yanarsa Nigâr huzurla evlenir. Yanmazsa düğün de kırk yıl da ortaya dökülür. Cemre ne yapsın?",
+        "a": {
+          "etiket": "Kâğıdı yaksın",
+          "yon": "Cemre dedesinin önünde kâğıdı ocağa atar. Yusuf son anda yarısını kurtarır; sır artık ikisinin sırrıdır ve düğün yemeğini birlikte pişirmek zorundadırlar."
+        },
+        "b": {
+          "etiket": "Nigâr'a götürsün",
+          "yon": "Cemre dedesini dinlemez, Yusuf'la Nigâr'ın avlusuna gider. Kâğıdı uzatacakken Nigâr onları düğün aşçısı sanır ve önce yemeği tatmak ister."
+        }
+      },
+      "hatirla": "Halil \"unutma\"yı on iki yıldır biliyormuş, gözlük alınca yarım kalan m harfini görmüş ama dört metrelik yolu geçememiş. Nigâr pazar günü evleniyor, Halil davetiyeler dağıldığından beri yemek yemiyor ve kâğıdın yakılmasını istiyor."
+    },
+    "1b": {
+      "baslik": "Arka Kapı",
+      "planlar": [
+        {
+          "t": "soz",
+          "kim": "Cemre",
+          "duygu": "sinsi",
+          "soz": "Kâğıtları değişelim. Rehin olsun, yarın gelmezsin falan.",
+          "cekim": "cokyakin",
+          "karsi": "Yusuf",
+          "mekan": "lokanta",
+          "muzik": "ask"
+        },
+        {
+          "t": "soz",
+          "kim": "Yusuf",
+          "duygu": "mutlu",
+          "soz": "Dükkân benim Cemre. Nereye gideyim?",
+          "cekim": "yakin",
+          "karsi": "Cemre",
+          "mekan": "lokanta"
+        },
+        {
+          "t": "bakis",
+          "kim": "Cemre",
+          "duygu": "mutlu",
+          "karsi": "Yusuf",
+          "karsiDuygu": "mutlu",
+          "mekan": "lokanta",
+          "cekim": "gozler",
+          "efekt": "yavas"
+        },
+        {
+          "t": "soz",
+          "kim": "Halil",
+          "duygu": "ofkeli",
+          "soz": "Girmem ben buraya. Tek başına iki bardak mı içiyorsun?",
+          "cekim": "ikili",
+          "karsi": "Yusuf",
+          "karsiDuygu": "saskin",
+          "mekan": "lokanta",
+          "muzik": "gerilim"
+        },
+        {
+          "t": "soz",
+          "kim": "Yusuf",
+          "duygu": "sakin",
+          "soz": "Biri soğuyunca öbürüne geçiyorum. Vakit kaybı olmuyor.",
+          "cekim": "gogus",
+          "karsi": "Halil",
+          "mekan": "lokanta",
+          "muzik": "komedi"
+        },
+        {
+          "t": "bakis",
+          "kim": "Cemre",
+          "duygu": "mutlu",
+          "mekan": "mahalle",
+          "cekim": "yakin"
+        },
+        {
+          "t": "soz",
+          "kim": "Halil",
+          "duygu": "sakin",
+          "soz": "Öyle olsun. Cemre'ye söyle, arka kapı gıcırdar.",
+          "cekim": "cokyakin",
+          "karsi": "Yusuf",
+          "mekan": "lokanta",
+          "efekt": "carpma",
+          "muzik": "sus"
+        },
+        {
+          "t": "soz",
+          "kim": "Yusuf",
+          "duygu": "saskin",
+          "soz": "Siz nereden…",
+          "cekim": "yakin",
+          "karsi": "Halil",
+          "mekan": "lokanta"
+        },
+        {
+          "t": "soz",
+          "kim": "Halil",
+          "duygu": "mutlu",
+          "soz": "Kırk yıl önce de gıcırdardı.",
+          "cekim": "gogus",
+          "karsi": "Yusuf",
+          "karsiDuygu": "saskin",
+          "mekan": "lokanta",
+          "muzik": "ask"
+        },
+        {
+          "t": "soz",
+          "kim": "Cemre",
+          "duygu": "mutlu",
+          "soz": "Yusuf, duydun mu dedemi? O kapıdan meğer…",
+          "cekim": "yakin",
+          "mekan": "lokanta"
+        },
+        {
+          "t": "soz",
+          "kim": "Yusuf",
+          "duygu": "sakin",
+          "soz": "Rıza Bey, öbür yarısı da elimde. Pazartesi imzalarız.",
+          "cekim": "gogus",
+          "mekan": "lokanta",
+          "efekt": "carpma",
+          "muzik": "sus"
+        },
+        {
+          "t": "ic",
+          "kim": "Cemre",
+          "duygu": "uzgun",
+          "soz": "Kapıyı bunun için açık bırakmış.",
+          "mekan": "mahalle",
+          "cekim": "cokyakin",
+          "muzik": "huzun"
+        },
+        {
+          "t": "esya",
+          "esya": "telefon",
+          "kimden": "Yusuf (karşı)",
+          "yazi": "Yarın kahvaltı da var. Gelir misin?"
+        },
+        {
+          "t": "bakis",
+          "kim": "Cemre",
+          "duygu": "ofkeli",
+          "mekan": "mahalle",
+          "cekim": "cokyakin",
+          "efekt": "karart",
+          "muzik": "gerilim"
+        }
+      ],
+      "son": {
+        "soru": "Onun yarısı Cemre'de, Cemre'nin yarısı onda. Yarınki kahvaltıya gitsin mi?",
+        "a": {
+          "etiket": "Gitsin, belli etmesin",
+          "yon": "Cemre kahvaltıya güler yüzle gider, kâğıdın altındaki kesik malzemeyi Yusuf'a yanlış söyler. Yusuf'un neden satmak zorunda kaldığını da o sofrada öğrenir."
+        },
+        "b": {
+          "etiket": "Gitmesin, dedesine anlatsın",
+          "yon": "Cemre her şeyi Halil'e döker. Halil, Rıza adını duyunca kırk yıl önceki çırağı hatırlar ve ilk kez karşıya geçmek için ceketini ister."
+        }
+      },
+      "hatirla": "Cemre ile Yusuf kâğıdın yarılarını rehin diye değiştirdi; Halil, torununun orada olduğunu anladı, çünkü kırk yıl önce aynı arka kapıyı o kullanıyormuş. Cemre, Yusuf'un pazartesi dükkânı tarifle birlikte Rıza Bey'e satacağını duydu; Yusuf bunu bilmeden onu kahvaltıya çağırdı."
+    }
+  }
+}
