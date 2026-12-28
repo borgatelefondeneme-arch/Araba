@@ -1,0 +1,176 @@
+// Hikâye, öğretici ve görev yönetmeni
+import * as D from './veri.js';
+import { POI } from './dunya.js';
+import { BIK } from './arayuz.js';
+
+const hyp = Math.hypot, bekle = (s) => new Promise(r => setTimeout(r, s * 1000)), rnd = (a, b) => a + Math.random() * (b - a);
+const GECTI = Symbol('gece'); // gün bitince yarım kalan görevleri keser
+const SIRA = ['ocak', 'surN', 'demirci', 'kule2', 'ev1', 'ev2', 'kisla', 'surE', 'kuleE', 'surW', 'kuleW', 'oduncu', 'maden', 'mancinik', 'kale', 'kule1', 'asevi', 'degirmen', 'ev3'];
+
+const GIRIS = [
+  ['hikaye1', 'Bin yıl boyunca Kor Diyarı’nı tek bir ateş ısıttı: Ulu Ocak.'],
+  ['hikaye2', 'Sonra Kemik Kral uyandı. Ocağı söndürdü, ve kar bir daha hiç durmadı.'],
+  ['kapak', 'Külün içinden tek bir kor kurtarıldı. Onu şimdi genç bir kral taşıyor: sen.'],
+];
+const SON = [
+  ['hikaye4', 'Kar o sabah, bin yıl sonra ilk kez kendi isteğiyle eridi.'],
+  ['hikaye4', 'Alaz gitti. Geriye bir taç kaldı, bir de hiç sönmeyen bir ocak.'],
+  ['hikaye4', 'Ateş saklanmaz. Paylaşılır.'],
+];
+// Sabah konuşmaları
+const SABAH = {
+  2: [['ece', 'Günaydın kralım. Evler her sabah vergi verir, haberin olsun.'], ['aras', 'O altınla ocağı büyütelim. Halka genişlerse yeni yapılara yer açılır.'], ['ece', 'Bir de sur dikelim. Dün gece kapıda onları ellerimle tuttum neredeyse.']],
+  3: [['ece', 'Kuzeydoğudaki yıkıntıdan bütün gece bir şarkı geldi.'], ['aras', 'Yaşayan biri mi?'], ['ece', 'Yaşıyor. Ama çok kötü söylüyor. Gidip kurtaralım, hiç değilse sussun.']],
+  4: [['boran', 'Karda iz buldum! Bu gece doğudan da gelecekler.'], ['aras', 'Tek kapıyı tutmak artık yetmez. Doğuya da kule ve sur lazım.'], ['boran', 'Taş kaleyi ayakta tutar, çorba adamı. Sen taşı getir, gerisi kolay.']],
+  5: [['ece', 'Yer titriyor. Çok ağır bir şey yürüyor.'], ['boran', 'Kemik Yüzbaşı. Bizim köyü o yıktı. Balyozu bir vurursa surun gider.'], ['aras', 'O hâlde bu gece ona çarpacak sert bir şey bulsun.']],
+  6: [['ece', 'Yüzbaşının dediği aklımdan çıkmıyor. “O çok üşüyor.” Kim?'], ['aras', 'Bilmiyorum. Ama batıdaki tapınakta bir ışık gördüm, buzun içinde.'], ['ece', 'Kor rengi bir ışık. Demek orada ateşi bilen biri var.']],
+  7: [['mira', 'Karın fısıltısını duyuyor musunuz? Bizi sayıyorlar.'], ['boran', 'Saysınlar. Ben de onları sayıyorum. Kırk ikide uyuyakaldım.'], ['mira', 'Kalabalık geldiklerinde uzaktan vurmalıyız. Bir mancınık işimizi görür.']],
+  8: [['mira', 'Artık bilmen gerek, Aras. Kemik Kral’ın bir adı var: Alaz.'], ['aras', 'Olamaz. Alaz bu tacı ilk takan kişi. Dedemin dedesinin dedesi.'], ['mira', 'Ulu Ocak’ı yakan da oydu. İlk kral, son krala savaş açtı.'], ['ece', 'Kendi yaktığı ateşi neden söndürsün ki?'], ['mira', 'Söndürmüyor. Ona ulaşmaya çalışıyor. Nedenini ben de bilmiyorum.']],
+  9: [['boran', 'Bu gece kalabalıklar. Karın rengi bile değişti.'], ['aras', 'Köy de kalabalık artık, Boran. Eskiden dört kişiydik.'], ['boran', 'Dört kişiyken çorba daha çok düşüyordu. Yine de böylesi güzel.']],
+  10: [['mira', 'Bu gece Buz Cadısı gelecek. Onu tanıyorum.'], ['aras', 'Nereden?'], ['mira', 'Bana ateşi o öğretti. Sonra Alaz’ın peşinden buza yürüdü.'], ['ece', 'Yanındayız Mira. Hepimiz.']],
+  11: [['ece', 'Köprünün ötesinde biri var. Üç gecedir bizi izliyor.'], ['boran', 'Mezarlıkta mı? Ölülerden biri olmasın?'], ['ece', 'Ölüler pusuda beklemez. Köprüyü açtım, gidip soralım.']],
+  12: [['kuzgun', 'Günlüğün yazısı eski. Her gece bir sayfa çözüyorum.'], ['aras', 'Ne yazıyor?'], ['kuzgun', 'Hep aynı cümle: “Bir gece daha.” Sayfalarca.']],
+  13: [['kuzgun', 'Son sayfayı çözdüm. Dinleyin.'], ['gunluk', 'Ateşi oğluma devretmem gerekiyordu. Kıyamadım. Bir gece daha ısınayım dedim.'], ['gunluk', 'Sonra bir gece daha. Ateş elimde soğudu. Şimdi hiçbir şey beni ısıtmıyor.'], ['mira', 'Kor paylaşıldıkça büyür, saklandıkça söner. Alaz onu sakladı. Bu kış onun kışı.'], ['aras', 'Demek o bir canavar değil. Üşüyen yaşlı bir adam.']],
+  14: [['boran', 'Çorba hazır! Kırk gün düşledim, on bir günde pişirdim. Herkese bir kaşık.'], ['kuzgun', 'Tuzlu.'], ['boran', 'Sevinçten ağladım, içine damladı. İç şunu.'], ['ece', 'Yarın ne olursa olsun, bu kazanın başında bir aile oturuyor. Unutma kralım.']],
+  15: [['ece', 'Ufuk bembeyaz. Bu kez hepsi geliyor. Kemik Kral da başlarında.'], ['aras', 'Onu yenmem gerekmiyor. Onu ısıtmam gerekiyor.'], ['mira', 'Önce seni dinleyecek kadar yorulmalı. Bin yıllık öfke kolay dinmez.'], ['boran', 'Yormak mı? Ben o işin ustasıyım!']],
+  16: [['ece', 'Vadi yemyeşil. Ama dağların ardındaki sürüler dağılmamış.'], ['aras', 'O zaman nöbet sürüyor. Ateşimizi gören herkese kapımız açık.']],
+};
+const GECE_IPUCU = {
+  1: ['ece', 'Hepsi kuzeyden geliyor. Kapının önünde dur, kule sana yardım eder.'], 3: ['ece', 'Okçuları da var! Yerinde durma, hareket et.'], 4: ['boran', 'Doğuyu unutma! Kenardaki kırmızı işaret düşmanın yönünü gösterir.'], 6: ['mira', 'Zırhlılar yavaş ama sert vurur. Uzaktan erit onları.'], 7: ['ece', 'Üç yönden geliyorlar. Ocağa yakın dur, nereye gerekirse oraya koş.'], 8: ['mira', 'Buz büyücüleri uzaktan vurur. Önce onları indir!'],
+};
+const KURULDU = {
+  surN: ['ece', 'İşte bu! Onlar kapıda oyalanırken sen vur.'], demirci: ['ece', 'Demirciye yaklaş, sonra düğmeye dokun. Altınla silahın güçlenir.'], ev2: ['ece', 'Bir aile daha yerleşti. Yarın sabah vergi iki kat.'], kisla: ['boran', 'Askerler hazır! Hangi kapıya saldırılırsa oraya koşarlar.'], oduncu: ['ece', 'Oduncu her sabah odun getirecek. Ellerin dinlensin biraz.'], maden: ['boran', 'Taş ocağı kuruldu! Her sabah taş, her sabah gürültü.'], asevi: ['boran', 'Aşevi! Nihayet! Artık herkes yavaş yavaş iyileşir.'], mancinik: ['mira', 'Mancınık kalabalığı sever. Sürünün ortasına nişan alır.'], kale: ['ece', 'Bir kale. Gerçek bir kale. Aras, başardık.'], kule2: ['ece', 'İki kule, iki kat ok.'], surE: ['boran', 'Doğu artık kapalı. Kapıyı da biz bekleriz.'], surW: ['mira', 'Batı suru rüzgârı da kesti. Güzel.'],
+};
+
+export class Senaryo {
+  constructor(g, ui, ses) {
+    Object.assign(this, { g, ui, ses }); this.nesil = 0; this.t = 0; this.okS = 0; this.son = {}; const F = () => g.S.flags;
+    ui.onCan = async () => { if (g.phase !== 'gunduz' || ui.modal) return; if (await ui.geceLevha()) this.geceyeGec(); };
+    ui.onGorev = () => { this.okS = 9; };
+    ui.onBeceri = (h) => { ui.isaretle(h, false); F()['o_' + h] = 1; if (this.isaret === h) { this.isaret = null; ui.balonKapat(); } };
+    g.on('phase', (p) => this.evre(p)); g.on('nightWon', () => this.calis(this.sabah())); g.on('lost', () => this.calis(this.kayip())); g.on('boss', (u) => this.calis(this.patron(u))); g.on('bossDead', (u) => { this.olen = u.ty; }); g.on('kemikDiz', (u) => this.calis(this.final(u)));
+    g.on('build', (id, lv) => { if (this.ilkgun) return; g.save(); const k = KURULDU[id]; if (id === 'ocak' && lv > 1) { this.calis(this.bak(0, 0, lv > 2 ? 1.5 : 1.3)); ui.duyuru('Ocak büyüdü', D.BUILD.ocak.ne[lv - 1], { s: 2.8 }); } else if (lv === 1 && k) ui.balon(...k, 6); });
+    g.on('hint', (t) => ui.balon('ece', t + '.', 4)); g.on('wallDown', (k) => this.bagir('ece', `${D.YON[k]} suru yıkıldı! O tarafı kolla!`, 'sur', 3)); g.on('hearthHit', () => this.bagir('ece', 'Ocağa ulaştılar! Geri dön, onu koru!', 'ocak', 14)); g.on('lowhp', () => this.bagir('ece', 'Canın azaldı! Geri çekil, biraz nefes al.', 'can', 16)); g.on('kingDown', () => this.bagir('ece', 'Kral düştü! Dayanın, birazdan ayağa kalkar.', 'dus', 2)); g.on('heroDown', (h) => this.bagir(h, { ece: 'Vuruldum… Sabaha toparlanırım.', boran: 'Biraz… uzanıyorum. Çorbayı saklayın.', mira: 'Ateşim söndü. Sabah döneceğim.', kuzgun: 'Gölgeye çekiliyorum.' }[h], 'h' + h, 2));
+    g.on('chest', (c) => ui.balon('ece', `Hazineyi aldık: ${c.gold} altın${c.s ? ` ve ${c.s} taş` : ''}!`, 4));
+  }
+  bagir(k, t, ad, ara) { const n = performance.now() / 1000; if (n - (this.son[ad] ?? -99) < ara || this.ui.modal || this.isaret) return; this.son[ad] = n; this.ui.balon(k, t, 4); }
+  async bak(x, z, zoom = 1.2, sn = 1.7) { const d = this.ui.perdeSiz(); await this.g.pan(x, z, zoom, .8); await this.w(sn); this.g.release(); d(); }
+
+  w(sn) { const n = this.nesil; return bekle(sn).then(() => { if (n !== this.nesil) throw GECTI; }); }
+  calis(f) { return f.catch(e => { if (e !== GECTI) throw e; }); }
+  dur() { this.nesil++; const q = this.q; this.q = null; q?.x(GECTI); this.isaret = null; this.mesgul = false; this.finalde = false; this.ilkgun = false; this.g.guide = null; this.g.cs = null; this.ui.sifirla(); }
+
+  // ---------- görev motoru ----------
+  gorev(o) { const n = this.nesil; return new Promise((r, x) => { this.q = { ...o, r, x, n }; this.t = 0; }); }
+  kur(id) { // gereken kaynağı toplat, sonra kurdur
+    const g = this.g, b = D.BUILD[id], lv0 = g.S.b[id] || 0; return this.gorev({ dinamik: () => this.yol(id), bitti: () => (g.S.b[id] || 0) > lv0, kurma: id, ad: b.ad });
+  }
+  yol(id) { const g = this.g, R = g.S.res, L = g.left(id), lv = g.S.b[id] || 0, eks = L.map((v, i) => v - R['wsg'[i]]), pay = (i) => [Math.min(Math.floor(R['wsg'[i]]), L[i]), L[i]]; if (eks[0] > 0) return { ikon: 'odun', yazi: 'Odun topla', say: pay(0), hedef: this.agac() }; if (eks[1] > 0) return { ikon: 'tas', yazi: 'Taş topla', say: pay(1), hedef: this.kaya() }; if (eks[2] > .5) return { ikon: 'altin', yazi: 'Altın kazan', say: pay(2), altin: 1 }; const [x, z] = g.padPos(id); return { ikon: BIK[id] || id, yazi: `${D.BUILD[id].ad}: ${lv ? 'geliştir' : 'kur'}`, hedef: [x, z, lv ? 2.6 : 1.8] }; }
+  enYakin(L, h) { const k = this.g.king; let b = null, m = 1e9; for (const t of L) { if (!t.alive || t.deco) continue; let d = hyp(t.x - k.x, t.z - k.z); if (d < m) { const [a, c] = this.g.yol(k, t.x, t.z); if (a !== t.x || c !== t.z) d = hyp(a - k.x, c - k.z) + hyp(a - t.x, c - t.z) + 3; } if (t.z > 16.5) d += 60; if (d < m) { m = d; b = t; } } return b && { b, m, h }; }
+  agac() { const T = this.ag; if (T?.b.alive && hyp(T.b.x - this.g.king.x, T.b.z - this.g.king.z) < 12) return [T.b.x, T.b.z, 4.2]; this.ag = this.enYakin(this.g.w.trees); return this.ag && [this.ag.b.x, this.ag.b.z, 4.2]; }
+  kaya() { const T = this.ky; if (T?.b.alive && hyp(T.b.x - this.g.king.x, T.b.z - this.g.king.z) < 14) return [T.b.x, T.b.z, 3]; this.ky = this.enYakin(this.g.w.rocks); return this.ky && [this.ky.b.x, this.ky.b.z, 3]; }
+  tick(dt) {
+    const g = this.g, ui = this.ui, k = g.king; if (!g.S || !k) return; this.okS -= dt; this.t -= dt; if (this.t > 0) return; this.t = .12; const S = g.S;
+    // çevre sesleri
+    const d = hyp(k.x, k.z), soguk = Math.max(0, Math.min(1, (d - g.warmTo + 3) / 5)); this.ses.ambient('ruzgar', (S.b.ocak ? .12 + .88 * soguk : 1) * (S.flags.bitti ? .2 : 1)); this.ses.ambient('ocak', S.b.ocak && g.phase !== 'yenilgi' ? Math.max(0, 1 - d / 10) : 0); if (g.phase === 'gunduz' && soguk < .3 && S.b.ocak && Math.random() < .012) this.ses.play('kus', .3 + Math.random() * .5);
+    if (this.isaret === undefined || g.phase === 'gece') this.beceriOgret();
+    const q = this.q; if (q) {
+      if (q.bitti()) { this.q = null; g.guide = null; const o = q.dinamik ? this.sonG : { ikon: q.ikon, yazi: q.yazi }; if (o) ui.gorev({ ...o, say: null, tamam: true }); this.ses.play('altin', .8, 1.2); this.t = .9; q.r(); return; }
+      const o = q.dinamik ? q.dinamik() : { ikon: q.ikon, yazi: q.yazi, say: q.say?.(), hedef: typeof q.hedef === 'function' ? q.hedef() : q.hedef }; if (!q.dinamik || !o.say) this.sonG = o; if (q.dinamik && !o.say) this.sonG = o; ui.gorev(o); g.guide = o.hedef || null; if (o.ikon !== 'can') ui.$.can.classList.remove('parla'); return;
+    }
+    if (!ui.canAcik || g.phase !== 'gunduz' || this.mesgul) { ui.gorev(null); g.guide = null; return; } this.oner();
+  }
+  oner() { // hikâye görevi yokken en mantıklı adımı göster
+    const g = this.g, ui = this.ui, S = g.S; if (g._E?.some(u => !u.asleep && hyp(u.x - g.king.x, u.z - g.king.z) < 14)) { g.guide = null; return; }
+    const A = SIRA.filter(id => g.pads[id]), Y = A.map(id => ({ id, o: this.yol(id) })); let o = Y.find(y => !y.o.altin && S.res.g >= g.left(y.id)[2])?.o; // altını yeten ilk yapı: önce kaynağı toplat, sonra kurdur
+    let gece = false; if (!o) { const c = (g.chests || []).find(c => !c.open); if (c && S.day < 6) o = { ikon: 'sandik', yazi: 'Sandığı ele geçir', hedef: [c.x, c.z, 2.4] }; else { gece = true; o = { ikon: 'can', yazi: 'Hazırsan geceyi başlat' }; } }
+    if (o.ikon === 'tas' && !S.flags.g_tas) { S.flags.g_tas = 1; ui.balon('ece', 'Taş lazım. Halkanın dışındaki büyük kayaların yanında dur, kazman işini görür.', 7); this.okS = 12; }
+    ui.gorev(o); ui.$.can.classList.toggle('parla', gece); if (hyp(g.king.vx, g.king.vz) > .5) this.durT = 0; else if ((this.durT = (this.durT || 0) + .12) > 5) this.okS = 7; g.guide = (S.day <= 4 || this.okS > 0) ? o.hedef || null : null; // duraksayana yolu yeniden göster
+  }
+  beceriOgret() { // yeni açılan becerinin düğmesini ilk savaşta işaretle
+    const g = this.g, F = g.S.flags; if (this.isaret || !g._E?.length || this.ui.modal || g.phase !== 'gece') return; if (!g.cluster(4)) return; const M = { ece: ['ece', 'Ok Yağmuru hazır! Sağ alttaki resmime dokun.'], boran: ['boran', 'Yer Sarsıntısı! Resmime dokun da yer inlesin!'], kral: ['ece', 'Kor doldu! Düşman yaklaşınca sağ alttaki ateşe dokun.'], mira: ['mira', 'Kor Yağmuru hazır. Resmime dokunman yeter.'], kuzgun: ['kuzgun', 'Bir dokun, gerisini gölgeler halleder.'] };
+    for (const h in M) if (!F['o_' + h] && (h === 'kral' ? F.skill && g.S.charge >= 1 : F['y_' + h] && g[h] && !g[h].dead && !(g[h].sk > 0))) { this.isaret = h; this.ui.isaretle(h, true); this.ui.balon(M[h][0], M[h][1], 12); setTimeout(() => { if (this.isaret === h) { this.isaret = null; this.ui.isaretle(h, false); F['o_' + h] = 1; } }, 13000); return; }
+  }
+
+  // ---------- akış ----------
+  geceyeGec() { const g = this.g, S = g.S; g.save(); this.anlik = JSON.stringify(S); this.ui.balonKapat(); if (S.flags.skill && !S.flags.o_kral) S.charge = 1; g.startNight(); }
+  evre(p) {
+    const g = this.g, S = g.S; if (p === 'aksam') { this.nesil++; this.ui.$.can.classList.remove('parla'); const q = this.q; this.q = null; q?.x(GECTI); g.guide = null; this.ui.gorev(null); this.ui.duyuru(S.day > D.LAST ? `${S.day}. nöbet` : `${S.day}. gece`, ['Ocağı koru.', 'Ateş sönmesin.', 'Şafağa kadar dayan.'][S.day % 3], { s: 2.4, soguk: true }); }
+    if (p === 'gece') { const i = GECE_IPUCU[S.day]; if (i) g.after(1, () => this.ui.balon(i[0], i[1], 6)); }
+    if (p === 'safak') { this.isaret = null; for (const h of ['kral', 'ece', 'boran', 'mira', 'kuzgun']) this.ui.isaretle(h, false); this.ui.balonKapat(); }
+  }
+  async patron(u) {
+    const g = this.g, ui = this.ui; if (this.finalde) return; const ilk = !g.S.flags['p_' + u.ty]; g.S.flags['p_' + u.ty] = 1; ui.balonKapat(); const d = ui.perdeSiz(true); this.ses.play(ilk ? 'gulme' : 'boynuz'); g.fxRun = true; await g.pan(u.x * .93, u.z * .93, .82, 1.1); ui.duyuru(D.ENEMY[u.ty].ad, { yuzbasi: 'Balyozu surları ezer', cadi: 'Buzun hanımı', kemikkral: 'İlk kral, son düşman' }[u.ty], { s: 2.4, soguk: true }); await this.w(2.2); if (this.finalde) return d(); if (ilk && u.ty === 'cadi') await ui.konus([['cadi', 'Küçük kıvılcımım. Hâlâ mı o sönük ateşin başındasın?'], ['mira', 'Bana ateşi sen öğrettin. Bırak da sana hatırlatayım.']], { dur: true }); if (ilk && u.ty === 'kemikkral') await ui.konus([['kemikkral', 'O kor benim, çocuk. Onu ben yaktım.'], ['aras', 'Biliyorum, Alaz. Gel de konuşalım.']], { dur: true }); g.fxRun = false; g.release(); d();
+  }
+  async sabah() {
+    const g = this.g, ui = this.ui, S = g.S, d = S.day; S.flags.yard = 0; this.mesgul = true; ui.canAcik = false; await ui.duyuru(d === 1 ? 'İlk gece bitti' : 'Şafak söktü', d === 1 ? 'Ocak hâlâ yanıyor.' : `${d}. geceyi atlattın`, { s: 2.3 });
+    if (this.olen === 'yuzbasi' && d === 5) await ui.konus([['yuzbasi', 'Siz… anlamıyorsunuz. Ateşinizi söndürmek için gelmedik.'], ['yuzbasi', 'O… çok üşüyor.'], ['ece', 'Üşümek mi? İskeletler üşür mü hiç?']]);
+    if (this.olen === 'cadi' && d === 10) await ui.konus([['cadi', 'Mira… Isındım. Bin yıldır ilk kez.'], ['mira', 'Öğretmenim, Alaz bizden ne istiyor?'], ['cadi', 'Kendi verdiği şeyi geri istiyor. Mezarına bakın. Orada… yalnızca bir defter var.']]);
+    this.olen = null; if (d === 1) await ui.konus([['ece', 'Kor bu gece seni izledi, Aras. Bak, sana üç yol gösteriyor.'], ['ece', 'Birini seç. Seçtiğin güç hep seninle kalır.']]);
+    await ui.kartlar();
+    if (d === 3) { S.flags.skill = 1; await ui.konus([['aras', 'Elim yanıyor. Ama acımıyor.'], ['ece', 'Kor sende birikiyor. Düşen her iskelet onu besliyor. Dolunca patlat!']]); }
+    if (d === 1) S.flags.y_ece = 1; ui.kahramanlar();
+    const k = g.newDay(), b = []; if (k.g) b.push(`${k.g} altın`); if (k.w) b.push(`${k.w} odun`); if (k.s) b.push(`${k.s} taş`); this.mesgul = false; const n = this.nesil; await this.w(.6); if (b.length) ui.balon('ece', `Sabah geliri: ${b.join(', ')}.`, 4); await this.w(.7); if (n === this.nesil) this.gun();
+  }
+  async gun() { // sabahın hikâyesi ve günün özel görevi
+    const g = this.g, ui = this.ui, S = g.S, d = S.day, n = ++this.nesil; ui.canAcik = true; ui.kahramanlar(); const B = { 6: ['İkinci bölüm', 'Buzun Fısıltısı'], 11: ['Üçüncü bölüm', 'Kemik Kral'], 16: ['Sonsuz nöbet', 'Ateşin yandıkça gelecekler'] }[d];
+    try {
+      if (!S.flags['g' + d]) { S.flags['g' + d] = 1; this.mesgul = true; if (B) await ui.duyuru(...B, { s: 2.6 }); if (d === 11) S.flags.guney = 1; if (SABAH[d]) await ui.konus(SABAH[d]); if (d === 14) { S.res.w += 40; S.res.s += 40; S.res.g += 60; g.emit('res', 'g', 60); ui.balon('boran', 'Çorbadan artan erzağı sattım: 40 odun, 40 taş, 60 altın!', 5); } this.mesgul = false; g.save(); }
+      if (n !== this.nesil) return;
+      if (d >= 3 && !S.heroes.boran) await this.kurtar('boran'); if (d >= 6 && !S.heroes.mira) await this.kurtar('mira'); if (d >= 11 && !S.heroes.kuzgun) await this.kurtar('kuzgun');
+    } catch (e) { if (e !== GECTI) throw e; } finally { if (n === this.nesil) this.mesgul = false; }
+  }
+  async kurtar(h) {
+    const g = this.g, ui = this.ui, S = g.S, [x, z] = POI[h]; let u = this['t_' + h]; if (!u || !g.units.includes(u)) {
+      u = this['t_' + h] = g.spawnUnit(D.HERO[h].m, 'A', x, z, { captive: true, sc: D.HERO[h].sc || 1, ry: 0 }); u.an.play(h === 'kuzgun' ? 'Idle' : 'Sit_Floor_Idle'); if (h === 'mira') this.buz(x, z); const T = { boran: ['er', 'er', 'er', 'okcu', 'er'], mira: ['er', 'zirh', 'er', 'okcu', 'er', 'okcu', 'er'], kuzgun: ['zirh', 'er', 'er', 'buyucu', 'er', 'zirh', 'er', 'er', 'er'] }[h]; T.forEach((t, i) => { const a = i / T.length * 6.28 + .4; g.camp(t, x + Math.sin(a) * 4.4, z + 2.4 + Math.cos(a) * 3.4, { keep: true, tut: h }); });
+    }
+    this.okS = 999; ui.canAcik = false; await this.gorev({ ikon: h === 'mira' ? 'alev' : h === 'boran' ? 'kilic' : 'goz', yazi: { boran: 'Yıkıntıdaki tutsağı kurtar', mira: 'Tapınaktaki buzu çöz', kuzgun: 'Mezarlıktaki yabancıyı bul' }[h], hedef: () => { const e = g._E?.filter(q => q.tut === h && !q.asleep); return e?.length ? [e[0].x, e[0].z, 2.6] : [x, z, 2.8]; }, bitti: () => !g._E?.some(q => q.tut === h) && hyp(g.king.x - x, g.king.z - z) < 4.2 && !g.kingDown });
+    this.mesgul = true; const d = ui.perdeSiz(); g.king.ry = Math.atan2(x - g.king.x, z - g.king.z); await g.pan(x, z + 1, .72, 1);
+    if (h === 'mira') { this.ses.play('buz'); g.fx.burst(x, 1.2, z, 34, { sp: 6, up: 7, l: 1.1, s0: .5, s1: .2, cell: 'chip', col: [.7, .95, 1.1], g: 14, spread: 6 }); g.fx.light(x, z, 9, [2.6, 1.3, .4], 1.4); this.buzM && (g.e.scene.remove(this.buzM), this.buzM = null); g.e.shake = .4; } u.an.stop(); u.an.play('Idle'); if (h !== 'kuzgun') u.an.once('Lie_StandUp', 1.6, true); await this.w(.9);
+    await ui.konus({
+      boran: [['boran', 'Kırk gün! Kırk gün şu taşın dibinde çorba düşledim! Sen kimsin delikanlı?'], ['aras', 'Aras. Ulu Ocak’ı yeniden yaktık.'], ['boran', 'Ocak mı var? Ocak varsa kazan vardır. Kazan varsa Boran da vardır!'], ['ece', 'Şarkı söylemeyeceksin ama.'], ['boran', 'Söz vermem.']],
+      mira: [['mira', 'Buz… çözüldü mü? Hangi yıldayız?'], ['aras', 'Ateşin söndüğü yıldayız.'], ['mira', 'Öyleyse geç kalmadım. Ben Mira, son kor büyücüsü. Kemik Kral’ı tanıyorum.'], ['mira', 'Ama hikâyesi soğukta anlatılmaz. Beni ateşine götür.']],
+      kuzgun: [['kuzgun', 'Yavaş ol kralım. Düşman olsam çoktan arkanda olurdum.'], ['aras', 'Üç gecedir neden bizi izliyorsun?'], ['kuzgun', 'Kralların mezarını beklerim. Biri boş. Alaz’ınki.'], ['kuzgun', 'İçinden yalnızca bu günlük çıktı. Okumak için ışık gerek. Sende var.']],
+    }[h]);
+    u.gone = true; g.units = g.units.filter(q => q !== u); S.heroes[h] = 1; S.flags['y_' + h] = 1; g.addHero(h, x, z); g.fx.ring(x, z, .5, 4, .8, [2.4, 1.4, .4]); await ui.katildi(h); ui.kahramanlar(); g.release(); d(); this.mesgul = false; this.okS = 0; ui.canAcik = true; g.save();
+  }
+  buz(x, z) { const T = this.g.T3; const m = new T.Mesh(new T.IcosahedronGeometry(1.35, 0).scale(1, 1.35, 1).translate(0, 1.2, 0), new T.MeshStandardMaterial({ color: '#9fe0f5', emissive: '#2a7fa0', emissiveIntensity: .6, transparent: true, opacity: .52, roughness: .15, flatShading: true, depthWrite: false })); m.position.set(x, 0, z); m.rotation.y = .5; this.buzM && this.g.e.scene.remove(this.buzM); this.buzM = m; this.g.e.scene.add(m); }
+
+  // ---------- ilk gün: öğretici ----------
+  ilkGun(perde) { return this.calis(this._ilkGun(perde)); }
+  async _ilkGun(perde) {
+    const g = this.g, ui = this.ui, S = g.S, k = g.king, ses = this.ses; this.nesil++; this.ilkgun = true; ui.canAcik = false; this.mesgul = true; ui.hudGoster(false); ui.hud.classList.add('ilk'); g.setEnv('ayaz', 99); g.makeBuild('ocak', 1, true); k.x = 0; k.z = 12.6; k.ry = Math.PI; g.padFilter = () => false; g.noGather = true; g.refreshPads(); S.heroes.ece = 1; const e = g.addHero('ece', 2.7, 2.6); e.ry = -.4; g.stay = { ece: [2.7, 2.6] }; g.cam(0, -3, true); g.e.zoom = 1.35; ses.music('menu');
+    if (perde) await ui.perde(GIRIS); let d = ui.perdeSiz(); ui.duyuru('Birinci bölüm', 'Son Kor', { s: 3 }); await g.pan(0, 6.5, .86, 3.2);
+    await ui.konus([['ece', 'Aras! Buradayım. Ulu Ocak’ın taşları ayakta, ama buz gibi.'], ['aras', 'Kor yanımda. Hâlâ sıcak.'], ['ece', 'Öyleyse çabuk. Ocak yanmazsa bu geceyi çıkaramayız.']]);
+    g.release(); d(); ui.hudGoster(true); const el = ui.el('Basılı tut ve sürükle'), x0 = k.x, z0 = k.z; let elv = true; const n0 = this.nesil, elT = setInterval(() => { if (n0 !== this.nesil || hyp(k.x - x0, k.z - z0) > 2.2) { if (!elv) return clearInterval(elT); elv = false; el(); clearInterval(elT); } }, 150);
+    await this.gorev({ ikon: 'alev', yazi: 'Koru Ulu Ocak’a taşı', hedef: [0, 0, 2.3], bitti: () => hyp(k.x, k.z) < 3.7 }); if (elv) { elv = false; el(); clearInterval(elT); }
+    d = ui.perdeSiz(); k.ry = Math.atan2(-k.x, -k.z); k.an.once('Interact', 1, true); g.pan(0, 1, .8, 1); for (let i = 0; i < 26; i++) { const t = i / 26; g.fx.p({ x: k.x * (1 - t), y: 1.3 + Math.sin(t * 3) * .7, z: k.z * (1 - t), vx: rnd(-.3, .3), vy: rnd(.2, .8), vz: 0, l: .5 + t, s0: .7, s1: .1, c: 'glow', ad: 1, col: [3, 1.2, .25], a: 1, r: 0, vr: 0 }); } ses.play('ates'); await this.w(.9);
+    S.b.ocak = 1; g.makeBuild('ocak', 1); g.warmTo = D.WARM[1]; g.hearthHp = g.hearthMax(); g.bloom(); g.setEnv('gunduz', .55); await g.pan(0, 0, 1.28, 1.8); ses.music('gun'); await this.w(1.7);
+    await ui.konus([['ece', 'Yandı… Bak, kar çekiliyor! Altında hâlâ çimen varmış.'], ['aras', 'Bahar ölmemiş. Yalnızca bekliyormuş.'], ['ece', 'Ama bu duman iskeletlere de yerimizi söyler. Kuzeye bir kule dikelim. Önce odun!']]);
+    g.release(); g.stay = {}; d(); g.noGather = false; ui.hud.classList.remove('ilk'); ui.balon('ece', 'Bir ağacın yanında dur. Baltan kendiliğinden iner.', 8);
+    await this.gorev({ ikon: 'odun', yazi: 'Odun topla', say: () => [Math.min(10, S.res.w), 10], hedef: () => this.agac(), bitti: () => S.res.w >= 10 });
+    g.padFilter = (id) => id === 'kule1' && !S.b.kule1; g.refreshPads(); d = ui.perdeSiz(); await g.pan(-3, -8, 1, .9); ui.balon('ece', 'İşte yeri. Çerçevenin içinde bekle, odunlar kendiliğinden gider.', 8); await this.w(1); g.release(); d();
+    await this.kur('kule1'); await this.w(1); g.setEnv('aksam', .8); ses.play('boynuz'); const D4 = [-2.4, -.8, .8, 2.4].map((x, i) => g.enemy('er', x, -27 - (i % 2) * 1.6, { lane: 'N', gold: 3, wait: 1 + i * .3 }));
+    d = ui.perdeSiz(); await g.pan(0, -20, 1, 1.1); await ui.konus([['ece', 'Kuzeyden geliyorlar! Yaklaş, arbaletin kendiliğinden ateş eder.'], ['ece', 'Üstüne gelirlerse geri çekil. Hareket etmek bedava, ölmek pahalı.']], { dur: true, gec: false }); g.release(); d();
+    await this.gorev({ ikon: 'er', yazi: 'İskeletleri durdur', say: () => [D4.filter(u => u.dead).length, 4], hedef: () => { const u = D4.find(u => !u.dead); return u && u.z > -24 ? [u.x, u.z, 2.4] : [0, -11, 2]; }, bitti: () => D4.every(u => u.dead) });
+    await this.gorev({ ikon: 'altin', yazi: 'Altınları topla', hedef: () => { const p = g.pick[0]; return p && [p.x, p.z, 1.6]; }, bitti: () => !g.pick.length }); if (S.res.g < 8) S.res.g = 8; g.setEnv('gunduz', .7);
+    d = ui.perdeSiz(); await this.w(.4); await ui.konus([['aras', 'Duman düşmana yerimizi söylüyor demiştin.'], ['ece', 'Yalnız düşmana değil. Bak, ormandan insanlar çıkıyor!'], ['aras', 'O hâlde onlara bir ev borçluyuz.']]); d(); g.padFilter = (id) => id === 'ev1' && !S.b.ev1; g.refreshPads();
+    await this.kur('ev1'); await this.w(1.4); await ui.konus([['ece', 'Bacası tüten bir ev. Aylardır görmemiştim.'], ['ece', 'Hava kararıyor. Hazır olunca çanı çal, geceyi birlikte karşılayalım.']]);
+    g.padFilter = null; g.refreshPads(); S.flags.ilk = 1; S.flags.g1 = 1; this.ilkgun = false; this.mesgul = false; ui.canAcik = true; g.save(); ui.$.can.classList.add('parla'); await this.gorev({ ikon: 'can', yazi: 'Hazırsan çanı çal', bitti: () => false });
+  }
+
+  // ---------- yenilgi ve son ----------
+  async kayip() {
+    const g = this.g, ui = this.ui, S = g.S; ui.balonKapat(); this.isaret = null; const d = ui.perdeSiz(); g.pan(0, 0, .85, 1.6); await this.w(3); d(); const ip = !S.b.demirci && S.day > 1 ? 'İpucu: Demirci kurup silahını güçlendir.' : !S.b.surN && S.day > 1 ? 'İpucu: Kuzey suru düşmanı kapıda tutar.' : S.day > 3 && !S.b.kisla ? 'İpucu: Kışladaki askerler kapıları tutar.' : 'İpucu: Altınını demircide ve kulelerde harca, gündüzün süresi yok.'; await ui.kayip(ip);
+    const s = JSON.parse(this.anlik), y = (s.flags.yard || 0) + 1; s.flags.yard = y; s.res.g += 15 + s.day * 5; s.res.w += 15; this.yukle(s); this.anlik = JSON.stringify(s); g.save(); ui.balon('ece', `Köylüler yardım getirdi: ${15 + s.day * 5} altın, 15 odun. Bu kez daha hazırız.`, 6);
+  }
+  yukle(S) { const g = this.g; this.dur(); g.load(S); g.setEnv('gunduz', 99); g.paused = false; this.ses.music('gun'); this.ui.kahramanlar(); this.gun(); }
+  async final(u) {
+    const g = this.g, ui = this.ui, S = g.S, k = g.king, ses = this.ses; this.finalde = true; g.phase = 'final'; ui.beceriGizli = true; ui.balonKapat(); ses.music('menu'); let d = ui.perdeSiz(); g.setEnv('ayaz', .5); await this.w(1.4); await g.pan(u.x, u.z + 1, .8, 1.5);
+    await ui.konus([['kemikkral', 'Bitir… Bin yıldır bitmiyor bu soğuk.'], ['aras', 'Bitirmeye gelmedim. Devralmaya geldim.'], ['kemikkral', 'Onu bana mı vereceksin? Senden her şeyi aldım.'], ['aras', 'Yarısı senin. Hep öyle olmalıydı.']]); g.release(); d();
+    await this.gorev({ ikon: 'alev', yazi: 'Koru Alaz’la paylaş', hedef: [u.x, u.z, 4.6], bitti: () => hyp(k.x - u.x, k.z - u.z) < 3.9 && !g.kingDown });
+    d = ui.perdeSiz(); k.ry = Math.atan2(u.x - k.x, u.z - k.z); u.ry = Math.atan2(k.x - u.x, k.z - u.z); k.an.once('Interact', .8, true); g.pan((k.x + u.x) / 2, (k.z + u.z) / 2, .66, 1.4); ses.play('ates'); for (let i = 0; i < 40; i++) setTimeout(() => { const t = i / 40; g.fx.p({ x: k.x + (u.x - k.x) * t, y: 1.3 + Math.sin(t * 3.1) * 1.3, z: k.z + (u.z - k.z) * t, vx: rnd(-.3, .3), vy: rnd(.1, .6), vz: 0, l: 1.1, s0: .8, s1: .1, c: 'glow', ad: 1, col: [3, 1.2, .25], a: 1, r: 0, vr: 0 }); }, i * 32); await this.w(1.7); g.fx.light(u.x, u.z, 13, [1.5, .75, .2], 3); g.fx.burst(u.x, 2.6, u.z, 40, { sp: 5, up: 5, l: 1.6, s0: .7, cell: 'glow', ad: 1, col: [[3, 1.2, .3], [3, 2, .8]], dr: 1.5 });
+    await ui.konus([['alaz', 'Sıcak… Bunun nasıl bir şey olduğunu unutmuşum.'], ['alaz', 'Oğlum da bana böyle bakardı. Ona verecektim. Kıyamadım.'], ['aras', 'Şimdi verdin işte, dede.'], ['alaz', 'Artık senin, Aras. Onu saklama.']]);
+    S.flags.bitti = 1; g.warmTo = 200; g.setEnv('safak', .45); ses.play('bahar'); g.e.shake = .3; for (let i = 0; i < 60; i++) setTimeout(() => g.fx.p({ x: u.x + rnd(-1.2, 1.2), y: rnd(.4, 4), z: u.z + rnd(-1, 1), vx: rnd(-.8, .8), vy: rnd(1, 3), vz: rnd(-.5, .5), l: rnd(1.4, 2.6), s0: .4, s1: .1, c: i % 2 ? 'leaf' : 'glow', ad: i % 2 ? 0 : 1, col: i % 2 ? [1.2, .75, .4] : [2.8, 1.5, .4], a: 1, r: rnd(0, 6), vr: 2 }), i * 25); await this.w(1.1); u.gone = true; g.units = g.units.filter(q => q !== u); g.bossU = null; await g.pan(k.x, k.z + 3, 1.25, 2.6); await this.w(1.2); await ui.perde(SON); await ui.jenerik(S); g.release(); d(); this.finalde = false; ui.beceriGizli = false; g.phase = 'gece'; g.winNight();
+  }
+}
