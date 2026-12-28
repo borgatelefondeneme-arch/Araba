@@ -3,15 +3,15 @@ import * as THREE from '../vendor/three.min.js';
 export { THREE };
 
 export const U = {
-  uTime: { value: 0 }, uWarm: { value: new THREE.Vector3(0, 0, -6) }, uSnow: { value: 1 }, uNight: { value: 0 },
+  uTime: { value: 0 }, uWarm: { value: new THREE.Vector3(0, 0, -6) }, uWarm2: { value: new THREE.Vector3(0, 0, -99) }, uSnow: { value: 1 }, uNight: { value: 0 },
   uLight: { value: null }, uLightArea: { value: new THREE.Vector4(0, 0, 1 / 64, 1.6) }, uGlow: { value: new THREE.Color(.25, 2.6, 2.4) }, uWin: { value: 0 },
 };
 const COMMON = /* glsl */`
-uniform float uTime, uSnow, uNight, uWin; uniform vec3 uWarm, uGlow; uniform sampler2D uLight; uniform vec4 uLightArea;
+uniform float uTime, uSnow, uNight, uWin; uniform vec3 uWarm, uWarm2, uGlow; uniform sampler2D uLight; uniform vec4 uLightArea;
 varying vec3 vWP; varying float vUp;
 float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h21(i), h21(i+vec2(1,0)), f.x), mix(h21(i+vec2(0,1)), h21(i+vec2(1,1)), f.x), f.y); }
-float snowAt(vec2 p){ return uSnow * smoothstep(uWarm.z - 1.3, uWarm.z + 1.3, distance(p, uWarm.xy) + (vn(p * .5) - .5) * 3.4); }
+float snowAt(vec2 p){ return uSnow * smoothstep(-1.3, 1.3, min(distance(p, uWarm.xy) - uWarm.z, distance(p, uWarm2.xy) - uWarm2.z) + (vn(p * .5) - .5) * 3.4); }
 vec3 lightAt(vec3 w){ vec2 q = (w.xz - uLightArea.xy) * uLightArea.z + .5; vec2 e = smoothstep(vec2(0.), vec2(.06), q) * smoothstep(vec2(0.), vec2(.06), 1. - q); return texture2D(uLight, q).rgb * uLightArea.w * e.x * e.y * exp(-max(0., w.y - 1.2) * .2); }
 `;
 const bind = (s, extra) => { for (const k in U) s.uniforms[k] = U[k]; if (extra) Object.assign(s.uniforms, extra); };
@@ -227,7 +227,7 @@ export class Engine {
     this.r.toneMapping = q.post ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
   }
   aim(dt) {
-    const t = this.target, d = this.base * this.zoom, c = this.cam, sh = this.shake; this.shake = Math.max(0, sh - dt * 2.2 * (1 + sh));
+    const t = this.target, d = this.base * this.zoom, c = this.cam, sh = this.shake; const fz = Math.max(1, this.zoom / 1.12); this.scene.fog.near = 42 * fz; this.scene.fog.far = 92 * fz; this.shake = Math.max(0, sh - dt * 2.2 * (1 + sh));
     const ox = (Math.random() - .5) * sh * .7, oz = (Math.random() - .5) * sh * .7;
     c.position.set(t.x + ox + (this.yaw || 0) * d, t.y + Math.sin(this.pitch) * d, t.z + oz + Math.cos(this.pitch) * d); c.lookAt(t.x + ox, t.y, t.z + oz);
     const s = this.sun, k = this.sunDir || V.set(-.5, .8, .35), st = 1.0; const ex = Math.max(17, this.base * this.zoom * .5 * Math.max(.75, c.aspect)), sx = Math.round(t.x / st) * st, sz = Math.round((t.z - 3) / st) * st;

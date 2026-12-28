@@ -1,6 +1,8 @@
 // Arayüz: üst satır, görev şeridi, konuşmalar, kart seçimi, levhalar
 import * as D from './veri.js';
 import { ik, has } from './ikon.js';
+import { Panel, BIK } from './panel.js';
+export { BIK } from './panel.js';
 
 const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
 const bekle = (ms) => new Promise(r => setTimeout(r, ms));
@@ -10,13 +12,12 @@ export const KISI = {
 };
 const YUZ = { alaz: 'img/kemikkral.jpg', gunluk: 'img/kemikkral.jpg', yuzbasi: 'img/yuzbasi.jpg', cadi: 'img/cadi.jpg' }, SOGUK = { kemikkral: 1, alaz: 1, gunluk: 1, yuzbasi: 1, cadi: 1 };
 const yuz = (k) => YUZ[k] || `img/${k}.jpg`, IM = (n) => `img/i/${n}.webp`;
-export const BIK = { ocak: 'ocak', kule1: 'kule', kule2: 'kule', kuleE: 'kule', kuleW: 'kule', surN: 'sur', surE: 'sur', surW: 'sur', ev1: 'ev', ev2: 'ev', ev3: 'ev' };
-const RESIM = new Set(['odun', 'tas', 'altin', 'kule', 'sur', 'ev', 'demirci', 'kisla', 'oduncu', 'maden', 'asevi', 'mancinik', 'degirmen', 'kale', 'sandik', 'kalkan', 'er', 'okcu', 'zirh', 'buyucu', 'kemikkral', 'asker']);
+const RESIM = new Set(['odun', 'tas', 'altin', 'kule', 'sur', 'ev', 'demirci', 'kisla', 'oduncu', 'maden', 'asevi', 'mancinik', 'degirmen', 'kale', 'sandik', 'kalkan', 'er', 'okcu', 'zirh', 'buyucu', 'kemikkral', 'asker', 'nisanci', 'koylu', 'pazar', 'araba', 'b_altin', 'b_koru', 'b_tas', 'b_eski', 'b_buz', 'b_guney']);
 const simge = (n) => n === 'ocak' ? ik('alev') : RESIM.has(n) || !has(n) ? `<img src="${IM(n)}" alt="">` : ik(n);
 
 export class UI {
   constructor(g, ses) {
-    this.g = g; this.ses = ses; this.hud = document.getElementById('hud'); this.ust = document.getElementById('ust'); this.canAcik = false; this.goster = { w: 0, s: 0, g: 0 }; this.yollar = {}; this.yonler = {}; this.kur(); this.kol(); this.modal = 0;
+    this.g = g; this.ses = ses; this.hud = document.getElementById('hud'); this.ust = document.getElementById('ust'); this.gunAcik = false; this.goster = { w: 0, s: 0, g: 0 }; this.yollar = {}; this.yonler = {}; this.kur(); this.kol(); this.modal = 0;
   }
   kur() {
     this.hud.innerHTML = `<div class="satir1"><div class="kral"><div class="halka"><img src="img/aras.jpg" alt=""></div><b></b></div>
@@ -24,13 +25,15 @@ export class UI {
       <button class="yuvar ayarb" aria-label="Ayarlar">${ik('ayar')}</button></div>
       <button class="gorev" hidden></button>
       <div class="gecebar" hidden><div class="bar dusman">${ik('kafa')}<u><i></i></u><b></b></div><div class="bar ocakb">${ik('alev')}<u><i></i></u><b></b></div><div class="bar patron" hidden><u><i></i></u><img alt=""><b></b></div></div>
-      <button class="dug yakin" hidden><img src="${IM('demirci')}" alt="">Demirci</button>
-      <button class="can" hidden aria-label="Geceyi başlat">${ik('can')}<span></span></button>
+      <button class="saat" hidden aria-label="Geceye kalan süre">${ik('gunes')}<b></b></button>
+      <div class="yan" hidden><button data-y="harita" aria-label="Harita">${ik('harita')}<span>Harita</span></button><button data-y="ordu" aria-label="Ordu">${ik('ordu')}<span>Ordu</span></button><button data-y="don" aria-label="Köye dön">${ik('yuva')}<span>Köye dön</span></button></div>
+      <button class="dug yakin" hidden></button>
       <div class="beceri" hidden><button class="kor" aria-label="Kor Patlaması">${ik('patlama')}</button></div>
       <button class="hizli" hidden aria-label="Oyun hızı">1×</button>`;
-    const q = (s) => this.hud.querySelector(s); this.$ = { kral: q('.halka'), gun: q('.kral b'), res: Object.fromEntries(['w', 's', 'g'].map(k => [k, q(`[data-k=${k}]`)])), gorev: q('.gorev'), gece: q('.gecebar'), dus: q('.dusman'), ocak: q('.ocakb'), pat: q('.patron'), can: q('.can'), bec: q('.beceri'), kor: q('.kor'), hiz: q('.hizli'), yakin: q('.yakin') };
+    const q = (s) => this.hud.querySelector(s); this.$ = { kral: q('.halka'), gun: q('.kral b'), res: Object.fromEntries(['w', 's', 'g'].map(k => [k, q(`[data-k=${k}]`)])), gorev: q('.gorev'), gece: q('.gecebar'), dus: q('.dusman'), ocak: q('.ocakb'), pat: q('.patron'), saat: q('.saat'), yan: q('.yan'), yHarita: q('[data-y=harita]'), yOrdu: q('[data-y=ordu]'), yDon: q('[data-y=don]'), bec: q('.beceri'), kor: q('.kor'), hiz: q('.hizli'), yakin: q('.yakin') };
     const bas = (e, f) => e.addEventListener('click', (ev) => { ev.stopPropagation(); this.ses.ac(); f(); });
-    bas(q('.ayarb'), () => { this.ses.play('dugme'); this.ayarlar(); }); bas(this.$.can, () => { this.ses.play('dugme'); this.onCan?.(); }); bas(this.$.gorev, () => { this.ses.play('dugme'); this.onGorev?.(); }); bas(this.$.yakin, () => { this.ses.play('dugme'); this.demirci(); });
+    bas(q('.ayarb'), () => { this.ses.play('dugme'); this.ayarlar(); }); bas(this.$.saat, () => { this.ses.play('dugme'); this.onSaat?.(); }); bas(this.$.yHarita, () => { this.ses.play('dugme'); this.harita(); }); bas(this.$.yOrdu, () => { this.ses.play('dugme'); this.ordu(); }); bas(this.$.yDon, () => { this.g.koyeDon(); });
+    this.$.res.w.parentElement.addEventListener('click', () => { if (this.g.S.b.pazar && this.dokunAcik?.() && !this.modal) { this.ses.play('dugme'); this.pazar(); } }); bas(this.$.gorev, () => { this.ses.play('dugme'); this.onGorev?.(); }); bas(this.$.yakin, () => this.yakinAc());
     bas(this.$.hiz, () => { this.g.hizli = !this.g.hizli; this.$.hiz.textContent = this.g.hizli ? '2×' : '1×'; this.$.hiz.classList.toggle('on', this.g.hizli); this.ses.play('dugme'); });
     // beceriler savaşta hızlı tepki vermeli: basınca çalışır
     this.$.kor.addEventListener('pointerdown', (e) => { e.stopPropagation(); this.ses.ac(); if (this.g.useKing()) this.onBeceri?.('kral'); });
@@ -39,21 +42,21 @@ export class UI {
   }
   // ---------- kontrol ----------
   kol() {
-    const d = document.getElementById('dokun'), k = document.getElementById('kol'), t = k.firstElementChild, J = this.g.joy; let id = null, bx = 0, by = 0; const R = 46;
+    const d = document.getElementById('dokun'), k = document.getElementById('kol'), t = k.firstElementChild, J = this.g.joy; let id = null, bx = 0, by = 0, px = 0, py = 0, pt = 0, uz = 0; const R = 46;
     const set = (x, y) => { let dx = x - bx, dy = y - by; const m = Math.hypot(dx, dy); if (m > R * 1.5) { bx = x - dx / m * R * 1.5; by = y - dy / m * R * 1.5; k.style.left = bx + 'px'; k.style.top = by + 'px'; dx = x - bx; dy = y - by; } const c = Math.min(1, R / (m || 1)); t.style.transform = `translate(${dx * c}px,${dy * c}px)`; J.x = Math.max(-1, Math.min(1, dx / R)); J.y = Math.max(-1, Math.min(1, dy / R)); };
     const son = () => { id = null; J.x = J.y = 0; J.on = false; k.hidden = true; }; this.kolSon = son;
-    d.addEventListener('pointerdown', (e) => { this.ses.ac(); if (id !== null || this.kilit) return; id = e.pointerId; try { d.setPointerCapture(id); } catch { /* yok say */ } bx = e.clientX; by = e.clientY; k.hidden = false; k.style.left = bx + 'px'; k.style.top = by + 'px'; t.style.transform = ''; J.on = true; });
-    d.addEventListener('pointermove', (e) => { if (e.pointerId === id) set(e.clientX, e.clientY); }); for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) d.addEventListener(n, (e) => { if (e.pointerId === id) son(); });
+    d.addEventListener('pointerdown', (e) => { this.ses.ac(); if (id !== null || this.kilit) return; id = e.pointerId; px = e.clientX; py = e.clientY; pt = performance.now(); uz = 0; try { d.setPointerCapture(id); } catch { /* yok say */ } bx = e.clientX; by = e.clientY; k.hidden = false; k.style.left = bx + 'px'; k.style.top = by + 'px'; t.style.transform = ''; J.on = true; });
+    d.addEventListener('pointermove', (e) => { if (e.pointerId === id) { uz = Math.max(uz, Math.hypot(e.clientX - px, e.clientY - py)); set(e.clientX, e.clientY); } }); for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) d.addEventListener(n, (e) => { if (e.pointerId !== id) return; const kisa = n === 'pointerup' && uz < 12 && performance.now() - pt < 300; son(); if (kisa) this.dokunma(px, py); });
     for (const n of ['touchstart', 'touchmove']) d.addEventListener(n, (e) => e.preventDefault(), { passive: false }); document.addEventListener('gesturestart', (e) => e.preventDefault()); document.addEventListener('contextmenu', (e) => e.preventDefault());
     const T = {}, M = { KeyW: [0, -1], ArrowUp: [0, -1], KeyS: [0, 1], ArrowDown: [0, 1], KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0] }, yap = () => { if (id !== null) return; let x = 0, y = 0; if (!this.kilit) for (const c in T) if (T[c]) { x += M[c][0]; y += M[c][1]; } const m = Math.hypot(x, y) || 1; J.x = x / m; J.y = y / m; };
-    addEventListener('keydown', (e) => { if (e.target.tagName === 'INPUT') return; if (M[e.code]) { T[e.code] = 1; yap(); e.preventDefault(); } if (e.repeat) return; if (e.code === 'Space' && !this.modal) { e.preventDefault(); if (this.g.useKing()) this.onBeceri?.('kral'); } if (/^Digit[1-4]$/.test(e.code)) { const h = Object.keys(this.yollar)[+e.code[5] - 1]; if (h && this.g.useHero(h)) this.onBeceri?.(h); } if ((e.code === 'Space' || e.code === 'Enter') && this.ileri) { e.preventDefault(); this.ileri(); } });
+    addEventListener('keydown', (e) => { if (e.target.tagName === 'INPUT') return; if (M[e.code]) { T[e.code] = 1; yap(); e.preventDefault(); } if (e.repeat) return; if (!this.modal && this.dokunAcik?.()) { if (e.code === 'KeyM') this.harita(); if (e.code === 'KeyO') this.ordu(); if (e.code === 'KeyE' && !this.$.yakin.hidden) this.yakinAc(); } if (e.code === 'Space' && !this.modal) { e.preventDefault(); if (this.g.useKing()) this.onBeceri?.('kral'); } if (/^Digit[1-4]$/.test(e.code)) { const h = Object.keys(this.yollar)[+e.code[5] - 1]; if (h && this.g.useHero(h)) this.onBeceri?.(h); } if ((e.code === 'Space' || e.code === 'Enter') && this.ileri) { e.preventDefault(); this.ileri(); } });
     addEventListener('keyup', (e) => { if (M[e.code]) { T[e.code] = 0; yap(); } }); addEventListener('blur', () => { for (const c in T) T[c] = 0; son(); });
   }
   kilitle(on) { this.kilit = on; if (on) this.kolSon(); }
   // Oyunu durduran pencere; kapanınca hepsi geri açılır
   ac(node, { dur = true } = {}) { this.ust.append(node); this.modal++; this.kilitle(true); if (dur) { this.durSay = (this.durSay || 0) + 1; this.g.paused = true; } node._dur = dur; return node; }
   kapa(node) { if (node._kapali || !node.isConnected) return; node._kapali = true; node.remove(); this.modal--; if (node._dur && --this.durSay === 0) this.g.paused = false; if (!this.modal) this.kilitle(false); }
-  sifirla() { this.ust.replaceChildren(); this.modal = 0; this.durSay = 0; this.ileri = null; this.beceriGizli = false; this.canAcik = false; this.hud.classList.remove('sus', 'ilk'); this.kilitle(false); clearTimeout(this.bt); this.gorev(null); }
+  sifirla() { this.ust.replaceChildren(); this.modal = 0; this.durSay = 0; this.ileri = null; this.beceriGizli = false; this.gunAcik = false; this.hud.classList.remove('sus', 'ilk'); this.kilitle(false); clearTimeout(this.bt); this.gorev(null); }
   // Sahne sırasında kralı durdurur; dönen işlev serbest bırakır
   perdeSiz(dur = false) { const n = this.ac(el('<div style="pointer-events:none"></div>'), { dur }); return () => this.kapa(n); }
   jenerik(S) { return new Promise(r => { const n = this.ac(el(`<div class="kartlar"><h2>Son Taç</h2><p>Hikâye burada bitti, nöbet bitmedi.</p><p>${S.kills} iskelet uykusuna döndü.<br>${Object.values(S.b).filter(Boolean).length} yapı ayakta. Ocak hâlâ yanıyor.</p><button class="dug">Nöbete devam et</button></div>`)); n.querySelector('.dug').onclick = () => { this.ses.play('dugme'); this.kapa(n); r(); }; }); }
@@ -70,12 +73,19 @@ export class UI {
     if (bg) { const c = S.charge, r = c >= 1; if (this.kc !== c) { this.kc = c; $.kor.style.setProperty('--b', (1 - c).toFixed(3)); $.kor.classList.toggle('hazir', r); } for (const h in this.yollar) { const u = g[h], e = this.yollar[h], olu = !u || !!u.dead, k = olu ? 1 : Math.max(0, (u.sk || 0) / D.HERO[h].cd), y = olu ? 'x' : k > 0 ? Math.ceil(u.sk) : ''; if (e.k !== k) { e.k = k; e.b.style.setProperty('--b', k.toFixed(3)); } if (e.y !== y) { e.y = y; e.t.textContent = y === 'x' ? '' : y; e.b.classList.toggle('olu', olu); e.b.classList.toggle('hazir', y === ''); } } }
     if (this.tk > 0) return; this.tk = .1;
     const gn = D.BOLUM && S.day > D.LAST ? `${S.day}. nöbet` : gece ? `${S.day}. gece` : `${S.day}. gün`; if (this.gn !== gn) { this.gn = gn; $.gun.textContent = gn; this.hud.classList.toggle('gece', gece); }
-    const cv = this.canAcik && g.phase === 'gunduz' && !dusman; if ($.can.hidden === cv) $.can.hidden = !cv; if (cv && this.cg !== S.day) { this.cg = S.day; $.can.querySelector('span').textContent = 'Geceyi başlat'; }
+    const acik = this.dokunAcik?.() && !this.beceriGizli, sv = acik && g.phase === 'gunduz'; if ($.saat.hidden === !!sv) $.saat.hidden = !sv; if (sv) { const k = Math.ceil(g.kalan()), dur = g.saatDur?.() && !this.modal, t = dur ? 'Görev' : `${k / 60 | 0}:${String(k % 60).padStart(2, '0')}`; if (this.st !== t) { this.st = t; $.saat.lastElementChild.textContent = t; $.saat.classList.toggle('az', k <= 35 && !dur); $.saat.style.setProperty('--p', (1 - g.kalan() / g.gunBoy()).toFixed(3)); } }
+    if ($.yan.hidden === !!acik) $.yan.hidden = !acik; if (acik) { const uzak = Math.hypot(g.king.x, g.king.z) > 27 && !dusman && !g.kingDown; if ($.yDon.hidden === uzak) $.yDon.hidden = !uzak; const kv = !!S.b.kisla; if ($.yOrdu.hidden === kv) $.yOrdu.hidden = !kv; $.yOrdu.classList.toggle('parlat', kv && sv && !S.flags.o_orduac); $.yHarita.classList.toggle('parlat', sv && S.day > 1 && !S.flags.o_harita); if (kv) { const t = g.askerler().length + ' asker'; if (this.ot !== t) { if (this.ot) { $.yOrdu.classList.remove('zip2'); void $.yOrdu.offsetWidth; $.yOrdu.classList.add('zip2'); } this.ot = t; $.yOrdu.lastElementChild.textContent = t; } } }
     const N = g.night, gb = g.phase === 'gece'; if ($.gece.hidden === gb) $.gece.hidden = !gb; $.gorev.classList.toggle('sakla', gb); $.gorev.hidden = gb || !this.gv; $.hiz.hidden = !(gb && S.day > 2);
     if (gb && N) { const kal = Math.max(0, N.total - N.dead); this.bar($.dus, kal / N.total, kal + ' düşman'); this.bar($.ocak, g.hearthHp / g.hearthMax(), Math.ceil(g.hearthHp)); const b = g.bossU && !g.bossU.dead && !g.bossU.yield ? g.bossU : null; $.pat.hidden = !b; if (b) { this.bar($.pat, b.hp / b.max, D.ENEMY[b.ty].ad); const s = IM({ yuzbasi: 'zirh', cadi: 'buyucu', kemikkral: 'kemikkral' }[b.ty]); if (this.ps !== s) { this.ps = s; $.pat.querySelector('img').src = s; } } }
-    const kx = g.king, d = g.builds.demirci, yk = d && kx && !g.night && g.phase === 'gunduz' && Math.hypot(kx.x - d.x, kx.z - d.z) < 4.3 && !this.modal && !dusman; if ($.yakin.hidden === !!yk) $.yakin.hidden = !yk; if (yk) $.yakin.classList.toggle('parlat', !S.flags.g_demirci);
+    const yk = acik && !this.modal && !dusman && !g.kingDown && g.phase === 'gunduz' ? this.yakinYapi() : null, yt = yk ? yk.id + yk.t : ''; if (this.yt !== yt) { this.yt = yt; $.yakin.hidden = !yk; if (yk) $.yakin.innerHTML = `<img src="${IM(BIK[yk.id] || yk.id)}" alt="">${yk.t}`; } if (yk) $.yakin.classList.toggle('parlat', (yk.id === 'demirci' && !S.flags.g_demirci) || (yk.id === 'pazar' && !S.flags.o_pazar) || (!S.flags.o_yapi && yk.t.startsWith('Geliştir')));
     this.yon(gb);
   }
+  // kralın yanındaki yapı için kısa yol düğmesi
+  yakinYapi() {
+    const g = this.g, k = g.king; let y = null, m = 1e9; for (const id in g.builds) { const b = D.BUILD[id], [x, z] = b.wall ? b.pad : [b.x, b.z], d = Math.hypot(k.x - x, k.z - z) - (b.r || 1); if (d < 2.7 && d < m) { m = d; y = id; } } if (!y) return null;
+    const b = D.BUILD[y], t = { demirci: 'Demirci', pazar: 'Pazar', kisla: 'Kışla' }[y] || (b.wall && g.onarFiyat(b.wall) ? 'Suru onar' : g.durum(y).hazir ? `Geliştir: ${b.ad}` : null); return t && { id: y, t };
+  }
+  yakinAc() { const y = this.yakinYapi(); if (!y || this.modal) return; this.ses.play('dugme'); this.g.S.flags.o_yapi = 1; if (y.id === 'demirci' && !this.g.durum(y.id).hazir) this.demirci(); else if (y.id === 'pazar' && !this.g.durum(y.id).hazir) this.pazar(); else this.yapi(y.id); }
   bar(e, p, t) { p = Math.max(0, Math.min(1, p)); if (e.p !== p) { e.p = p; e.querySelector('i').style.transform = `scaleX(${p.toFixed(3)})`; } if (e.tx !== t) { e.tx = t; e.querySelector('b').textContent = t; } }
   yon(gb) { // ekran dışındaki tehlikeyi kenarda göster
     const g = this.g, L = {}; if (gb && !this.modal) { for (const u of g._E || []) if (u.lane && !u.yield) { const p = this.ekran(u.x, 1, u.z), q = L[u.lane], ic = p.x > 14 && p.x < innerWidth - 14 && p.y > 120 && p.y < innerHeight - 10, h = Math.hypot(u.x, u.z); if (!q || h < q.h) L[u.lane] = { p, h, ic: ic || q?.ic }; else if (ic) q.ic = true; } if (g.hearthHit > 0) { this.ov = 14; } if ((this.ov = (this.ov || 0) - 1) > 0) { const p = this.ekran(0, 1, 0); L.ocak = { p, h: 0, ic: p.x > 10 && p.x < innerWidth - 10 && p.y > 100 && p.y < innerHeight - 20 }; } }
@@ -123,21 +133,26 @@ export class UI {
   levha(html, orta, dur = true) { const n = this.ac(el(`<div class="ortu ${orta ? 'orta' : ''}"><div class="sayfa" role="dialog">${html}</div></div>`), { dur }); return n; }
   geceLevha() {
     const S = this.g.S, n = S.day, w = D.gece(n), y = {}; for (const [, l, t, c] of w) (y[l] ||= {})[t] = (y[l]?.[t] || 0) + c;
-    return new Promise(r => { const e = this.levha(`<h2>${n}. gece</h2><p class="alt">Düşman bu yönlerden gelecek:</p><div class="kol2">${['N', 'E', 'W'].filter(l => y[l]).map(l => `<div class="taraf"><b>${ik({ N: 'yukari', E: 'sagok', W: 'solok' }[l])}${D.YON[l]}</b>${Object.entries(y[l]).map(([t, c]) => D.ENEMY[t].boss ? `<span class="pt"><img src="${IM({ yuzbasi: 'zirh', cadi: 'buyucu', kemikkral: 'kemikkral' }[t])}" alt="">${D.ENEMY[t].ad}</span>` : `<span><img src="${IM(t)}" alt="${D.ENEMY[t].ad}">${c}</span>`).join('')}</div>`).join('')}</div><div class="dugs"><button class="dug sade">Daha değil</button><button class="dug">Çanı çal</button></div>`); const [a, b] = e.querySelectorAll('.dugs button'), bit = (v) => { this.ses.play('dugme'); this.kapa(e); r(v); }; a.onclick = () => bit(false); b.onclick = () => bit(true); e.onclick = (q) => q.target === e && bit(false); });
+    return new Promise(r => { const e = this.levha(`<h2>${n}. gece</h2><p class="alt">Geceye ${Math.ceil(this.g.kalan())} saniye var, kendiliğinden başlar. Düşman şu yönlerden gelecek:</p><div class="kol2">${['N', 'E', 'W'].filter(l => y[l]).map(l => `<div class="taraf"><b>${ik({ N: 'yukari', E: 'sagok', W: 'solok' }[l])}${D.YON[l]}</b>${Object.entries(y[l]).map(([t, c]) => D.ENEMY[t].boss ? `<span class="pt"><img src="${IM({ yuzbasi: 'zirh', cadi: 'buyucu', kemikkral: 'kemikkral' }[t])}" alt="">${D.ENEMY[t].ad}</span>` : `<span><img src="${IM(t)}" alt="${D.ENEMY[t].ad}">${c}</span>`).join('')}</div>`).join('')}</div><div class="dugs"><button class="dug sade">Şimdi başlasın</button><button class="dug">Tamam</button></div>`); const [a, b] = e.querySelectorAll('.dugs button'), bit = (v) => { this.ses.play('dugme'); this.kapa(e); r(v); }; a.onclick = () => bit(true); b.onclick = () => bit(false); e.onclick = (q) => q.target === e && bit(false); });
   }
   demirci() {
     const S = this.g.S; S.flags.g_demirci = 1; const e = this.levha(`<button class="kapat" aria-label="Kapat">${ik('kapat')}</button><h2>Demirci</h2><p class="alt">Altının: <span class="bakiye"><img src="${IM('altin')}" alt=""><b></b></span></p><div class="demir"></div>`); const L = e.querySelector('.demir'), ciz = () => {
       e.querySelector('.bakiye b').textContent = Math.floor(S.res.g); L.innerHTML = Object.keys(D.FORGE).map(k => { const f = D.FORGE[k], l = S.up[k] || 0, tam = l >= f.max, p = Math.round(f.c * f.k ** l); return `<div><span class="mad">${simge(f.ik)}</span><div class="yz"><b>${f.ad}<em>${l ? l + '. sv' : ''}</em></b><span>${f.ac}</span></div><button class="dug" data-k="${k}" ${tam || S.res.g < p ? 'disabled' : ''}>${tam ? 'Tamam' : `<img src="${IM('altin')}" alt="altın">${p}`}</button></div>`; }).join('');
       L.querySelectorAll('.dug').forEach(b => b.onclick = () => { const k = b.dataset.k, f = D.FORGE[k], l = S.up[k] || 0, p = Math.round(f.c * f.k ** l); if (S.res.g < p) return; S.res.g -= p; S.up[k] = l + 1; this.ses.play('insa'); if (k === 'hp') { this.g.king.max = this.g.stat().hp; this.g.king.hp = this.g.king.max; } if (k === 'hero') this.g.reviveHeroes(true); this.onDemir?.(k); ciz(); });
-    }; ciz(); return new Promise(r => { const bit = () => { this.ses.play('dugme'); this.kapa(e); this.g.save(); r(); }; e.querySelector('.kapat').onclick = bit; e.onclick = (q) => q.target === e && bit(); });
+    }; ciz(); return new Promise(r => { const bit = () => { this.ses.play('dugme'); this.kapa(e); this.kaydet(); r(); }; e.querySelector('.kapat').onclick = bit; e.onclick = (q) => q.target === e && bit(); });
   }
   yardim() {
     const e = this.levha(`<button class="kapat" aria-label="Kapat">${ik('kapat')}</button><h2>Nasıl oynanır</h2><div class="yardim">
       <div><span class="g">${ik('el')}</span><p><b>Yürü:</b> Parmağını ekranın herhangi bir yerine koy, sürükle. Bilgisayarda W A S D.</p></div>
       <div><span class="g">${ik('ok')}</span><p><b>Savaş:</b> Kral yakındaki düşmana kendiliğinden ateş eder. Sen mesafeni koru.</p></div>
-      <div><span class="g"><img src="${IM('odun')}" alt=""></span><p><b>Topla:</b> Ağacın ya da kayanın yanında dur. Altın, düşmanlardan ve evlerden gelir.</p></div>
+      <div><span class="g"><img src="${IM('odun')}" alt=""></span><p><b>Topla:</b> Ağacın, kütüğün, kayanın ya da altın damarının yanında dur. Biten kaynak başka bir yerde yeniden çıkar.</p></div>
       <div><span class="g"><img src="${IM('kule')}" alt=""></span><p><b>Kur:</b> Çerçeveli alanın içinde dur. Kaynakların kendiliğinden aktarılır.</p></div>
-      <div><span class="g">${ik('can')}</span><p><b>Geceyi başlat:</b> Hazır olunca çanı çal. Gündüz süre sınırı yok, acele etme.</p></div>
+      <div><span class="g">${ik('yukari')}</span><p><b>Geliştir:</b> Yapıya dokun. Gücünü gör, aynı yerden geliştir. Üstünde yeşil ok olan yapı hazır demektir.</p></div>
+      <div><span class="g"><img src="${IM('oduncu')}" alt=""></span><p><b>Üretim:</b> Marangoz, maden ve evler sen başka iş yaparken de kaynak getirir.</p></div>
+      <div><span class="g"><img src="${IM('pazar')}" alt=""></span><p><b>Pazar:</b> Altınla odun ve taş al, fazlasını sat.</p></div>
+      <div><span class="g">${ik('harita')}</span><p><b>Harita:</b> Günler geçtikçe yeni bölgeler açılır. Altın, taş ve kristal madenleri oralarda.</p></div>
+      <div><span class="g">${ik('ordu')}</span><p><b>Ordu:</b> Kışla zamanla asker yetiştirir. Onları birliklere ayır, başlarına kahraman koy, savunacakları yere bayrak dik.</p></div>
+      <div><span class="g">${ik('ay')}</span><p><b>Gece:</b> Süre dolunca kendiliğinden gelir. Sağ üstteki saat kalan zamanı gösterir.</p></div>
       <div><span class="g">${ik('alev')}</span><p><b>Ocağı koru:</b> Kral düşerse birazdan kalkar. Ama Ulu Ocak sönerse gece kaybedilir.</p></div></div>`); return new Promise(r => { const bit = () => { this.ses.play('dugme'); this.kapa(e); r(); }; e.querySelector('.kapat').onclick = bit; e.onclick = (q) => q.target === e && bit(); });
   }
   ayarlar(menude) {
@@ -145,6 +160,7 @@ export class UI {
     e.querySelectorAll('input').forEach(i => { const k = i.dataset.a; i.value = A[k] * 100; i.style.setProperty('--v', i.value + '%'); i.oninput = () => { A[k] = i.value / 100; i.style.setProperty('--v', i.value + '%'); this.ses.ayar({ muzik: A.muzik, efekt: A.efekt }); if (k === 'efekt') this.ses.play('koy'); this.onAyar?.(); }; }); e.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { A.kalite = b.dataset.q; e.querySelectorAll('[data-q]').forEach(q => q.classList.toggle('on', q === b)); this.ses.play('dugme'); this.onAyar?.('kalite'); });
     return new Promise(r => { const bit = () => { this.ses.play('dugme'); this.kapa(e); r(); }; e.querySelector('.kapat').onclick = bit; e.onclick = (q) => q.target === e && bit(); e.querySelector('[data-b=yardim]').onclick = () => { this.ses.play('dugme'); this.yardim(); }; const m = e.querySelector('[data-b=menu]'); if (m) m.onclick = () => { bit(); this.onMenu?.(); }; });
   }
+  kaydet() { const g = this.g; if (g.phase === 'gunduz' && g.S.flags.ilk && g.S.flags.g1) g.save(); }
   sor(b, alt, evet, hayir) { return new Promise(r => { const e = this.levha(`<h2>${b}</h2><p class="alt">${alt}</p><div class="dugs"><button class="dug sade">${hayir}</button><button class="dug kirmizi">${evet}</button></div>`, true), [h, y] = e.querySelectorAll('.dugs button'), bit = (v) => { this.ses.play('dugme'); this.kapa(e); r(v); }; h.onclick = () => bit(false); y.onclick = () => bit(true); }); }
   menu(kayit) {
     return new Promise(r => { const n = this.ac(el(`<div class="tam menu"><div class="kapak"></div><div class="ad"><h1>Son Taç</h1><p>${kayit ? `${D.BOLUM(kayit.day)}, ${kayit.day}. gün` : 'Ateşin son koru sende. Geceyi atlat.'}</p><div class="dugs">${kayit ? '<button class="dug" data-b="devam">Devam et</button><button class="dug sade" data-b="yeni">Yeni oyun</button>' : '<button class="dug" data-b="yeni">Oyna</button>'}<div class="kucuk"><button class="dug koyu" data-b="yardim">Nasıl oynanır</button><button class="dug koyu" data-b="ayar">Ayarlar</button></div></div></div></div>`)); const kp = n.firstElementChild; for (let i = 0; i < 16; i++) kp.append(el(`<i class="koz" style="left:${Math.random() * 100}%;--x:${Math.random() * 120 - 60}px;animation-duration:${6 + Math.random() * 8}s;animation-delay:-${Math.random() * 14}s"></i>`));
@@ -152,3 +168,4 @@ export class UI {
   }
   kayip(ip) { return new Promise(r => { const n = this.ac(el(`<div class="son"><h2>Ocak söndü</h2><p>Ama külün içinde bir kor kaldı. Bu geceye yeniden hazırlanabilirsin.</p><div class="ipucu">${ip}</div><button class="dug">Yeniden hazırlan</button></div>`)); n.querySelector('.dug').onclick = () => { this.ses.play('dugme'); this.kapa(n); r(); }; }); }
 }
+Object.assign(UI.prototype, Panel);

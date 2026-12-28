@@ -1,36 +1,59 @@
 // Oyun verisi: binalar, düşmanlar, geceler, kartlar, geliştirmeler
+import { BOLGE } from './bolge.js';
 export const RES = { w: 'odun', s: 'tas', g: 'altin' }, RESN = { w: 'Odun', s: 'Taş', g: 'Altın' };
 export const WARM = [0, 10.5, 17.5, 26, 35, 48], HEARTH_HP = [0, 260, 420, 640, 900, 1300];
 
-// levels: [odun, taş, altın]; req: [gün, ocak seviyesi] (seviye başına)
+// c: seviye başına [odun, taş, altın]; req: [gün, ocak seviyesi]; tax: her sabah altın; uret: dakikada kendiliğinden gelen
 export const BUILD = {
-  ocak: { ad: 'Ulu Ocak', x: 0, z: 0, r: 2.1, pad: [0, 4.1], c: [[0, 0, 0], [30, 0, 15], [70, 35, 60], [130, 90, 140], [220, 160, 260]], req: [[1, 0], [2, 1], [4, 2], [7, 3], [11, 4]], ne: ['', 'Bahar halkası büyür, yeni yapılar açılır', 'Halka ormana ulaşır, ocak güçlenir', 'Halka vadiye yayılır', 'Ateş bütün vadiyi ısıtır'] },
-  kule1: { ad: 'Okçu Kulesi', x: -5, z: -10.3, r: 1.5, tower: 1, c: [[10, 0, 0], [35, 20, 30], [80, 60, 90]], req: [[1, 1], [3, 2], [7, 3]] },
-  kule2: { ad: 'Okçu Kulesi', x: 5, z: -10.3, r: 1.5, tower: 1, c: [[20, 0, 10], [35, 20, 30], [80, 60, 90]], req: [[2, 1], [3, 2], [7, 3]] },
-  surN: { ad: 'Kuzey Suru', x: 0, z: -11.2, wall: 'N', pad: [0, -11.2], c: [[25, 0, 0], [40, 45, 20], [90, 110, 80]], req: [[2, 1], [4, 2], [8, 3]] },
-  ev1: { ad: 'Köy Evi', x: -6.6, z: 5.2, r: 1.7, tax: [12, 24, 40], c: [[15, 0, 8], [40, 15, 30], [80, 50, 80]], req: [[1, 1], [4, 2], [8, 3]] },
-  ev2: { ad: 'Köy Evi', x: 6.6, z: 5.2, r: 1.7, tax: [12, 24, 40], c: [[25, 0, 15], [40, 15, 30], [80, 50, 80]], req: [[2, 1], [5, 2], [8, 3]] },
+  ocak: { ad: 'Ulu Ocak', x: 0, z: 0, r: 2.1, pad: [0, 4.1], c: [[0, 0, 0], [30, 0, 15], [80, 40, 70], [160, 120, 170], [280, 210, 330]], req: [[1, 0], [2, 1], [4, 2], [7, 3], [11, 4]], ne: ['', 'Bahar halkası büyür, yeni yapılar açılır', 'Halka ormana ulaşır, ocak güçlenir', 'Halka vadiye yayılır', 'Ateş bütün vadiyi ısıtır'] },
+  kule1: { ad: 'Okçu Kulesi', x: -5, z: -10.3, r: 1.5, tower: 1, c: [[10, 0, 0], [35, 20, 30], [90, 70, 100], [170, 140, 200], [280, 240, 340]], req: [[1, 1], [3, 2], [7, 3], [10, 4], [13, 5]] },
+  kule2: { ad: 'Okçu Kulesi', x: 5, z: -10.3, r: 1.5, tower: 1, c: [[20, 0, 10], [35, 20, 30], [90, 70, 100], [170, 140, 200], [280, 240, 340]], req: [[2, 1], [3, 2], [7, 3], [10, 4], [13, 5]] },
+  surN: { ad: 'Kuzey Suru', x: 0, z: -11.2, wall: 'N', pad: [0, -11.2], c: [[25, 0, 0], [45, 50, 25], [100, 130, 90], [180, 240, 170], [280, 380, 280]], req: [[2, 1], [4, 2], [8, 3], [10, 4], [13, 5]] },
+  ev1: { ad: 'Köy Evi', x: -6.6, z: 5.2, r: 1.7, tax: [10, 18, 28, 40, 54], uret: [{ g: 2 }, { g: 4 }, { g: 7 }, { g: 11 }, { g: 16 }], c: [[15, 0, 8], [40, 15, 35], [90, 60, 95], [160, 120, 180], [260, 200, 300]], req: [[1, 1], [4, 2], [8, 3], [10, 4], [13, 5]] },
+  ev2: { ad: 'Köy Evi', x: 6.6, z: 5.2, r: 1.7, tax: [10, 18, 28, 40, 54], uret: [{ g: 2 }, { g: 4 }, { g: 7 }, { g: 11 }, { g: 16 }], c: [[25, 0, 15], [40, 15, 35], [90, 60, 95], [160, 120, 180], [260, 200, 300]], req: [[2, 1], [5, 2], [8, 3], [10, 4], [13, 5]] },
+  pazar: { ad: 'Pazar', x: 4.4, z: 11.4, r: 1.8, c: [[20, 5, 10], [60, 50, 70], [130, 110, 170]], req: [[2, 1], [5, 2], [9, 3]] },
   demirci: { ad: 'Demirci', x: 7.4, z: -5.4, r: 1.9, c: [[25, 0, 20]], req: [[2, 1]] },
-  kisla: { ad: 'Kışla', x: -7.4, z: -5.6, r: 2.1, c: [[35, 10, 30], [60, 40, 70], [110, 90, 150]], req: [[3, 2], [5, 2], [9, 3]] },
-  oduncu: { ad: 'Oduncu', x: -11, z: 5.6, r: 1.9, yield: ['w', 20, 40, 70], c: [[25, 0, 25], [50, 30, 60], [90, 70, 120]], req: [[3, 2], [6, 3], [9, 3]] },
-  maden: { ad: 'Taş Ocağı', x: 11, z: 5.6, r: 2.1, yield: ['s', 15, 30, 55], c: [[30, 10, 25], [60, 40, 60], [100, 80, 120]], req: [[4, 2], [6, 3], [9, 3]] },
-  surE: { ad: 'Doğu Suru', x: 11.2, z: -4, wall: 'E', pad: [10.9, -3.4], c: [[25, 0, 10], [40, 45, 20], [90, 110, 80]], req: [[4, 2], [5, 2], [9, 3]] },
-  kuleE: { ad: 'Doğu Kulesi', x: 11.4, z: .6, r: 1.5, tower: 1, c: [[30, 10, 20], [40, 30, 40], [90, 70, 100]], req: [[4, 2], [6, 3], [9, 3]] },
-  surW: { ad: 'Batı Suru', x: -11.2, z: -4, wall: 'W', pad: [-10.9, -3.4], c: [[25, 10, 10], [45, 50, 25], [90, 110, 80]], req: [[6, 2], [7, 3], [10, 3]] },
-  kuleW: { ad: 'Batı Kulesi', x: -11.4, z: .6, r: 1.5, tower: 1, c: [[35, 15, 25], [45, 35, 45], [90, 70, 100]], req: [[6, 2], [7, 3], [10, 3]] },
-  asevi: { ad: 'Aşevi', x: -4.3, z: 11.4, r: 1.7, c: [[40, 20, 40], [80, 60, 100]], req: [[5, 2], [9, 3]] },
-  mancinik: { ad: 'Mancınık', x: -10, z: -10.2, r: 1.5, cata: 1, c: [[60, 60, 80], [110, 120, 160]], req: [[7, 3], [11, 4]] },
-  degirmen: { ad: 'Değirmen', x: -9.8, z: 11.2, r: 1.8, tax: [22, 45], c: [[50, 30, 40], [100, 70, 110]], req: [[6, 3], [10, 4]] },
-  ev3: { ad: 'Konak', x: 9.8, z: 11.2, r: 1.8, tax: [25, 50], c: [[60, 40, 50], [110, 80, 120]], req: [[7, 3], [10, 4]] },
-  kale: { ad: 'Krallık Kalesi', x: 10.2, z: -10, r: 2.8, c: [[180, 200, 260]], req: [[11, 4]] },
+  kisla: { ad: 'Kışla', x: -7.4, z: -5.6, r: 2.1, c: [[35, 10, 30], [60, 45, 80], [120, 100, 170], [200, 170, 280], [320, 280, 440]], req: [[3, 2], [5, 2], [8, 3], [10, 4], [13, 5]] },
+  oduncu: { ad: 'Marangoz', x: -11, z: 5.6, r: 1.9, uret: [{ w: 9 }, { w: 15 }, { w: 23 }, { w: 33 }, { w: 46 }], c: [[25, 0, 20], [50, 30, 60], [100, 80, 130], [170, 140, 220], [270, 230, 340]], req: [[2, 2], [5, 2], [8, 3], [10, 4], [13, 5]] },
+  maden: { ad: 'Maden Ocağı', x: 11, z: 5.6, r: 2.1, uret: [{ s: 7 }, { s: 12 }, { s: 19 }, { s: 28 }, { s: 40 }], c: [[30, 10, 25], [60, 40, 65], [110, 90, 140], [180, 150, 230], [290, 240, 360]], req: [[3, 2], [6, 3], [9, 3], [11, 4], [13, 5]] },
+  surE: { ad: 'Doğu Suru', x: 11.2, z: -4, wall: 'E', pad: [10.9, -3.4], c: [[25, 0, 10], [45, 50, 25], [100, 130, 90], [180, 240, 170], [280, 380, 280]], req: [[4, 2], [5, 2], [9, 3], [11, 4], [13, 5]] },
+  kuleE: { ad: 'Doğu Kulesi', x: 11.4, z: .6, r: 1.5, tower: 1, c: [[30, 10, 20], [45, 35, 50], [100, 80, 110], [170, 140, 200], [280, 240, 340]], req: [[4, 2], [6, 3], [9, 3], [11, 4], [13, 5]] },
+  surW: { ad: 'Batı Suru', x: -11.2, z: -4, wall: 'W', pad: [-10.9, -3.4], c: [[25, 10, 10], [50, 55, 30], [100, 130, 90], [180, 240, 170], [280, 380, 280]], req: [[6, 2], [7, 3], [10, 3], [11, 4], [13, 5]] },
+  kuleW: { ad: 'Batı Kulesi', x: -11.4, z: .6, r: 1.5, tower: 1, c: [[35, 15, 25], [50, 40, 55], [100, 80, 110], [170, 140, 200], [280, 240, 340]], req: [[6, 2], [7, 3], [10, 3], [11, 4], [13, 5]] },
+  asevi: { ad: 'Aşevi', x: -4.3, z: 11.4, r: 1.7, c: [[40, 20, 40], [80, 60, 100], [150, 120, 190]], req: [[5, 2], [9, 3], [11, 4]] },
+  mancinik: { ad: 'Mancınık', x: -10, z: -10.2, r: 1.5, cata: 1, c: [[60, 60, 80], [120, 140, 180], [200, 240, 300]], req: [[7, 3], [11, 4], [13, 5]] },
+  degirmen: { ad: 'Değirmen', x: -9.8, z: 11.2, r: 1.8, tax: [20, 38, 60], uret: [{ g: 4 }, { g: 8 }, { g: 13 }], c: [[50, 30, 40], [110, 80, 130], [190, 150, 240]], req: [[6, 3], [10, 4], [12, 5]] },
+  ev3: { ad: 'Konak', x: 9.8, z: 11.2, r: 1.8, tax: [22, 42, 66], uret: [{ g: 5 }, { g: 9 }, { g: 15 }], c: [[60, 40, 50], [120, 90, 140], [200, 160, 260]], req: [[7, 3], [10, 4], [12, 5]] },
+  kale: { ad: 'Krallık Kalesi', x: 10.2, z: -10, r: 2.8, c: [[180, 200, 260], [300, 340, 450], [460, 520, 700]], req: [[11, 4], [13, 5], [15, 5]] },
+  // bölgelerdeki tesisler: kurulunca çevresi bahara döner, bekçiler bir daha gelmez
+  b_altin: { ad: 'Altın Madeni', bolge: 'altin', r: 2.1, uret: [{ g: 9 }, { g: 16 }, { g: 25 }], c: [[45, 20, 20], [90, 70, 80], [170, 150, 180]], req: [[2, 2], [6, 3], [10, 4]] },
+  b_koru: { ad: 'Kereste Kampı', bolge: 'koru', r: 1.9, uret: [{ w: 20 }, { w: 34 }, { w: 52 }], c: [[60, 30, 40], [110, 80, 100], [190, 150, 210]], req: [[4, 2], [8, 3], [11, 4]] },
+  b_tas: { ad: 'Derin Taş Ocağı', bolge: 'tas', r: 2.1, uret: [{ s: 17 }, { s: 29 }, { s: 45 }], c: [[80, 40, 60], [140, 90, 130], [220, 170, 240]], req: [[5, 2], [9, 3], [12, 4]] },
+  b_eski: { ad: 'Kral Madeni', bolge: 'eski', r: 2.1, uret: [{ g: 10, s: 8 }, { g: 17, s: 14 }, { g: 27, s: 22 }], c: [[110, 80, 90], [190, 150, 190], [300, 250, 330]], req: [[7, 3], [10, 4], [13, 5]] },
+  b_buz: { ad: 'Kristal Ocağı', bolge: 'buz', r: 2.1, uret: [{ g: 12, s: 12 }, { g: 20, s: 20 }, { g: 32, s: 32 }], c: [[140, 110, 130], [230, 200, 260], [360, 320, 420]], req: [[9, 3], [11, 4], [14, 5]] },
+  b_guney: { ad: 'Bağ Evi', bolge: 'guney', r: 1.8, uret: [{ g: 18, w: 14 }, { g: 30, w: 24 }, { g: 46, w: 38 }], c: [[170, 130, 170], [270, 220, 310], [420, 360, 500]], req: [[12, 4], [13, 5], [15, 5]] },
 };
+for (const id in BUILD) { const b = BUILD[id], B = BOLGE[b.bolge]; if (B) { b.x = B.x + 2; b.z = B.z - 7; } } // yeri: bölgenin kuzeyi
 export const DESC = {
-  kule1: 'Yaklaşan düşmana ok atar', kule2: 'Yaklaşan düşmana ok atar', kuleE: 'Doğuyu korur', kuleW: 'Batıyı korur', surN: 'Düşmanı kapıda tutar', surE: 'Doğu kapısını korur', surW: 'Batı kapısını korur', ev1: 'Her sabah vergi verir', ev2: 'Her sabah vergi verir', ev3: 'Her sabah bol vergi', degirmen: 'Her sabah vergi verir',
-  demirci: 'Silahını ve zırhını geliştir', kisla: 'Senin için savaşan askerler', oduncu: 'Her sabah odun getirir', maden: 'Her sabah taş getirir', asevi: 'Herkes yavaşça iyileşir', mancinik: 'Uzağa ağır taş fırlatır', kale: 'Kral ve ordu çok güçlenir',
+  ocak: 'Krallığın kalbi. Sönerse gece kaybedilir. Büyüdükçe karı eritir ve yeni yapılar açar.', kule1: 'Yaklaşan düşmana ok atar.', kule2: 'Yaklaşan düşmana ok atar.', kuleE: 'Doğudan gelenlere ok atar.', kuleW: 'Batıdan gelenlere ok atar.', surN: 'Düşmanı kuzey kapısında tutar.', surE: 'Düşmanı doğu kapısında tutar.', surW: 'Düşmanı batı kapısında tutar.', ev1: 'Altın kazandırır, sabahları vergi verir.', ev2: 'Altın kazandırır, sabahları vergi verir.', ev3: 'Zengin aileler bol vergi verir.', degirmen: 'Unu satılır, altın getirir.', pazar: 'Altınla odun ve taş alırsın, fazlasını satarsın.',
+  demirci: 'Silahını, zırhını ve kulelerini güçlendirir.', kisla: 'Kendiliğinden asker yetiştirir. Onları birliklere ayırıp yerleştirirsin.', oduncu: 'Sen çalışmasan da odun getirir.', maden: 'Sen çalışmasan da taş getirir.', asevi: 'Kral, kahramanlar ve askerler savaşta da iyileşir.', mancinik: 'Uzaktaki kalabalığa ağır taş fırlatır.', kale: 'Kral ve ordu çok güçlenir.',
+  b_altin: 'Vadinin altınını senin için çıkarır.', b_koru: 'Ulu ağaçları keser, odun yollar.', b_tas: 'Boğazdan kesme taş yollar.', b_eski: 'Eski kralların madeni: altın ve taş.', b_buz: 'Kristal çıkarır: taş ve altın.', b_guney: 'Bağdan altın, budanan dallardan odun gelir.',
 };
-export const TOWER = [null, { dmg: 9, rate: 1.1, range: 12.5, n: 1, h: 4.1 }, { dmg: 15, rate: 1.35, range: 13.5, n: 1, h: 5.6 }, { dmg: 22, rate: 1.5, range: 15, n: 2, h: 6.4 }];
-export const CATA = [null, { dmg: 45, rate: .27, range: 27, sp: 3 }, { dmg: 85, rate: .34, range: 30, sp: 3.6 }];
-export const WALL_HP = [0, 200, 480, 950], SOLDIERS = [0, 3, 5, 8];
+export const TOWER = [null, { dmg: 9, rate: 1.1, range: 12.5, n: 1, h: 4.1 }, { dmg: 15, rate: 1.35, range: 13.5, n: 1, h: 5.6 }, { dmg: 22, rate: 1.5, range: 15, n: 2, h: 6.4 }, { dmg: 31, rate: 1.6, range: 16, n: 2, h: 6.9 }, { dmg: 40, rate: 1.7, range: 17, n: 3, h: 7.3 }];
+export const CATA = [null, { dmg: 45, rate: .27, range: 27, sp: 3 }, { dmg: 85, rate: .34, range: 30, sp: 3.6 }, { dmg: 140, rate: .4, range: 33, sp: 4 }];
+export const WALL_HP = [0, 200, 480, 950, 1600, 2500], KALE = [1, 1.35, 1.55, 1.8];
+
+// ---------- ordu ----------
+export const ORDU = { kap: [0, 5, 9, 13, 17, 22], sure: [0, 26, 22, 18, 15, 12], birlik: [0, 2, 3, 4, 4, 4], egitAltin: [0, 12, 15, 19, 24, 30] };
+export const ASKER = { k: { ad: 'Kılıçlı', m: 'asker', hp: 74, dmg: 9, rate: .95, range: 1.7, sp: 5.4, at: '1H_Melee_Attack_Slice_Diagonal', sc: .92 }, o: { ad: 'Okçu', m: 'okcu', hp: 44, dmg: 8.5, rate: .75, range: 8.6, sp: 5.4, at: '2H_Ranged_Shoot', shot: 'ok', sc: .92 } };
+export const BIRLIK = [{ ad: 'Mavi birlik', renk: '#4f9be8', bay: 'flag_blue' }, { ad: 'Kızıl birlik', renk: '#e0545c', bay: 'flag_red' }, { ad: 'Sarı birlik', renk: '#f0b93a', bay: 'flag_yellow' }, { ad: 'Yeşil birlik', renk: '#5cb85a', bay: 'flag_green' }];
+export const KOMUTAN = { ece: 'Okçular %50 sert vurur', boran: 'Birliğin canı %50 artar', mira: 'Birlik düşmanı tutuşturur', kuzgun: 'Birlik %40 hızlı vurur' };
+
+// ---------- pazar: 1 altının karşılığı / 1 birimin altın değeri ----------
+export const PAZAR = { al: [null, { w: 1.2, s: .9 }, { w: 1.5, s: 1.15 }, { w: 1.9, s: 1.45 }], sat: [null, { w: .32, s: .45 }, { w: .42, s: .55 }, { w: .52, s: .68 }] };
+
+// ---------- gündüz ----------
+export const GUN_BOY = (d) => d < 2 ? 34 : d === 2 ? 135 : Math.min(190, 150 + d * 4);
 
 export const ENEMY = {
   er: { ad: 'İskelet Er', m: 'i_er', hp: 21, dmg: 6, sp: 2.5, range: 1.5, rate: .8, g: 1, sc: .95, at: '1H_Melee_Attack_Chop' },
@@ -66,7 +89,8 @@ export const NIGHTS = [null,
   [[0, 'N', 'er', 20, .35], [6, 'E', 'zirh', 5, .9], [8, 'W', 'zirh', 5, .9], [18, 'N', 'kemikkral', 1, 1], [26, 'E', 'er', 16, .5], [30, 'W', 'er', 16, .5], [42, 'N', 'buyucu', 4, 1.4]],
 ];
 // Zorluk eğrisi: ilk iki gece öğretici, sonra kalabalık ve dayanıklılık birlikte artar
-export const ZOR = { hp: (n) => 1 + .24 * (n - 1) + .026 * (n - 1) ** 2, dmg: (n) => 1 + .14 * (n - 1) + .006 * (n - 1) ** 2, adet: (n) => n < 3 ? 1 : 1.14 + .035 * Math.min(n, 15), hiz: (n) => 1 + .012 * Math.min(n, 20), altin: (n) => 1 + .012 * n, boss: 1.9 };
+const sert = (n) => Math.max(0, Math.min(1, (n - 2) / 6)); // birlikler, üretim ve yeni bölgeler geldikçe düşman da güçlenir
+export const ZOR = { hp: (n) => (1 + .24 * (n - 1) + .026 * (n - 1) ** 2) * (1 + sert(n)), dmg: (n) => (1 + .14 * (n - 1) + .006 * (n - 1) ** 2) * (1 + .5 * sert(n)), adet: (n) => n < 3 ? 1 : 1.14 + .035 * Math.min(n, 15), hiz: (n) => 1 + .012 * Math.min(n, 20), altin: (n) => 1 + .012 * n, boss: 1.9 };
 export function gece(n) {
   const w = (n <= LAST ? NIGHTS[n] : endless(n)).map(a => [...a]), k = ZOR.adet(n); let son = 0; for (const a of w) { if (ENEMY[a[2]].boss) continue; a[3] = Math.round(a[3] * k); a[4] /= Math.sqrt(k); son = Math.max(son, a[0] + a[3] * a[4]); }
   if (n > 2) { const L = [...new Set(w.map(a => a[1]))]; L.forEach((l, i) => w.push([son + 5 + i * 2, l, n % 3 === 0 ? 'okcu' : 'er', Math.round((n % 3 === 0 ? 3 : 6) + n * .5), .5])); if (n > 6) w.push([son + 10, L[n % L.length], n % 2 ? 'zirh' : 'buyucu', 2 + (n / 5 | 0), 1.1]); } // son dalga
@@ -92,7 +116,7 @@ export const CARDS = {
   ordu: { ad: 'Çelik Disiplin', ac: 'Asker ve kahramanlar %25 güçlenir', max: 5, ik: 'kilic' },
   sur: { ad: 'Taş Ustası', ac: 'Surlar ve ocak %30 dayanıklı', max: 3, ik: 'sur' },
   kritik: { ad: 'Kral Gözü', ac: 'Kritik vuruş şansı %12 artar', max: 4, ik: 'goz' },
-  bereket: { ad: 'Bereket', ac: 'Ağaç ve taştan 1 fazla kaynak', max: 3, ik: 'odun' },
+  bereket: { ad: 'Bereket', ac: 'Her vuruşta 1 fazla kaynak', max: 3, ik: 'odun' },
   hazine: { ad: 'Hazine Burnu', ac: 'Düşmanlardan %40 fazla altın', max: 3, ik: 'altin' },
   patlama: { ad: 'Taşan Kor', ac: 'Kor Patlaması daha çabuk dolar', max: 3, ik: 'patlama', need: 'skill' },
 };
