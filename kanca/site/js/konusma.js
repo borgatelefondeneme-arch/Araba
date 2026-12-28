@@ -21,9 +21,13 @@
     if (K.tts && K.tts.destek() && !ttsKapali) { const a = anahtar(dizi, p); if (!ttsVeri.has(a)) { if (ttsVeri.size > 60) ttsVeri.delete(ttsVeri.keys().next().value); const k = konusan(dizi, p); ttsVeri.set(a, ttsYukle(dizi).then(() => K.tts.uret({ metin: metinTemiz(p.soz), oyuncu: k.oyuncu, ses: k.ses, duygu: p.duygu || 'sakin', ic: icten(p) })).catch(e => { ttsVeri.delete(a); return null; })); } return ttsVeri.get(a); }
     return null;
   }
-  let ttsKapali = false, ttsSoz = null; const dinleyen = new Set();
+  /* Çökme koruması: ses motoru bellek yer. Sayfa, motor açıkken ve ekrandayken ölürse işaret geride kalır; sonraki açılışlarda iki hafta tarayıcının sesi kullanılır. */
+  const iz = { oku: a => { try { return localStorage.getItem('kanca.' + a); } catch { return null; } }, yaz: (a, d) => { try { d == null ? localStorage.removeItem('kanca.' + a) : localStorage.setItem('kanca.' + a, d); } catch { } } };
+  if (iz.oku('ttsAcik')) { iz.yaz('ttsAcik', null); iz.yaz('ttsCoktu', Date.now()); }
+  let ttsKapali = Date.now() - (+iz.oku('ttsCoktu') || 0) < 12096e5, ttsSoz = null, ttsAcik = false; const dinleyen = new Set();
+  const isaretle = () => iz.yaz('ttsAcik', ttsAcik && !document.hidden ? 1 : null); document.addEventListener('visibilitychange', isaretle); addEventListener('pagehide', () => iz.yaz('ttsAcik', null)); addEventListener('pageshow', isaretle);
   /* yalnız gereken modeli açar: önce başrolün cinsiyetindeki ses, öteki ihtiyaç olunca */
-  const ttsYukle = dizi => ttsSoz || (ttsSoz = K.tts.yukle(o => dinleyen.forEach(f => f(o)), dizi && dizi.kadro ? { oyuncular: dizi.kadro.map(k => k.oyuncu) } : undefined).catch(e => { ttsKapali = true; ttsSoz = null; throw e; }));
+  const ttsYukle = dizi => ttsSoz || (ttsAcik = true, isaretle(), ttsSoz = K.tts.yukle(o => dinleyen.forEach(f => f(o)), dizi && dizi.kadro ? { oyuncular: dizi.kadro.map(k => k.oyuncu) } : undefined).catch(e => { ttsKapali = true; ttsSoz = null; ttsAcik = false; isaretle(); throw e; }));
   const zaman = ms => new Promise(r => setTimeout(r, ms));
 
   let trSes; const sentezSes = () => { if (!window.speechSynthesis) return null; if (trSes) return trSes; const v = speechSynthesis.getVoices().filter(x => /^tr/i.test(x.lang)); trSes = v.find(x => /natural|neural|premium|enhanced|google/i.test(x.name)) || v[0] || null; return trSes; };

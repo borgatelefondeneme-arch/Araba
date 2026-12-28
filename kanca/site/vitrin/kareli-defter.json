@@ -1,0 +1,572 @@
+{
+  "id": "kareli-defter",
+  "baslik": "Kareli Defter",
+  "slogan": "Soygun planında toplama hatası var.",
+  "ozet": "Müzeyyen Hoca otuz altı yıl matematik okuttu, kimseye bir puan bağışlamadı. Bir akşam kuyumcu Leman Hanım, önüne bir soygun planı koyuyor; hocanın gözü hırsıza değil, toplamaya takılıyor.",
+  "tur": "gerilim",
+  "tema": "gizem",
+  "gizli": "Uğur o sınavdan geçmişti: 17 + 22 + 15 = 54 eder. Kâğıdı toplarken eldeyi unutan Müzeyyen'di; Uğur bunu yıllardır biliyor, kimseye söylemiyor, hocasının yanlışını kendi bulmasını bekliyor.",
+  "ipucu": "Planın arkasındaki sınav kâğıdında puanlar 17+22+15=44 diye toplanmıştır. Kimse yeniden toplamaz; doğrusu 54'tür.",
+  "sesli": {
+    "1": [],
+    "1a": [],
+    "1b": []
+  },
+  "kadro": [
+    {
+      "ad": "Müzeyyen",
+      "oyuncu": "k_ogretmen",
+      "rol": "Emekli matematik öğretmeni. Gördüğü yanlışı, kiminki olursa olsun, düzeltmeden duramaz.",
+      "istek": "Bir puandan bıraktığı Uğur'u bu kez bırakmamak; ama yanlışa da doğru dememek.",
+      "sir": "Uğur'un o yıl üniversiteyi kazandığını, bir puan yüzünden gidemediğini biliyordu; yirmi iki yıldır kimseye söylemedi.",
+      "ses": "orta",
+      "unvan": "Emekli matematik öğretmeni",
+      "konusma": "Kısa, düzgün, sözlüye kaldırır gibi konuşur; içi sızlayınca lafı hesaba ya da yazım yanlışına çevirir."
+    },
+    {
+      "ad": "Leman",
+      "oyuncu": "k_safir",
+      "rol": "Mahallenin kuyumcusu. Herkesin altını ona emanettir; borcu olduğunu kimse bilmez.",
+      "istek": "Emanetleri isteyen kapıya dayanmadan soyulmak ve sigortanın parasıyla adını temiz tutmak.",
+      "sir": "Emanet altınları aylardır azar azar sattı; emanet defterini baştan sona Uğur'a yazdırdı, kendi adını hiç geçirmedi.",
+      "ses": "yasli",
+      "unvan": "Mahallenin kuyumcusu",
+      "konusma": "Kibar, kısa, buz gibi konuşur; herkese siz der, suçu ev işi anlatır gibi anlatır, \"battım\" demekten kaçar."
+    },
+    {
+      "ad": "Uğur",
+      "oyuncu": "e_kadife",
+      "rol": "Leman'ın tezgâhtarı, Müzeyyen'in eski öğrencisi. Kırk yaşında, hocasının önünde hâlâ ayağa kalkar.",
+      "istek": "Kasanın boş olduğunu polise kendi gözüyle göstermek ve bir kez olsun hocasından \"doğru\" duymak.",
+      "sir": "Toplamayı bilerek yanlış yazdı: hocası düzeltmez, kızıp kapısına gelir diye hesapladı. Planı eski sınav kâğıdının arkasına yazması da tesadüf değil, ama nedenini söylemez.",
+      "ses": "orta",
+      "unvan": "Leman'ın tezgâhtarı",
+      "konusma": "Usul usul, saygılı, eksik konuşur; en ağır şeyi bile hesap sonucu gibi söyler, sınav kâğıdı sorulunca lafı değiştirir."
+    },
+    {
+      "ad": "Kadir",
+      "oyuncu": "e_deri",
+      "rol": "Mahalleye bakan komiser. Lisede Uğur'la aynı sırada oturdu.",
+      "istek": "Soygunu cumartesi olmadan kapatmak, okul defterini de hiç açtırmamak.",
+      "sir": "O sınavda bütün cevapları Uğur'un kâğıdından çekti; o 54 alıp geçti, Uğur 44'le kaldı, nasıl olduğunu hiç anlamadı.",
+      "ses": "kalin",
+      "unvan": "Komiser",
+      "konusma": "Sert, kesik kesik konuşur; Müzeyyen'in karşısında birden \"efendim öğretmenim\"e döner, buna kendi de kızar."
+    },
+    {
+      "ad": "Songül",
+      "oyuncu": "k_mercan",
+      "rol": "Mahallenin terzisi. Cumartesi kızını evlendiriyor, düğün altını Leman'ın kasasında.",
+      "istek": "Kızının takısını düğünden önce eline almak.",
+      "sir": "Damat tarafına takıyı olduğundan çok söyledi.",
+      "ses": "orta",
+      "unvan": "Gelin annesi",
+      "konusma": "Hızlı, sıcak, lafı lafa ekleyerek konuşur; parasızlığa gelince şakaya vurur."
+    }
+  ],
+  "yay": [
+    {
+      "no": 1,
+      "baslik": "Elde Var Bir",
+      "olay": "Kuyumcu Leman kendi dükkânının soygun planını Müzeyyen'in önüne koyar, düzeltmesini ister. Müzeyyen toplama hatasından eski öğrencisi Uğur'u tanır ama \"Tanımadım\" der.",
+      "kanca": "Planın arkasından Müzeyyen'in Uğur'u bir puandan bıraktığı sınav kâğıdı çıkar: yine bırakacak mı?"
+    },
+    {
+      "no": 2,
+      "baslik": "Boş Kasa",
+      "olay": "Kasanın boş olduğu anlaşılır: Leman mahallenin emanet altınlarını, Müzeyyen'in on bir bileziğiyle birlikte satmıştır, soygunu sigorta için istemektedir. Uğur'un hatası da unutkanlık değildir.",
+      "kanca": "Uğur yanlış planın aynen kalmasını isterse Müzeyyen ömründe ilk kez yanlışa doğru diyecek mi?"
+    },
+    {
+      "no": 3,
+      "baslik": "Üçüncü Plan",
+      "olay": "Emanet defteri baştan sona Uğur'un yazısıdır; içeride yakalanıp boş kasayı polise göstermezse suç ona kalır. Müzeyyen iki planı da beğenmez, kareli deftere üçüncüsünü yazar.",
+      "kanca": "Yeni planda dükkâna girecek kişinin karşısında Müzeyyen'in kendi adı yazar."
+    },
+    {
+      "no": 4,
+      "baslik": "Prova",
+      "olay": "Müzeyyen eski okulunun koridoruna tebeşirle dükkânın krokisini çizer, Uğur'u saat tutup koşturur. Okula müsamere kostümü diken terzi Songül, provanın ortasında kapıdan girer.",
+      "kanca": "Songül yere bakar: \"Burası Leman Hanım'ın dükkânı değil mi?\""
+    },
+    {
+      "no": 5,
+      "baslik": "Geç Kalanlar",
+      "olay": "Cuma gecesi dükkâna vardıklarında soygun çoktan olmuştur: Leman saati öne almış, kendi camını kırmış, hırsız diye Uğur'un adını vermiştir.",
+      "kanca": "Polise verdiği delil, üstünde Müzeyyen'in kırmızı kalemi olan plandır."
+    },
+    {
+      "no": 6,
+      "baslik": "Kırmızı Kalem",
+      "olay": "Komiser Kadir, o da eski öğrencisi, planı Müzeyyen'in önüne koyar. Müzeyyen kalemin kendisine ait olduğunu söyler, tutanaktaki üç yazım yanlışını düzeltmeden de imza atmaz.",
+      "kanca": "Kadir, Uğur'un nerede olduğunu sorar. Uğur o sırada Müzeyyen'in yatak odasında saklanmaktadır."
+    },
+    {
+      "no": 7,
+      "baslik": "Üç Düğün",
+      "olay": "Cumartesi üç düğün altınsız yapılır, mahalle Uğur'u hırsız beller. Müzeyyen kapı kapı gezip kimin ne emanet ettiğini sorar, hepsini kareli deftere geçirip toplar.",
+      "kanca": "Defterdeki toplam, Leman'ın sigortaya bildirdiğinin yarısıdır; Leman hiç var olmamış altının da parasını istemektedir."
+    },
+    {
+      "no": 8,
+      "baslik": "Sözlü",
+      "olay": "Leman defterin karşılığında Müzeyyen'e on bir bileziğinin parasını ve Uğur'dan şikâyetçi olmamayı önerir. Müzeyyen defteri verir, ama bütün sayıları bilerek yanlış yazmıştır.",
+      "kanca": "Leman sigortaya o yanlışlarla gidince yakalanır; peki Müzeyyen şimdi delil mi bozmuştur?"
+    },
+    {
+      "no": 9,
+      "baslik": "Aynı Kâğıt",
+      "olay": "Uğur yine de yargılanacaktır. Kadir onu kurtarmak için yıllardır sakladığını söyler: o sınavda bütün cevapları Uğur'dan çekmiş, 54 alıp geçmiştir.",
+      "kanca": "İki kâğıt aynıysa Uğur neden 44 aldı?"
+    },
+    {
+      "no": 10,
+      "baslik": "Sağlama",
+      "olay": "Müzeyyen duruşma salonunda eski sınav kâğıdını yeniden toplar: elli dört. Eldeyi unutan kendisidir, Uğur da bunu baştan beri biliyordur. Herkesin önünde kırk dördün üstünü çizer.",
+      "kanca": "Ertesi sabah kapısının önünde, ellerinde eski sınav kâğıtlarıyla bir kuyruk vardır."
+    }
+  ],
+  "bolumler": {
+    "1": {
+      "baslik": "Elde Var Bir",
+      "planlar": [
+        {
+          "t": "soz",
+          "kim": "Müzeyyen",
+          "duygu": "sakin",
+          "soz": "Bu soygunda yakalanırlar. Toplama yanlış.",
+          "cekim": "cokyakin",
+          "mekan": "mutfak",
+          "muzik": "gizem"
+        },
+        {
+          "t": "esya",
+          "esya": "mektup",
+          "yazi": "Alarm 80 saniye. 38+47=75, yeter.",
+          "kim": "Müzeyyen",
+          "soz": "Seksen beş eder. Eldeyi unutmuş.",
+          "mekan": "mutfak"
+        },
+        {
+          "t": "soz",
+          "kim": "Leman",
+          "duygu": "sakin",
+          "soz": "Dükkânım soyulacak hocanım, siz toplamaya bakıyorsunuz.",
+          "cekim": "ikili",
+          "karsi": "Müzeyyen",
+          "karsiDuygu": "sakin",
+          "mekan": "mutfak"
+        },
+        {
+          "t": "soz",
+          "kim": "Müzeyyen",
+          "duygu": "ofkeli",
+          "soz": "Kareli defterden koparmış. Kenarını bile kesmemiş.",
+          "cekim": "gogus",
+          "karsi": "Leman",
+          "mekan": "mutfak"
+        },
+        {
+          "t": "soz",
+          "kim": "Leman",
+          "duygu": "sinsi",
+          "soz": "Bu mahallede okutmadığınız kalmadı. Kimin yazısı bu?",
+          "cekim": "yakin",
+          "karsi": "Müzeyyen",
+          "mekan": "mutfak"
+        },
+        {
+          "t": "ic",
+          "kim": "Müzeyyen",
+          "duygu": "uzgun",
+          "soz": "Eldeyi hep Uğur unuturdu.",
+          "cekim": "cokyakin",
+          "mekan": "mutfak",
+          "efekt": "kalp",
+          "muzik": "sus"
+        },
+        {
+          "t": "soz",
+          "kim": "Müzeyyen",
+          "duygu": "sakin",
+          "soz": "Tanımadım.",
+          "cekim": "ikili",
+          "karsi": "Leman",
+          "karsiDuygu": "sinsi",
+          "mekan": "mutfak"
+        },
+        {
+          "t": "esya",
+          "esya": "kapikolu",
+          "kim": "Leman",
+          "soz": "İyi. Kapıyı çekeyim o zaman.",
+          "mekan": "mutfak",
+          "muzik": "gerilim"
+        },
+        {
+          "t": "soz",
+          "kim": "Leman",
+          "duygu": "sakin",
+          "soz": "Siz düzeltin. Cuma gecesi soyulmam lazım.",
+          "cekim": "cokyakin",
+          "karsi": "Müzeyyen",
+          "mekan": "mutfak",
+          "efekt": "carpma",
+          "muzik": "sus"
+        },
+        {
+          "t": "soz",
+          "kim": "Müzeyyen",
+          "duygu": "saskin",
+          "soz": "Alarmı kapatın, olsun bitsin.",
+          "cekim": "gogus",
+          "karsi": "Leman",
+          "mekan": "mutfak",
+          "muzik": "gizem"
+        },
+        {
+          "t": "soz",
+          "kim": "Leman",
+          "duygu": "sakin",
+          "soz": "Sordum. Alarm kapalıysa sigorta ödemiyor.",
+          "cekim": "yakin",
+          "karsi": "Müzeyyen",
+          "mekan": "mutfak"
+        },
+        {
+          "t": "soz",
+          "kim": "Müzeyyen",
+          "duygu": "ofkeli",
+          "soz": "Kimsenin ödevini yapmam ben.",
+          "cekim": "ikili",
+          "karsi": "Leman",
+          "karsiDuygu": "sakin",
+          "mekan": "mutfak"
+        },
+        {
+          "t": "esya",
+          "esya": "mektup",
+          "yazi": "17+22+15=44. Kaldı.",
+          "kim": "Leman",
+          "soz": "Arkasını çevirin. Uğur siz bakmadan girmem diyor.",
+          "mekan": "mutfak",
+          "efekt": "kalp",
+          "muzik": "sus"
+        },
+        {
+          "t": "soz",
+          "kim": "Leman",
+          "duygu": "sinsi",
+          "soz": "Bir puandan bırakmışsınız. Yine bırakacak mısınız?",
+          "cekim": "ikili",
+          "karsi": "Müzeyyen",
+          "karsiDuygu": "uzgun",
+          "mekan": "mutfak",
+          "efekt": "karart"
+        }
+      ],
+      "son": {
+        "soru": "Plan yanlış kalırsa Uğur yakalanır. Müzeyyen önce planı mı düzeltsin, Uğur'u mu?",
+        "a": {
+          "etiket": "Planı düzeltsin",
+          "yon": "Müzeyyen planı düzeltmeye oturur ve sayıların arasında kasayla ilgili daha kötü bir şey okur; süre tutar ama artık suça kendi eliyle ortaktır."
+        },
+        "b": {
+          "etiket": "Uğur'u sözlüye kaldırsın",
+          "yon": "Müzeyyen kâğıdı alıp o gece Uğur'un kapısına dayanır; hatanın unutkanlık olmadığını öğrenir, karşılığında kendisinden hiç yapmadığı bir şey istenir."
+        }
+      },
+      "hatirla": "Kuyumcu Leman, sigortadan para almak için cuma gecesi kendi dükkânının soyulmasını istiyor; kareli kâğıda yazılı planı (alarm 80 saniye, 38+47=75; doğrusu 85) düzeltsin diye emekli öğretmen Müzeyyen'e getirdi, yazanın tezgâhtarı Uğur olduğunu ve Uğur'un \"hocam bakmadan girmem\" dediğini sonda söyledi. Müzeyyen toplama hatasından Uğur'u tanıdı, \"Tanımadım\" diye yalan söyledi ve yakalandı; planın arkası, Uğur'u bir puandan, 44'le (17+22+15=44) bıraktığı eski sınav kâğıdıdır."
+    },
+    "1a": {
+      "baslik": "Boş Çanta",
+      "planlar": [
+        {
+          "t": "soz",
+          "kim": "Müzeyyen",
+          "duygu": "sakin",
+          "soz": "Verin kalemi. Çıkış süresini kim ölçtü?",
+          "cekim": "cokyakin",
+          "mekan": "mutfak",
+          "muzik": "gizem"
+        },
+        {
+          "t": "esya",
+          "esya": "saat",
+          "kim": "Leman",
+          "soz": "Uğur koştu, saati ben tuttum.",
+          "mekan": "mutfak"
+        },
+        {
+          "t": "soz",
+          "kim": "Müzeyyen",
+          "duygu": "sakin",
+          "soz": "Çanta dolu muydu?",
+          "cekim": "yakin",
+          "karsi": "Leman",
+          "mekan": "mutfak"
+        },
+        {
+          "t": "soz",
+          "kim": "Leman",
+          "duygu": "sakin",
+          "soz": "Boştu. Ne fark eder?",
+          "cekim": "gogus",
+          "karsi": "Müzeyyen",
+          "mekan": "mutfak"
+        },
+        {
+          "t": "soz",
+          "kim": "Müzeyyen",
+          "duygu": "sinsi",
+          "soz": "Altın taşıyacak. Dolusunu niye ölçmediniz?",
+          "cekim": "ikili",
+          "karsi": "Leman",
+          "karsiDuygu": "saskin",
+          "mekan": "mutfak"
+        },
+        {
+          "t": "bakis",
+          "kim": "Leman",
+          "duygu": "uzgun",
+          "karsi": "Müzeyyen",
+          "karsiDuygu": "saskin",
+          "cekim": "gozler",
+          "mekan": "mutfak",
+          "efekt": "yavas",
+          "muzik": "sus"
+        },
+        {
+          "t": "soz",
+          "kim": "Müzeyyen",
+          "duygu": "saskin",
+          "soz": "Kasa boş.",
+          "cekim": "cokyakin",
+          "mekan": "mutfak",
+          "efekt": "carpma"
+        },
+        {
+          "t": "soz",
+          "kim": "Leman",
+          "duygu": "uzgun",
+          "soz": "Cumartesi üç düğün var. Herkes emanet altınını isteyecek.",
+          "cekim": "yakin",
+          "karsi": "Müzeyyen",
+          "mekan": "mutfak",
+          "muzik": "gerilim"
+        },
+        {
+          "t": "soz",
+          "kim": "Müzeyyen",
+          "duygu": "ofkeli",
+          "soz": "Benim on bir bilezik kimin düğününe gitti?",
+          "cekim": "gogus",
+          "karsi": "Leman",
+          "mekan": "mutfak"
+        },
+        {
+          "t": "soz",
+          "kim": "Leman",
+          "duygu": "sinsi",
+          "soz": "Soyulursam sigorta öder. Soyulmazsam siz soyulmuş olursunuz.",
+          "cekim": "cokyakin",
+          "karsi": "Müzeyyen",
+          "mekan": "mutfak"
+        },
+        {
+          "t": "esya",
+          "esya": "mektup",
+          "yazi": "85-8=77. Geçer.",
+          "kim": "Müzeyyen",
+          "soz": "Kapıyı kapatmasın, sekiz saniye kazanır. Bu sefer geçer.",
+          "mekan": "mutfak"
+        },
+        {
+          "t": "esya",
+          "esya": "cekmece",
+          "yazi": "Gece yarısı",
+          "kim": "Müzeyyen",
+          "soz": "Bileziklerin kutusu duruyor bari.",
+          "mekan": "yatakodasi",
+          "muzik": "huzun"
+        },
+        {
+          "t": "esya",
+          "esya": "telefon",
+          "kimden": "312 Uğur",
+          "yazi": "Hocam niye düzelttiniz? O yanlış bana lazımdı.",
+          "mekan": "yatakodasi",
+          "efekt": "kalp",
+          "muzik": "sus"
+        },
+        {
+          "t": "soz",
+          "kim": "Müzeyyen",
+          "duygu": "saskin",
+          "soz": "Eldeyi bilerek mi unuttun sen?",
+          "cekim": "cokyakin",
+          "mekan": "yatakodasi",
+          "efekt": "karart"
+        }
+      ],
+      "son": {
+        "soru": "Soygun olmazsa kimse altınını alamaz. Müzeyyen planı mı bozsun, oyunu mu?",
+        "a": {
+          "etiket": "Planı yeniden bozsun",
+          "yon": "Müzeyyen sabah Leman'a gidip düzelttiği plana bu kez kendi eliyle bir yanlış yerleştirir; bilerek yanlış yazarken eli titrer, Leman da eline bakar."
+        },
+        "b": {
+          "etiket": "Komşuları dükkâna toplasın",
+          "yon": "Müzeyyen emaneti olan herkesi altınını istemeye dükkânın önüne yığar; Leman kasayı açmaz, kalabalığa emanet defterini açar: baştan sona Uğur'un yazısı."
+        }
+      },
+      "hatirla": "Müzeyyen, çıkış süresinin boş çantayla ölçülmesinden kasanın boş olduğunu anladı: mahallenin emanet altınlarıyla kendi 11 bileziği de gitmiş, cumartesi üç düğün var ve Leman ancak cuma soyulursa sigorta parasıyla ödeyebileceğini söylüyor; Müzeyyen planı yine de düzeltti (kapı açık kalacak, 85-8=77 saniye, alarm 80) ve doğru plan Leman'da. Gece yarısı Uğur \"Hocam niye düzelttiniz? O yanlış bana lazımdı\" yazdı; Müzeyyen hatanın bilerek yapıldığını anladı ama nedenini bilmiyor, Leman'ın bundan haberi yok."
+    },
+    "1b": {
+      "baslik": "Yoklama",
+      "planlar": [
+        {
+          "t": "esya",
+          "esya": "golge",
+          "kim": "Müzeyyen",
+          "soz": "Üç yüz on iki!",
+          "mekan": "kapi",
+          "muzik": "gizem"
+        },
+        {
+          "t": "soz",
+          "kim": "Uğur",
+          "duygu": "saskin",
+          "soz": "Burada!",
+          "cekim": "cokyakin",
+          "mekan": "kapi",
+          "muzik": "komedi"
+        },
+        {
+          "t": "soz",
+          "kim": "Müzeyyen",
+          "duygu": "ofkeli",
+          "soz": "Numaranı unutmamışsın. Kırk yediyle otuz sekizi topla.",
+          "cekim": "ikili",
+          "karsi": "Uğur",
+          "karsiDuygu": "saskin",
+          "mekan": "kapi"
+        },
+        {
+          "t": "soz",
+          "kim": "Uğur",
+          "duygu": "sakin",
+          "soz": "Seksen beş.",
+          "cekim": "gogus",
+          "karsi": "Müzeyyen",
+          "mekan": "kapi"
+        },
+        {
+          "t": "soz",
+          "kim": "Müzeyyen",
+          "duygu": "saskin",
+          "soz": "Kâğıda yetmiş beş yazmışsın.",
+          "cekim": "yakin",
+          "karsi": "Uğur",
+          "mekan": "kapi"
+        },
+        {
+          "t": "soz",
+          "kim": "Uğur",
+          "duygu": "uzgun",
+          "soz": "Cuma gecesi yakalanmam lazım.",
+          "cekim": "cokyakin",
+          "karsi": "Müzeyyen",
+          "mekan": "kapi",
+          "efekt": "carpma",
+          "muzik": "sus"
+        },
+        {
+          "t": "yer",
+          "mekan": "oturma",
+          "yazi": "Uğur'un evi",
+          "kim": "Müzeyyen",
+          "soz": "Leman soyulmak istiyor, sen yakalanmak. Çalan kim?",
+          "muzik": "gizem"
+        },
+        {
+          "t": "soz",
+          "kim": "Uğur",
+          "duygu": "sakin",
+          "soz": "Yine Leman Hanım. Emanetleri satmış, kasa boş.",
+          "cekim": "yakin",
+          "karsi": "Müzeyyen",
+          "mekan": "oturma"
+        },
+        {
+          "t": "esya",
+          "esya": "mektup",
+          "yazi": "Emanet: Müzeyyen Hoca, 11 bilezik",
+          "kim": "Uğur",
+          "soz": "Defterde hep benim yazım var. Boş kasayı polis görsün.",
+          "mekan": "oturma"
+        },
+        {
+          "t": "soz",
+          "kim": "Müzeyyen",
+          "duygu": "sakin",
+          "soz": "Gidiş yolun doğru. Sonuç kaç yıl hapis?",
+          "cekim": "gogus",
+          "karsi": "Uğur",
+          "mekan": "oturma"
+        },
+        {
+          "t": "soz",
+          "kim": "Uğur",
+          "duygu": "sakin",
+          "soz": "Altı yıl. Sağlamasını da yaptım.",
+          "cekim": "cokyakin",
+          "karsi": "Müzeyyen",
+          "mekan": "oturma",
+          "muzik": "huzun"
+        },
+        {
+          "t": "soz",
+          "kim": "Müzeyyen",
+          "duygu": "uzgun",
+          "soz": "Üniversiteyi kazanmıştın sen. Bırakmasaydım…",
+          "cekim": "yakin",
+          "karsi": "Uğur",
+          "mekan": "oturma"
+        },
+        {
+          "t": "soz",
+          "kim": "Uğur",
+          "duygu": "sakin",
+          "soz": "Planın altına 'doğru' yazın hocam. Ödeşelim.",
+          "cekim": "ikili",
+          "karsi": "Müzeyyen",
+          "karsiDuygu": "uzgun",
+          "mekan": "oturma",
+          "muzik": "sus"
+        },
+        {
+          "t": "soz",
+          "kim": "Müzeyyen",
+          "duygu": "saskin",
+          "soz": "Yetmiş beşe mi?",
+          "cekim": "cokyakin",
+          "mekan": "oturma",
+          "efekt": "karart"
+        }
+      ],
+      "son": {
+        "soru": "Yazarsa Uğur altı yıl yatar. Müzeyyen yazsın mı, dükkâna onun yerine mi girsin?",
+        "a": {
+          "etiket": "Yanlışa 'doğru' yazsın",
+          "yon": "Müzeyyen ömründe ilk kez yanlış bir toplamanın altına 'doğru' yazar; Leman planı beğenir ve cuma gecesi kapıda bekleyecek bir gözcü ister: Müzeyyen'i."
+        },
+        "b": {
+          "etiket": "Dükkâna kendisi girsin",
+          "yon": "Müzeyyen planda Uğur'un adını çizip kendi adını yazar: kendi bileziğini aramaya giren bir emekliyi kim hapse atar? Hesaba katmadığı tek şey, Uğur'un onu yalnız bırakmayacağıdır."
+        }
+      },
+      "hatirla": "Müzeyyen, okul numarası 312 olan Uğur'un kapısına gitti: Uğur 38+47'nin 85 ettiğini biliyor, plana bilerek 75 yazmış, cuma gecesi içeride yakalanıp polise boş kasayı göstermek istiyor, çünkü Leman emanet altınları (Müzeyyen'in 11 bileziği dahil) satmış ve emanet defterini baştan sona Uğur'a yazdırmış. Altı yıl hapsi göze alan Uğur, bir puan yüzünden üniversiteye gidemediği için Müzeyyen'den ödeşmek üzere yanlış planın altına \"doğru\" yazmasını istedi; plan Müzeyyen'de, Leman'ın bu konuşmadan haberi yok."
+    }
+  }
+}

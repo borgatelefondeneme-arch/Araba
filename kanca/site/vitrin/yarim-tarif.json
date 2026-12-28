@@ -7,7 +7,7 @@
   "tema": "ask",
   "sesli": {
     "1": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13],
-    "1a": [7, 10, 11],
+    "1a": [2, 7, 10, 11],
     "1b": []
   },
   "kadro": [
@@ -300,7 +300,8 @@
           "soz": "Kırk yıldır girmedim ben bu kapıdan.",
           "cekim": "gogus",
           "karsi": "Cemre",
-          "mekan": "lokanta"
+          "mekan": "lokanta",
+          "kz": [0.17, 0.41, 0.8, 1.32, 1.52, 1.66]
         },
         {
           "t": "soz",
