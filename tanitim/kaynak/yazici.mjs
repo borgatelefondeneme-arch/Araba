@@ -1,0 +1,14 @@
+// Yazı katmanını saydam video (png/mov) olarak üretir: node yazici.mjs kurgu.json cikti.mov [--olcek 1] [--kare 1.2,3.4 --klasor d]
+import fs from 'node:fs'; import path from 'node:path'; import { spawn, spawnSync } from 'node:child_process'; import { createRequire } from 'node:module'; import { serve } from './motor.mjs';
+const require = createRequire(import.meta.url); let chromium; try { ({ chromium } = require('playwright')); } catch { ({ chromium } = createRequire(process.execPath + '/../../lib/node_modules/x')('playwright')); }
+const A = process.argv.slice(2), opt = (n, d) => { const i = A.indexOf('--' + n); return i < 0 ? d : A[i + 1]; }; const [tl, out] = A; const T = JSON.parse(fs.readFileSync(tl)), SC = +opt('olcek', 1), W = Math.round(T.W * SC / 2) * 2, H = Math.round(T.H * SC / 2) * 2, FPS = T.fps, N = T.frames, stills = opt('kare') && opt('kare').split(',').map(Number), K = stills ? 1 : +opt('isci', 4);
+const srv = await serve(), b = await chromium.launch(), url = `http://127.0.0.1:${srv.address().port}/__film/yazi.html`;
+const open = async () => { const p = await b.newPage({ viewport: { width: 400, height: 300 } }); p.on('pageerror', e => console.log('HATA', e.message)); await p.goto(url); await p.waitForFunction(() => window.Yazi); const ok = await p.evaluate((o) => window.Yazi.init(o), { W, H, items: T.titles, url: T.url }); if (!ok) console.log('yazı tipi yüklenemedi'); return p; };
+if (stills) { const p = await open(); for (const s of stills) fs.writeFileSync(path.join(opt('klasor', '.'), `yazi@${s}.png`), Buffer.from(await p.evaluate((t) => window.Yazi.grab(t), s), 'base64')); }
+else {
+  const parts = Array.from({ length: K }, (_, i) => [Math.round(N * i / K), Math.round(N * (i + 1) / K)]); const files = parts.map((_, i) => out.replace(/\.mov$/, `.${i}.mov`));
+  await Promise.all(parts.map(async ([a, z], i) => { const p = await open(); const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'png', '-framerate', String(FPS), '-i', '-', '-c:v', 'copy', files[i]], { stdio: ['pipe', 'inherit', 'inherit'] }); const end = new Promise(r => ff.on('close', r)); let blank = null;
+    for (let f = a; f < z; f++) { const t = f / FPS; let d; const on = await p.evaluate((t) => window.Yazi.active(t), t); if (!on && blank) d = blank; else { d = Buffer.from(await p.evaluate((t) => window.Yazi.grab(t), t), 'base64'); if (!on) blank = d; } if (!ff.stdin.write(d)) await new Promise(r => ff.stdin.once('drain', r)); } ff.stdin.end(); await end; await p.close(); }));
+  fs.writeFileSync(out + '.txt', files.map(f => `file '${path.resolve(f)}'`).join('\n')); spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', out + '.txt', '-c', 'copy', out], { stdio: 'inherit' }); for (const f of [...files, out + '.txt']) fs.unlinkSync(f);
+}
+await b.close(); srv.close();
