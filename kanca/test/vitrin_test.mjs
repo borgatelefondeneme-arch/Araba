@@ -54,7 +54,7 @@ function denetle(dosya) {
   }
   de('kadro', new Set(d.kadro.map(k => k.oyuncu)).size === d.kadro.length, 'aynı oyuncu iki rolde');
 
-  if (d.yildiz) de('yildiz', dolu(d.yildiz.ad) && /^cizim:/.test(d.yildiz.kod) && /^<svg[^>]+width=[\s\S]+<\/svg>$/.test(d.yildiz.svg) && !/<script|<image|<text|href|\son\w+=/i.test(d.yildiz.svg), 'nesne çizimi eksik ya da bozuk');
+  for (const c of [d.yildiz, ...Object.entries(d.cizimler || {}).map(([kod, v]) => ({ kod, ...v }))].filter(Boolean)) de(c.kod, dolu(c.ad) && /^cizim:/.test(c.kod) && /^<svg[^>]+width=[\s\S]+<\/svg>$/.test(c.svg) && !/<script|<image|<text|href|\son\w+=/i.test(c.svg), 'nesne çizimi eksik ya da bozuk');
 
   de('yay', d.yay?.length === 10, `10 bölüm olmalı, ${d.yay?.length}`);
   (d.yay ?? []).forEach((y, i) => {
@@ -99,7 +99,7 @@ function denetle(dosya) {
       if (x.karsiDuygu) de(y, x.karsi && DUYGU.has(x.karsiDuygu), `karsiDuygu ${x.karsiDuygu}`);
       if (x.efekt) de(y, EFEKT.has(x.efekt), `efekt ${x.efekt}`);
       if (x.t === 'esya') {
-        const cz = d.yildiz && x.esya === d.yildiz.kod; de(y, ESYA.has(x.esya) || cz, `esya ${x.esya}`);
+        const cz = (d.yildiz && x.esya === d.yildiz.kod) || !!(d.cizimler || {})[x.esya]; de(y, ESYA.has(x.esya) || cz, `esya ${x.esya}`);
         if (x.soz) de(y, adlar.has(x.kim), `kim ${x.kim}`);
         if (!cz && x.esya !== 'evrak') de(y, existsSync(join(KOK, '..', ODA.EYLEM[x.esya] ? 'plan' : 'esya', x.esya + '.webp')), `resmi yok: ${x.esya}`);
         if (x.esya === 'telefon') de(y, dolu(x.kimden) && dolu(x.yazi), 'telefonda kimden ve yazi gerekli');

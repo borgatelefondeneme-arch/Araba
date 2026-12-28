@@ -7,8 +7,8 @@
   "tema": "komedi",
   "sesli": {
     "1": [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 13],
-    "1a": [0, 4, 5, 6, 7, 8, 9, 10, 13],
-    "1b": [0, 2, 3, 4, 6, 7, 8, 9, 10, 12]
+    "1a": [0, 1, 2, 3, 4, 5, 7, 9, 10, 13],
+    "1b": [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]
   },
   "kadro": [
     {
@@ -143,7 +143,7 @@
           "karsiDuygu": "saskin",
           "mekan": "kapi",
           "muzik": "sus",
-          "kz": [0.08, 0.6, 1.1, 1.77]
+          "kz": [0.06, 0.48, 0.86, 1.45]
         },
         {
           "t": "soz",
@@ -165,7 +165,7 @@
           "cekim": "yakin",
           "karsi": "Mert",
           "mekan": "yali",
-          "kz": [0.07, 0.51, 1.03, 1.85, 2.25, 2.59]
+          "kz": [0.07, 0.73, 1.2, 2.1, 2.45, 2.79]
         },
         {
           "t": "soz",
@@ -180,7 +180,7 @@
         {
           "t": "esya",
           "esya": "corba",
-          "yazi": "Bir kâse sonra",
+          "yazi": "İkinci kâse",
           "mekan": "yali"
         },
         {
@@ -194,7 +194,7 @@
           "mekan": "yali",
           "efekt": "carpma",
           "muzik": "sus",
-          "kz": [0.06, 0.55, 0.89, 1.37, 2.45, 3.03, 3.15, 3.51]
+          "kz": [0.31, 0.73, 0.99, 1.44, 2.5, 3.12, 3.2, 3.57]
         },
         {
           "t": "soz",
@@ -216,7 +216,7 @@
           "karsi": "Mert",
           "karsiDuygu": "saskin",
           "mekan": "yali",
-          "kz": [0.07, 0.33, 0.67, 1.02]
+          "kz": [0.07, 0.36, 0.5, 0.76]
         },
         {
           "t": "soz",
@@ -237,7 +237,7 @@
           "karsiDuygu": "saskin",
           "mekan": "yali",
           "muzik": "gizem",
-          "kz": [0.07, 0.35, 0.95, 1.46, 1.66, 2.56, 2.68, 2.84, 3.45]
+          "kz": [0.07, 0.31, 0.83, 1.29, 1.49, 2.57, 2.69, 2.85, 3.45]
         },
         {
           "t": "soz",
@@ -268,7 +268,7 @@
           "mekan": "yali",
           "muzik": "komedi",
           "hareket": "yaklasir",
-          "kz": [0.07, 0.59, 1.03, 1.96, 2.18, 2.78]
+          "kz": [0.07, 0.59, 1.02, 1.9, 2.14, 2.47]
         }
       ],
       "son": {
@@ -307,7 +307,8 @@
           "karsi": "Mert",
           "karsiDuygu": "saskin",
           "mekan": "yali",
-          "muzik": "komedi"
+          "muzik": "komedi",
+          "kz": [0.07, 0.96, 1.74, 2.16, 2.31]
         },
         {
           "t": "soz",
@@ -318,7 +319,8 @@
           "karsi": "Mert",
           "karsiDuygu": "uzgun",
           "mekan": "yali",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kz": [0.06, 0.36]
         },
         {
           "t": "soz",
@@ -327,7 +329,8 @@
           "soz": "Elli bin.",
           "cekim": "gogus",
           "karsi": "Mualla",
-          "mekan": "yali"
+          "mekan": "yali",
+          "kz": [0.07, 0.4]
         },
         {
           "t": "soz",
@@ -355,11 +358,10 @@
           "t": "soz",
           "kim": "Mualla",
           "duygu": "sinsi",
-          "soz": "Dört sahte Kemal geldi, yaşını hepsi bildi. Seni yakalanasın diye yollamış.",
+          "soz": "Senden önce dört Kemal geldi, hepsi kırkındaydı. Seni yakalanasın diye yollamış.",
           "cekim": "yakin",
           "karsi": "Mert",
-          "mekan": "yali",
-          "kz": [0.07, 0.41, 0.83, 1.25, 2.05, 2.47, 2.85, 3.74, 4.04, 4.8, 5.06]
+          "mekan": "yali"
         },
         {
           "t": "soz",
@@ -374,13 +376,12 @@
           "t": "soz",
           "kim": "Mualla",
           "duygu": "sakin",
-          "soz": "Sahte torunu yutana bunak derler. Raporu hazırdır.",
+          "soz": "Sahte torunu yutana bunak raporu verirler. Fabrika Handan'a kalır.",
           "cekim": "gogus",
           "karsi": "Mert",
           "karsiDuygu": "saskin",
           "mekan": "yali",
-          "muzik": "gizem",
-          "kz": [0.07, 0.81, 1.41, 1.9, 2.3, 3.26, 3.74]
+          "muzik": "gizem"
         },
         {
           "t": "soz",
@@ -401,7 +402,7 @@
           "cekim": "cokyakin",
           "mekan": "yali",
           "muzik": "huzun",
-          "kz": [0.07, 1.43, 1.67, 1.87, 2.27, 2.53, 3.31, 3.65, 4.87]
+          "kz": [0.06, 1.19, 1.35, 1.54, 1.82, 2.02, 2.88, 3.12, 4.24]
         },
         {
           "t": "bakis",
@@ -432,7 +433,7 @@
           "mekan": "yali",
           "efekt": "kalp",
           "muzik": "sus",
-          "kz": [0.09, 0.39, 0.77, 0.97, 1.29, 1.85, 2.11, 2.39, 2.65, 2.87]
+          "kz": [0.06, 0.27, 0.55, 0.71, 1.0, 2.12, 2.46, 2.74, 3.05, 3.33]
         }
       ],
       "son": {
@@ -459,13 +460,13 @@
           "cekim": "cokyakin",
           "mekan": "yali",
           "muzik": "komedi",
-          "kz": [0.06, 0.53, 1.34, 1.7]
+          "kz": [0.06, 0.49, 1.14, 1.48]
         },
         {
           "t": "soz",
           "kim": "Mualla",
           "duygu": "sinsi",
-          "soz": "Gece on birde mi? Çalışkan bankaymış. Çorbamı getir de yat.",
+          "soz": "Akşam dokuzda mı? Çalışkan bankaymış. Çorbamı getir de yat.",
           "cekim": "ikili",
           "karsi": "Mert",
           "karsiDuygu": "mutlu",
@@ -508,7 +509,8 @@
           "soz": "Vitaminse ben niye esniyorum?",
           "cekim": "cokyakin",
           "mekan": "yatakodasi",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kz": [0.07, 0.77, 1.03, 1.35]
         },
         {
           "t": "soz",

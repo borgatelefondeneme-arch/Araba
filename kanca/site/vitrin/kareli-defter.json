@@ -142,7 +142,7 @@
         {
           "t": "esya",
           "esya": "mektup",
-          "yazi": "Alarm 80 saniye. 38+47=75, yeter.",
+          "yazi": "Giriş 38, çıkış 47, toplam 75. Alarm 80.",
           "kim": "Müzeyyen",
           "soz": "Seksen beş eder. Eldeyi unutmuş.",
           "mekan": "mutfak",
@@ -513,7 +513,7 @@
           "esya": "mektup",
           "yazi": "Emanet: Müzeyyen Hoca, 11 bilezik",
           "kim": "Uğur",
-          "soz": "Defterde hep benim yazım var. Boş kasayı polis görsün.",
+          "soz": "Defter benim yazım, bana inanmazlar. Kasayı polis kendi görsün.",
           "mekan": "oturma"
         },
         {
