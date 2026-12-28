@@ -32,12 +32,15 @@ Bolum = {
 ```
 
 - `duygu`: sakin | mutlu | ofkeli | uzgun | saskin | sinsi
-- `cekim`: gogus | yakin | cokyakin | omuz (konuşan, `karsi`nin omzunun üstünden; `karsi` verilen gogus konuşması da böyle çizilir) | ikili (ekran çapraz bölünür, iki yüz) | gozler (iki çift göz, bakışma)
+- `cekim`: genis (uzaktan, mekân görünür; `karsi` verilirse ikisi aynı karede) | gogus | yakin | cokyakin | omuz (konuşan, `karsi`nin omzunun üstünden; `karsi` verilen gogus konuşması da böyle çizilir) | ikili (ekran çapraz bölünür, iki yüz) | gozler (iki çift göz, bakışma)
 - `aci` (isteğe bağlı): duz | alttan (güçlü, tehditkâr) | ustten (ezilmiş, yalnız) | egik (dünyası kayan). Verilmezse duygudan çıkar.
-- `esya` alanında `cizim:<no>`: dizinin kendi nesnesi (`dizi.yildiz = {ad, kod, tarif, svg}`); model çizer, `K.oda.svgTemiz` ayıklar.
+- `hareket` (isteğe bağlı): girer | cikar | yaklasir | irkilir | egilir. `kalabalik: true`: çevrede insanlar.
+- `esya` alanında `cizim:<no>`: diziye özel çizim. Dizinin nesnesi `dizi.yildiz = {ad, kod, tarif, svg}`, bölümlere çizilenler `dizi.cizimler[kod] = {ad, tarif, svg}`; model çizer, `K.oda.svgTemiz` ayıklar.
+- `foto`, `golge`, `yuzlesme`: `yuz` (ve `yuz2`) kimin göründüğünü söyler. `evrak`: `kimden` belgenin adı, `yazi` altı çizili satır.
+- `bolum.plan`: bölümün yenilediği sezon haritası satırları `[{no, baslik, olay, kanca}]`; `K.oda.yayi(dizi, yol)` geçerli haritayı verir.
 - `efekt`: yok | carpma (ani zum + vuruş) | flas | sarsinti | kalp (kalp atışı) | karart | yavas
 - `muzik`: huzun | ask | gerilim | komedi | gizem | aksiyon | sus (sessizlik). Yalnız değiştiği planda yazılır.
-- `esya`: telefon | mektup | yuzuk | anahtar | zarf | dosya | kolye | patik | saat | usb | foto
+- `esya`: telefon | mektup | yuzuk | anahtar | zarf | dosya | kolye | patik | saat | usb | foto | evrak
 
 ### Oyuncular (`oyuncu`)
 

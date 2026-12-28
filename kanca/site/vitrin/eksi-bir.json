@@ -153,7 +153,7 @@
           "kim": "Cevdet",
           "duygu": "sakin",
           "soz": "Rapor istedim usta. Kızımı istemişsin.",
-          "cekim": "ikili",
+          "cekim": "genis",
           "karsi": "Tolga",
           "karsiDuygu": "saskin",
           "mekan": "merdiven"
@@ -183,13 +183,12 @@
           "mekan": "merdiven"
         },
         {
-          "t": "soz",
+          "t": "esya",
+          "esya": "cizim:asansor-dugmesi",
+          "mekan": "asansor",
           "kim": "Tolga",
           "duygu": "saskin",
-          "soz": "Arızaların biri hakikiydi ama. Düğmede sakız vardı.",
-          "cekim": "yakin",
-          "karsi": "Cevdet",
-          "mekan": "merdiven"
+          "soz": "Arızaların biri hakikiydi ama. Düğmede sakız vardı."
         },
         {
           "t": "soz",
@@ -203,13 +202,14 @@
         },
         {
           "t": "esya",
-          "esya": "mektup",
+          "esya": "evrak",
           "mekan": "merdiven",
           "yazi": "Kapıcı dairesi 19 gün içinde boşaltılacaktır.",
           "kim": "Cevdet",
           "soz": "Sen kızıma yazmışsın. Ben de babana yazdım.",
           "efekt": "carpma",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kimden": "Tahliye ihtarı"
         },
         {
           "t": "soz",
@@ -218,7 +218,8 @@
           "soz": "Babam giderse kaloriferi kim yakacak?",
           "cekim": "cokyakin",
           "mekan": "merdiven",
-          "muzik": "gerilim"
+          "muzik": "gerilim",
+          "hareket": "irkilir"
         },
         {
           "t": "soz",
@@ -260,7 +261,8 @@
           "karsiDuygu": "saskin",
           "mekan": "asansor",
           "efekt": "karart",
-          "muzik": "gerilim"
+          "muzik": "gerilim",
+          "hareket": "yaklasir"
         }
       ],
       "son": {
@@ -330,7 +332,8 @@
           "soz": "Ev sahibi kendi evinden çıkar mı oğlum?",
           "cekim": "cokyakin",
           "mekan": "kapi",
-          "muzik": "gizem"
+          "muzik": "gizem",
+          "hareket": "yaklasir"
         },
         {
           "t": "esya",
@@ -341,13 +344,14 @@
         },
         {
           "t": "esya",
-          "esya": "mektup",
+          "esya": "evrak",
           "mekan": "kapi",
-          "yazi": "Makbuz 63. Kapıcı dairesi taksiti. İmza: Cevdet",
+          "yazi": "63. taksit, kapıcı dairesi. İmza: Cevdet",
           "kim": "Tolga",
           "soz": "Baba... Sen burayı satın mı aldın?",
           "efekt": "carpma",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kimden": "Makbuz"
         },
         {
           "t": "soz",
@@ -386,14 +390,15 @@
           "kim": "Cevdet",
           "soz": "Küslüğe sonra devam ederiz Hikmet Efendi. İmza.",
           "efekt": "carpma",
-          "muzik": "gerilim"
+          "muzik": "gerilim",
+          "yuz": "Cevdet"
         },
         {
           "t": "soz",
           "kim": "Hikmet",
           "duygu": "sakin",
           "soz": "Buyur Cevdet Bey. Evime hoş geldin.",
-          "cekim": "ikili",
+          "cekim": "genis",
           "karsi": "Cevdet",
           "karsiDuygu": "sakin",
           "mekan": "kapi"
@@ -432,14 +437,15 @@
           "soz": "Binmeyin Cevdet Bey! Bu sefer sahiden bozuk!",
           "cekim": "cokyakin",
           "mekan": "merdiven",
-          "muzik": "aksiyon"
+          "muzik": "aksiyon",
+          "hareket": "yaklasir"
         },
         {
           "t": "soz",
           "kim": "Cevdet",
           "duygu": "sakin",
           "soz": "Onuncusunu yemem usta. Babana iniyorum.",
-          "cekim": "ikili",
+          "cekim": "genis",
           "karsi": "Tolga",
           "karsiDuygu": "saskin",
           "mekan": "merdiven",
@@ -502,7 +508,9 @@
           "t": "esya",
           "esya": "yuzlesme",
           "mekan": "teras",
-          "efekt": "yavas"
+          "efekt": "yavas",
+          "yuz": "Tolga",
+          "yuz2": "İpek"
         },
         {
           "t": "soz",
@@ -517,13 +525,14 @@
         },
         {
           "t": "esya",
-          "esya": "mektup",
+          "esya": "evrak",
           "mekan": "teras",
-          "yazi": "Daire 19 günde boşaltılacak. İmza: Cevdet, İpek",
+          "yazi": "19 günde boşaltılacak. İmza: Cevdet ve İpek",
           "kim": "İpek",
           "soz": "Sonunu okumadın mı sen?",
           "efekt": "carpma",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kimden": "Tahliye ihtarı"
         },
         {
           "t": "soz",
@@ -556,7 +565,8 @@
           "karsiDuygu": "saskin",
           "mekan": "teras",
           "efekt": "karart",
-          "muzik": "gerilim"
+          "muzik": "gerilim",
+          "hareket": "yaklasir"
         }
       ],
       "son": {
@@ -572,5 +582,11 @@
       },
       "hatirla": "Tolga İpek'e mektubu yanlışlıkla Cevdet'e verdiğini, dokuz arızanın sekizinin yalan olduğunu anlattı; İpek dokuzuncuyu da düğmeye sakız yapıştırarak kendisinin çıkardığını söyledi, ama 19 günlük tahliye kâğıdında ev sahibi olarak onun da imzası çıktı: önce imzalamış, sonra okumuş, binanın yıkılacağını bildiğini ise Tolga'dan sakladı. \"Onuncusunu yemem\" deyip sahiden arızalı asansöre binen Cevdet, Hikmet'e varamadan iki kat arasında kaldı ve okumadığı raporda ne yazdığını sesli mesajla soruyor; mektup hâlâ onda, kâğıt Tolga'da, Hikmet hiçbir şey bilmiyor, İpek \"önce kâğıdı geri alsın\" diyor."
     }
+  },
+  "yildiz": {
+    "ad": "asansör düğmesi",
+    "kod": "cizim:asansor-dugmesi",
+    "tarif": "pirinç düğme levhası, altı numaralı düğmenin üstünde yapışmış pembe sakız",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 800\" width=\"1000\" height=\"1000\"><defs><linearGradient id=\"f\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffe08a\"/><stop offset=\"40%\" stop-color=\"#e0a03a\"/><stop offset=\"100%\" stop-color=\"#a8601f\"/></linearGradient><linearGradient id=\"p\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f7c75c\"/><stop offset=\"50%\" stop-color=\"#cf8a2e\"/><stop offset=\"100%\" stop-color=\"#93501f\"/></linearGradient><linearGradient id=\"t\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#fff3c0\"/><stop offset=\"100%\" stop-color=\"#eeb04a\"/></linearGradient><linearGradient id=\"s\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#965020\"/><stop offset=\"100%\" stop-color=\"#54261f\"/></linearGradient><linearGradient id=\"r\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff0b0\"/><stop offset=\"50%\" stop-color=\"#d9963a\"/><stop offset=\"100%\" stop-color=\"#7d4220\"/></linearGradient><radialGradient id=\"i\" cx=\"35%\" cy=\"30%\" r=\"75%\"><stop offset=\"0\" stop-color=\"#fffbea\"/><stop offset=\"55%\" stop-color=\"#f3dfb4\"/><stop offset=\"100%\" stop-color=\"#c79a68\"/></radialGradient><radialGradient id=\"y\" cx=\"45%\" cy=\"40%\" r=\"65%\"><stop offset=\"0\" stop-color=\"#fffde0\"/><stop offset=\"45%\" stop-color=\"#ffe640\"/><stop offset=\"100%\" stop-color=\"#ffa41c\"/></radialGradient><radialGradient id=\"h\"><stop offset=\"45%\" stop-color=\"#fff27a\" stop-opacity=\"1\"/><stop offset=\"100%\" stop-color=\"#ffd23c\" stop-opacity=\"0\"/></radialGradient><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff9fd2\"/><stop offset=\"45%\" stop-color=\"#ff4fa8\"/><stop offset=\"100%\" stop-color=\"#d81f80\"/></linearGradient></defs><path d=\"M140 146Q140 124 150 118L216 78Q226 73 240 75L628 115Q650 118 650 142L650 668Q650 684 638 692L574 730Q562 738 546 733L164 692Q140 689 140 664Z\" fill=\"url(#s)\"/><path d=\"M144 126L216 78Q226 73 240 75L628 115Q642 117 646 126L562 174L150 136Z\" fill=\"url(#t)\"/><path d=\"M600 160L600 708L574 726L566 180Z\" fill=\"#b56a2a\" opacity=\"0.6\"/><path d=\"M638 150L638 672\" fill=\"none\" stroke=\"#5fe6e2\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M560 168L642 122\" fill=\"none\" stroke=\"#1d0b13\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M236 88L420 107M446 110L470 112\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\"/><g transform=\"skewY(6)\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"140\" y=\"105\" width=\"430\" height=\"570\" rx=\"26\" fill=\"url(#f)\" stroke=\"#1d0b13\" stroke-width=\"7\"/><path d=\"M150 640L150 134Q151 115 170 115L510 115\" fill=\"none\" stroke=\"#fff6cf\" stroke-width=\"5\"/><rect x=\"160\" y=\"125\" width=\"390\" height=\"530\" rx=\"16\" fill=\"url(#p)\" stroke=\"#1d0b13\" stroke-width=\"4\"/><path d=\"M168 645L540 645L540 150\" fill=\"none\" stroke=\"#ffd98a\" stroke-width=\"4\" opacity=\"0.7\"/><path d=\"M561 140L561 645\" fill=\"none\" stroke=\"#6fe8e0\" stroke-width=\"4\"/><path d=\"M164 560Q184 578 180 602Q202 608 208 628Q216 648 196 651L176 651Q164 650 164 638Z\" fill=\"#4f9c86\" opacity=\"0.75\"/><path d=\"M174 588Q184 604 178 614\" fill=\"none\" stroke=\"#a5dcc0\" stroke-width=\"4\"/><ellipse cx=\"262\" cy=\"225\" rx=\"121\" ry=\"118\" fill=\"url(#h)\"/><g stroke=\"#1d0b13\"><g fill=\"url(#r)\" stroke-width=\"7\"><ellipse cx=\"262\" cy=\"225\" rx=\"68\" ry=\"70\"/><ellipse cx=\"448\" cy=\"225\" rx=\"68\" ry=\"70\"/><ellipse cx=\"262\" cy=\"390\" rx=\"68\" ry=\"70\"/><ellipse cx=\"448\" cy=\"390\" rx=\"68\" ry=\"70\"/><ellipse cx=\"262\" cy=\"555\" rx=\"68\" ry=\"70\"/><ellipse cx=\"448\" cy=\"555\" rx=\"68\" ry=\"70\"/></g><g fill=\"#a87850\" stroke-width=\"7\"><ellipse cx=\"264\" cy=\"223\" rx=\"53\" ry=\"55\" fill=\"#e8780f\"/><ellipse cx=\"450\" cy=\"388\" rx=\"53\" ry=\"55\"/><ellipse cx=\"450\" cy=\"223\" rx=\"53\" ry=\"55\"/><ellipse cx=\"264\" cy=\"388\" rx=\"53\" ry=\"55\"/><ellipse cx=\"264\" cy=\"553\" rx=\"53\" ry=\"55\"/><ellipse cx=\"450\" cy=\"553\" rx=\"53\" ry=\"55\"/></g><g fill=\"url(#i)\" stroke-width=\"5\"><ellipse cx=\"254\" cy=\"231\" rx=\"48\" ry=\"50\" fill=\"url(#y)\"/><ellipse cx=\"440\" cy=\"231\" rx=\"48\" ry=\"50\"/><ellipse cx=\"254\" cy=\"396\" rx=\"48\" ry=\"50\"/><ellipse cx=\"440\" cy=\"396\" rx=\"48\" ry=\"50\"/><ellipse cx=\"254\" cy=\"561\" rx=\"48\" ry=\"50\"/><ellipse cx=\"440\" cy=\"561\" rx=\"48\" ry=\"50\"/></g></g><g fill=\"none\" stroke=\"#b98a58\" stroke-width=\"5\" opacity=\"0.8\"><path d=\"M471 251Q458 270 434 268\"/><path d=\"M285 416Q272 435 248 433\"/><path d=\"M471 416Q458 435 434 433\"/><path d=\"M285 581Q272 600 248 598\"/><path d=\"M471 581Q458 600 434 598\"/></g><g fill=\"none\" stroke=\"#fff\" stroke-width=\"7\"><path d=\"M217 217Q225 197 243 192\"/><path d=\"M403 217Q411 197 429 192\"/><path d=\"M217 382Q225 362 243 357\"/><path d=\"M403 382Q411 362 429 357\"/><path d=\"M217 547Q225 527 243 522\"/><path d=\"M403 547Q411 527 429 522\"/></g><g fill=\"none\" stroke=\"#6fe8e0\" stroke-width=\"4\"><path d=\"M509 210Q513 230 504 249\"/><path d=\"M509 375Q513 395 504 414\"/><path d=\"M509 540Q513 560 504 579\"/><path d=\"M323 540Q327 560 318 579\"/></g><path d=\"M464 520L450 542L459 556L441 574L446 590M459 556L474 564\" fill=\"none\" stroke=\"#1d0b13\" stroke-width=\"4\"/><path d=\"M340 296L378 334M352 292L374 314M336 466L366 488\" fill=\"none\" stroke=\"#6b3318\" stroke-width=\"5\"/><path d=\"M337 301L374 338M333 471L362 492\" fill=\"none\" stroke=\"#ffe9a8\" stroke-width=\"3\"/><g fill=\"url(#r)\" stroke=\"#1d0b13\" stroke-width=\"5\"><circle cx=\"182\" cy=\"147\" r=\"14\"/><circle cx=\"528\" cy=\"147\" r=\"14\"/><circle cx=\"182\" cy=\"633\" r=\"14\"/><circle cx=\"528\" cy=\"633\" r=\"14\"/></g><path d=\"M175 154L189 140M520 144L536 150M176 626L188 640M528 624L528 642\" fill=\"none\" stroke=\"#1d0b13\" stroke-width=\"5\"/><path d=\"M276 300L278 470M318 290L320 350\" fill=\"none\" stroke=\"#5a1a30\" stroke-width=\"13\" opacity=\"0.4\"/><path d=\"M212 256C206 236 224 226 240 232C250 214 276 213 286 228C304 219 326 232 318 254C330 266 326 280 316 284C310 298 312 318 313 340C327 356 319 374 308 374C295 374 291 356 301 340C302 318 300 304 292 297C284 293 276 298 275 312C271 360 269 410 270 450C290 476 283 504 262 504C241 504 236 476 256 450C256 400 254 350 248 310C246 298 238 294 234 300C229 310 230 318 230 328C239 342 233 354 224 354C214 354 211 340 220 328C220 312 220 300 216 290C200 282 200 266 212 256Z\" fill=\"url(#g)\" stroke=\"#1d0b13\" stroke-width=\"8\"/><path d=\"M220 280Q240 290 256 280Q276 292 292 280Q306 284 314 274\" fill=\"none\" stroke=\"#b01468\" stroke-width=\"7\"/><path d=\"M242 238Q250 250 244 262M284 236Q276 248 286 260M262 258Q268 266 262 272\" fill=\"none\" stroke=\"#8d0f55\" stroke-width=\"5\"/><path d=\"M265 330L264 446M274 480Q272 494 260 495\" fill=\"none\" stroke=\"#c21a76\" stroke-width=\"4\"/><path d=\"M222 250Q226 241 233 242M256 232Q264 226 272 230M296 236Q304 234 307 240M250 478Q250 470 256 466M303 356L304 352\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\"/><path d=\"M257 318L260 380M224 262L225 264\" fill=\"none\" stroke=\"#ffd0ea\" stroke-width=\"4\"/><path d=\"M214 196Q224 180 242 177\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></g><path d=\"M140 146Q140 124 150 118L216 78Q226 73 240 75L628 115Q650 118 650 142L650 668Q650 684 638 692L574 730Q562 738 546 733L164 692Q140 689 140 664Z\" fill=\"none\" stroke=\"#1d0b13\" stroke-width=\"13\" stroke-linejoin=\"round\"/></svg>"
   }
 }
