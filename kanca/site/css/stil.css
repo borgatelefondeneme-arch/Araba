@@ -131,3 +131,7 @@ select,input[type=text],.duzen textarea{min-height:44px;width:100%;border-radius
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.dilim .simdi::after{animation-duration:var(--s,3s)!important}.adimlar .simdi::after,.bekle::after,.bekliyor i{animation-duration:2.4s!important}}
 
 .perde header claude-share{margin-left:auto}.paylas{min-height:44px;padding:0 16px;border-radius:14px;background:rgba(33,7,15,.55);color:#fff6ea;font-weight:700;border:0}
+
+.nesne{display:grid;grid-template-columns:84px 1fr auto;gap:14px;align-items:center}.nesne[hidden]{display:none}.nesne p{display:grid;line-height:1.35}.nesne b{font-size:17px}.nesne small{color:var(--soluk);font-size:15px}.cizim{width:84px;aspect-ratio:1;border-radius:16px;background:radial-gradient(circle at 40% 30%,#7a2743,#3d1020 72%);display:grid;place-items:center;overflow:hidden}.cizim img{width:88%;height:88%;object-fit:contain;animation:ac .6s ease-out}.cizim.bekler{animation:soluk 1.4s ease-in-out infinite alternate}@keyframes soluk{from{opacity:.45}}
+.kartUst{align-items:flex-start}.kancaAd{min-width:0;padding-top:11px}.kartUst .yazi{flex:none}.kart .secim.c{min-height:52px;font-size:17px}.altsira{flex-wrap:nowrap}.altsira .yazi{white-space:nowrap;padding-inline:4px}
+@media(max-height:700px){.video video{max-height:34svh}}

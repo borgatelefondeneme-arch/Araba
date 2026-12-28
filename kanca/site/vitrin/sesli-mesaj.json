@@ -8,7 +8,7 @@
   "sesli": {
     "1": [0, 2, 3, 4, 5, 7, 10, 11, 13],
     "1a": [0, 1, 2, 3, 4, 5, 6, 7, 9, 11, 12, 13],
-    "1b": []
+    "1b": [0, 1, 2, 3, 5, 7, 8, 12, 13]
   },
   "kadro": [
     {
@@ -439,7 +439,8 @@
           "cekim": "cokyakin",
           "karsi": "Nalan",
           "mekan": "mutfak",
-          "muzik": "gerilim"
+          "muzik": "gerilim",
+          "kz": [0.06, 0.53, 1.44, 1.68, 2.06, 2.59, 2.67]
         },
         {
           "t": "soz",
@@ -448,7 +449,8 @@
           "soz": "Her gece. Sen uyuyunca.",
           "cekim": "yakin",
           "karsi": "Defne",
-          "mekan": "mutfak"
+          "mekan": "mutfak",
+          "kz": [0.04, 0.27, 0.86, 1.14]
         },
         {
           "t": "esya",
@@ -457,7 +459,8 @@
           "yazi": "Yanlış şifre",
           "kim": "Defne",
           "soz": "Benim doğum günüm değil.",
-          "efekt": "sarsinti"
+          "efekt": "sarsinti",
+          "kz": [0.06, 0.55, 0.96, 1.26]
         },
         {
           "t": "soz",
@@ -468,7 +471,8 @@
           "karsi": "Defne",
           "karsiDuygu": "uzgun",
           "mekan": "mutfak",
-          "muzik": "huzun"
+          "muzik": "huzun",
+          "kz": [0.24, 0.53, 0.69, 1.18, 1.42, 2.0, 2.42]
         },
         {
           "t": "soz",
@@ -487,7 +491,8 @@
           "cekim": "gogus",
           "karsi": "Defne",
           "mekan": "mutfak",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kz": [0.14, 0.35, 0.65, 0.91, 1.07, 1.28, 2.4, 2.74, 3.37, 3.87]
         },
         {
           "t": "esya",
@@ -504,7 +509,8 @@
           "soz": "On iki nisan… Teyze, kim doğdu o gün?",
           "cekim": "cokyakin",
           "karsi": "Nalan",
-          "mekan": "mutfak"
+          "mekan": "mutfak",
+          "kz": [0.08, 0.21, 0.43, 1.92, 2.58, 2.78, 3.14, 3.2]
         },
         {
           "t": "soz",
@@ -515,7 +521,8 @@
           "karsi": "Defne",
           "karsiDuygu": "saskin",
           "mekan": "mutfak",
-          "efekt": "kalp"
+          "efekt": "kalp",
+          "kz": [0.07, 0.55, 0.76, 1.52, 2.15]
         },
         {
           "t": "esya",
@@ -547,7 +554,8 @@
           "mekan": "hastane",
           "cekim": "cokyakin",
           "efekt": "carpma",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kz": [0.07, 0.39, 0.69, 0.94, 1.74, 2.22, 3.01]
         },
         {
           "t": "soz",
@@ -558,7 +566,8 @@
           "karsi": "Defne",
           "karsiDuygu": "saskin",
           "mekan": "mutfak",
-          "efekt": "karart"
+          "efekt": "karart",
+          "kz": [0.06, 0.66]
         }
       ],
       "son": {

@@ -5,7 +5,7 @@ from PIL import Image
 from scipy.ndimage import gaussian_filter1d, median_filter
 D = 'site/kadro/'; Y = json.load(open(D + 'yuzler.json')); SIRA = ['sakin', 'mutlu', 'ofkeli', 'uzgun', 'saskin', 'sinsi']
 KIRPMAZ = {'ofkeli'}   # öfkede kaş göze değer, temiz kapanmaz
-TEK = {'k_safir': {'uzgun', 'saskin', 'sinsi'}, 'e_siyah': {'mutlu', 'uzgun'}}   # kalın göz kalemi ya da kaş izi kalan ifadeler
+KIR_SINIR = .006         # göz çukurunda bundan çok koyu kalıntı varsa o ifade göz kırpmaz
 HIC = {'k_gozluk'}      # kalın gözlük çerçevesi üst kirpiğe değiyor: kapak çerçeveyi bozar, bu oyuncu göz kırpmaz
 ss = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 
@@ -23,6 +23,14 @@ def goz(rgb, lab, g, disSol, gevsek=False):
         u = np.clip((x - (cx0 + cx1) / 2) / (w / 2), -1.3, 1.3); p_ = max(0, 1 - u * u); kapak = kose(x) + (ty - kose((cx0 + cx1) / 2)) * p_; orta = kose(x) + ((ty + dy) / 2 - kose((cx0 + cx1) / 2)) * p_; o = int(orta); s = tenli[:, x]
         a = o
         while a > 3 and a > kapak - h * 2.4 and not s[a - 2:a + 1].all(): a -= 1
+        # göz akındaki gölge ten sanılmış olabilir: hemen üstte ince ve koyu bir kirpik varsa onun üstüne çık
+        for _ in range(2):
+            yk = L[max(0, int(a - h * .42)):a, x, 0]; koyu_ = np.where(yk < ten[0] - 34)[0]
+            if not len(koyu_): break
+            e = max(0, int(a - h * .42)) + koyu_[-1]; f_ = e
+            while f_ > 2 and L[f_, x, 0] < ten[0] - 20: f_ -= 1
+            if e - f_ > h * .5: break   # bu kadar kalını kaştır
+            a = f_ - 1
         ust.append(kapak - a if s[a - 2:a + 1].all() else np.nan); kp.append(kapak)
         d = o
         while d < n - 4 and d < orta + h * 1.35 and not s[d:d + 4].all(): d += 1
@@ -54,18 +62,28 @@ def goz(rgb, lab, g, disSol, gevsek=False):
     golge = 1 - .15 * np.exp(-np.clip(cz - yy, 0, None) / (acik * .3)) - .05 * ss(0, 1, 1 - np.abs(yy - Uy[None] - 2) / (acik * .25))
     renk = dol * golge[..., None] * np.array([1., .985, .975]); renk = renk * (1 - al[..., None]) + koyu * al[..., None]
     ortu = ss(-1.6, .6, yy - Uy[None]) * ss(1.6, -.2, yy - np.maximum(Ay[None], cz + kal / 2)) * ss(1.7, 1.56, dis) * ss(-1.2, -1.06, dis); ortu = np.maximum(ortu, al)
-    return renk, ortu, (bx0, by0), acik
+    # kalıntı ölçümü: kapandıktan sonra göz çukurunda hâlâ koyu duran piksel (kapanan göze oranı)
+    son = im * (1 - ortu[..., None]) + renk * ortu[..., None]; sL = cv2.cvtColor(np.clip(son, 0, 255).astype(np.float32) / 255, cv2.COLOR_RGB2LAB)[..., 0]; kpy = np.interp(xx[0], xs, np.array(kp), left=1e4, right=1e4)
+    bolge = (np.abs(uu) < 1.02) & (yy > kpy[None] - h * .22) & (yy < cz - kal / 2 - 3); koyu2 = bolge & (sL < ten[0] - 24)
+    if koyu2.sum() > 8:   # göz çukurunda kalan parça: üstündeki kaşa kadar değil, yalnız göz açıklığının içinde ten rengiyle örtülür
+        ek = cv2.GaussianBlur((cv2.dilate(koyu2.astype(np.uint8), np.ones((9, 9))) & cv2.dilate(bolge.astype(np.uint8), np.ones((3, 3)))).astype(np.float32), (0, 0), 1.3); ortu = np.maximum(ortu, np.clip(ek * 1.6, 0, 1) * (yy < cz))
+        son = im * (1 - ortu[..., None]) + renk * ortu[..., None]; sL = cv2.cvtColor(np.clip(son, 0, 255).astype(np.float32) / 255, cv2.COLOR_RGB2LAB)[..., 0]
+    kir = (bolge & (sL < ten[0] - 30)).sum() / (w * h)
+    return renk, ortu, (bx0, by0), acik, kir
 
 def oyuncu(o):
-    hucre = []; bilgi = {}
+    hucre = []; bilgi = {}; kirler = {}
     for d in SIRA:
         rgb = np.asarray(Image.open(f'{D}{o}_{d}.webp').convert('RGBA'))[..., :3]; H, W = rgb.shape[:2]; lab = cv2.cvtColor(rgb.astype(np.float32) / 255, cv2.COLOR_RGB2LAB); f = Y[o][d]; r = [goz(rgb, lab, f['gsol'], True, d != 'ofkeli'), goz(rgb, lab, f['gsag'], False, d != 'ofkeli')]
+        kirler[d] = max(q[4] for q in r)
         x0 = min(q[2][0] for q in r); y0 = min(q[2][1] for q in r); x1 = max(q[2][0] + q[0].shape[1] for q in r); y1 = max(q[2][1] + q[0].shape[0] for q in r); renk = np.zeros((y1 - y0, x1 - x0, 3), np.float32); al = np.zeros((y1 - y0, x1 - x0), np.float32)
-        for c, a, (bx, by), _ in r: yv, xv = slice(by - y0, by - y0 + a.shape[0]), slice(bx - x0, bx - x0 + a.shape[1]); k = a > al[yv, xv]; al[yv, xv] = np.maximum(al[yv, xv], a); renk[yv, xv][k] = c[k]
+        for c, a, (bx, by), _, _ in r: yv, xv = slice(by - y0, by - y0 + a.shape[0]), slice(bx - x0, bx - x0 + a.shape[1]); k = a > al[yv, xv]; al[yv, xv] = np.maximum(al[yv, xv], a); renk[yv, xv][k] = c[k]
         yer = np.where(al.max(1) > .02)[0]; s0, s1 = max(0, yer[0] - 6), min(al.shape[0], yer[-1] + 7); hucre.append((renk[s0:s1], al[s0:s1])); bilgi[d] = [x0 / W, (y0 + s0) / H, (x1 - x0) / W, (s1 - s0) / H, max(r[0][3], r[1][3]) / H]
     G = max(c.shape[1] for c, _ in hucre); G += G % 2; T = sum(c.shape[0] for c, _ in hucre); atlas = np.zeros((T, G, 4), np.uint8); y = 0
     for d, (c, a) in zip(SIRA, hucre): atlas[y:y + c.shape[0], :c.shape[1], :3] = np.clip(c, 0, 255); atlas[y:y + c.shape[0], :c.shape[1], 3] = np.clip(a * 255, 0, 255); bilgi[d] = [round(float(v), 5) for v in bilgi[d] + [y / T, c.shape[0] / T, c.shape[1] / G]]; y += c.shape[0]
-    for d in KIRPMAZ | TEK.get(o, set()): bilgi.pop(d, None)
+    for d in SIRA:
+        if d in KIRPMAZ or kirler[d] > KIR_SINIR: bilgi.pop(d, None)
+    print(o, ' '.join(f'{d}:{kirler[d] * 100:.2f}{"" if d in bilgi else " x"}' for d in SIRA))
     Image.fromarray(atlas).save(f'{D}{o}_kapak.webp', quality=86, method=6); return bilgi
 
 if __name__ == '__main__':

@@ -8,7 +8,7 @@
   "sesli": {
     "1": [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 13],
     "1a": [0, 5, 6, 7, 8, 9, 10, 13],
-    "1b": []
+    "1b": [2, 3, 4, 6, 7, 8, 10]
   },
   "kadro": [
     {
@@ -474,7 +474,8 @@
           "soz": "Yirmi sekiz yıllık pijama. Daha dün ütülenmiş.",
           "mekan": "yatakodasi",
           "cekim": "yakin",
-          "muzik": "huzun"
+          "muzik": "huzun",
+          "kz": [0.07, 0.37, 0.69, 0.98, 1.82, 2.06, 2.25]
         },
         {
           "t": "soz",
@@ -485,13 +486,15 @@
           "karsi": "Mert",
           "karsiDuygu": "saskin",
           "mekan": "yatakodasi",
-          "muzik": "gizem"
+          "muzik": "gizem",
+          "kz": [0.07, 0.53, 0.91, 1.4, 2.38, 3.06, 3.51]
         },
         {
           "t": "esya",
           "esya": "zarf",
           "kim": "Handan",
-          "soz": "Paranızın yarısı. Her akşam iki vitamin, çorbasına."
+          "soz": "Paranızın yarısı. Her akşam iki vitamin, çorbasına.",
+          "kz": [0.06, 0.63, 1.35, 1.57, 1.92, 2.1, 2.84]
         },
         {
           "t": "soz",
@@ -510,7 +513,8 @@
           "cekim": "yakin",
           "karsi": "Mert",
           "mekan": "yatakodasi",
-          "muzik": "gerilim"
+          "muzik": "gerilim",
+          "kz": [0.06, 0.55, 1.01, 2.07, 2.43, 2.87, 3.41]
         },
         {
           "t": "soz",
@@ -520,7 +524,8 @@
           "cekim": "ikili",
           "karsi": "Handan",
           "karsiDuygu": "sakin",
-          "mekan": "yatakodasi"
+          "mekan": "yatakodasi",
+          "kz": [0.06, 0.25, 0.77, 1.79, 1.91, 2.25]
         },
         {
           "t": "soz",
@@ -529,7 +534,8 @@
           "soz": "Bu akşamkini kattım. Tepsiyi siz götürdünüz ya.",
           "cekim": "cokyakin",
           "mekan": "yatakodasi",
-          "efekt": "carpma"
+          "efekt": "carpma",
+          "kz": [0.07, 0.29, 0.87, 2.09, 2.53, 2.73, 3.41]
         },
         {
           "t": "soz",
@@ -550,7 +556,8 @@
           "cekim": "yakin",
           "karsi": "Mualla",
           "mekan": "yali",
-          "muzik": "gerilim"
+          "muzik": "gerilim",
+          "kz": [0.07, 0.69, 1.38, 2.04, 2.58]
         },
         {
           "t": "bakis",

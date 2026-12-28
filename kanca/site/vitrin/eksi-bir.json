@@ -258,7 +258,7 @@
           "cekim": "cokyakin",
           "karsi": "Tolga",
           "karsiDuygu": "saskin",
-          "mekan": "merdiven",
+          "mekan": "asansor",
           "efekt": "karart",
           "muzik": "gerilim"
         }
@@ -537,14 +537,13 @@
           "muzik": "huzun"
         },
         {
-          "t": "esya",
-          "esya": "telefon",
-          "mekan": "teras",
-          "kimden": "Cevdet Bey (patron)",
-          "tel": "ses",
-          "yazi": "Sesli mesaj",
+          "t": "soz",
           "kim": "Cevdet",
+          "duygu": "uzgun",
           "soz": "Usta... Asansör durdu. Ne yazıyordu o raporda?",
+          "cekim": "gogus",
+          "aci": "ustten",
+          "mekan": "asansor",
           "muzik": "komedi"
         },
         {

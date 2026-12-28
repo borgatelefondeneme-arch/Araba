@@ -32,7 +32,9 @@ Bolum = {
 ```
 
 - `duygu`: sakin | mutlu | ofkeli | uzgun | saskin | sinsi
-- `cekim`: gogus | yakin | cokyakin | ikili (ekran çapraz bölünür, iki yüz) | gozler (iki çift göz, bakışma)
+- `cekim`: gogus | yakin | cokyakin | omuz (konuşan, `karsi`nin omzunun üstünden; `karsi` verilen gogus konuşması da böyle çizilir) | ikili (ekran çapraz bölünür, iki yüz) | gozler (iki çift göz, bakışma)
+- `aci` (isteğe bağlı): duz | alttan (güçlü, tehditkâr) | ustten (ezilmiş, yalnız) | egik (dünyası kayan). Verilmezse duygudan çıkar.
+- `esya` alanında `cizim:<no>`: dizinin kendi nesnesi (`dizi.yildiz = {ad, kod, tarif, svg}`); model çizer, `K.oda.svgTemiz` ayıklar.
 - `efekt`: yok | carpma (ani zum + vuruş) | flas | sarsinti | kalp (kalp atışı) | karart | yavas
 - `muzik`: huzun | ask | gerilim | komedi | gizem | aksiyon | sus (sessizlik). Yalnız değiştiği planda yazılır.
 - `esya`: telefon | mektup | yuzuk | anahtar | zarf | dosya | kolye | patik | saat | usb | foto
@@ -64,7 +66,7 @@ Bolum = {
 
 ### Mekânlar (`mekan`)
 
-yali (yalı salonu, gece, Boğaz manzarası) | holding (cam duvarlı ofis katı, gün batımı) | hastane (hastane koridoru, gece) | mahalle (yokuşlu mahalle sokağı, sabah) | sahil (Boğaz kıyısı, akşam) | mutfak (mütevazı ev mutfağı) | kapi (apartman kapısı önü, gece) | arasokak (yağmurlu ara sokak, neon) | dugun (düğün salonu) | mahkeme (duruşma salonu) | araba (arabanın içi, gece) | teras (şehir manzaralı teras, gün batımı) | avlu (taş evin avlusu, taşra) | yatakodasi (yatak odası, gece) | lokanta (fırın ve lokanta, sabah) | metro (metro peronu, gece) | depo (liman deposu, gece) | kulis (tiyatro kulisi, aynalar) | oturma (orta halli evin oturma odası, akşam) | cadde (Anadolu şehrinin caddesi, gündüz) | merdiven (apartman merdiveni, akşam) | buro (açık ofis ya da çağrı merkezi, gece) | okul (okul koridoru, sabah) | hastaoda (hastane odası, yatak, şafak) | sorgu (polis sorgu odası) | otogar (otogar peronu, gece) | mezarlik (mezarlık, gece)
+asansor (eski apartman asansörünün içi) | yali (yalı salonu, gece, Boğaz manzarası) | holding (cam duvarlı ofis katı, gün batımı) | hastane (hastane koridoru, gece) | mahalle (yokuşlu mahalle sokağı, sabah) | sahil (Boğaz kıyısı, akşam) | mutfak (mütevazı ev mutfağı) | kapi (apartman kapısı önü, gece) | arasokak (yağmurlu ara sokak, neon) | dugun (düğün salonu) | mahkeme (duruşma salonu) | araba (arabanın içi, gece) | teras (şehir manzaralı teras, gün batımı) | avlu (taş evin avlusu, taşra) | yatakodasi (yatak odası, gece) | lokanta (fırın ve lokanta, sabah) | metro (metro peronu, gece) | depo (liman deposu, gece) | kulis (tiyatro kulisi, aynalar) | oturma (orta halli evin oturma odası, akşam) | cadde (Anadolu şehrinin caddesi, gündüz) | merdiven (apartman merdiveni, akşam) | buro (açık ofis ya da çağrı merkezi, gece) | okul (okul koridoru, sabah) | hastaoda (hastane odası, yatak, şafak) | sorgu (polis sorgu odası) | otogar (otogar peronu, gece) | mezarlik (mezarlık, gece)
 
 Kullanıcının kendi fotoğrafı: `ozel:<dizi>:<no>` (yalnız o cihazda durur).
 

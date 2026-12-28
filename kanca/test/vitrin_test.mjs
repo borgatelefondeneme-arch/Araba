@@ -12,16 +12,17 @@ const TEMA = kume('huzun|ask|gerilim|komedi|gizem|aksiyon');
 const MUZIK = new Set([...TEMA, 'sus']);
 const SES = kume('ince|orta|kalin|yasli|cocuk');
 const DUYGU = kume('sakin|mutlu|ofkeli|uzgun|saskin|sinsi');
-const CEKIM = kume('gogus|yakin|cokyakin|ikili|gozler');
+const CEKIM = kume('gogus|yakin|cokyakin|omuz|ikili|gozler');
+const ACI = kume('duz|alttan|ustten|egik');
 const EFEKT = kume('yok|carpma|flas|sarsinti|kalp|karart|yavas');
 const ODA = createRequire(import.meta.url)('../site/js/oda.js');
 const ESYA = new Set([...ODA.ESYA, ...Object.keys(ODA.EYLEM)]), MEKAN = new Set(Object.keys(ODA.MEKAN)), OYUNCU = new Set(Object.keys(ODA.OYUNCU));
 const ALAN = {
   yer: kume('t mekan yazi soz kim duygu kz efekt muzik'),
-  soz: kume('t kim duygu soz cekim karsi karsiDuygu mekan efekt muzik kz'),
-  bakis: kume('t kim duygu karsi karsiDuygu mekan cekim efekt muzik'),
+  soz: kume('t kim duygu soz cekim aci karsi karsiDuygu mekan efekt muzik kz'),
+  bakis: kume('t kim duygu karsi karsiDuygu mekan cekim aci efekt muzik'),
   esya: kume('t esya yazi kimden tel kagit kalem mekan soz kim duygu efekt muzik kz'),
-  ic: kume('t kim duygu soz mekan cekim efekt muzik kz'),
+  ic: kume('t kim duygu soz mekan cekim aci efekt muzik kz'),
 };
 
 const SOZ_SINIR = 560, PLAN_EN_AZ = 11, PLAN_EN_COK = 14, MEKAN_EN_COK = 3, CUMLE_KELIME = 9;
@@ -86,6 +87,7 @@ function denetle(dosya) {
         de(y, adlar.has(x.kim), `kim ${x.kim}`);
         de(y, DUYGU.has(x.duygu), `duygu ${x.duygu}`);
         de(y, CEKIM.has(x.cekim), `cekim ${x.cekim}`);
+        if (x.aci) de(y, ACI.has(x.aci), `aci ${x.aci}`); if (x.cekim === 'omuz') de(y, x.karsi, 'omuz için karsi gerekli');
         if (['ikili', 'gozler'].includes(x.cekim)) de(y, x.karsi && x.karsiDuygu, `${x.cekim} için karsi ve karsiDuygu gerekli`);
       }
       if (x.t === 'soz' || x.t === 'ic') de(y, dolu(x.soz), 'soz boş');
