@@ -19,9 +19,9 @@ export const EDITS = {
       T('flash', 7, 7.12, { a: 0.6, col: '#bfe3ff' }), S('NİTRO!', 7, 7.95, { px: 250, y: 0.2, c: 'neon' }),
       T('rank', 8, 9, { v: [[0, 4], [1.05, 3]] }), S('SPOR ARABA KALKTI…', 9.35, 10.06, { px: 124, y: 0.87, step: 0.14 }),
       T('region', 10.02, 11, { text: 'KIZGIN ÇÖL', sub: 'Canavar Kamyon', col: '#f57c00', y: 0.79 }), T('flash', 10.5, 10.6, { a: 0.4, col: '#ffe2b0' }), S('CANAVAR KAMYON İNDİ!', 10.5, 11.4, { px: 132, y: 0.15, c: 'fire', step: 0.12 }),
-      T('rank', 11.25, 12.5, { v: [[0, 3], [0.86, 2]] }),
+      T('rank', 11.4, 12.5, { v: [[0, 3], [0.62, 2]] }),
       T('region', 13.1, 14, { text: 'KARLI DAĞ', sub: 'Ralli Roket', col: '#1e88e5' }),
-      S('PARDON KARDAN ADAM,', 14.6, 15.5, { px: 84, x: 0.72, y: 0.46, maxW: 0.5, step: 0.12 }), S('İYİ UÇUŞLAR!', 14.9, 15.5, { px: 142, x: 0.72, y: 0.59, maxW: 0.5, c: 'gold' }),
+      S('PARDON KARDAN ADAM,', 14.6, 15.5, { px: 84, x: 0.72, y: 0.7, maxW: 0.5, step: 0.12 }), S('İYİ UÇUŞLAR!', 14.9, 15.5, { px: 142, x: 0.72, y: 0.83, maxW: 0.5, c: 'gold' }),
       S('KIL PAYI!', 15.75, 16.42, { px: 190, y: 0.17, c: 'gold' }), T('region', 16.65, 17.5, { text: 'GECE ŞEHRİ', sub: 'Kas Kral', col: '#5e35b1' }),
       T('edge', 17.6, 21.05), S('POLİS PEŞİNDE!', 17.85, 19, { px: 166, y: 0.16, c: 'red' }), S('YOL KAPALI MI?', 20.12, 21, { px: 160, y: 0.15 }), S('AÇARIZ.', 21.1, 21.5, { px: 150, y: 0.27, c: 'gold' }),
       T('flash', 21.5, 21.68, { a: 0.75, col: '#a8ecff' }), S('ŞOK DALGASI!', 21.5, 22.3, { px: 214, y: 0.19, c: 'neon' }), S('KAÇTIN!', 23.1, 24, { px: 210, y: 0.18, c: 'green' }),
@@ -34,7 +34,7 @@ export const EDITS = {
     audio: {
       music: [{ f: 'music_race.mp3', from: 0.059, dur: 59.94, at: 0, g: 0 }], lowpass: [[0, 0.75], [b(1.1), 0.75], [b(1.49), 0]],
       musicEnv: [[0, 0], [b(6.5) - 0.02, 0], [b(6.5), -60], [b(7) - 0.01, -60], [b(7), 0.5], [b(21) - 0.02, 0.5], [b(21), -60], [b(21.5) - 0.01, -60], [b(21.5), 1], [60, 0.5]],
-      hits: [hit('boom', 0, -13), hit('cym', 1.5, -15, { d: 0.9 }), hit('boom', 1.5, -5), hit('whoosh', 2.5, -15), hit('whoosh', 4.5, -14), hit('riser', 7, -12, { d: 0.8 }), hit('boom', 7, -4), hit('whoosh', 9, -15), hit('boom', 10.5, -3), hit('crash', 10.5, -14), hit('whoosh', 11, -14), hit('whoosh', 13, -12), hit('whoosh', 15.5, -15), hit('whoosh', 16.5, -12), hit('whoosh', 19, -15), hit('cym', 21.5, -13, { d: 0.6 }), hit('boom', 21.5, -2), hit('whoosh', 24, -14), hit('buy', 25.75, -12), hit('power', 26.25, -12), hit('riser', 28, -13, { d: 0.8 }), hit('boom', 28, -4), hit('whoosh', 29, -10), hit('cym', 31.5, -15, { d: 0.8 }), hit('boom', 31.5, -6), hit('boom', 32.5, -5), hit('pop', 33, -8), hit('pop', 33.125, -8), hit('boom', 36, -6)],
+      hits: [hit('boom', 0, -13), hit('cym', 1.5, -15, { d: 0.9 }), hit('boom', 1.5, -5), hit('whoosh', 2.5, -15), hit('whoosh', 4.5, -14), hit('riser', 7, -12, { d: 0.8 }), hit('boom', 7, -4), hit('whoosh', 9, -15), hit('boom', 10.5, -3), hit('crash', 10.5, -14), hit('whoosh', 11, -14), hit('whoosh', 13, -12), hit('whoosh', 15.5, -15), hit('whoosh', 16.5, -12), hit('whoosh', 19, -15), hit('cym', 21.5, -13, { d: 0.6 }), hit('boom', 21.5, -2), hit('whoosh', 24, -14), hit('buy', 25.75, -12), hit('power', 26.25, -12), hit('riser', 28, -13, { d: 0.8 }), hit('boom', 28, -4), hit('whoosh', 29, -10), hit('cym', 31.5, -15, { d: 0.8 }), hit('boom', 31.5, -6), hit('boom', 32.5, -5), hit('pop', 33, -8), hit('pop', 33.125, -8), ...[33.75, 34.25, 34.75, 35.25].map((q, i) => hit('whoosh', q, -13 + i % 2)), hit('boom', 36, -6)],
       end: [59.2, 60], mg: -2, fg: -1, eg: 0,
     },
   },
@@ -55,13 +55,13 @@ export const EDITS = {
     audio: {
       music: [{ f: 'music_race.mp3', from: 0.059 + b(4), dur: b(5), at: 0, fo: 0.015 }, { f: 'music_race.mp3', from: 0.059 + b(27.5), dur: b(3.5), at: b(5), fi: 0.004, fo: 0.015 }, { f: 'music_race.mp3', from: 0.059 + b(32.5), dur: 6, at: b(8.5), fi: 0.004 }],
       musicEnv: [[0, 0], [b(5.05), 0], [b(5.05) + 0.02, -14], [b(5.5) - 0.01, -14], [b(5.5), 1], [20, 0.5]],
-      hits: [hit('boom', 0, -9), hit('boom', 1, -5), hit('whoosh', 2.5, -14), hit('riser', 3, -13, { d: 0.7 }), hit('boom', 3, -5), hit('whoosh', 3.5, -13), hit('whoosh', 4.5, -13), hit('cym', 5.5, -13, { d: 0.6 }), hit('boom', 5.5, -2), hit('whoosh', 6.5, -10), hit('whoosh', 7.5, -13), hit('win', 8.06, -9), hit('boom', 8.5, -5), hit('pop', 9, -8), hit('pop', 9.125, -8), hit('boom', 12, -8)],
+      hits: [hit('boom', 0, -9), hit('boom', 1, -5), hit('whoosh', 2.5, -14), hit('riser', 3, -13, { d: 0.7 }), hit('boom', 3, -5), hit('whoosh', 3.5, -13), hit('whoosh', 4.5, -13), hit('cym', 5.5, -13, { d: 0.6 }), hit('boom', 5.5, -2), hit('whoosh', 6.5, -10), hit('whoosh', 7.5, -13), hit('win', 8.06, -9), hit('boom', 8.5, -5), hit('pop', 9, -8), hit('pop', 9.125, -8), ...[9.75, 10.25, 10.75, 11.25].map((q, i) => hit('whoosh', q, -13 + i % 2)), hit('boom', 12, -8)],
       end: [19.3, 20], mg: -2, fg: -1, eg: 0,
     },
   },
 };
 const D1 = { name: 'DENİZ', col: '#d32f2f' }, D2 = { name: 'BABA', col: '#1e88e5' };
 export const SPLITS = [
-  { id: 'p30', src: ['p30a', 'p30b'], wide: [{ x: 0.292, y: 0.42, w: 985, rot: -0.045, in: 0, fx: -0.6, fr: -0.2, nx: -0.3, ny: -1, ...D1 }, { x: 0.76, y: 0.46, w: 790, rot: 0.04, in: 0.12, fx: 0.6, fr: 0.2, nx: 0.28, ny: -1, ph: 1.7, ...D2 }] },
+  { id: 'p30', src: ['p30a', 'p30b'], wide: [{ x: 0.262, y: 0.42, w: 925, rot: -0.04, in: 0, fx: -0.6, fr: -0.2, nx: -0.3, ny: -1, ...D1 }, { x: 0.772, y: 0.445, w: 770, rot: 0.04, in: 0.12, fx: 0.6, fr: 0.2, nx: 0.28, ny: -1, ph: 1.7, ...D2 }] },
   { id: 'd07', src: ['d07a', 'd07b'], vsrc: 1, tall: [{ x: 0.5, y: 0.345, w: 960, rot: -0.03, in: 0, fx: -1, fr: -0.2, nx: -0.27, ny: -1, ...D1 }, { x: 0.5, y: 0.66, w: 900, rot: 0.03, in: 0.1, fx: 1, fr: 0.2, nx: 0.27, ny: -1, ph: 1.7, ...D2 }] },
 ];

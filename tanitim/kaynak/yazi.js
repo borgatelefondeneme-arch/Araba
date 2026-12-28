@@ -1,6 +1,9 @@
 // Yazılar, logo, bitiş kartı ve geçiş ışıkları: saydam kareler olarak çizilir, kurguda görüntünün üstüne konur.
 import qrcode from 'qrcode-generator';
-const cv = document.getElementById('c'), x = cv.getContext('2d', { willReadFrequently: true });
+const cv = document.getElementById('c'); let x = cv.getContext('2d', { willReadFrequently: true });
+let x0 = x; const layer = () => { const c = document.createElement('canvas'); const g = c.getContext('2d'); return { c, g }; }; const LA = [], AC = layer();
+// fn'i geçici katmana çizer, sonucu verilen saydamlıkla 'to' üstüne koyar
+function viaLayer(to, a, fn, op) { const L = LA.pop() || layer(); if (L.c.width !== W || L.c.height !== H) { L.c.width = W; L.c.height = H; } L.g.setTransform(1, 0, 0, 1, 0, 0); L.g.clearRect(0, 0, W, H); L.g.setTransform(to.getTransform()); const was = x; x = L.g; x.globalAlpha = 1; fn(); x = was; to.save(); to.setTransform(1, 0, 0, 1, 0, 0); to.globalAlpha *= a; if (op) to.globalCompositeOperation = op; to.drawImage(L.c, 0, 0); to.restore(); LA.push(L); }
 const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), out3 = (t) => 1 - Math.pow(1 - cl(t), 3), in3 = (t) => Math.pow(cl(t), 3), io = (t) => { t = cl(t); return t * t * (3 - 2 * t); }, back = (t) => { t = cl(t); const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
 const F = (px, w = 900) => `italic ${w} ${px}px Kanit`;
 let W, H, U, TALL, items = [], URLT = '', qr = null;
@@ -11,8 +14,8 @@ export async function init(o) {
   qr = qrcode(0, 'M'); qr.addData(URLT); qr.make(); return document.fonts.check(F(80), 'ğĞşŞİı');
 }
 function word(txt, px, pal, cxp, cyp, o = {}) { // tek kelime: kontur + gölge + degrade
-  const { sc = 1, rot = 0, a = 1, sk = 0, stroke = 0.13, dx = 0, glow = 0 } = o; if (a <= 0.003 || sc <= 0) return;
-  x.save(); x.globalAlpha *= a; x.translate(cxp + dx, cyp); x.rotate(rot); x.transform(1, 0, sk, 1, 0, 0); x.scale(sc, sc);
+  const { sc = 1, rot = 0, a = 1, sk = 0, stroke = 0.13, dx = 0, glow = 0 } = o; if (a <= 0.003 || sc <= 0) return; if (a < 0.999) { viaLayer(x, a, () => word(txt, px, pal, cxp, cyp, { ...o, a: 1 })); return; }
+  x.save(); x.translate(cxp + dx, cyp); x.rotate(rot); x.transform(1, 0, sk, 1, 0, 0); x.scale(sc, sc);
   x.font = F(px, o.w || 900); x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.lineJoin = 'round'; const y = px * 0.35;
   if (stroke) { x.shadowColor = 'rgba(3,8,24,.55)'; x.shadowBlur = px * 0.16; x.shadowOffsetY = px * 0.07; x.strokeStyle = '#0a1330'; x.lineWidth = px * stroke; x.strokeText(txt, 0, y); x.shadowColor = 'transparent'; x.shadowBlur = 0; x.shadowOffsetY = 0; x.strokeText(txt, 0, y + px * 0.035); }
   if (glow) { x.shadowColor = PAL[pal][1]; x.shadowBlur = px * glow; }
@@ -20,7 +23,7 @@ function word(txt, px, pal, cxp, cyp, o = {}) { // tek kelime: kontur + gölge +
 }
 const width = (t, px, w = 900) => { x.font = F(px, w); return x.measureText(t).width; };
 // hareket bulanıklığı: aynı şeyi kare içinde birkaç alt anda çiz
-function blurred(t, fn, on) { if (!on) { fn(t); return; } const n = 5; for (let i = 0; i < n; i++) { x.save(); x.globalAlpha = 1 / (i + 1.0) * (i ? 0.62 : 1); fn(t - (n - 1 - i) / 60 / n * 0.9); x.restore(); } }
+function blurred(t, fn, on) { if (!on) { fn(t); return; } const n = 6; AC.c.width = W; AC.c.height = H; const main = x; AC.g.setTransform(main.getTransform()); for (let i = 0; i < n; i++) viaLayer(AC.g, 1 / n, () => fn(t - (n - 1 - i) / 60 / n * 0.9), 'lighter'); main.save(); main.setTransform(1, 0, 0, 1, 0, 0); main.drawImage(AC.c, 0, 0); main.restore(); }
 function slam(it, t) { // kelimeler vuruşla çarpar
   const words = it.lines ? it.lines.flatMap((l, li) => l.map((w, i) => ({ ...w, li }))) : it.text.split(' ').map(w => ({ t: w, li: 0 })); const L = it.lines ? it.lines.length : 1; const px0 = (it.px || 150) * U, gap = 0.26;
   const D = it.dur, step = it.step ?? 0.2069, lay = []; let idx = 0;
@@ -55,11 +58,11 @@ function logo(cx, cy, s, t, o = {}) {
 }
 function rr(a, b, w, h, r) { x.beginPath(); x.roundRect(a, b, w, h, r); }
 function card(it, t) { // bitiş kartı: logo, düğme, adres, QR
-  const dk = io(t / 0.35); const g = x.createLinearGradient(0, 0, TALL ? 0 : W, TALL ? H : 0); if (TALL) { g.addColorStop(0, `rgba(6,12,34,${0.74 * dk})`); g.addColorStop(0.42, `rgba(6,12,34,${0.2 * dk})`); g.addColorStop(1, `rgba(6,12,34,${0.86 * dk})`); } else { g.addColorStop(0, `rgba(6,12,34,${0.62 * dk})`); g.addColorStop(0.55, `rgba(6,12,34,${0.42 * dk})`); g.addColorStop(1, `rgba(6,12,34,${0.5 * dk})`); }
+  const dk = io(t / 0.35); const g = x.createLinearGradient(0, 0, TALL ? 0 : W, TALL ? H : 0); if (TALL) { g.addColorStop(0, `rgba(6,12,34,${0.74 * dk})`); g.addColorStop(0.42, `rgba(6,12,34,${0.2 * dk})`); g.addColorStop(1, `rgba(6,12,34,${0.86 * dk})`); } else { g.addColorStop(0, `rgba(6,12,34,${0.46 * dk})`); g.addColorStop(0.55, `rgba(6,12,34,${0.2 * dk})`); g.addColorStop(1, `rgba(6,12,34,${0.3 * dk})`); }
   const L = TALL ? { lx: 0.5, ly: 0.15, ls: 0.95, bx: 0.5, by: 0.325, qx: 0.5, qy: 0.6, qs: 350, ux: 0.5, uy: 0.41 } : { lx: 0.3, ly: 0.225, ls: 0.78, bx: 0.3, by: 0.475, qx: 0.8, qy: 0.345, qs: 435, ux: 0.3, uy: 0.6 };
   x.save(); logo(L.lx * W, L.ly * H, L.ls, t - (it.lt ?? 0.0)); x.restore();
   const tb = t - (it.bt ?? 0.83); if (tb > 0) { const p = back(tb / 0.25), pul = 1 + Math.max(0, Math.sin((tb - 0.3) * Math.PI * 2 / 0.8276)) * 0.03 * (tb > 0.3 ? 1 : 0), bw = 640 * U, bh = 138 * U; x.save(); x.translate(L.bx * W, L.by * H); x.scale(p * pul, p * pul); x.shadowColor = 'rgba(255,106,0,.65)'; x.shadowBlur = 46 * U; const gg = x.createLinearGradient(0, -bh / 2, 0, bh / 2); gg.addColorStop(0, '#ffb340'); gg.addColorStop(1, '#ff5e00'); x.fillStyle = gg; rr(-bw / 2, -bh / 2, bw, bh, bh / 2); x.fill(); x.shadowColor = 'transparent'; x.fillStyle = 'rgba(255,255,255,.22)'; rr(-bw / 2 + 12 * U, -bh / 2 + 8 * U, bw - 24 * U, bh * 0.4, bh * 0.3); x.fill(); x.fillStyle = '#fff'; x.font = F(80 * U); x.textAlign = 'center'; x.shadowColor = 'rgba(120,40,0,.6)'; x.shadowBlur = 8 * U; x.shadowOffsetY = 3 * U; x.fillText('Hemen oyna', 34 * U, 28 * U); const tx = -bw / 2 + 58 * U; x.beginPath(); x.moveTo(tx, -24 * U); x.lineTo(tx + 38 * U, 0); x.lineTo(tx, 24 * U); x.fill(); x.restore(); }
-  const tu = t - (it.ut ?? 1.24); if (tu > 0) { x.save(); x.globalAlpha = io(tu / 0.25); x.textAlign = 'center'; x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.85)'; x.shadowBlur = 14 * U; const cut = URLT.indexOf('.github'), u = TALL ? [URLT.slice(0, cut), URLT.slice(cut)] : [URLT]; let px = (TALL ? 60 : 44) * U; const mx = W * (TALL ? 0.92 : 0.53); const w0 = Math.max(...u.map(q => width(q, px, 600))); if (w0 > mx) px *= mx / w0; x.font = F(px, 600); u.forEach((q, i) => x.fillText(q, L.ux * W, L.uy * H + i * px * 1.12)); x.font = F((TALL ? 40 : 38) * U, 600); x.fillStyle = '#ffd9a0'; x.fillText('İndirme yok. Kurulum yok. Tarayıcını aç, oyna!', L.ux * W, L.uy * H + (u.length - 1) * px * 1.12 + (TALL ? 62 : 58) * U); x.restore(); }
+  const tu = t - (it.ut ?? 1.24); if (tu > 0) { x.save(); x.globalAlpha = io(tu / 0.25); x.textAlign = 'center'; const cut = URLT.indexOf('.github'), u = TALL ? [URLT.slice(0, cut), URLT.slice(cut)] : [URLT]; let px = (TALL ? 60 : 44) * U; const mx = W * (TALL ? 0.92 : 0.53); const w0 = Math.max(...u.map(q => width(q, px, 600))); if (w0 > mx) px *= mx / w0; { const bw = Math.max(...u.map(q => width(q, px, 600))) + 64 * U, bh = u.length * px * 1.12 + (TALL ? 96 : 92) * U; x.fillStyle = 'rgba(6,12,34,.72)'; rr(L.ux * W - bw / 2, L.uy * H - px * 1.12, bw, bh, 30 * U); x.fill(); } x.fillStyle = '#fff'; x.font = F(px, 600); u.forEach((q, i) => x.fillText(q, L.ux * W, L.uy * H + i * px * 1.12)); x.font = F((TALL ? 40 : 38) * U, 600); x.fillStyle = '#ffd9a0'; x.fillText('İndirme yok. Kurulum yok. Tarayıcını aç, oyna!', L.ux * W, L.uy * H + (u.length - 1) * px * 1.12 + (TALL ? 62 : 58) * U); x.restore(); }
   const tq = t - (it.qt ?? 1.24); if (tq > 0) { const p = back(tq / 0.28), S = L.qs * U; x.save(); x.translate(L.qx * W, L.qy * H); x.scale(p, p); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 40 * U; x.fillStyle = '#fff'; const pd = 34 * U, lab = 62 * U; rr(-S / 2 - pd, -S / 2 - pd, S + pd * 2, S + pd * 2 + lab, 34 * U); x.fill(); x.shadowColor = 'transparent'; const n = qr.getModuleCount(), m = Math.floor(S / n), o = -m * n / 2; x.fillStyle = '#0b1533'; for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) x.fillRect(o + c * m, o + r * m, m + 0.4, m + 0.4); if (lab) { x.font = F(40 * U); x.textAlign = 'center'; x.fillText('Tara, yarış!', 0, S / 2 + pd + 24 * U); } x.restore(); }
   x.save(); x.globalCompositeOperation = 'destination-over'; x.fillStyle = g; x.fillRect(0, 0, W, H); x.restore();
 }
