@@ -35,7 +35,7 @@ async function basla() {
   $('sahne').addEventListener('webglcontextlost', () => { if (g.phase === 'gunduz' && g.S?.flags.ilk && !hik.ilkgun) g.save(); const ac = () => { if (!document.hidden) setTimeout(() => location.reload(), 400); }; ac(); document.addEventListener('visibilitychange', ac); });
 
   // ---- menü ve başlatma ----
-  const menu = async () => { ui.hudGoster(false); ses.music('menu'); const kay = oku(KAYIT) || (g.sonKayit && JSON.parse(g.sonKayit)), gec = kay?.v === 1 && kay.flags?.ilk ? kay : null, s = await ui.menu(gec); setTimeout(() => $('acilis')?.remove(), 700); if (s === 'devam') { ui.hudGoster(true); hik.yukle(gec); } else { const S = NEWGAME(); g.load(S); g.paused = false; await hik.ilkGun(true); } };
+  const menu = async () => { ui.hudGoster(false); ses.music('menu'); const kay = oku(KAYIT) || (g.sonKayit && JSON.parse(g.sonKayit)), gec = kay?.v === 1 && kay.flags?.ilk ? kay : null, s = await ui.menu(gec); setTimeout(() => $('acilis')?.remove(), 700); if (s === 'devam') { ui.hudGoster(true); hik.yukle(gec); } else await hik.yeniOyun(true); };
   ui.onMenu = () => { if (g.phase === 'gunduz' && g.S.flags.ilk) g.save(); hik.dur(); menu(); };
   setInterval(() => { if (g.phase === 'gunduz' && g.S?.flags.ilk && !ui.modal && !hik.ilkgun) g.save(); }, 15000);
   g.load(NEWGAME()); g.setEnv('ayaz', 99); kare(.016); eng.r.compile?.(eng.scene, eng.cam); eng.render(); adim(99);

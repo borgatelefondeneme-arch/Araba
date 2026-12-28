@@ -26,12 +26,12 @@ export const BUILD = {
   ev3: { ad: 'Konak', x: 9.8, z: 11.2, r: 1.8, tax: [22, 42, 66], uret: [{ g: 5 }, { g: 9 }, { g: 15 }], c: [[60, 40, 50], [120, 90, 140], [200, 160, 260]], req: [[7, 3], [10, 4], [12, 5]] },
   kale: { ad: 'Krallık Kalesi', x: 10.2, z: -10, r: 2.8, c: [[180, 200, 260], [300, 340, 450], [460, 520, 700]], req: [[11, 4], [13, 5], [15, 5]] },
   // bölgelerdeki tesisler: kurulunca çevresi bahara döner, bekçiler bir daha gelmez
-  b_altin: { ad: 'Altın Madeni', bolge: 'altin', r: 2.1, uret: [{ g: 9 }, { g: 16 }, { g: 25 }], c: [[45, 20, 20], [90, 70, 80], [170, 150, 180]], req: [[2, 2], [6, 3], [10, 4]] },
-  b_koru: { ad: 'Kereste Kampı', bolge: 'koru', r: 1.9, uret: [{ w: 20 }, { w: 34 }, { w: 52 }], c: [[60, 30, 40], [110, 80, 100], [190, 150, 210]], req: [[4, 2], [8, 3], [11, 4]] },
-  b_tas: { ad: 'Derin Taş Ocağı', bolge: 'tas', r: 2.1, uret: [{ s: 17 }, { s: 29 }, { s: 45 }], c: [[80, 40, 60], [140, 90, 130], [220, 170, 240]], req: [[5, 2], [9, 3], [12, 4]] },
-  b_eski: { ad: 'Kral Madeni', bolge: 'eski', r: 2.1, uret: [{ g: 10, s: 8 }, { g: 17, s: 14 }, { g: 27, s: 22 }], c: [[110, 80, 90], [190, 150, 190], [300, 250, 330]], req: [[7, 3], [10, 4], [13, 5]] },
-  b_buz: { ad: 'Kristal Ocağı', bolge: 'buz', r: 2.1, uret: [{ g: 12, s: 12 }, { g: 20, s: 20 }, { g: 32, s: 32 }], c: [[140, 110, 130], [230, 200, 260], [360, 320, 420]], req: [[9, 3], [11, 4], [14, 5]] },
-  b_guney: { ad: 'Bağ Evi', bolge: 'guney', r: 1.8, uret: [{ g: 18, w: 14 }, { g: 30, w: 24 }, { g: 46, w: 38 }], c: [[170, 130, 170], [270, 220, 310], [420, 360, 500]], req: [[12, 4], [13, 5], [15, 5]] },
+  b_altin: { ad: 'Altın Madeni', bolge: 'altin', r: 2.1, uret: [{ g: 9 }, { g: 16 }, { g: 25 }], c: [[45, 20, 20], [90, 70, 80], [170, 150, 180]], req: [[4, 2], [7, 3], [11, 4]] },
+  b_koru: { ad: 'Kereste Kampı', bolge: 'koru', r: 1.9, uret: [{ w: 20 }, { w: 34 }, { w: 52 }], c: [[60, 30, 40], [110, 80, 100], [190, 150, 210]], req: [[6, 2], [9, 3], [12, 4]] },
+  b_tas: { ad: 'Derin Taş Ocağı', bolge: 'tas', r: 2.1, uret: [{ s: 17 }, { s: 29 }, { s: 45 }], c: [[80, 40, 60], [140, 90, 130], [220, 170, 240]], req: [[8, 3], [11, 4], [13, 4]] },
+  b_eski: { ad: 'Kral Madeni', bolge: 'eski', r: 2.1, uret: [{ g: 10, s: 8 }, { g: 17, s: 14 }, { g: 27, s: 22 }], c: [[110, 80, 90], [190, 150, 190], [300, 250, 330]], req: [[10, 3], [12, 4], [14, 5]] },
+  b_buz: { ad: 'Kristal Ocağı', bolge: 'buz', r: 2.1, uret: [{ g: 12, s: 12 }, { g: 20, s: 20 }, { g: 32, s: 32 }], c: [[140, 110, 130], [230, 200, 260], [360, 320, 420]], req: [[12, 4], [13, 4], [15, 5]] },
+  b_guney: { ad: 'Bağ Evi', bolge: 'guney', r: 1.8, uret: [{ g: 18, w: 14 }, { g: 30, w: 24 }, { g: 46, w: 38 }], c: [[170, 130, 170], [270, 220, 310], [420, 360, 500]], req: [[14, 4], [15, 5], [16, 5]] },
 };
 for (const id in BUILD) { const b = BUILD[id], B = BOLGE[b.bolge]; if (B) { b.x = B.x + 2; b.z = B.z - 7; } } // yeri: bölgenin kuzeyi
 export const DESC = {
@@ -52,8 +52,12 @@ export const KOMUTAN = { ece: 'Okçular %50 sert vurur', boran: 'Birliğin canı
 // ---------- pazar: 1 altının karşılığı / 1 birimin altın değeri ----------
 export const PAZAR = { al: [null, { w: 1.2, s: .9 }, { w: 1.5, s: 1.15 }, { w: 1.9, s: 1.45 }], sat: [null, { w: .32, s: .45 }, { w: .42, s: .55 }, { w: .52, s: .68 }] };
 
-// ---------- gündüz ----------
-export const GUN_BOY = (d) => d < 2 ? 34 : d === 2 ? 135 : Math.min(190, 150 + d * 4);
+// ---------- inşaat süresi (saniye, seviyeye göre); kral yanında durursa yarıya iner ----------
+const SURE = [0, 10, 24, 45, 70, 100], SUREO = { kule1: [0, 8], ev1: [0, 8], ocak: [0, 0, 18, 40, 70, 110], kale: [0, 60, 90, 130] };
+export const insaSn = (id, lv) => SUREO[id]?.[lv] ?? Math.round(SURE[lv] * (BUILD[id].wall ? 1.2 : BUILD[id].bolge ? 1.5 : 1));
+
+// ---------- gündüz: bölgeleri gezmeye yetecek kadar uzun, acelesi olan 2× kullanır ----------
+export const GUN_BOY = (d) => d < 2 ? 40 : d === 2 ? 210 : Math.min(330, 230 + d * 9);
 
 export const ENEMY = {
   er: { ad: 'İskelet Er', m: 'i_er', hp: 21, dmg: 6, sp: 2.5, range: 1.5, rate: .8, g: 1, sc: .95, at: '1H_Melee_Attack_Chop' },
@@ -90,7 +94,8 @@ export const NIGHTS = [null,
 ];
 // Zorluk eğrisi: ilk iki gece öğretici, sonra kalabalık ve dayanıklılık birlikte artar
 const sert = (n) => Math.max(0, Math.min(1, (n - 2) / 6)); // birlikler, üretim ve yeni bölgeler geldikçe düşman da güçlenir
-export const ZOR = { hp: (n) => (1 + .24 * (n - 1) + .026 * (n - 1) ** 2) * (1 + sert(n)), dmg: (n) => (1 + .14 * (n - 1) + .006 * (n - 1) ** 2) * (1 + .5 * sert(n)), adet: (n) => n < 3 ? 1 : 1.14 + .035 * Math.min(n, 15), hiz: (n) => 1 + .012 * Math.min(n, 20), altin: (n) => 1 + .012 * n, boss: 1.9 };
+const uzun = (n) => Math.max(0, Math.min(1, (n - 2) / 8)); // uzun günlerin getirdiği fazladan kaynağı karşılar
+export const ZOR = { hp: (n) => (1 + .24 * (n - 1) + .026 * (n - 1) ** 2) * (1 + sert(n)) * (1 + .15 * uzun(n)), dmg: (n) => (1 + .14 * (n - 1) + .006 * (n - 1) ** 2) * (1 + .5 * sert(n)) * (1 + .12 * uzun(n)), adet: (n) => n < 3 ? 1 : 1.14 + .035 * Math.min(n, 15), hiz: (n) => 1 + .012 * Math.min(n, 20), altin: (n) => 1 + .012 * n, boss: 1.9 };
 export function gece(n) {
   const w = (n <= LAST ? NIGHTS[n] : endless(n)).map(a => [...a]), k = ZOR.adet(n); let son = 0; for (const a of w) { if (ENEMY[a[2]].boss) continue; a[3] = Math.round(a[3] * k); a[4] /= Math.sqrt(k); son = Math.max(son, a[0] + a[3] * a[4]); }
   if (n > 2) { const L = [...new Set(w.map(a => a[1]))]; L.forEach((l, i) => w.push([son + 5 + i * 2, l, n % 3 === 0 ? 'okcu' : 'er', Math.round((n % 3 === 0 ? 3 : 6) + n * .5), .5])); if (n > 6) w.push([son + 10, L[n % L.length], n % 2 ? 'zirh' : 'buyucu', 2 + (n / 5 | 0), 1.1]); } // son dalga

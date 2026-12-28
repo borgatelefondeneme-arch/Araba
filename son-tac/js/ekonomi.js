@@ -11,7 +11,7 @@ export const Ekonomi = {
   kalan() { return Math.max(0, this.gunBoy() - (this.S.saat || 0)); },
   stepSaat(dt) {
     if (this.phase !== 'gunduz' || this.saatDur?.()) return; const S = this.S, B = this.gunBoy(), once = S.saat || 0; S.saat = once + dt; const k = S.saat / B, gec = (s) => B - once > s && B - S.saat <= s;
-    if (k > .66 && this.envTo === 'gunduz') this.setEnv('ikindi', .07); if (gec(35)) this.emit('aksamYakin', 35); if (gec(12)) { this.emit('aksamYakin', 12); this.ses.play('can', .6); } if (S.saat >= B) { S.saat = B; this.emit('gunBitti'); return; }
+    if (k > .66 && this.envTo === 'gunduz') this.setEnv('ikindi', .07); if (gec(45)) this.emit('aksamYakin', 45); if (gec(24)) this.setEnv('aksam', .11); if (gec(12)) { this.emit('aksamYakin', 12); this.ses.play('can', .6); } if (S.saat >= B) { S.saat = B; this.emit('gunBitti'); return; }
     // günde bir kez gökten taş düşebilir
     if (S.day > 2 && this.gokGun !== S.day && k > this.gokAn) { this.gokGun = S.day; if (Math.random() < .75) this.gokTasi(); }
   },
@@ -39,11 +39,11 @@ export const Ekonomi = {
 
   // ---------- yapı bilgisi ve geliştirme ----------
   durum(id) {
-    const b = D.BUILD[id], S = this.S, lv = S.b[id] || 0, son = lv >= b.c.length, o = { id, b, lv, son, L: null, eksik: null, kilit: null }; if (son) return o; o.L = this.left(id); o.eksik = o.L.map((v, i) => Math.max(0, Math.ceil(v - S.res['wsg'[i]]))); const r = b.req[lv]; if (b.bolge && !this.acik(b.bolge)) o.kilit = `${BOLGE[b.bolge].ad} ${BOLGE[b.bolge].gun}. günde açılır`; else if ((S.b.ocak || 0) < r[1]) o.kilit = `Önce Ulu Ocak’ı ${r[1]}. seviyeye çıkar`; else if (S.day < r[0]) o.kilit = `${r[0]}. günde açılır`; o.hazir = !o.kilit && o.eksik.every(v => v <= 0); return o;
+    const b = D.BUILD[id], S = this.S, lv = S.b[id] || 0, son = lv >= b.c.length, o = { id, b, lv, son, L: null, eksik: null, kilit: null, insa: this.insaDurum(id) }; if (son) return o; o.L = this.left(id); o.eksik = o.L.map((v, i) => Math.max(0, Math.ceil(v - S.res['wsg'[i]]))); const r = b.req[lv]; if (b.bolge && !this.acik(b.bolge)) o.kilit = `${BOLGE[b.bolge].ad} ${BOLGE[b.bolge].gun}. günde açılır`; else if ((S.b.ocak || 0) < r[1]) o.kilit = `Önce Ulu Ocak’ı ${r[1]}. seviyeye çıkar`; else if (S.day < r[0]) o.kilit = `${r[0]}. günde açılır`; o.hazir = !o.insa && !o.kilit && o.eksik.every(v => v <= 0); return o;
   },
-  gelistir(id) { const o = this.durum(id); if (!o.hazir || !['gunduz', 'aksam', 'gece'].includes(this.phase)) return false; o.L.forEach((v, i) => { this.S.res['wsg'[i]] -= v; }); this.build(id); return true; },
+  gelistir(id) { const o = this.durum(id); if (!o.hazir || !['gunduz', 'aksam', 'gece'].includes(this.phase)) return false; o.L.forEach((v, i) => { this.S.res['wsg'[i]] -= v; }); return this.insaBasla(id); },
   // eksik odun ve taşı pazardan altınla tamamla
-  tamamlaFiyat(id) { const lv = this.S.b.pazar || 0, o = this.durum(id); if (!lv || o.son || o.kilit || !(o.eksik[0] || o.eksik[1])) return null; const f = D.PAZAR.al[lv], a = Math.ceil(o.eksik[0] / f.w) + Math.ceil(o.eksik[1] / f.s); return a + o.L[2] <= Math.floor(this.S.res.g) ? a : null; },
+  tamamlaFiyat(id) { const lv = this.S.b.pazar || 0, o = this.durum(id); if (!lv || o.son || o.kilit || o.insa || !(o.eksik[0] || o.eksik[1])) return null; const f = D.PAZAR.al[lv], a = Math.ceil(o.eksik[0] / f.w) + Math.ceil(o.eksik[1] / f.s); return a + o.L[2] <= Math.floor(this.S.res.g) ? a : null; },
   tamamla(id) { const a = this.tamamlaFiyat(id); if (a === null) return false; const o = this.durum(id); this.S.res.g -= a; this.S.res.w += o.eksik[0]; this.S.res.s += o.eksik[1]; return this.gelistir(id); },
   takas(k, al, altin) { const lv = this.S.b.pazar; if (!lv) return 0; const S = this.S; if (al) { altin = Math.min(altin, Math.floor(S.res.g)); const n = Math.floor(altin * D.PAZAR.al[lv][k]); if (n < 1) return 0; S.res.g -= altin; S.res[k] += n; return n; } const f = D.PAZAR.sat[lv][k], v = Math.min(altin, Math.floor(S.res[k])), g = Math.floor(v * f); if (g < 1) return 0; S.res[k] -= v; S.res.g += g; return g; },
   kuleGuc() { return (1 + .3 * (this.S.cards.kule || 0)) * (1 + .15 * (this.S.up.tower || 0)); },

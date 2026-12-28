@@ -5,9 +5,10 @@ Telefonda tek parmakla oynanan 3B krallık kurma ve gece savunma oyunu. Kendi hi
 - **Gündüz:** odun, taş ve altın topla, ocağı büyüt, kule, sur, ev ve kışla kur. Biten kaynak başka bir yerde, başka bir biçimde çıkar.
 - **Üretim:** Marangoz, maden, evler ve bölge yapıları kendiliğinden kaynak getirir. Pazarda altınla odun ve taş alınır, fazlası satılır.
 - **Yapılar:** bir yapıya dokununca gücü görünür, geliştirme aynı levhadan yapılır.
-- **Harita:** 2, 4, 5, 7, 9 ve 12. günlerde altı yeni bölge açılır.
+- **İnşaat:** kurmak ve geliştirmek zaman alır. Her ev bir usta ekibi getirir, kral yanında durursa iş iki kat hızlanır, altınla hemen bitirilir.
+- **Harita:** 4. günden başlayarak iki günde bir yeni bölge açılır, toplam altı bölge.
 - **Ordu:** kışla zamanla asker yetiştirir. Askerler birliklere ayrılır, başlarına kahraman atanır ve savunacakları yere bayrak dikilir.
-- **Gece:** süre dolunca kendiliğinden gelir. Ulu Ocak sönerse gün, ortasından yeniden oynanır.
+- **Gece:** süre dolunca kendiliğinden gelir, 2× düğmesi zamanı hızlandırır. Ulu Ocak sönerse oyuncu aynı günü yeniden dener ya da baştan başlar.
 - **Hikâye:** 15 gün, dört kahraman (Ece, Boran, Mira, Kuzgun), üç patron ve bir final. Sonra “Sonsuz nöbet” başlar.
 - **Yönlendirme:** ilk gün adım adım öğretir. Sonraki günlerde görev şeridi ve yerdeki oklar sıradaki işi gösterir. Ayarlar’da “Nasıl oynanır” sayfası vardır.
 
@@ -31,6 +32,7 @@ Parmağını sürükle ya da WASD ile yürü. Bilgisayarda M haritayı, O orduyu
 | `js/senaryo.js` | Hikâye, öğretici, görevler, patron sahneleri |
 | `js/oyun.js` | Oyun kuralları, savaş, kamera |
 | `js/ekonomi.js` | Gün saati, üretim, geliştirme, pazar, bölgeler |
+| `js/insaat.js` | İnşaat sırası, süreler, şantiyeler, ustalar |
 | `js/ordu.js` | Kışla, birlikler, komutanlar, yerleştirme |
 | `js/bolge.js` | Harita bölgeleri, yol bulma, kaynak türleri |
 | `js/arayuz.js`, `js/panel.js`, `css/` | Arayüz; yapı, pazar, ordu ve harita ekranları |

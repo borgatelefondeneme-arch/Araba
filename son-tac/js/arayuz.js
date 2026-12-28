@@ -2,6 +2,7 @@
 import * as D from './veri.js';
 import { ik, has } from './ikon.js';
 import { Panel, BIK } from './panel.js';
+import { sureYaz } from './insaat.js';
 export { BIK } from './panel.js';
 
 const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
@@ -26,15 +27,18 @@ export class UI {
       <button class="gorev" hidden></button>
       <div class="gecebar" hidden><div class="bar dusman">${ik('kafa')}<u><i></i></u><b></b></div><div class="bar ocakb">${ik('alev')}<u><i></i></u><b></b></div><div class="bar patron" hidden><u><i></i></u><img alt=""><b></b></div></div>
       <button class="saat" hidden aria-label="Geceye kalan süre">${ik('gunes')}<b></b></button>
+      <div class="isler" hidden></div>
       <div class="yan" hidden><button data-y="harita" aria-label="Harita">${ik('harita')}<span>Harita</span></button><button data-y="ordu" aria-label="Ordu">${ik('ordu')}<span>Ordu</span></button><button data-y="don" aria-label="Köye dön">${ik('yuva')}<span>Köye dön</span></button></div>
       <button class="dug yakin" hidden></button>
       <div class="beceri" hidden><button class="kor" aria-label="Kor Patlaması">${ik('patlama')}</button></div>
-      <button class="hizli" hidden aria-label="Oyun hızı">1×</button>`;
-    const q = (s) => this.hud.querySelector(s); this.$ = { kral: q('.halka'), gun: q('.kral b'), res: Object.fromEntries(['w', 's', 'g'].map(k => [k, q(`[data-k=${k}]`)])), gorev: q('.gorev'), gece: q('.gecebar'), dus: q('.dusman'), ocak: q('.ocakb'), pat: q('.patron'), saat: q('.saat'), yan: q('.yan'), yHarita: q('[data-y=harita]'), yOrdu: q('[data-y=ordu]'), yDon: q('[data-y=don]'), bec: q('.beceri'), kor: q('.kor'), hiz: q('.hizli'), yakin: q('.yakin') };
+      <button class="hizli" hidden aria-label="Zamanı hızlandır">2×</button>`;
+    const q = (s) => this.hud.querySelector(s); this.$ = { kral: q('.halka'), gun: q('.kral b'), res: Object.fromEntries(['w', 's', 'g'].map(k => [k, q(`[data-k=${k}]`)])), gorev: q('.gorev'), gece: q('.gecebar'), dus: q('.dusman'), ocak: q('.ocakb'), pat: q('.patron'), saat: q('.saat'), yan: q('.yan'), yHarita: q('[data-y=harita]'), yOrdu: q('[data-y=ordu]'), yDon: q('[data-y=don]'), bec: q('.beceri'), kor: q('.kor'), hiz: q('.hizli'), isler: q('.isler'), yakin: q('.yakin') };
     const bas = (e, f) => e.addEventListener('click', (ev) => { ev.stopPropagation(); this.ses.ac(); f(); });
     bas(q('.ayarb'), () => { this.ses.play('dugme'); this.ayarlar(); }); bas(this.$.saat, () => { this.ses.play('dugme'); this.onSaat?.(); }); bas(this.$.yHarita, () => { this.ses.play('dugme'); this.harita(); }); bas(this.$.yOrdu, () => { this.ses.play('dugme'); this.ordu(); }); bas(this.$.yDon, () => { this.g.koyeDon(); });
     this.$.res.w.parentElement.addEventListener('click', () => { if (this.g.S.b.pazar && this.dokunAcik?.() && !this.modal) { this.ses.play('dugme'); this.pazar(); } }); bas(this.$.gorev, () => { this.ses.play('dugme'); this.onGorev?.(); }); bas(this.$.yakin, () => this.yakinAc());
-    bas(this.$.hiz, () => { this.g.hizli = !this.g.hizli; this.$.hiz.textContent = this.g.hizli ? '2×' : '1×'; this.$.hiz.classList.toggle('on', this.g.hizli); this.ses.play('dugme'); });
+    // gündüz her sabah normal hızda başlar, gece son seçimi hatırlar
+    bas(this.$.hiz, () => { const g = this.g; g.hizli = !g.hizli; if (g.phase !== 'gunduz') this.geceHiz = g.hizli; g.S.flags.o_hiz = 1; this.ses.play('dugme'); }); this.g.on('phase', (p) => { if (p === 'aksam') this.g.hizli = !!this.geceHiz; if (p === 'gunduz') this.g.hizli = false; });
+    this.$.isler.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); e.stopPropagation(); if (!b || this.modal) return; this.ses.play('dugme'); this.yapi(b.dataset.i); });
     // beceriler savaşta hızlı tepki vermeli: basınca çalışır
     this.$.kor.addEventListener('pointerdown', (e) => { e.stopPropagation(); this.ses.ac(); if (this.g.useKing()) this.onBeceri?.('kral'); });
     const g = this.g; g.on('res', (k) => { if (!k) return; const e = this.$.res[k]; e.classList.remove('zip'); void e.offsetWidth; e.classList.add('zip'); }); g.on('need', (id, L) => { ['w', 's', 'g'].forEach((k, i) => { if (L[i] > 0) { const e = this.$.res[k]; e.classList.remove('yok'); void e.offsetWidth; e.classList.add('yok'); } }); });
@@ -75,15 +79,20 @@ export class UI {
     const gn = D.BOLUM && S.day > D.LAST ? `${S.day}. nöbet` : gece ? `${S.day}. gece` : `${S.day}. gün`; if (this.gn !== gn) { this.gn = gn; $.gun.textContent = gn; this.hud.classList.toggle('gece', gece); }
     const acik = this.dokunAcik?.() && !this.beceriGizli, sv = acik && g.phase === 'gunduz'; if ($.saat.hidden === !!sv) $.saat.hidden = !sv; if (sv) { const k = Math.ceil(g.kalan()), dur = g.saatDur?.() && !this.modal, t = dur ? 'Görev' : `${k / 60 | 0}:${String(k % 60).padStart(2, '0')}`; if (this.st !== t) { this.st = t; $.saat.lastElementChild.textContent = t; $.saat.classList.toggle('az', k <= 35 && !dur); $.saat.style.setProperty('--p', (1 - g.kalan() / g.gunBoy()).toFixed(3)); } }
     if ($.yan.hidden === !!acik) $.yan.hidden = !acik; if (acik) { const uzak = Math.hypot(g.king.x, g.king.z) > 27 && !dusman && !g.kingDown; if ($.yDon.hidden === uzak) $.yDon.hidden = !uzak; const kv = !!S.b.kisla; if ($.yOrdu.hidden === kv) $.yOrdu.hidden = !kv; $.yOrdu.classList.toggle('parlat', kv && sv && !S.flags.o_orduac); $.yHarita.classList.toggle('parlat', sv && S.day > 1 && !S.flags.o_harita); if (kv) { const t = g.askerler().length + ' asker'; if (this.ot !== t) { if (this.ot) { $.yOrdu.classList.remove('zip2'); void $.yOrdu.offsetWidth; $.yOrdu.classList.add('zip2'); } this.ot = t; $.yOrdu.lastElementChild.textContent = t; } } }
-    const N = g.night, gb = g.phase === 'gece'; if ($.gece.hidden === gb) $.gece.hidden = !gb; $.gorev.classList.toggle('sakla', gb); $.gorev.hidden = gb || !this.gv; $.hiz.hidden = !(gb && S.day > 2);
+    const N = g.night, gb = g.phase === 'gece'; if ($.gece.hidden === gb) $.gece.hidden = !gb; $.gorev.classList.toggle('sakla', gb); $.gorev.hidden = gb || !this.gv; const hv = acik && S.flags.ilk && g.phase !== 'aksam'; if ($.hiz.hidden === !!hv) $.hiz.hidden = !hv; if (this.hz !== g.hizli) { this.hz = g.hizli; $.hiz.classList.toggle('on', !!g.hizli); } this.isler(acik && !gb);
     if (gb && N) { const kal = Math.max(0, N.total - N.dead); this.bar($.dus, kal / N.total, kal + ' düşman'); this.bar($.ocak, g.hearthHp / g.hearthMax(), Math.ceil(g.hearthHp)); const b = g.bossU && !g.bossU.dead && !g.bossU.yield ? g.bossU : null; $.pat.hidden = !b; if (b) { this.bar($.pat, b.hp / b.max, D.ENEMY[b.ty].ad); const s = IM({ yuzbasi: 'zirh', cadi: 'buyucu', kemikkral: 'kemikkral' }[b.ty]); if (this.ps !== s) { this.ps = s; $.pat.querySelector('img').src = s; } } }
     const yk = acik && !this.modal && !dusman && !g.kingDown && g.phase === 'gunduz' ? this.yakinYapi() : null, yt = yk ? yk.id + yk.t : ''; if (this.yt !== yt) { this.yt = yt; $.yakin.hidden = !yk; if (yk) $.yakin.innerHTML = `<img src="${IM(BIK[yk.id] || yk.id)}" alt="">${yk.t}`; } if (yk) $.yakin.classList.toggle('parlat', (yk.id === 'demirci' && !S.flags.g_demirci) || (yk.id === 'pazar' && !S.flags.o_pazar) || (!S.flags.o_yapi && yk.t.startsWith('Geliştir')));
     this.yon(gb);
   }
   // kralın yanındaki yapı için kısa yol düğmesi
+  // süren inşaatlar: nerede olursan ol kalan süreyi gör, dokununca levhası açılır
+  isler(on) {
+    const g = this.g, L = on ? g.S.insa : [], n = Math.min(L.length, g.ekip()), E = this.$.isler, y = L.map(q => q.id).join() + n; if (this.isy !== y) { this.isy = y; E.hidden = !L.length; E.innerHTML = L.slice(0, n).map(q => `<button data-i="${q.id}"><img src="${IM(BIK[q.id] || q.id)}" alt="${D.BUILD[q.id].ad}"><span></span><u><i></i></u></button>`).join('') + (L.length > n ? `<button class="sirada" data-i="${L[n].id}">+${L.length - n} sırada</button>` : ''); }
+    for (let i = 0; i < n; i++) { const q = L[i], b = E.children[i], t = g.saha[q.id]?.dur ? 'Durdu' : sureYaz(q.T - q.t); if (b._t !== t) { b._t = t; b.children[1].textContent = t; b.lastElementChild.firstElementChild.style.transform = `scaleX(${Math.min(1, q.t / q.T).toFixed(3)})`; } b.classList.toggle('hiz', g.saha[q.id]?.hiz > 1); }
+  }
   yakinYapi() {
-    const g = this.g, k = g.king; let y = null, m = 1e9; for (const id in g.builds) { const b = D.BUILD[id], [x, z] = b.wall ? b.pad : [b.x, b.z], d = Math.hypot(k.x - x, k.z - z) - (b.r || 1); if (d < 2.7 && d < m) { m = d; y = id; } } if (!y) return null;
-    const b = D.BUILD[y], t = { demirci: 'Demirci', pazar: 'Pazar', kisla: 'Kışla' }[y] || (b.wall && g.onarFiyat(b.wall) ? 'Suru onar' : g.durum(y).hazir ? `Geliştir: ${b.ad}` : null); return t && { id: y, t };
+    const g = this.g, k = g.king; let y = null, m = 1e9; for (const id in { ...g.builds, ...g.saha }) { const b = D.BUILD[id], [x, z] = b.wall ? b.pad : [b.x, b.z], d = Math.hypot(k.x - x, k.z - z) - (b.r || 1); if (d < 2.7 && d < m) { m = d; y = id; } } if (!y) return null;
+    const b = D.BUILD[y], t = (g.S.b[y] && { demirci: 'Demirci', pazar: 'Pazar', kisla: 'Kışla' }[y]) || (g.insada(y) ? 'Hemen bitir' : '') || (b.wall && g.onarFiyat(b.wall) ? 'Suru onar' : g.durum(y).hazir ? `Geliştir: ${b.ad}` : null); return t && { id: y, t };
   }
   yakinAc() { const y = this.yakinYapi(); if (!y || this.modal) return; this.ses.play('dugme'); this.g.S.flags.o_yapi = 1; if (y.id === 'demirci' && !this.g.durum(y.id).hazir) this.demirci(); else if (y.id === 'pazar' && !this.g.durum(y.id).hazir) this.pazar(); else this.yapi(y.id); }
   bar(e, p, t) { p = Math.max(0, Math.min(1, p)); if (e.p !== p) { e.p = p; e.querySelector('i').style.transform = `scaleX(${p.toFixed(3)})`; } if (e.tx !== t) { e.tx = t; e.querySelector('b').textContent = t; } }
@@ -146,13 +155,14 @@ export class UI {
       <div><span class="g">${ik('el')}</span><p><b>Yürü:</b> Parmağını ekranın herhangi bir yerine koy, sürükle. Bilgisayarda W A S D.</p></div>
       <div><span class="g">${ik('ok')}</span><p><b>Savaş:</b> Kral yakındaki düşmana kendiliğinden ateş eder. Sen mesafeni koru.</p></div>
       <div><span class="g"><img src="${IM('odun')}" alt=""></span><p><b>Topla:</b> Ağacın, kütüğün, kayanın ya da altın damarının yanında dur. Biten kaynak başka bir yerde yeniden çıkar.</p></div>
-      <div><span class="g"><img src="${IM('kule')}" alt=""></span><p><b>Kur:</b> Çerçeveli alanın içinde dur. Kaynakların kendiliğinden aktarılır.</p></div>
+      <div><span class="g"><img src="${IM('kule')}" alt=""></span><p><b>Kur:</b> Çerçeveli alanın içinde dur. Kaynakların kendiliğinden aktarılır, sonra ustalar işe başlar.</p></div>
       <div><span class="g">${ik('yukari')}</span><p><b>Geliştir:</b> Yapıya dokun. Gücünü gör, aynı yerden geliştir. Üstünde yeşil ok olan yapı hazır demektir.</p></div>
+      <div><span class="g">${ik('cekic')}</span><p><b>İnşaat:</b> Kurmak ve geliştirmek zaman alır. Yanında durursan iki kat hızlanır. Her ev bir usta ekibi getirir, böylece aynı anda birkaç iş yürür.</p></div>
       <div><span class="g"><img src="${IM('oduncu')}" alt=""></span><p><b>Üretim:</b> Marangoz, maden ve evler sen başka iş yaparken de kaynak getirir.</p></div>
       <div><span class="g"><img src="${IM('pazar')}" alt=""></span><p><b>Pazar:</b> Altınla odun ve taş al, fazlasını sat.</p></div>
       <div><span class="g">${ik('harita')}</span><p><b>Harita:</b> Günler geçtikçe yeni bölgeler açılır. Altın, taş ve kristal madenleri oralarda.</p></div>
       <div><span class="g">${ik('ordu')}</span><p><b>Ordu:</b> Kışla zamanla asker yetiştirir. Onları birliklere ayır, başlarına kahraman koy, savunacakları yere bayrak dik.</p></div>
-      <div><span class="g">${ik('ay')}</span><p><b>Gece:</b> Süre dolunca kendiliğinden gelir. Sağ üstteki saat kalan zamanı gösterir.</p></div>
+      <div><span class="g">${ik('ay')}</span><p><b>Gece:</b> Süre dolunca kendiliğinden gelir. Sağ üstteki saat kalan zamanı gösterir. Beklemek istemezsen 2× düğmesi zamanı hızlandırır.</p></div>
       <div><span class="g">${ik('alev')}</span><p><b>Ocağı koru:</b> Kral düşerse birazdan kalkar. Ama Ulu Ocak sönerse gece kaybedilir.</p></div></div>`); return new Promise(r => { const bit = () => { this.ses.play('dugme'); this.kapa(e); r(); }; e.querySelector('.kapat').onclick = bit; e.onclick = (q) => q.target === e && bit(); });
   }
   ayarlar(menude) {
@@ -166,6 +176,11 @@ export class UI {
     return new Promise(r => { const n = this.ac(el(`<div class="tam menu"><div class="kapak"></div><div class="ad"><h1>Son Taç</h1><p>${kayit ? `${D.BOLUM(kayit.day)}, ${kayit.day}. gün` : 'Ateşin son koru sende. Geceyi atlat.'}</p><div class="dugs">${kayit ? '<button class="dug" data-b="devam">Devam et</button><button class="dug sade" data-b="yeni">Yeni oyun</button>' : '<button class="dug" data-b="yeni">Oyna</button>'}<div class="kucuk"><button class="dug koyu" data-b="yardim">Nasıl oynanır</button><button class="dug koyu" data-b="ayar">Ayarlar</button></div></div></div></div>`)); const kp = n.firstElementChild; for (let i = 0; i < 16; i++) kp.append(el(`<i class="koz" style="left:${Math.random() * 100}%;--x:${Math.random() * 120 - 60}px;animation-duration:${6 + Math.random() * 8}s;animation-delay:-${Math.random() * 14}s"></i>`));
       const bit = async (v) => { n.classList.add('cik'); setTimeout(() => this.kapa(n), 600); r(v); }; n.addEventListener('pointerdown', () => { this.ses.ac(); this.ses.music('menu'); }); n.onclick = async (e) => { const b = e.target.closest('[data-b]')?.dataset.b; if (!b) return; this.ses.ac(); this.ses.play('dugme'); if (b === 'devam') bit(b); if (b === 'yardim') this.yardim(); if (b === 'ayar') this.ayarlar(true); if (b === 'yeni' && (!kayit || await this.sor('Baştan mı?', `Kayıtlı oyunun (${kayit.day}. gün) silinecek.`, 'Sil ve başla', 'Vazgeç'))) bit(b); }; });
   }
-  kayip(ip) { return new Promise(r => { const n = this.ac(el(`<div class="son"><h2>Ocak söndü</h2><p>Ama külün içinde bir kor kaldı. Bu geceye yeniden hazırlanabilirsin.</p><div class="ipucu">${ip}</div><button class="dug">Yeniden hazırlan</button></div>`)); n.querySelector('.dug').onclick = () => { this.ses.play('dugme'); this.kapa(n); r(); }; }); }
+  kayip(ip) { // true: baştan başla
+    const d = this.g.S.day; return new Promise(r => {
+      const n = this.ac(el(`<div class="son"><h2>Ocak söndü</h2><p>Ama külün içinde bir kor kaldı.</p><div class="ipucu">${ip}</div><button class="dug" data-s="dene">Yeniden dene<small>${d}. günden sürer, köyün durur</small></button><button class="dug koyu" data-s="bas">Yeniden başlat<small>1. günden, her şey sıfırlanır</small></button></div>`));
+      n.onclick = async (e) => { const s = e.target.closest('[data-s]')?.dataset.s; if (!s) return; this.ses.play('dugme'); if (s === 'bas' && !await this.sor('Baştan başlansın mı?', `${d} günlük köyün ve kahramanların silinecek.`, 'Sil ve başla', 'Vazgeç')) return; this.kapa(n); r(s === 'bas'); };
+    });
+  }
 }
 Object.assign(UI.prototype, Panel);
