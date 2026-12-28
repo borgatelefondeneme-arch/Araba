@@ -145,7 +145,8 @@
           "yazi": "Alarm 80 saniye. 38+47=75, yeter.",
           "kim": "Müzeyyen",
           "soz": "Seksen beş eder. Eldeyi unutmuş.",
-          "mekan": "mutfak"
+          "mekan": "mutfak",
+          "kagit": "kareli"
         },
         {
           "t": "soz",
@@ -251,7 +252,9 @@
           "soz": "Arkasını çevirin. Uğur siz bakmadan girmem diyor.",
           "mekan": "mutfak",
           "efekt": "kalp",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kagit": "kareli",
+          "kalem": "kirmizi"
         },
         {
           "t": "soz",
@@ -379,7 +382,9 @@
           "yazi": "85-8=77. Geçer.",
           "kim": "Müzeyyen",
           "soz": "Kapıyı kapatmasın, sekiz saniye kazanır. Bu sefer geçer.",
-          "mekan": "mutfak"
+          "mekan": "mutfak",
+          "kagit": "kareli",
+          "kalem": "kirmizi"
         },
         {
           "t": "esya",

@@ -20,7 +20,7 @@ const ALAN = {
   yer: kume('t mekan yazi soz kim duygu kz efekt muzik'),
   soz: kume('t kim duygu soz cekim karsi karsiDuygu mekan efekt muzik kz'),
   bakis: kume('t kim duygu karsi karsiDuygu mekan cekim efekt muzik'),
-  esya: kume('t esya yazi kimden tel mekan soz kim duygu efekt muzik kz'),
+  esya: kume('t esya yazi kimden tel kagit kalem mekan soz kim duygu efekt muzik kz'),
   ic: kume('t kim duygu soz mekan cekim efekt muzik kz'),
 };
 

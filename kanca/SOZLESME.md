@@ -72,7 +72,7 @@ Kullanıcının kendi fotoğrafı: `ozel:<dizi>:<no>` (yalnız o cihazda durur).
 
 kapikolu (kapı kolunu indiren el) | golge (buzlu camın ardında bekleyen gölge) | gidenkadin (yağmurlu sokakta uzaklaşan KADIN) | gidenadam (koridorda uzaklaşan ERKEK) | merdivenkos (merdiveni koşarak çıkan ayaklar) | pencere (perdeyi aralayıp dışarı bakan biri, sırtından) | yuzlesme (gün batımında karşı karşıya duran kadın ve erkek) | sarilma (sıkıca sarılan eller) | elele (masada bir elin üstüne konan el) | cekmece (gizlice açılan çekmece, içinde eski mektuplar ve kutu) | imza (sözleşme imzalayan el) | direksiyon (gece yağmurda direksiyonu sıkan eller) | kirik (yere düşmüş çay tepsisi) | corba (sofrada çorbaya uzanan kaşık) | ocak (ocakta yanan yemek) | yirtik (iki elin yan yana getirdiği yırtık fotoğraf ya da kâğıt) | birlesen (makasla kesilmiş eski kâğıdın iki yarısını birleştiren eller) | ikicay (yan yana konan iki bardak çay) | dinleyen (kapı aralığını dinleyen genç kadın, sırtından)
 
-Eylemde `yazi` yalnız kısa üst yazıdır ("Bir saat sonra"). Telefonda `tel`: mesaj, giden, arama, aranan, ses.
+Eylemde `yazi` yalnız kısa üst yazıdır ("Bir saat sonra"). Telefonda `tel`: mesaj, giden, arama, aranan, ses. Mektupta `kagit: 'kareli'` kâğıda defter karesi çizer, `kalem: 'kirmizi'` yazıyı kırmızı yapar.
 
 ## Modüller
 
