@@ -69,11 +69,11 @@ for s in T['shots']:
     r = np.interp(tt, ft, rp); w = np.stack([np.maximum(0, 1 - np.abs(np.log(np.maximum(r, 300)) - np.log(c)) / .75) for _, c in LAY]); w /= w.sum(0) + 1e-6; e = np.zeros((2, n), np.float32)
     for (f, c), ww in zip(LAY, w): y = load(SFX + f)[:, int(.15 * SR):-int(.15 * SR)]; ph = np.cumsum(np.clip(r / c, .35, 1.5)) % (y.shape[1] - 1); i0 = ph.astype(int); fr = ph - i0; e += (y[:, i0] * (1 - fr) + y[:, np.minimum(i0 + 1, y.shape[1] - 1)] * fr) * np.sqrt(ww)
     y = load(SFX + 'road.wav'); e += y[:, np.arange(n) % y.shape[1]] * .5; f = int(.03 * SR); e[:, :f] *= np.linspace(0, 1, f); e[:, -f:] *= np.linspace(1, 0, f); bo = np.interp(tt, ft, log[:, 1]) * .35 + 1; add(eng, e * bo, s['at'], db(-15 + s.get('eng', 0)))
-    if s.get('siren'): # oyunun siren sesi
-        ph = np.floor(tt / .45) % 2; fr = np.where(ph > 0, 960., 680.); k = int(.03 * SR); fr = np.convolve(np.pad(fr, (k, k), 'edge'), np.ones(k) / k, 'same')[k:-k][:n]; q = np.sign(np.sin(2 * np.pi * np.cumsum(fr) / SR)); q = filt(q[None], 1800, 'low', 2)[0]; q[:f] *= np.linspace(0, 1, f); q[-f:] *= np.linspace(1, 0, f); add(fx, np.stack([q, q]), s['at'], db(-25 + s['siren']))
+    if s.get('siren') is not None: # oyunun siren sesi; [baş, son] verilirse yaklaşır
+        ph = np.floor(tt / .45) % 2; fr = np.where(ph > 0, 960., 680.); k = int(.03 * SR); fr = np.convolve(np.pad(fr, (k, k), 'edge'), np.ones(k) / k, 'same')[k:-k][:n]; q = np.sign(np.sin(2 * np.pi * np.cumsum(fr) / SR)); q = filt(q[None], 1800, 'low', 2)[0]; q[:f] *= np.linspace(0, 1, f); q[-f:] *= np.linspace(1, 0, f); add(fx, np.stack([q, q]) * db(-25 + np.linspace(*(s['siren'] if isinstance(s['siren'], list) else [s['siren']] * 2), n)), s['at'])
 for h in A.get('hits', []):
-    if h['k'] in SYN: y = SYN[h['k']](**({'d': h['d']} if 'd' in h else {})); add(fx, y, h['at'] - (y.shape[1] / SR if h['k'] in ('riser', 'cym') else (.3 * y.shape[1] / SR * 1.6 if h['k'] == 'whoosh' else 0)), db(h.get('g', -8)))
-    else: f, g = MAP[h['k']]; add(fx, rate(load(SFX + f), h.get('r', 1)), h['at'], db(h.get('g', g)))
+    if h['k'] in SYN: y = SYN[h['k']](**({'d': h['d']} if 'd' in h else {})); add(fx, y, h['at'] - (y.shape[1] / SR if h['k'] in ('riser', 'cym') else (.3 * y.shape[1] / SR * 1.6 if h['k'] == 'whoosh' else 0)), db(h.get('g', -8)), h.get('pan', 0))
+    else: f, g = MAP[h['k']]; add(fx, rate(load(SFX + f), h.get('r', 1)), h['at'], db(h.get('g', g)), h.get('pan', 0))
 for v in A.get('vo', []):
     if not os.path.exists(v['f']): print('ses yok', v['f']); continue
     y = load(v['f']).copy(); y = filt(y, 90, 'high', 2); pk = np.sqrt((y ** 2).mean() + 1e-9) ; y *= db(-17) / max(pk, 1e-4) ; y = np.tanh(y * 1.25) / 1.1; add(vo, y, v['at'], db(v.get('g', 0)))
