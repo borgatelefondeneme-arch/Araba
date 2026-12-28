@@ -17,10 +17,17 @@
     e_deri: ['Deri', '42 yaşında erkek, kazınmış baş, keçi sakal, yüzünde iz, deri ceket; komiser, tefeci, koruma'],
     e_patron: ['Patron', '58 yaşında erkek, gür bıyık, kır saç, lacivert yelekli takım; patron, baba, avukat'],
     e_dede: ['Dede', '72 yaşında erkek, kasket, ak sakal, örgü yelek; dede, esnaf, balıkçı'],
-    c_yagmur: ['Yağmur', '9 yaşında kız çocuğu, iki örgü, sarı yağmurluk (yalnız aile ve sır hikâyelerinde, asla aşkta)']
+    c_yagmur: ['Yağmur', '9 yaşında kız çocuğu, iki örgü, sarı yağmurluk (yalnız aile ve sır hikâyelerinde, asla aşkta)'],
+    k_ogretmen: ['Öğretmen', '62 yaşında kadın, gümüş küt saç, turkuaz hırka; şehirli, emekli öğretmen, eczacı, komşu'],
+    k_safir: ['Safir', '66 yaşında kadın, topuz küllü sarı saç, safir küpe, siyah kadife; çok varlıklı, soğuk hanımefendi'],
+    k_mercan: ['Mercan', '46 yaşında kadın, alçak topuz, mercan yelek; emekçi anne, terzi, aşçı, kapıcı'],
+    k_bakir: ['Bakır', '27 yaşında kadın, bakır kızılı kıvırcık saç, çil, hardal kazak; neşeli, aykırı, sanatçı, stajyer'],
+    e_mavi: ['Mavi', '31 yaşında erkek, tıraşlı, açık kumral saç, gök mavisi gömlek; öğretmen, muhabir, komşu, saf ve içten']
   };
-  const MEKAN = { yali: 'yalı salonu, gece, Boğaz manzarası', holding: 'cam duvarlı ofis katı, gün batımı', hastane: 'hastane koridoru, gece', mahalle: 'yokuşlu mahalle sokağı, sabah', sahil: 'Boğaz kıyısı, akşam', mutfak: 'mütevazı ev mutfağı', kapi: 'apartman kapısı önü, gece', arasokak: 'yağmurlu ara sokak, neon', dugun: 'düğün salonu', mahkeme: 'duruşma salonu', araba: 'arabanın içi, gece', teras: 'şehir manzaralı teras, gün batımı', avlu: 'taş evin avlusu, taşra', yatakodasi: 'yatak odası, gece', lokanta: 'fırın ve lokanta, sabah', metro: 'metro peronu, gece', depo: 'liman deposu, gece', kulis: 'tiyatro kulisi, aynalar' };
-  const DUYGU = ['sakin', 'mutlu', 'ofkeli', 'uzgun', 'saskin', 'sinsi'], CEKIM = ['gogus', 'yakin', 'cokyakin', 'ikili', 'gozler'], EFEKT = ['yok', 'carpma', 'flas', 'sarsinti', 'kalp', 'karart', 'yavas'], MUZIK = ['huzun', 'ask', 'gerilim', 'komedi', 'gizem', 'aksiyon', 'sus'], ESYA = ['telefon', 'mektup', 'yuzuk', 'anahtar', 'zarf', 'dosya', 'kolye', 'patik', 'saat', 'usb', 'foto'], SES = ['ince', 'orta', 'kalin', 'yasli', 'cocuk'];
+  const MEKAN = { yali: 'yalı salonu, gece, Boğaz manzarası', holding: 'cam duvarlı ofis katı, gün batımı', hastane: 'hastane koridoru, gece', mahalle: 'yokuşlu mahalle sokağı, sabah', sahil: 'Boğaz kıyısı, akşam', mutfak: 'mütevazı ev mutfağı', kapi: 'apartman kapısı önü, gece', arasokak: 'yağmurlu ara sokak, neon', dugun: 'düğün salonu', mahkeme: 'duruşma salonu', araba: 'arabanın içi, gece', teras: 'şehir manzaralı teras, gün batımı', avlu: 'taş evin avlusu, taşra', yatakodasi: 'yatak odası, gece', lokanta: 'fırın ve lokanta, sabah', metro: 'metro peronu, gece', depo: 'liman deposu, gece', kulis: 'tiyatro kulisi, aynalar', oturma: 'orta halli evin oturma odası, akşam', cadde: 'Anadolu şehrinin caddesi, gündüz', merdiven: 'apartman merdiveni, akşam', buro: 'açık ofis ya da çağrı merkezi, gece', okul: 'okul koridoru, sabah', hastaoda: 'hastane odası, yatak, şafak', sorgu: 'polis sorgu odası', otogar: 'otogar peronu, gece', mezarlik: 'mezarlık, gece' };
+  /* eylem çekimleri: yüz göstermeden hikâyeyi yürüten yakın planlar (site/plan/) */
+  const EYLEM = { kapikolu: 'kapı kolunu indiren el', golge: 'buzlu camın ardında bekleyen gölge', gidenkadin: 'yağmurlu sokakta uzaklaşan KADIN', gidenadam: 'koridorda uzaklaşan ERKEK', merdivenkos: 'merdiveni koşarak çıkan ayaklar', pencere: 'perdeyi aralayıp dışarı bakan biri, sırtından', yuzlesme: 'gün batımında karşı karşıya duran kadın ve erkek', sarilma: 'sıkıca sarılan eller', elele: 'masada bir elin üstüne konan el', cekmece: 'gizlice açılan çekmece, içinde eski mektuplar ve kutu', imza: 'sözleşme imzalayan el', direksiyon: 'gece yağmurda direksiyonu sıkan eller', kirik: 'yere düşmüş çay tepsisi', corba: 'sofrada çorbaya uzanan kaşık', ocak: 'ocakta yanan yemek', yirtik: 'iki elin yan yana getirdiği yırtık fotoğraf ya da kâğıt', birlesen: 'makasla kesilmiş eski kâğıdın iki yarısını birleştiren eller', ikicay: 'yan yana konan iki bardak çay', dinleyen: 'kapı aralığını dinleyen genç kadın, sırtından' };
+  const DUYGU = ['sakin', 'mutlu', 'ofkeli', 'uzgun', 'saskin', 'sinsi'], CEKIM = ['gogus', 'yakin', 'cokyakin', 'ikili', 'gozler'], EFEKT = ['yok', 'carpma', 'flas', 'sarsinti', 'kalp', 'karart', 'yavas'], MUZIK = ['huzun', 'ask', 'gerilim', 'komedi', 'gizem', 'aksiyon', 'sus'], ESYA = ['telefon', 'mektup', 'yuzuk', 'anahtar', 'zarf', 'dosya', 'kolye', 'patik', 'saat', 'usb', 'foto'], NESNE = [...ESYA, ...Object.keys(EYLEM)], ANLATICI = 'Anlatıcı', SES = ['ince', 'orta', 'kalin', 'yasli', 'cocuk'];
   const TUR = { ask: 'Aşk', sir: 'Sır', intikam: 'İntikam', gerilim: 'Gerilim', komedi: 'Komedi', aile: 'Aile', fantastik: 'Fantastik' };
 
   const DIL = `TÜRKÇE KURALLARI (en önemli bölüm, her replikte uygula):
@@ -31,33 +38,44 @@
 - Şiirsel kalıp yok. "Kalbimdeki fırtına" değil, "Üç gecedir uyumadım."
 - "Tanrım", "Aman Allah'ım", "Bu inanılmaz", "Neler oluyor", "Sen... sen kimsin?" yok. Karşısındakinin adını her cümlede söyletme.
 - Herkes farklı konuşur: kapıcı "Abla, ben bu işi beğenmedim" der, avukat "İmzadan önce okuyun" der. Yaş, sınıf, memleket cümlede duyulsun.
-- Replik 3-9 kelime. En çok 11. Bir kişi üst üste en çok iki replik.`;
+- Özlü söz, kafiyeli denge yok. "Borcu kaldı, zarfı kalmadı" değil, "Borcu bana kaldı işte."
+- Yaptığı işi anlattırma. "Kaydediyorum" değil, "Sus. Dinle." İpucunu ağza tıkma: "Anneannesinin hırkası, düğmesi kopuk" dedirtme, düğmeyi göster.
+- Âdet doğru olsun: kız istemede lafı büyük açar ("Allah'ın emri, Peygamber'in kavliyle"), kahveyi gelin adayı yapar; cenazede "Başınız sağ olsun", hastaya "Geçmiş olsun", eve gelene "Hoş geldin". Küçük büyüğe adıyla seslenmez.
+- Bir kişinin söz alışkanlığı bölümde en çok bir kez duyulsun. Her cümlede "kıymetli komşum" diyen kişi karikatür olur.
+- Replik 3-9 kelime. En çok 11. Bir replikte tek düşünce. Bir kişi üst üste en çok iki replik.`;
   const AHLAK = `SINIRLAR: Aşk yalnız yetişkinler arasında ve karşılıklı. Şiddet, taciz, zorla evlilik romantik gösterilmez. Gerçek kişi, marka, parti adı yok. Cinsellik, ayrıntılı şiddet ve kendine zarar yok. Kullanıcının fikri bunları isterse, aynı gerilimi koruyan temiz bir hikâyeye çevir; bunu metinde açıklama.`;
 
+  const SIR_TURU = ['en yakındaki kişi bunu kendi çıkarı için bile isteye yaptı ve pişman değil', 'küçük görülen, kimsenin saymadığı biri baştan beri asıl karar veren', 'suç hiç işlenmedi; biri işlenmiş gibi gösterdi ve bundan kazandı', 'herkesin kurtarmaya çalıştığı kişi kurtarılmak istemiyor, bu durumu kendisi kurdu', 'başrol gerçeği ilk günden beri biliyor, herkesten ve izleyiciden saklıyor', 'ev, para ya da miras herkesin sandığı kişiye ait değil', 'düşman sanılan kişi yıllardır gizlice koruyor ve karşılığını isteyecek', 'iki düşman tarafı da aynı üçüncü kişi kandırmış ve hâlâ kandırıyor', 'her şeyi başlatan mesaj ya da belge gerçekti, ama yanlış kişiye ulaştı', 'başrole yapılan büyük iyilik bir borcun karşılığıydı; bedelini bambaşka biri ödedi', 'güçlü sanılan taraf çoktan her şeyini kaybetti ve bunu saklamak için bastırıyor', 'başrolün en güvendiği tanık doğruyu söylüyor ama yalnız yarısını, bilerek'];
+  const AD = { 'genç kadın': ['Gökçe', 'Yeliz', 'Berfin', 'İpek', 'Şule', 'Damla', 'Sibel', 'Ceyda', 'Tuğba', 'Aslıhan', 'Rüya', 'Melike', 'Nehir', 'Bahar', 'Çiğdem', 'Selin', 'Pınar', 'Eylül', 'Hande', 'Songül', 'Derya', 'Sevda', 'Zeliha', 'Yonca'], 'genç erkek': ['Onur', 'Tuncay', 'Barış', 'Ferhat', 'Alper', 'Uğur', 'Volkan', 'Cihan', 'Oğuz', 'Kaan', 'Taylan', 'Sinan', 'Serkan', 'Tolga', 'Yiğit', 'Emre', 'Bülent', 'Cem', 'Hasan', 'Okan', 'Rıdvan', 'Eren', 'Koray', 'İlker'], 'yaşlı kadın': ['Şükran', 'Müzeyyen', 'Fikriye', 'Nebahat', 'Gülsüm', 'Saadet', 'Türkan', 'Makbule', 'Sabiha', 'Feride', 'Hacer', 'Perihan', 'Meliha', 'Nezahat', 'Zekiye', 'Hatice', 'Leman', 'Behiye', 'Güler', 'Emine'], 'yaşlı erkek': ['Cevdet', 'İhsan', 'Şaban', 'Kâzım', 'Remzi', 'Sabri', 'Vehbi', 'Muhittin', 'Selahattin', 'Nazmi', 'Rasim', 'Hikmet', 'Turgut', 'Bekir', 'Orhan', 'Fahri', 'Necati', 'Ziya', 'İsmet', 'Hulusi'] };
+  const tohum = m => { let h = 2166136261; for (const c of String(m)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 13; h = Math.imul(h, 1540483477); return (h ^ h >>> 15) >>> 0; };
+  const cekilis = (l, t, n) => l.map((x, i) => [tohum(x + t + i), x]).sort((a, b) => a[0] - b[0]).slice(0, n).map(x => x[1]);
   const oyuncuListe = () => Object.entries(OYUNCU).map(([k, v]) => `${k}: ${v[1]}`).join('\n');
   const mekanListe = () => Object.entries(MEKAN).map(([k, v]) => `${k} (${v})`).join(', ');
 
-  function istemKunye(fikir, { tur, basrol } = {}) {
-    return `Sen Türkiye'nin en çok izlenen dikey dizilerinin baş yazarısın. Telefonda izlenen, bölümü 60-80 saniye süren bir dizi kuracaksın. İzleyici her bölümün sonunda ne olacağına kendisi karar verecek.
+  function istemKunye(fikir, { tur, basrol, kacin, kacinAd = [] } = {}) {
+    return `Sen Türkiye'nin en çok izlenen dikey dizilerinin baş yazarısın. Telefonda izlenen, bölümü yaklaşık bir dakika süren bir dizi kuracaksın. İzleyici her bölümün sonunda ne olacağına kendisi karar verecek.
 
 FİKİR: """${fikir.slice(0, 600)}"""
 ${tur && TUR[tur] ? `TÜR: ${TUR[tur]}\n` : ''}${basrol ? `BAŞROLÜN ADI: ${basrol.slice(0, 40)}\n` : ''}
 NASIL DÜŞÜN (yazmadan önce, içinden):
 1. Bu fikrin akla ilk gelen halini at. İkinciyi de at. Üçüncüden başla: gerçek bir Türk ailesinde, mahallesinde, işyerinde olabilecek kadar somut.
 2. Motoru bul: başkahraman iki şeyi aynı anda isteyemez hale gelmeli (aşk ile aile, doğru ile sadakat, para ile onur). Bu gerilim on bölüm bitmemeli.
-3. Karşı tarafın haklı bir sebebi olsun. Karikatür kötü yok.
-4. Sezonun son sırrını önce bul, sonra ipuçlarını geriye doğru yerleştir.
-5. Başlık iki ya da üç kelime olsun, somut bir nesne ya da durum söylesin, akılda kalsın. Klişe başlık yok (Kader, Yalan, İhanet, Gölge, Sessiz Çığlık gibi).
+3. Karşı tarafın haklı bir sebebi olsun ama gerçekten zarar versin: bugün, izleyicinin gözü önünde yalan söylesin, alsın, kapatsın. Herkesin birbirini koruduğu bir dizi olmaz; en az bir kişi bile isteye kötülük etmiş olsun.
+4. Sezonun son sırrını önce bul, sonra ipuçlarını geriye doğru yerleştir. Bu dizinin son sırrı şu türden olsun: ${cekilis(SIR_TURU, tohum(fikir), 1)[0]}. YASAK SON: başrolün unuttuğu bir suçu kendisinin işlemiş olması; bir büyüğün (dede, nine, anne, baba) suçu onun yerine üstlenmesi; eski bir yangın, kilitlenen kapı, hatırlanmayan gece.
+5. Süreyi, sayıyı bu hikâyeden çıkar; "kırk gün", "üç yıl önce", "yirmi yıldır" herkesin ilk aklına gelendir, kullanma. Fikirde kayıp biri yoksa kayıp ya da ölmüş bir yakın icat etme. İki karakterin adı birbirine benzemesin.
+6. Başlık iki ya da üç kelime olsun, somut bir nesne ya da durum söylesin, akılda kalsın. Klişe başlık yok (Kader, Yalan, İhanet, Gölge, Sessiz Çığlık gibi).
+7. Adları yalnız buradan seç, yaşa uygun olsun (fikirde ya da yukarıda ad verildiyse o kalır): ${Object.entries(AD).map(([g, l]) => `${g}: ${cekilis(l.filter(a => !kacinAd.includes(a)), tohum(fikir), 4).join(', ')}`).join('; ')}.
 
 ${AHLAK}
 
 OYUNCU KADROSU (karakterlere en uygun olanı ver, her oyuncu en çok bir kez):
 ${oyuncuListe()}
-
+${kacin && kacin.length ? `Son dizilerin başrolleri: ${kacin.join(', ')}. Başrole ve ikinci role yakışan başka oyuncu varsa bunları seçme; izleyici aynı yüzü görmesin.
+` : ''}
 ÇIKTI: Yalnız JSON satırları. Her satır tek başına geçerli bir JSON nesnesi. Başka hiçbir şey yazma, kod bloğu açma. Sıra tam böyle:
-{"tip":"dizi","baslik":"...","slogan":"en çok 9 kelime, merak uyandıran","ozet":"2 cümle, izleyiciye anlatır gibi, sonu söyleme","tur":"${Object.keys(TUR).join('|')}","tema":"huzun|ask|gerilim|komedi|gizem|aksiyon"}
+{"tip":"dizi","baslik":"...","slogan":"en çok 8 kelime; yalnız 1. bölümde gerçekten görülecek bir şeyi söyler","ozet":"2 cümle, izleyiciye anlatır gibi; 1. bölüm başlarkenki durum ve başrolün derdi. 1. bölümün dönüşü dahil hiçbir sürprizi söyleme","gizli":"sezonun son sırrı, 1 cümle","ipucu":"1. bölümde göze çarpmadan görünecek, 10. bölümde anlamı değişecek tek ayrıntı","tur":"${Object.keys(TUR).join('|')}","tema":"huzun|ask|gerilim|komedi|gizem|aksiyon"}
 sonra 3 ile 5 arası karakter, başrol ilk sırada:
-{"tip":"kisi","ad":"yalnız ön ad ya da lakap","oyuncu":"kod","rol":"en çok 4 kelime, başrole yakınlığı ya da işi (ör. Defne'nin babası)","istek":"ne istiyor, 1 cümle","sir":"kimsenin bilmediği, 1 cümle","ses":"${SES.join('|')}","konusma":"nasıl konuşur: söz alışkanlığı, ağzı, ritmi; 1 cümle"}
+{"tip":"kisi","ad":"yalnız ön ad ya da lakap","oyuncu":"kod","rol":"en çok 4 kelime, başrole yakınlığı ya da işi (ör. Defne'nin babası)","istek":"ne istiyor, 1 cümle","sir":"kimsenin bilmediği, 1 cümle","ses":"${SES.join('|')}","konusma":"nasıl konuşur: cümle uzunluğu, ağzı, neyi söylemekten kaçar; 1 cümle. Yinelenen slogan söz verme"}
 sonra tam 10 bölümlük harita, her biri bir öncekinin sonucu olsun, her bölümde bir şey geri dönülmez biçimde değişsin:
 {"tip":"yay","no":1,"baslik":"2-4 kelime","olay":"1 cümle, somut eylem","kanca":"bölüm sonunda havada kalan soru, 1 cümle"}`;
   }
@@ -69,7 +87,7 @@ sonra tam 10 bölümlük harita, her biri bir öncekinin sonucu olsun, her böl�
 
   function istemBolum(dizi, yol) {
     const no = yol.length, onceki = yolListe(yol.slice(0, -1)).map(y => ({ y, b: dizi.bolumler[y] })).filter(x => x.b), sec = yolSecim(dizi, yol), son = onceki[onceki.length - 1], harita = dizi.yay.slice(Math.max(0, no - 1), no + 2);
-    return `Sen Türkiye'nin en çok izlenen dikey dizilerinin senaristi ve yönetmenisin. "${dizi.baslik}" dizisinin ${no}. bölümünü çekim çekim yazacaksın. Bölüm telefonda, dikey ekranda, 60-80 saniye sürecek. İzleyicinin parmağı ekranda; sıkıldığı anda kaydırır.
+    return `Sen Türkiye'nin en çok izlenen dikey dizilerinin senaristi ve yönetmenisin. "${dizi.baslik}" dizisinin ${no}. bölümünü çekim çekim yazacaksın. Bölüm telefonda, dikey ekranda, yaklaşık bir dakika sürecek. İzleyicinin parmağı ekranda; sıkıldığı anda kaydırır.
 
 DİZİ: ${dizi.ozet}
 KARAKTERLER:
@@ -77,58 +95,63 @@ ${dizi.kadro.map(kisiSatir).join('\n')}
 
 SEZON HARİTASI (yön verir; izleyicinin seçimi haritayla çelişirse seçim kazanır):
 ${harita.map(y => `${y.no}. ${y.baslik}: ${y.olay} Kanca: ${y.kanca}`).join('\n')}
-${onceki.length ? `\nŞİMDİYE KADAR:\n${onceki.map(x => `${x.y.length}. bölüm "${x.b.baslik}": ${x.b.hatirla || ''}`).join('\n')}\n\nBİR ÖNCEKİ BÖLÜMÜN SON ANLARI:\n${son.b.planlar.slice(-5).map(p => planMetin(p)).join('\n')}\n` : ''}${sec ? `\nİZLEYİCİNİN KARARI: "${sec.etiket}"${sec.yon ? ` (yön: ${sec.yon})` : ''}\nBu karar ilk 5 saniyede gerçekleşsin ve hemen beklenmedik bir bedeli ya da ödülü olsun. İzleyici "bunu ben yaptım" desin.\n` : ''}
+${dizi.gizli ? `\nSEZONUN SON SIRRI (kimse söylemez, ima etmez; ama yazdığın hiçbir şey bununla çelişmez): ${dizi.gizli}\n${no === 1 && dizi.ipucu ? `BU BÖLÜMDE GÖRÜNECEK İPUCU (altını çizme, kimse üstünde durmasın): ${dizi.ipucu}\n` : ''}` : ''}${onceki.length ? `\nŞİMDİYE KADAR:\n${onceki.map(x => `${x.y.length}. bölüm "${x.b.baslik}": ${x.b.hatirla || ''}${x.b.elle ? ` (Yapımcı bu bölümü elle değiştirdi; özet çelişirse şu metin doğrudur: ${x.b.planlar.map(p => planMetin(p)).join(' / ')})` : ''}`).join('\n')}\n\nBİR ÖNCEKİ BÖLÜMÜN SON ANLARI:\n${son.b.planlar.slice(-5).map(p => planMetin(p)).join('\n')}\n\nDAHA ÖNCE SORULAN SORULAR (aynı ikilemi yineleme):\n${onceki.map(x => `${x.b.son.soru} (${x.b.son.a.etiket} / ${x.b.son.b.etiket})`).join('\n')}\n` : ''}${sec ? `\nİZLEYİCİNİN KARARI: "${sec.etiket}"${sec.yon ? ` (yön: ${sec.yon})` : ''}\nBu karar ilk 5 saniyede gerçekleşsin ve hemen beklenmedik bir bedeli ya da ödülü olsun. İzleyici "bunu ben yaptım" desin.\n` : ''}
 BÖLÜMÜ KUR (yazmadan önce, içinden):
 1. Önce son planı bul: cevapta değil soruda kesen bir görüntü ya da söz. Tür örnekleri: ifşa, beklenmeyen kişinin gelişi, imkânsız seçim, geri sayım, kulak misafiri, yarım itiraf, çekmeceden çıkan nesne, güç dönüşü.
 2. İlk plan 3 saniyede soru doğursun. Selamlaşma, manzara anlatımı, "geçen bölümde" yok. Olayın ortasından gir.
 3. Ortada tek bir büyük ters köşe olsun, ipucu daha önce gösterilmiş olsun.
-4. Sahnede herkes bir şey istesin ve kimse ne istediğini doğrudan söylemesin. En az bir an sözsüz geçsin: bir nesne, bir bakış, yarım kalan bir hareket.
+4. Sahnede herkes bir şey istesin ve kimse ne istediğini doğrudan söylemesin. En az bir an sözsüz geçsin: bir nesne, bir bakış, yarım kalan bir hareket. Bölüm yalnız konuşan yüzlerden oluşmasın: 2 ya da 3 çekim nesne ya da eylem olsun, hikâyeyi onlar yürütsün.
 5. En büyük söz söylenmeden hemen önce müziği sustur ("muzik":"sus").
 6. SADE TUT: tek olay, tek hat. İzleyici diziyi ilk kez görüyor ve telefonda; kim kime ne yapıyor, beşinci çekimde anlamış olsun. ${no === 1 ? 'İlk bölümde en çok 3 karakter konuşsun, gerisi sonra gelsin. ' : 'Bölümde en çok 3 karakter konuşsun. '}Yakınlığı hitapla duyur (anne, abi, kayınço, hocam). Her çekim bir öncekinin sonucu ya da cevabı olsun; tesadüfen tam zamanında gelen mesaj ya da kişi olmasın.
 7. Mekân ya da zaman değişince önce {"t":"yer"} çekimi koy; "yazi" ile söyle ("Aynı akşam"). Biri sahneye giriyorsa girişini duyur (kapı, ayak sesi, bir söz).
-8. Bitince baştan sona oku: her replik bir öncekine cevap mı, kim neyi biliyor tutarlı mı, bir yabancı bunu anlar mı? Anlamazsa kes, sadeleştir.
+8. Saat ve yer kopmasın: gece başlayan sahne aynı gecede sürer ya da üst yazıyla değişir; kapıda konuşan içeri girmeden mutfakta görünmez. Bölümün adı bölümde gerçekten geçen bir şey olsun. Yukarıda yazan tarih, sayı, şifre, akrabalık ve kimin neyi bildiği değişmez. Yeni bir tarih ya da sayı uydurursan özete yaz.
+9. Bitince baştan sona oku: her replik bir öncekine cevap mı, kim neyi biliyor tutarlı mı, bir yabancı bunu anlar mı? Anlamazsa kes, sadeleştir.
 
 ${DIL}
 
 ${AHLAK}
 
-ÇEKİM TÜRLERİ (11-14 çekim yaz; bütün "soz" metinlerinin toplamı en çok 620 harf):
+ÇEKİM TÜRLERİ (11-14 çekim yaz; bütün "soz" metinlerinin toplamı 380-560 harf):
 {"t":"soz","kim":"ad","duygu":"D","soz":"replik","cekim":"C","mekan":"M"} konuşan kişi. Karşıdakini de görmek için "karsi":"ad","karsiDuygu":"D" ekle ve "cekim":"ikili" yap.
 {"t":"bakis","kim":"ad","duygu":"D","cekim":"C","mekan":"M"} sözsüz tepki. İki kişi göz göze gelirse "karsi","karsiDuygu" ekle ve "cekim":"gozler" yap (bölümde en çok bir kez).
-{"t":"ic","kim":"ad","duygu":"D","soz":"...","cekim":"C","mekan":"M"} iç ses, bölümde en çok iki kez.
-{"t":"esya","esya":"E","mekan":"M"} nesne yakın çekimi. telefon ve mektup için "yazi":"ekranda ya da kâğıtta yazan, en çok 60 harf", telefon için "kimden":"rehberdeki ad".
-{"t":"yer","mekan":"M"} mekânı göster; gerekirse "yazi":"Üç yıl önce" gibi üst yazı. En çok iki kez.
+{"t":"ic","kim":"ad","duygu":"D","soz":"...","cekim":"C","mekan":"M"} iç ses, bölümde en çok iki kez. İç ses bilgi vermez, planını anlatmaz; o an yüzüne söyleyemediği tek cümledir.
+{"t":"esya","esya":"E","mekan":"M"} yüzsüz çekim: nesne ya da eylem. mektup için "yazi":"kâğıtta yazan, en çok 60 harf". telefon için "kimden":"rehberdeki ad" ve "tel": mesaj (gelen yazı, "yazi" ekle), giden (telefonu tutanın yazdığı, "yazi" ekle), arama (telefon çalıyor), ses (sesli mesaj; "soz" ile duyur). Nesne ekrandayken biri konuşabilir: "kim":"ad","soz":"replik" ekle (mektubu okuyan, sesli mesaj bırakan, telefonun ucundaki, kapının ardındaki, uzaklaşanın arkasından seslenen). DUYULAN şeyi "yazi" ile yazma, böyle seslendir: ninni, arayanın sesi, ses kaydı.
+{"t":"yer","mekan":"M"} mekânı göster; gerekirse "yazi":"Üç yıl önce" gibi üst yazı. O sırada biri duyulabilir: "kim":"ad","soz":"replik". En çok iki kez.
 İsteğe bağlı: "efekt" (${EFEKT.slice(1).join(', ')}; carpma en çok iki kez) ve "muzik" (${MUZIK.join(', ')}; yalnız değiştiği çekimde).
 D: ${DUYGU.join(', ')}. C: gogus, yakin, cokyakin, ikili, gozler. Çekimleri değiştir, art arda üç aynı ölçek olmasın.
-E: ${ESYA.join(', ')}.
+E nesneler: ${ESYA.join(', ')}. E eylemler (resimde tam bu görünür: hikâyede olan başka bir şeyse kullanma, benzeriyle idare etme; kimin yaptığı bir önceki çekimden belli olsun): ${Object.entries(EYLEM).map(([k, v]) => `${k} (${v})`).join(', ')}. Aynı kod bölümde bir kez. Eylemde "yazi" yalnız zaman ya da yer söyler, en çok 4 kelime ("Bir saat sonra"); resimde görüneni ya da duyulanı anlatmaz.
 M: ${mekanListe()}. Bölümde en çok 3 mekân. Yalnız bu kodları kullan.
-"kim" ve "karsi" yalnız karakter listesindeki adlar olabilir. Listede olmayan biri görünmez; telefonda sesi ya da mesajı duyulabilir.
+"kim" ve "karsi" yalnız karakter listesindeki adlar olabilir. Listede olmayan biri görünmez ve konuşmaz; ondan yalnız yazılı mesaj gelebilir.
 
 ÇIKTI: Yalnız JSON satırları, her satır tek nesne, başka hiçbir şey yazma, kod bloğu açma. Sıra:
 {"tip":"bolum","baslik":"2-4 kelime"}
 çekimler, her biri kendi satırında
-{"tip":"son","soru":"ikilem, izleyiciye sorulur, en çok 9 kelime","a":{"etiket":"en çok 5 kelime, eylem","yon":"bu seçilirse ne olur, 1 cümle"},"b":{"etiket":"en çok 5 kelime, eylem","yon":"1 cümle"}}
-İki seçenek de çekici ve bedelli olsun; biri "doğru" gibi durmasın, ikisi bambaşka bölümlere açılsın.
-{"tip":"hatirla","metin":"bu bölümde değişen her şey, 2 cümle; sırlar ve kimin neyi bildiği dahil"}`;
+{"tip":"son","soru":"son çekimde açılan ikilem; önce neyin kaybedileceğini söyle, sonra sor; iki kısa cümle, en çok 14 kelime ve 90 harf (ör. Kaşık havada. İçme derse kendi de yanar. Desin mi?)","a":{"etiket":"en çok 4 kelime, Kapıyı açsın kipinde","yon":"bu seçilirse ne olur, 1 cümle"},"b":{"etiket":"en çok 4 kelime, aynı kipte","yon":"1 cümle"}}
+Soru yalın "ne yapsın" olmasın. Seçenekler "söylesin / sussun" ikilisi olmasın; ikisi de bir şey yapmak olsun. İki seçenek de çekici ve bedelli olsun; biri "doğru" gibi durmasın, ikisi bambaşka bölümlere açılsın.
+{"tip":"hatirla","metin":"bu bölümde değişen her şey, 2 cümle; sırlar ve kimin neyi bildiği dahil; geçen tarih, sayı, şifre aynen; en çok 600 harf"}`;
   }
 
   const JURI = [['Gülten', '54, Denizli, akşam dizilerini kaçırmaz, duyguyu hemen anlar, saçmalığa gelemez'], ['Emirhan', '19, İzmir, video kaydırır, ilk üç saniyede karar verir'], ['Selin', '31, İstanbul, ofiste çalışır, klişe görünce çıkar'], ['Hakan', '42, Ankara, taksici, gerilim ve ters köşe sever, mantık hatası yakalar'], ['Nisa', '24, Konya, öğretmen adayı, karakterlere bağlanmak ister']];
   const istemJuri = (dizi, b) => `Bir dikey dizi bölümünü beş ayrı izleyicinin gözünden, çekim çekim izle. Kibar olma, dürüst ol. Sıradan bir bölüm 5-6 alır, 9 nadirdir.
 İZLEYİCİLER: ${JURI.map(j => `${j[0]} (${j[1]})`).join('; ')}.
 DİZİ: ${dizi.baslik}. ${dizi.ozet}
+KİM NASIL KONUŞUR: ${dizi.kadro.map(k => `${k.ad}: ${k.konusma || k.rol}`).join(' ')}
 BÖLÜM "${b.baslik}":
 ${b.planlar.map(planMetin).join('\n')}
 SON SORU: ${b.son.soru} A) ${b.son.a.etiket} B) ${b.son.b.etiket}
 
 Şunlara bak: ilk çekim soru doğuruyor mu; hangi replik kitap gibi, çeviri gibi ya da herkesin söyleyebileceği türden; nerede tahmin edilebilir; nerede mantık kopuyor; son çekim "devamı nerede" dedirtiyor mu.
 Yalnız şu JSON'u yaz:
-{"egri":[${b.planlar.length} tam sayı, 0-100, her çekimde ortalama ilgi],"izleyici":[{"ad":"Gülten","puan":0-10,"kacis":çekim no ya da null,"yorum":"kendi ağzından, en çok 14 kelime"}, ... beş kişi],"sorun":[{"no":çekim no,"neden":"en çok 10 kelime","oneri":"somut düzeltme, en çok 15 kelime"}]}
-"sorun" en çok 5 tane, en zararlıdan başla. Bölüm gerçekten iyiyse az yaz.`;
+{"egri":[${b.planlar.length} tam sayı, 0-100, her çekimde ortalama ilgi],"izleyici":[{"ad":"Gülten","puan":0-10,"kacis":çekim no ya da null,"yorum":"kendi ağzından, en çok 14 kelime"}, ... beş kişi],"sorun":[{"no":çekim no,"neden":"en çok 10 kelime","oneri":"ne değişmeli, en çok 12 kelime; hazır replik yazma, onu yazar yazacak"}]}
+"sorun" 0 ile 3 arası, en zararlıdan başla; yalnız bölümü gerçekten bozanı yaz, sayıyı doldurma. Bilerek saklanan sırrı "belirsiz" diye yazma. Kişinin kendine özgü konuşmasını klişe sayma. Sözsüz çekimi yalnız iki taneden fazlaysa sorun say.`;
+  const duz = p => { const { kayit, kz, elle, ...q } = p; return q; };
   const istemDoktor = (dizi, b, j) => `Sen senaryo doktorusun. "${dizi.baslik}" dizisinin bir bölümünü beş izleyici izledi, sıkıldıkları yerleri söyledi. Yalnız gereken çekimleri düzelt, iyi olana dokunma.
 KARAKTERLER:
 ${dizi.kadro.map(kisiSatir).join('\n')}
+${dizi.gizli ? `SEZONUN SON SIRRI (buna dokunma, çelişme): ${dizi.gizli}\n` : ''}SONRAKİ BÖLÜMLERDE ORTAYA ÇIKACAKLAR (bu bölüme çekme): ${(n => dizi.yay.slice(n, n + 3).map(y => y.olay).join(' '))((Object.keys(dizi.bolumler).find(y => dizi.bolumler[y] === b) || '1').length)}
+BU BÖLÜMÜN ÖZETİ (sonraki yazar yalnız buna bakacak): ${b.hatirla}
 BÖLÜM "${b.baslik}" (her satır bir çekim, JSON):
-${b.planlar.map((p, i) => `${i + 1}: ${JSON.stringify(p)}`).join('\n')}
+${b.planlar.map((p, i) => `${i + 1}${p.elle ? ' (YAPIMCI YAZDI, DOKUNMA)' : ''}: ${JSON.stringify(duz(p))}`).join('\n')}
 SON: ${JSON.stringify(b.son)}
 İZLEYİCİ NOTLARI:
 ${j.sorun.map(s => `- ${s.no}. çekim: ${s.neden} Öneri: ${s.oneri}`).join('\n')}
@@ -137,22 +160,23 @@ ${j.izleyici.map(z => `- ${z.ad} (${z.puan}/10): ${z.yorum}`).join('\n')}
 ${DIL}
 
 ${AHLAK}
-Kurallar: çekim biçimi, kodlar ve karakter adları aynen kalır. Toplam konuşma uzamasın. İzleyicinin anlamadığı yeri açıklama ekleyerek değil, sadeleştirerek düzelt. Bir değişiklik ötekilerle çelişmesin; gerekiyorsa komşu repliği de düzelt.
+Kurallar: En çok 4 çekime dokun; hiçbir şey gerekmiyorsa hiçbir şey yazma. İzleyici notu şikâyettir, çözüm değil: önerdikleri repliği kopyalama. "bakis" çekimini silme, konuşmaya çevirme. Bir kişinin ağzına özgü repliği düz cümleyle değiştirme; aynı ağızla keskinleştir. Kimseye özette bilmediği yazan şeyi söyletme. Çekim biçimi, kodlar ve karakter adları aynen kalır. Toplam konuşma uzamasın. İzleyicinin anlamadığı yeri açıklama ekleyerek değil, sadeleştirerek düzelt. Bir değişiklik ötekilerle çelişmesin; gerekiyorsa komşu repliği de düzelt.
 ÇIKTI: Yalnız JSON satırları, başka hiçbir şey yazma:
 {"no":4,"plan":{...çekimin tamamı...}} değiştirmek için
 {"no":4,"sil":true} çıkarmak için
 {"no":4,"sonra":{...yeni çekim...}} 4'ten sonra eklemek için
-{"son":{...}} yalnız son soru değişecekse`;
+{"son":{...}} yalnız son soru değişecekse
+{"hatirla":"..."} özetteki bir bilgi değiştiyse özetin yeni hali`;
   const istemSatir = (dizi, b, i, istek) => `"${dizi.baslik}" dizisinin bir bölümünde tek bir çekimi yeniden yazacaksın.
 KARAKTERLER:
 ${dizi.kadro.map(kisiSatir).join('\n')}
 BÖLÜM:
 ${b.planlar.map(planMetin).join('\n')}
-DEĞİŞECEK ÇEKİM (${i + 1}. sıra): ${JSON.stringify(b.planlar[i])}
+DEĞİŞECEK ÇEKİM (${i + 1}. sıra): ${JSON.stringify(duz(b.planlar[i]))}
 İSTEK: """${(istek || 'Daha gerçek, daha keskin, daha az beklenen bir hale getir.').slice(0, 300)}"""
 ${DIL}
 ${AHLAK}
-Kodlar: duygu ${DUYGU.join(', ')}; cekim ${CEKIM.join(', ')}; efekt ${EFEKT.join(', ')}; esya ${ESYA.join(', ')}.
+Kodlar: duygu ${DUYGU.join(', ')}; cekim ${CEKIM.join(', ')}; efekt ${EFEKT.join(', ')}; esya ${NESNE.join(', ')}.
 Üç farklı seçenek yaz; üçü gerçekten farklı olsun. Yalnız JSON satırları, her satırda çekimin tamamı, aynı alanlarla:
 {"plan":{...}}`;
 
@@ -162,20 +186,29 @@ Kodlar: duygu ${DUYGU.join(', ')}; cekim ${CEKIM.join(', ')}; efekt ${EFEKT.join
   const sec = (l, v, y) => { const q = sade(v); return l.find(x => x === q) || l.find(x => q && (x.startsWith(q) || q.startsWith(x))) || y; };
   const DUYGU_ES = { kizgin: 'ofkeli', sinirli: 'ofkeli', korku: 'saskin', korkmus: 'saskin', gergin: 'ofkeli', endiseli: 'uzgun', soguk: 'sakin', kararli: 'sakin', alayci: 'sinsi', umutlu: 'mutlu' };
   const duyguT = d => DUYGU.includes(d) ? d : DUYGU_ES[sade(d)] || sec(DUYGU, d, 'sakin');
-  const kisiBul = (dizi, ad) => { if (!ad) return null; const q = sade(ad); return dizi.kadro.find(k => k.ad === ad) || dizi.kadro.find(k => sade(k.ad) === q) || dizi.kadro.find(k => q && (sade(k.ad).startsWith(q) || q.startsWith(sade(k.ad)))) || null; };
+  const sozcuk = s => String(s || '').split(/[\s.,'’()]+/).map(sade).filter(Boolean);
+  const kisiBul = (dizi, ad) => { if (!ad || typeof ad !== 'string') return null; const t = dizi.kadro.find(k => k.ad === ad) || dizi.kadro.find(k => sade(k.ad) === sade(ad)); if (t) return t; const q = sozcuk(ad); if (!q.length) return null; const icer = (a, b) => b.every(x => a.includes(x)); return dizi.kadro.map(k => [k, sozcuk(k.ad)]).filter(([, w]) => w.length && (icer(q, w) || icer(w, q))).sort((a, b) => b[1].length - a[1].length || b[1].join('').length - a[1].join('').length).map(x => x[0])[0] || null; };
+  const yaziT = (v, n) => typeof v === 'string' || typeof v === 'number' ? kisalt(v, n) : '';
   function planTemiz(p, dizi, onceki) {
     if (!p || typeof p !== 'object') return null; let t = String(p.t || p.tip || ''); if (!['yer', 'soz', 'bakis', 'esya', 'ic'].includes(t)) t = p.esya ? 'esya' : p.soz ? 'soz' : p.kim ? 'bakis' : p.mekan ? 'yer' : ''; if (!t) return null;
-    const r = { t }, k = kisiBul(dizi, p.kim), k2 = kisiBul(dizi, p.karsi); r.mekan = sec(Object.keys(MEKAN), p.mekan, onceki ? onceki.mekan : 'mutfak');
-    if (t === 'yer') { if (p.yazi) r.yazi = kisalt(p.yazi, 40); }
-    else if (t === 'esya') { r.esya = sec(ESYA, p.esya, 'zarf'); if (p.yazi) r.yazi = kisalt(p.yazi, 90); if (p.kimden) r.kimden = kisalt(p.kimden, 24); if (p.soz && k) { r.kim = k.ad; r.soz = kisalt(p.soz, 120); } if (r.esya === 'telefon' && !r.yazi) r.yazi = '…'; }
-    else { if (!k) return null; r.kim = k.ad; r.duygu = duyguT(p.duygu); r.cekim = sec(CEKIM, p.cekim, 'yakin'); if (t !== 'bakis') { r.soz = kisalt(p.soz, 140); if (!r.soz) return null; } if (k2 && k2 !== k) { r.karsi = k2.ad; r.karsiDuygu = duyguT(p.karsiDuygu); } if (!r.karsi && (r.cekim === 'ikili' || r.cekim === 'gozler')) r.cekim = r.cekim === 'gozler' ? 'cokyakin' : 'yakin'; if (r.cekim === 'gozler' && t !== 'bakis') r.cekim = 'ikili'; }
+    const r = { t }, k = kisiBul(dizi, p.kim), k2 = kisiBul(dizi, p.karsi), kod = String(p.mekan || ''); r.mekan = kod.startsWith('ozel:') ? kod : sec(Object.keys(MEKAN), p.mekan, onceki ? onceki.mekan : 'mutfak');
+    const duyulan = () => { const m = yaziT(p.soz, 120); if (m && (k || p.kim === ANLATICI)) { r.kim = k ? k.ad : ANLATICI; r.soz = m; if (p.duygu) r.duygu = duyguT(p.duygu); } };
+    if (t === 'yer') { const y = yaziT(p.yazi, 40); if (y) r.yazi = y; duyulan(); }
+    else if (t === 'esya') { r.esya = NESNE.includes(p.esya) ? p.esya : sec(NESNE, p.esya, 'zarf'); const y = yaziT(p.yazi, EYLEM[r.esya] ? 40 : 90), kd = yaziT(p.kimden, 24); if (y) r.yazi = y; if (kd) r.kimden = kd; duyulan(); if (r.esya === 'telefon') { const tel = sade(p.tel); if (['giden', 'arama', 'aranan', 'ses'].includes(tel)) r.tel = tel; if (!r.yazi) r.yazi = r.tel === 'arama' ? 'arıyor…' : r.tel === 'aranan' ? 'aranıyor…' : r.tel === 'ses' ? 'Sesli mesaj' : '…'; } }
+    else { if (!k) return null; r.kim = k.ad; r.duygu = duyguT(p.duygu); r.cekim = sec(CEKIM, p.cekim, 'yakin'); if (t !== 'bakis') { r.soz = yaziT(p.soz, 140); if (!r.soz) return null; } if (k2 && k2 !== k) { r.karsi = k2.ad; r.karsiDuygu = duyguT(p.karsiDuygu); } if (!r.karsi && (r.cekim === 'ikili' || r.cekim === 'gozler')) r.cekim = r.cekim === 'gozler' ? 'cokyakin' : 'yakin'; if (r.cekim === 'gozler' && t !== 'bakis') r.cekim = 'ikili'; }
     const ef = p.efekt && sec(EFEKT, p.efekt, 'yok'); if (ef && ef !== 'yok') r.efekt = ef; const m = p.muzik && sec(MUZIK, p.muzik, ''); if (m) r.muzik = m; return r;
   }
-  const secenekT = (s, y) => ({ etiket: kisalt(s && s.etiket || y, 42), yon: kisalt(s && s.yon || '', 220) });
-  const sonTemiz = s => ({ soru: kisalt(s && s.soru || 'Sence ne yapmalı?', 80), a: secenekT(s && s.a, 'Gerçeği söyle'), b: secenekT(s && s.b, 'Sus ve bekle') });
+  /* aynı eylem resmi bölümde iki kez görünmez: sözü varsa konuşan yüze döner, yoksa düşer */
+  const tekrarsiz = (p, liste) => !p || p.t !== 'esya' || !EYLEM[p.esya] || !liste.some(q => q.esya === p.esya) ? p : p.soz && p.kim !== ANLATICI ? { t: 'soz', kim: p.kim, duygu: p.duygu || 'sakin', soz: p.soz, cekim: 'yakin', mekan: p.mekan, ...(p.efekt && { efekt: p.efekt }), ...(p.muzik && { muzik: p.muzik }) } : null;
+  const secenekT = (s, y) => { if (typeof s === 'string') s = { etiket: s }; return { etiket: yaziT(s && s.etiket, 42) || y, yon: yaziT(s && s.yon, 220) }; };
+  /* uzun soru ortasından kesilmez: sığana kadar baştaki cümleler düşer, asıl soru kalır */
+  const soruT = v => { let c = (yaziT(v, 400).match(/[^.!?…]+[.!?…]*\s*/g) || []); while (c.length > 1 && c.join('').trim().length > 110) c = c.slice(1); return kisalt(c.join(''), 110); };
+  const sonTemiz = s => ({ soru: soruT(s && s.soru) || 'Sence ne yapmalı?', a: secenekT(s && s.a, 'Gerçeği söyle'), b: secenekT(s && s.b, 'Sus ve bekle') });
+  /* bilinmeyen ya da ikinci kez verilen oyuncuya, aynı cinsiyetten boşta olan biri atanır */
+  const oyuncuAta = (kod, kul) => { const h = Object.keys(OYUNCU); let o = h.includes(kod) ? kod : sec(h, kod, null); if (!o || kul.has(o)) o = h.find(q => !kul.has(q) && q !== 'c_yagmur' && (!kod || q[0] === String(kod)[0])) || h.find(q => !kul.has(q) && q !== 'c_yagmur'); if (o) kul.add(o); return o; };
   function kunyeTemiz(d) {
-    const k = [], kul = new Set(); for (const x of d.kadro) { let o = sec(Object.keys(OYUNCU), x.oyuncu, null); if (!o || kul.has(o)) o = Object.keys(OYUNCU).find(q => !kul.has(q) && q !== 'c_yagmur' && (!x.oyuncu || q[0] === String(x.oyuncu)[0])) || Object.keys(OYUNCU).find(q => !kul.has(q)); if (!o || !x.ad || k.length >= 6) continue; kul.add(o); k.push({ ad: kisalt(x.ad, 22), oyuncu: o, rol: kisalt(x.rol, 60), istek: kisalt(x.istek, 200), sir: kisalt(x.sir, 220), ses: sec(SES, x.ses, 'orta'), konusma: kisalt(x.konusma, 200) }); }
-    return { id: d.id || 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), baslik: kisalt(d.baslik || 'Adsız dizi', 40), slogan: kisalt(d.slogan, 90), ozet: kisalt(d.ozet, 400), tur: sec(Object.keys(TUR), d.tur, 'sir'), tema: sec(MUZIK.slice(0, 6), d.tema, 'gizem'), kadro: k, yay: d.yay.slice(0, 12).map((y, i) => ({ no: i + 1, baslik: kisalt(y.baslik, 40), olay: kisalt(y.olay, 240), kanca: kisalt(y.kanca, 200) })), bolumler: {} };
+const k = []; for (const x of d.kadro) { if (!x.oyuncu || !x.ad || k.length >= 6) continue; k.push({ ad: kisalt(x.ad, 22), oyuncu: x.oyuncu, rol: yaziT(x.rol, 60) || (k.length ? 'Yakını' : 'Başrol'), istek: yaziT(x.istek, 200), sir: yaziT(x.sir, 220), ses: sec(SES, x.ses, 'orta'), konusma: yaziT(x.konusma, 200) }); }
+    return { id: d.id || 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), baslik: kisalt(d.baslik || 'Adsız dizi', 40), slogan: kisalt(d.slogan, 90), ozet: kisalt(d.ozet, 400), tur: sec(Object.keys(TUR), d.tur, 'sir'), tema: sec(MUZIK.slice(0, 6), d.tema, 'gizem'), gizli: kisalt(d.gizli, 260), ipucu: kisalt(d.ipucu, 200), kadro: k, yay: d.yay.slice(0, 12).map((y, i) => ({ no: i + 1, baslik: kisalt(y.baslik, 40), olay: kisalt(y.olay, 240), kanca: kisalt(y.kanca, 200) })), bolumler: {} };
   }
 
   /* --- model çağrısı --- */
@@ -187,12 +220,12 @@ Kodlar: duygu ${DUYGU.join(', ')}; cekim ${CEKIM.join(', ')}; efekt ${EFEKT.join
     const o = { modelTier: seviye, cache: false, onText: ({ delta }) => { if (ilk) { ilk = false; dusun && dusun(false); } kalan += delta; const l = kalan.split('\n'); kalan = l.pop(); l.forEach(ye); } }; if (caba) o.effort = caba; if (sinyal) o.signal = sinyal; dusun && dusun(true); const r = await f(istem, o); if (ilk && r && r.text) r.text.split('\n').forEach(ye); else if (kalan.trim()) ye(kalan); return r;
   }
 
-  async function kunye(fikir, { tur, basrol, sinyal, olay = () => { } } = {}) {
-    const d = { kadro: [], yay: [] }; await akis(istemKunye(fikir, { tur, basrol }), { seviye: 'complex', sinyal, dusun: b => olay('dusun', b), satir: v => { if (v.tip === 'dizi' || (v.baslik && v.ozet)) { Object.assign(d, v); olay('dizi', v); } else if (v.tip === 'kisi' || v.oyuncu) { d.kadro.push(v); olay('kisi', { ...v, oyuncu: sec(Object.keys(OYUNCU), v.oyuncu, null) }); } else if (v.tip === 'yay' || v.kanca) { d.yay.push(v); olay('yay', v); if (d.yay.length === 3 && d.kadro.length > 1) olay('yeter', { ...kunyeTemiz(d), fikir }); } } });
+  async function kunye(fikir, { tur, basrol, kacin, kacinAd, sinyal, caba, olay = () => { } } = {}) {
+    const d = { kadro: [], yay: [] }, kul = new Set(); await akis(istemKunye(fikir, { tur, basrol, kacin, kacinAd }), { seviye: 'complex', caba, sinyal, dusun: b => olay('dusun', b), satir: v => { if (v.tip === 'dizi' || (v.baslik && v.ozet)) { Object.assign(d, v); olay('dizi', v); } else if (v.tip === 'kisi' || v.oyuncu) { if (typeof v.ad !== 'string' || !v.ad.trim() || d.kadro.length >= 6) return; v.oyuncu = oyuncuAta(v.oyuncu, kul); d.kadro.push(v); olay('kisi', { ad: kisalt(v.ad, 22), rol: yaziT(v.rol, 60), oyuncu: v.oyuncu }); } else if (v.tip === 'yay' || v.kanca) { d.yay.push(v); olay('yay', v); if (d.yay.length === 3 && d.kadro.length > 1) olay('yeter', { ...kunyeTemiz(d), fikir }); } } });
     if (!d.baslik || d.kadro.length < 2 || !d.yay.length) throw { code: 'eksik' }; const r = kunyeTemiz(d); r.fikir = fikir; return r;
   }
   async function bolum(dizi, yol, { sinyal, olay = () => { }, caba = 'medium' } = {}) {
-    const b = { baslik: '', planlar: [], son: null, hatirla: '' }; const y = await akis(istemBolum(dizi, yol), { seviye: 'complex', caba, sinyal, dusun: x => olay('dusun', x), satir: v => { if (v.tip === 'bolum') { b.baslik = kisalt(v.baslik, 40); olay('baslik', b.baslik); } else if (v.tip === 'son' || (v.soru && v.a)) { b.son = sonTemiz(v); olay('son', b.son); } else if (v.tip === 'hatirla') b.hatirla = kisalt(v.metin || v.hatirla, 500); else { const p = planTemiz(v, dizi, b.planlar[b.planlar.length - 1]); if (p && b.planlar.length < 18) { b.planlar.push(p); olay('plan', p, b.planlar.length - 1); } } } });
+    const b = { baslik: '', planlar: [], son: null, hatirla: '' }; const y = await akis(istemBolum(dizi, yol), { seviye: 'complex', caba, sinyal, dusun: x => olay('dusun', x), satir: v => { if (v.tip === 'bolum') { b.baslik = kisalt(v.baslik, 40); olay('baslik', b.baslik); } else if (v.tip === 'son' || (v.soru && v.a)) { b.son = sonTemiz(v); olay('son', b.son); } else if (v.tip === 'hatirla') b.hatirla = kisalt(v.metin || v.hatirla, 800); else { const p = tekrarsiz(planTemiz(v, dizi, b.planlar[b.planlar.length - 1]), b.planlar); if (p && b.planlar.length < 18) { b.planlar.push(p); olay('plan', p, b.planlar.length - 1); } } } });
     if (b.planlar.length < 5 || (y && y.truncated && !b.son)) throw { code: 'eksik' }; b.baslik = b.baslik || `${yol.length}. bölüm`; b.son = b.son || sonTemiz(null); b.hatirla = b.hatirla || b.planlar.filter(p => p.soz).slice(-4).map(p => `${p.kim}: ${p.soz}`).join(' '); return b;
   }
   async function juri(dizi, b, { sinyal } = {}) {
@@ -200,12 +233,12 @@ Kodlar: duygu ${DUYGU.join(', ')}; cekim ${CEKIM.join(', ')}; efekt ${EFEKT.join
     const j = { egri: b.planlar.map((_, i) => sy(e[i], 0, 100, sy(e[i - 1], 0, 100, 60))), izleyici: (Array.isArray(v.izleyici) ? v.izleyici : []).slice(0, 5).map(z => ({ ad: kisalt(z.ad, 20), puan: sy(z.puan, 0, 10, 6), kacis: z.kacis ? sy(z.kacis, 1, n, null) : null, yorum: kisalt(z.yorum, 140) })), sorun: (Array.isArray(v.sorun) ? v.sorun : []).slice(0, 5).map(s => ({ no: sy(s.no, 1, n, 1), neden: kisalt(s.neden, 120), oneri: kisalt(s.oneri, 160) })) }; j.puan = j.izleyici.length ? Math.round(j.izleyici.reduce((a, z) => a + z.puan, 0) / j.izleyici.length * 10) / 10 : null; return j;
   }
   async function doktor(dizi, b, j, { sinyal, olay = () => { } } = {}) {
-    const deg = new Map(), sil = new Set(), ek = new Map(); let son = null; await akis(istemDoktor(dizi, b, j), { seviye: 'complex', caba: 'medium', sinyal, dusun: x => olay('dusun', x), satir: v => { const i = +v.no - 1; if (v.son) { son = sonTemiz(v.son); return; } if (!(i >= 0 && i < b.planlar.length)) return; if (v.sil) { sil.add(i); olay('sil', i); } else if (v.plan) { const p = planTemiz(v.plan, dizi, b.planlar[i]); if (p) { deg.set(i, p); olay('degis', p, i); } } else if (v.sonra) { const p = planTemiz(v.sonra, dizi, b.planlar[i]); if (p) { ek.set(i, [...(ek.get(i) || []), p]); olay('ekle', p, i); } } } });
-    const pl = []; b.planlar.forEach((p, i) => { if (!sil.has(i)) pl.push(deg.get(i) || p); if (ek.has(i)) pl.push(...ek.get(i)); }); if (pl.length < 6) return b; return { ...b, planlar: pl.slice(0, 18), son: son || b.son, duzeltme: deg.size + sil.size + ek.size };
+    const deg = new Map(), sil = new Set(), ek = new Map(); let son = null, hat = null; await akis(istemDoktor(dizi, b, j), { seviye: 'complex', caba: 'medium', sinyal, dusun: x => olay('dusun', x), satir: v => { const i = +v.no - 1; if (v.son) { son = sonTemiz(v.son); return; } if (v.hatirla) { hat = kisalt(v.hatirla, 800); return; } if (!(i >= 0 && i < b.planlar.length) || (b.planlar[i].elle && !v.sonra)) return; if (v.sil) { sil.add(i); olay('sil', i); } else if (v.plan) { const p = tekrarsiz(planTemiz(v.plan, dizi, b.planlar[i]), b.planlar.filter((_, j) => j !== i)); if (p) { deg.set(i, p); olay('degis', p, i); } } else if (v.sonra) { const p = tekrarsiz(planTemiz(v.sonra, dizi, b.planlar[i]), b.planlar); if (p) { ek.set(i, [...(ek.get(i) || []), p]); olay('ekle', p, i); } } } });
+    const pl = []; b.planlar.forEach((p, i) => { if (!sil.has(i)) pl.push(deg.get(i) || p); if (ek.has(i)) pl.push(...ek.get(i)); }); if (pl.length < 6) return b; const izler = pl.slice(0, 18).map((p, i) => { const o = b.planlar.indexOf(p); if (o >= 0) return null; const e = [...deg].find(x => x[1] === p); return { i, eski: e ? b.planlar[e[0]] : null }; }).filter(Boolean); return { ...b, _izler: izler, planlar: pl.slice(0, 18), son: son || b.son, hatirla: hat || b.hatirla, duzeltme: deg.size + sil.size + ek.size };
   }
   async function satir(dizi, b, i, istek, { sinyal } = {}) { const r = []; await akis(istemSatir(dizi, b, i, istek), { seviye: 'complex', caba: 'low', sinyal, satir: v => { const p = planTemiz(v.plan || v, dizi, b.planlar[i]); if (p && r.length < 3) r.push(p); } }); if (!r.length) throw { code: 'eksik' }; return r; }
 
   const FIKIR = ['Defne ölen annesinin telefonuna her gece kayıt atar. Bir gece cevap gelir.', 'Kapıcının kızı, on bir yıldır boş duran dairenin aidatını babasının ödediğini bulur.', 'Yalıdaki bakıcı, holdingin bir gecede kendi adına geçtiğini öğrenir.', 'Düğün kameramanı, kurguda üç yıl önce ölen abisini görür.', 'Kadın taksicinin her perşembeki yolcusu, eski davasının tek tanığıdır.', 'Boşandığını herkesten gizleyen çift aynı terfiye oynar.', 'Metro görevlisine, içinde kendi çocukluk fotoğrafı olan bir çanta gelir.', 'Ünlü oyuncu kaybolur, dublörü otuz gün onun hayatını oynar.', 'Karşı balkondan gelen ışık mesajı şunu söyler: Evindekine güvenme.', 'Fırıncı her sabah bir kararını geri alabilir. Her seferinde biri onu unutur.', 'Küs iki kuzen, miras için mahalle kulübünü bir sezonda kurtarmak zorundadır.', 'Gece nöbetindeki hemşire, kimliksiz hastanın cebinde kendi adını bulur.', 'Kız istemeye gelenler aslında Zehra\'nın şirketinin peşindedir. Zehra bunu biliyordur.', 'Apartmanın WhatsApp grubuna her gece on ikide, ertesi gün olacak bir şey yazılır.', 'Emekli öğretmen, eski öğrencisinin hazırladığı mükemmel soygunun planında kendi ders notlarını tanır.', 'İkinci el dükkânından alınan palto cebinden bir nikâh davetiyesi çıkar: damat, kızın babasıdır.', 'Anneannesinin yemek defterindeki tarifler aslında birer adrestir.', 'Sınav gözetmeni, kopya çeken öğrencinin kâğıdında kendi imzasını görür.', 'Boğaz vapurunda her sabah aynı koltuğa bırakılan çay, bir gün iki bardak olur.', 'Mahallenin en tatlı dedesi vefat eder. Cenazesine üç ayrı aile gelir.', 'Yeni gelin, kayınvalidesinin gizlice üniversite okuduğunu fark eder.', 'Kayıp ilanındaki kedi, üç farklı evde üç farklı isimle yaşıyordur. Evlerden biri boştur.'];
-  kok.K.oda = { OYUNCU, MEKAN, DUYGU, CEKIM, EFEKT, MUZIK, ESYA, TUR, SES, FIKIR, JURI, hazir: async () => !!(await sampleAl()), kunye, bolum, juri, doktor, satir, planTemiz, sonTemiz, planMetin, yolSecim, yolListe, kisiBul, _istem: { istemKunye, istemBolum, istemJuri, istemDoktor, istemSatir } };
+  kok.K.oda = { OYUNCU, MEKAN, EYLEM, ANLATICI, DUYGU, CEKIM, EFEKT, MUZIK, ESYA, TUR, SES, FIKIR, JURI, hazir: async () => !!(await sampleAl()), kunye, bolum, juri, doktor, satir, planTemiz, sonTemiz, planMetin, yolSecim, yolListe, kisiBul, _istem: { istemKunye, istemBolum, istemJuri, istemDoktor, istemSatir } };
   if (typeof module !== 'undefined') module.exports = kok.K.oda;
 }

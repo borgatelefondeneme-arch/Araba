@@ -1,10 +1,15 @@
 {
   "id": "sahte-torun",
   "baslik": "Sahte Torun",
-  "slogan": "Bu evde herkes rol yapıyor. En iyisi babaanne.",
-  "ozet": "Dolandırıcı Mert, düğme zengini Mualla Hanım'ın yirmi sekiz yıldır kayıp torunu Kemal olarak yalıya girer. Mualla Hanım ilk kâse çorbada anlar ama kovmaz. Bir sahtekâr tam da ona lazımdır.",
+  "slogan": "Bu evde herkes rol yapıyor. En iyi oyuncu babaanne.",
+  "ozet": "Dolandırıcı Mert, düğme zengini Mualla Hanım'ın yirmi sekiz yıldır kayıp torunu Kemal olarak yalıya girer. Mualla Hanım ilk kâse çorbada anlar ama kovmaz. Ona tam da bir sahtekâr lazımdır.",
   "tur": "komedi",
   "tema": "komedi",
+  "sesli": {
+    "1": [1, 2, 3, 4, 6, 7, 8, 9, 11, 13],
+    "1a": [6],
+    "1b": []
+  },
   "kadro": [
     {
       "ad": "Mert",
@@ -136,7 +141,8 @@
           "karsi": "Mert",
           "karsiDuygu": "saskin",
           "mekan": "kapi",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kz": [0.08, 0.6, 1.1, 1.77]
         },
         {
           "t": "soz",
@@ -147,7 +153,8 @@
           "karsi": "Mert",
           "karsiDuygu": "mutlu",
           "mekan": "yali",
-          "muzik": "komedi"
+          "muzik": "komedi",
+          "kz": [0.06, 0.55, 0.75, 1.63, 1.95, 2.35, 2.55, 3.27, 3.65]
         },
         {
           "t": "soz",
@@ -156,7 +163,8 @@
           "soz": "Eğil, kulağına diyeceğim. Çorba içer misin?",
           "cekim": "yakin",
           "karsi": "Mert",
-          "mekan": "yali"
+          "mekan": "yali",
+          "kz": [0.07, 0.51, 1.03, 1.85, 2.25, 2.59]
         },
         {
           "t": "soz",
@@ -165,12 +173,14 @@
           "soz": "Dibini sıyırırım babaannem.",
           "cekim": "gogus",
           "karsi": "Mualla",
-          "mekan": "yali"
+          "mekan": "yali",
+          "kz": [0.09, 0.49, 0.95]
         },
         {
-          "t": "yer",
-          "mekan": "yali",
-          "yazi": "Bir kâse sonra"
+          "t": "esya",
+          "esya": "corba",
+          "yazi": "Bir kâse sonra",
+          "mekan": "yali"
         },
         {
           "t": "soz",
@@ -182,7 +192,8 @@
           "karsiDuygu": "mutlu",
           "mekan": "yali",
           "efekt": "carpma",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kz": [0.06, 0.55, 0.89, 1.37, 2.45, 3.03, 3.15, 3.51]
         },
         {
           "t": "soz",
@@ -191,7 +202,8 @@
           "soz": "Açıldı babaannem, şükür.",
           "cekim": "yakin",
           "karsi": "Mualla",
-          "mekan": "yali"
+          "mekan": "yali",
+          "kz": [0.06, 0.47, 1.02]
         },
         {
           "t": "soz",
@@ -201,7 +213,8 @@
           "cekim": "ikili",
           "karsi": "Mert",
           "karsiDuygu": "saskin",
-          "mekan": "yali"
+          "mekan": "yali",
+          "kz": [0.07, 0.33, 0.67, 1.02]
         },
         {
           "t": "soz",
@@ -209,13 +222,14 @@
           "duygu": "mutlu",
           "soz": "Genç gösteriyorum.",
           "cekim": "cokyakin",
-          "mekan": "yali"
+          "mekan": "yali",
+          "kz": [0.07, 0.54]
         },
         {
           "t": "soz",
           "kim": "Mualla",
           "duygu": "uzgun",
-          "soz": "Kanımdan olan çorbama hap katıyor. Bir de sahtesini deneyeceğim.",
+          "soz": "Öz akrabam çorbama hap katıyor. Bir de sahtesini deneyeyim.",
           "cekim": "yakin",
           "karsi": "Mert",
           "karsiDuygu": "saskin",
@@ -229,7 +243,8 @@
           "soz": "Hangi çorbana?",
           "cekim": "cokyakin",
           "mekan": "yali",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kz": [0.06, 0.64]
         },
         {
           "t": "esya",
@@ -248,7 +263,8 @@
           "karsi": "Mert",
           "karsiDuygu": "saskin",
           "mekan": "yali",
-          "muzik": "komedi"
+          "muzik": "komedi",
+          "kz": [0.07, 0.59, 1.03, 1.96, 2.18, 2.78]
         }
       ],
       "son": {
@@ -278,12 +294,14 @@
           "muzik": "sus"
         },
         {
-          "t": "esya",
-          "esya": "telefon",
-          "kimden": "Handan Hanım",
-          "yazi": "Yuttu. Tabağı da yaladı.",
+          "t": "soz",
           "kim": "Mualla",
+          "duygu": "sinsi",
           "soz": "Yaz: Yuttu, tabağı da yaladı.",
+          "cekim": "yakin",
+          "karsi": "Mert",
+          "karsiDuygu": "saskin",
+          "mekan": "yali",
           "muzik": "komedi"
         },
         {
@@ -291,7 +309,7 @@
           "kim": "Mualla",
           "duygu": "sakin",
           "soz": "Kaça satıldım?",
-          "cekim": "yakin",
+          "cekim": "cokyakin",
           "karsi": "Mert",
           "karsiDuygu": "uzgun",
           "mekan": "yali",
@@ -333,13 +351,14 @@
           "soz": "Dört sahte Kemal geldi, yaşını hepsi bildi. Seni yakalanasın diye yollamış.",
           "cekim": "yakin",
           "karsi": "Mert",
-          "mekan": "yali"
+          "mekan": "yali",
+          "kz": [0.07, 0.41, 0.83, 1.25, 2.05, 2.47, 2.85, 3.74, 4.04, 4.8, 5.06]
         },
         {
           "t": "soz",
           "kim": "Mert",
           "duygu": "ofkeli",
-          "soz": "Kötü olduğum için mi tutmuş beni?",
+          "soz": "Beceriksizim diye mi tutmuş beni?",
           "cekim": "cokyakin",
           "mekan": "yali"
         },
@@ -548,7 +567,7 @@
         }
       ],
       "son": {
-        "soru": "Kaşık havada, Handan kapıda. \"İçme\" derse Mert'in foyası da çıkar. Mert ne yapsın?",
+        "soru": "Kaşık havada, Handan kapıda. \"İçme\" derse Mert'in foyası da ortaya çıkar. Mert ne yapsın?",
         "a": {
           "etiket": "\"İçme\" desin",
           "yon": "Mert ilk kez doğruyu söyler ve kendini de yakar. Handan polisi arar; Mualla kaşığı bırakıp \"Oturun, hepiniz\" der."

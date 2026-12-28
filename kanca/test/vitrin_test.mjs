@@ -1,5 +1,6 @@
 // Vitrin dizilerini SOZLESME.md'ye göre denetler. Çalıştır: node kanca/test/vitrin_test.mjs
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 
@@ -13,15 +14,14 @@ const SES = kume('ince|orta|kalin|yasli|cocuk');
 const DUYGU = kume('sakin|mutlu|ofkeli|uzgun|saskin|sinsi');
 const CEKIM = kume('gogus|yakin|cokyakin|ikili|gozler');
 const EFEKT = kume('yok|carpma|flas|sarsinti|kalp|karart|yavas');
-const ESYA = kume('telefon|mektup|yuzuk|anahtar|zarf|dosya|kolye|patik|saat|usb|foto');
-const MEKAN = kume('yali holding hastane mahalle sahil mutfak kapi arasokak dugun mahkeme araba teras avlu yatakodasi lokanta metro depo kulis');
-const OYUNCU = kume('k_zumrut k_kot k_sari k_gozluk k_gul k_bordo k_nine e_siyah e_haki e_kobalt e_kadife e_deri e_patron e_dede c_yagmur');
+const ODA = createRequire(import.meta.url)('../site/js/oda.js');
+const ESYA = new Set([...ODA.ESYA, ...Object.keys(ODA.EYLEM)]), MEKAN = new Set(Object.keys(ODA.MEKAN)), OYUNCU = new Set(Object.keys(ODA.OYUNCU));
 const ALAN = {
-  yer: kume('t mekan yazi'),
-  soz: kume('t kim duygu soz cekim karsi karsiDuygu mekan efekt muzik'),
+  yer: kume('t mekan yazi soz kim duygu kz efekt muzik'),
+  soz: kume('t kim duygu soz cekim karsi karsiDuygu mekan efekt muzik kz'),
   bakis: kume('t kim duygu karsi karsiDuygu mekan cekim efekt muzik'),
-  esya: kume('t esya yazi kimden soz kim efekt muzik'),
-  ic: kume('t kim duygu soz mekan cekim efekt muzik'),
+  esya: kume('t esya yazi kimden tel mekan soz kim duygu efekt muzik kz'),
+  ic: kume('t kim duygu soz mekan cekim efekt muzik kz'),
 };
 
 const SOZ_SINIR = 560, PLAN_EN_AZ = 11, PLAN_EN_COK = 14, MEKAN_EN_COK = 3, CUMLE_KELIME = 9;
@@ -95,6 +95,7 @@ function denetle(dosya) {
       if (x.t === 'esya') {
         de(y, ESYA.has(x.esya), `esya ${x.esya}`);
         if (x.soz) de(y, adlar.has(x.kim), `kim ${x.kim}`);
+        de(y, existsSync(join(KOK, '..', ODA.EYLEM[x.esya] ? 'plan' : 'esya', x.esya + '.webp')), `resmi yok: ${x.esya}`);
         if (x.esya === 'telefon') de(y, dolu(x.kimden) && dolu(x.yazi), 'telefonda kimden ve yazi gerekli');
         if (x.esya === 'mektup') de(y, dolu(x.yazi), 'mektupta yazi gerekli');
         if (x.yazi) de(y, x.yazi.length <= 60, `yazi uzun (${x.yazi.length})`);
@@ -115,6 +116,8 @@ function denetle(dosya) {
       if (x.cekim === 'gozler') gozler++;
     });
 
+    /* sesli listesindeki her çekimin kaydı yerinde ve konuşan bir çekim */
+    for (const i of d.sesli?.[no] ?? []) { de(`${no}/${i + 1}`, p[i]?.soz, 'kaydı var ama repliği yok'); de(`${no}/${i + 1}`, existsSync(join(KOK, '..', 'ses', d.id, `${no}_${i}.mp3`)), 'ses kaydı eksik'); }
     de(no, toplam <= SOZ_SINIR, `konuşma ${toplam} karakter, sınır ${SOZ_SINIR}`);
     de(no, carpma <= 2, `${carpma} carpma`);
     de(no, gozler <= 1, `${gozler} gozler`);

@@ -1,0 +1,4 @@
+# Eğitim kayıtlarının kaynağı açıklanmayan ses modeli herkese açık depoya konmaz (bkz. BENIOKU, ses-model/ATIF.txt)
+site/ses-model/kadin.bin
+site/ses-model/kadin.json
+__pycache__/

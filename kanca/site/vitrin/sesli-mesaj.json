@@ -5,6 +5,11 @@
   "ozet": "Defne, ölen annesinin numarasına her gece sesli mesaj bırakıyor; faturasını da kendi ödüyor. Annesinin kırkında helvayı yakıyor, onu da anlatıyor. Bu kez annesinin numarasından cevap geliyor.",
   "tur": "sir",
   "tema": "gizem",
+  "sesli": {
+    "1": [2, 3, 4, 5, 7, 10, 11, 13],
+    "1a": [12],
+    "1b": []
+  },
   "kadro": [
     {
       "ad": "Defne",
@@ -29,7 +34,7 @@
       "oyuncu": "k_gozluk",
       "rol": "Nermin'in otuz yedi yıl önce elinden alınan ilk kızı. Sakin, ölçülü; en ağır lafı en alçak sesle söyler.",
       "istek": "Annesinin mezarını görmek ve bu evde adının geçmesi.",
-      "sir": "Kırk gecedir Defne'nin bütün mesajlarını dinliyor; annesinin öldüğünü de öyle öğrendi.",
+      "sir": "Kırk gecedir Defne'nin bütün mesajlarını dinliyor; annesinin öldüğünü de öyle öğrendi. Doğum günü 12 Nisan, Nermin'in telefonunun şifresi de o: 1204.",
       "ses": "orta",
       "unvan": "Kapıdaki kadın"
     },
@@ -54,7 +59,7 @@
       "no": 2,
       "baslik": "Perşembe",
       "olay": "Kapıdaki Deniz, Nermin'in elinden alınan ilk kızıdır. Nermin üç yıldır her perşembe diyaliz deyip onunla buluşmuştur; öldüğünü ona kimse söylememiştir.",
-      "kanca": "Telefonun şifresi Deniz'in doğum günüdür. İçindeki 3 dakika 40 saniyelik kayıt \"Teyzen yanındaysa kapat\" diye başlar."
+      "kanca": "Telefonun şifresi Deniz'in doğum günüdür: 1204, on iki nisan. İçindeki 3 dakika 40 saniyelik kayıt \"Teyzen yanındaysa kapat\" diye başlar."
     },
     {
       "no": 3,
@@ -132,7 +137,8 @@
           "duygu": "saskin",
           "soz": "Teyze… Annem yazdı.",
           "cekim": "yakin",
-          "mekan": "mutfak"
+          "mekan": "mutfak",
+          "kz": [0.06, 1.65, 2.01]
         },
         {
           "t": "soz",
@@ -142,7 +148,8 @@
           "cekim": "gogus",
           "karsi": "Defne",
           "karsiDuygu": "saskin",
-          "mekan": "mutfak"
+          "mekan": "mutfak",
+          "kz": [0.06, 0.59, 0.85, 1.4, 1.68, 2.04, 2.78, 3.2, 3.77]
         },
         {
           "t": "soz",
@@ -152,7 +159,8 @@
           "cekim": "ikili",
           "karsi": "Nalan",
           "karsiDuygu": "sakin",
-          "mekan": "mutfak"
+          "mekan": "mutfak",
+          "kz": [0.06, 0.69, 0.89, 1.91, 2.13, 2.27, 2.51]
         },
         {
           "t": "soz",
@@ -161,7 +169,8 @@
           "soz": "Hastanede kaybolmadı mı telefonu? Bulan eğleniyordur. Sil.",
           "cekim": "yakin",
           "karsi": "Defne",
-          "mekan": "mutfak"
+          "mekan": "mutfak",
+          "kz": [0.06, 0.75, 1.43, 1.55, 2.23, 2.57, 3.45]
         },
         {
           "t": "esya",
@@ -176,7 +185,8 @@
           "duygu": "saskin",
           "soz": "Teyze… Çantan çalıyor.",
           "cekim": "cokyakin",
-          "mekan": "mutfak"
+          "mekan": "mutfak",
+          "kz": [0.07, 1.37, 1.87]
         },
         {
           "t": "esya",
@@ -204,7 +214,8 @@
           "cekim": "yakin",
           "karsi": "Nalan",
           "karsiDuygu": "uzgun",
-          "mekan": "mutfak"
+          "mekan": "mutfak",
+          "kz": [0.07, 0.67, 0.95, 1.15, 1.64, 2.18, 2.4]
         },
         {
           "t": "soz",
@@ -214,7 +225,8 @@
           "cekim": "yakin",
           "karsi": "Defne",
           "mekan": "mutfak",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kz": [0.09, 0.71, 1.42, 1.6, 1.84, 2.82, 3.35, 3.59]
         },
         {
           "t": "esya",
@@ -232,11 +244,12 @@
           "cekim": "cokyakin",
           "karsi": "Defne",
           "mekan": "mutfak",
-          "efekt": "karart"
+          "efekt": "karart",
+          "kz": [0.07, 0.73, 1.01, 1.5, 1.7, 1.82]
         }
       ],
       "son": {
-        "soru": "Kapıda annesinin adıyla yazan biri var, elinde teyzesinin sakladığı telefon. Defne önce hangisini açsın?",
+        "soru": "Kapıda annesinin numarasından yazan biri, Defne'nin elinde kilitli telefon. Önce hangisini açsın?",
         "a": {
           "etiket": "Kapıyı açsın",
           "yon": "Defne teyzesini dinlemez, kapıyı açar. Karşısındaki kadın annesinin cümlesiyle konuşur ve teyzesini adıyla tanır."
@@ -374,7 +387,8 @@
           "soz": "Ama önce mezarını göster. Yerini söyleyen olmadı.",
           "cekim": "yakin",
           "karsi": "Defne",
-          "mekan": "kapi"
+          "mekan": "kapi",
+          "kz": [0.06, 0.35, 0.63, 1.13, 2.44, 2.8, 3.36]
         },
         {
           "t": "soz",
@@ -409,7 +423,7 @@
           "t": "soz",
           "kim": "Defne",
           "duygu": "ofkeli",
-          "soz": "Zil çalsın. Kaç gecedir uğraşıyorsun bununla?",
+          "soz": "Çalsın zil. Kaç gecedir uğraşıyorsun bu telefonla?",
           "cekim": "cokyakin",
           "karsi": "Nalan",
           "mekan": "mutfak",
@@ -467,7 +481,7 @@
           "t": "esya",
           "esya": "telefon",
           "kimden": "Annem",
-          "yazi": "1204. Benim doğum günüm.",
+          "yazi": "Duyuyorum sizi. 1204. Benim doğum günüm.",
           "efekt": "carpma",
           "muzik": "gizem"
         },
@@ -484,7 +498,7 @@
           "t": "soz",
           "kim": "Nalan",
           "duygu": "uzgun",
-          "soz": "Ablamın ilk göz ağrısı.",
+          "soz": "Ablamın ilk bebeği. Kucağından aldılar.",
           "cekim": "yakin",
           "karsi": "Defne",
           "karsiDuygu": "saskin",
@@ -508,13 +522,9 @@
           "muzik": "huzun"
         },
         {
-          "t": "bakis",
-          "kim": "Defne",
-          "duygu": "mutlu",
-          "karsi": "Nalan",
-          "karsiDuygu": "uzgun",
+          "t": "esya",
+          "esya": "ocak",
           "mekan": "mutfak",
-          "cekim": "gozler",
           "efekt": "yavas"
         },
         {

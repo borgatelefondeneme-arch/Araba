@@ -21,7 +21,7 @@ Bolum = {
 }
 ```
 
-### Plan (çekim) türleri. Bir bölüm 10-14 plan, 60-80 saniye
+### Plan (çekim) türleri. Bir bölüm 10-14 plan, 50-60 saniye
 
 ```js
 { t:'yer',   mekan, yazi? }                                   // mekânı göster, isteğe bağlı üst yazı ("Üç yıl önce")

@@ -5,6 +5,11 @@
   "ozet": "Dar bir sokakta karşı karşıya iki lokanta: Kısmet ile Nasip. Aynı yemeğin tarifi kırk yıldır ikiye bölünmüş, malzemesi birinde, ölçüsü ötekinde. Cemre, dedesi için her şafak karşı mutfağa gizlice giriyor. Karşı mutfağın sahibi de bunu biliyor.",
   "tur": "ask",
   "tema": "ask",
+  "sesli": {
+    "1": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13],
+    "1a": [7, 10, 11],
+    "1b": []
+  },
   "kadro": [
     {
       "ad": "Cemre",
@@ -125,7 +130,8 @@
           "soz": "Üç sabahtır giriyorsun. Bu sefer çay koydum.",
           "cekim": "cokyakin",
           "mekan": "lokanta",
-          "muzik": "ask"
+          "muzik": "ask",
+          "kz": [0.08, 0.29, 0.85, 1.87, 1.97, 2.43, 2.65]
         },
         {
           "t": "soz",
@@ -135,7 +141,8 @@
           "cekim": "ikili",
           "karsi": "Yusuf",
           "karsiDuygu": "sakin",
-          "mekan": "lokanta"
+          "mekan": "lokanta",
+          "kz": [0.06, 0.39, 1.25, 1.5, 1.74]
         },
         {
           "t": "soz",
@@ -144,14 +151,16 @@
           "soz": "Açık bıraktım. Tuz rafta, aradığın bende.",
           "cekim": "gogus",
           "karsi": "Cemre",
-          "mekan": "lokanta"
+          "mekan": "lokanta",
+          "kz": [0.07, 0.43, 1.24, 1.52, 2.24, 2.79]
         },
         {
           "t": "esya",
           "esya": "mektup",
           "yazi": "3, yarım, 1 buçuk, kırk dakika",
           "kim": "Yusuf",
-          "soz": "Babaannemin yarısı. Hep ölçü, malzeme yok."
+          "soz": "Tarifin yarısı. Babaannem ölçüyü yazmış, malzeme yok.",
+          "kz": [0.07, 0.51, 1.58, 2.12, 2.5, 3.38, 3.88]
         },
         {
           "t": "soz",
@@ -160,7 +169,8 @@
           "soz": "Dedem üç haftadır ağzına lokma koymuyor. Bir bunu istiyor.",
           "cekim": "yakin",
           "karsi": "Yusuf",
-          "mekan": "lokanta"
+          "mekan": "lokanta",
+          "kz": [0.06, 0.55, 0.71, 1.22, 1.58, 1.94, 2.44, 2.6, 2.88]
         },
         {
           "t": "soz",
@@ -170,14 +180,16 @@
           "cekim": "yakin",
           "karsi": "Cemre",
           "karsiDuygu": "ofkeli",
-          "mekan": "lokanta"
+          "mekan": "lokanta",
+          "kz": [0.07, 0.92, 1.26, 1.82, 2.32, 2.69, 3.11]
         },
         {
           "t": "esya",
           "esya": "mektup",
           "yazi": "kuzu, ayva, tarçın, nar ekşisi",
           "kim": "Cemre",
-          "soz": "O işte. Malzeme bizde, kırk yıldır tuzunu tutturamadı."
+          "soz": "O işte. Malzeme bizde, kırk yıldır tuzunu tutturamadı.",
+          "kz": [0.07, 0.25, 1.01, 1.49, 1.89, 2.15, 2.45, 2.87]
         },
         {
           "t": "soz",
@@ -186,14 +198,16 @@
           "soz": "Arkasını çevirsene.",
           "cekim": "cokyakin",
           "mekan": "lokanta",
-          "muzik": "gizem"
+          "muzik": "gizem",
+          "kz": [0.07, 0.84]
         },
         {
           "t": "esya",
           "esya": "mektup",
           "yazi": "Beni unut",
           "kim": "Cemre",
-          "soz": "'Beni unut' yazmış dedeme. Dedem atamamış."
+          "soz": "'Beni unut' yazmış dedeme. Dedem atamamış.",
+          "kz": [0.07, 0.57, 1.24, 1.8, 2.94, 3.33]
         },
         {
           "t": "soz",
@@ -203,7 +217,8 @@
           "cekim": "cokyakin",
           "karsi": "Cemre",
           "mekan": "lokanta",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kz": [0.06, 0.93, 1.19, 1.59]
         },
         {
           "t": "esya",
@@ -214,15 +229,11 @@
           "efekt": "carpma"
         },
         {
-          "t": "bakis",
-          "kim": "Cemre",
-          "duygu": "saskin",
-          "karsi": "Yusuf",
-          "karsiDuygu": "uzgun",
+          "t": "esya",
+          "esya": "birlesen",
           "mekan": "lokanta",
-          "cekim": "gozler",
-          "efekt": "yavas",
-          "muzik": "ask"
+          "muzik": "ask",
+          "efekt": "yavas"
         },
         {
           "t": "soz",
@@ -232,7 +243,8 @@
           "cekim": "yakin",
           "karsi": "Yusuf",
           "mekan": "lokanta",
-          "muzik": "gerilim"
+          "muzik": "gerilim",
+          "kz": [0.07, 0.53, 0.76, 1.1, 1.58]
         },
         {
           "t": "esya",
@@ -241,11 +253,12 @@
           "yazi": "KIZIM NERDESİN KARŞIDA IŞIK VAR BAKMAYA GİDİYORUM",
           "kim": "Yusuf",
           "soz": "Arka kapı da açık.",
-          "efekt": "kalp"
+          "efekt": "kalp",
+          "kz": [0.07, 0.5, 0.78, 0.96]
         }
       ],
       "son": {
-        "soru": "Dede yolda, kâğıt masada, çay sıcak. Cemre ne yapsın?",
+        "soru": "Dedesi yolda. Kalırsa yakalanır, kaçarsa tarifin yarısı Yusuf'ta kalır. Cemre ne yapsın?",
         "a": {
           "etiket": "Kalsın, dedesini beklesin",
           "yon": "Halil kırk yıldır girmediği kapıdan girer. Cemre birleşen kâğıdı önüne koyar; Halil'in cevabı ikisinin de beklemediği cevaptır."
@@ -334,7 +347,8 @@
           "cekim": "yakin",
           "karsi": "Cemre",
           "mekan": "lokanta",
-          "muzik": "huzun"
+          "muzik": "huzun",
+          "kz": [0.09, 0.45, 0.69, 0.89, 1.23, 1.65, 2.53, 2.89, 3.19, 3.55, 3.85]
         },
         {
           "t": "soz",
@@ -360,7 +374,8 @@
           "kim": "Yusuf",
           "soz": "Geç kaldınız usta. Babaannem pazar günü evleniyor.",
           "efekt": "carpma",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kz": [0.07, 0.29, 0.85, 2.16, 2.98, 3.37, 3.65]
         },
         {
           "t": "soz",
@@ -370,7 +385,8 @@
           "cekim": "yakin",
           "karsi": "Halil",
           "karsiDuygu": "uzgun",
-          "mekan": "lokanta"
+          "mekan": "lokanta",
+          "kz": [0.07, 0.59, 0.77, 1.11, 1.35, 2.18, 2.98, 3.34, 3.5, 4.02]
         },
         {
           "t": "bakis",
@@ -387,7 +403,7 @@
           "t": "soz",
           "kim": "Halil",
           "duygu": "sakin",
-          "soz": "Yak şu kâğıdı. Kız mutlu olsun.",
+          "soz": "Yak şu kâğıdı. Nigâr mutlu olsun.",
           "cekim": "cokyakin",
           "karsi": "Cemre",
           "karsiDuygu": "uzgun",
@@ -432,13 +448,9 @@
           "mekan": "lokanta"
         },
         {
-          "t": "bakis",
-          "kim": "Cemre",
-          "duygu": "mutlu",
-          "karsi": "Yusuf",
-          "karsiDuygu": "mutlu",
+          "t": "esya",
+          "esya": "ikicay",
           "mekan": "lokanta",
-          "cekim": "gozler",
           "efekt": "yavas"
         },
         {
@@ -463,11 +475,9 @@
           "muzik": "komedi"
         },
         {
-          "t": "bakis",
-          "kim": "Cemre",
-          "duygu": "mutlu",
-          "mekan": "mahalle",
-          "cekim": "yakin"
+          "t": "esya",
+          "esya": "dinleyen",
+          "mekan": "mahalle"
         },
         {
           "t": "soz",
@@ -506,13 +516,13 @@
           "duygu": "mutlu",
           "soz": "Yusuf, duydun mu dedemi? O kapıdan meğer…",
           "cekim": "yakin",
-          "mekan": "lokanta"
+          "mekan": "mahalle"
         },
         {
           "t": "soz",
           "kim": "Yusuf",
           "duygu": "sakin",
-          "soz": "Rıza Bey, öbür yarısı da elimde. Pazartesi imzalarız.",
+          "soz": "Alo, Rıza Bey. Tarif tamam. Dükkân pazartesi sizin.",
           "cekim": "gogus",
           "mekan": "lokanta",
           "efekt": "carpma",
@@ -544,7 +554,7 @@
         }
       ],
       "son": {
-        "soru": "Onun yarısı Cemre'de, Cemre'nin yarısı onda. Yarınki kahvaltıya gitsin mi?",
+        "soru": "Yusuf tarifi satıyor, Cemre'nin yarısı da onda. Cemre yarınki kahvaltıya gitsin mi?",
         "a": {
           "etiket": "Gitsin, belli etmesin",
           "yon": "Cemre kahvaltıya güler yüzle gider, kâğıdın altındaki kesik malzemeyi Yusuf'a yanlış söyler. Yusuf'un neden satmak zorunda kaldığını da o sofrada öğrenir."
