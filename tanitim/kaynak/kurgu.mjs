@@ -45,7 +45,7 @@ export const EDITS = {
       S('KUŞ MU?', 0.06, 0.98, { px: 170, y: 0.13 }), S('UÇAK MI?', 0.5, 0.98, { px: 170, y: 0.225, c: 'gold' }),
       T('flash', 1, 1.12, { a: 0.5 }), S('YOK CANIM,', 1.03, 1.85, { px: 110, y: 0.12 }), S('KÖY KAŞİFİ!', 1.25, 1.85, { px: 176, y: 0.2, c: 'red' }), S('ŞİMDİLİK SONUNCU', 1.88, 2.5, { px: 126, y: 0.17, step: 0.16 }), T('rank', 1.75, 2.5, { v: [[0, 5]], hit: 1, y: 0.28, x: 0.94, px: 170 }),
       S('SÜSLE!', 2.5, 3, { px: 220, y: 0.2, c: 'pink' }), T('flash', 3, 3.12, { a: 0.6, col: '#bfe3ff' }), S('NİTRO!', 3, 3.5, { px: 250, y: 0.19, c: 'neon' }),
-      S('PARDON KARDAN ADAM,', 3.78, 4.5, { px: 92, y: 0.665, step: 0.12 }), S('İYİ UÇUŞLAR!', 4, 4.5, { px: 158, y: 0.735, c: 'gold' }),
+      S('PARDON KARDAN ADAM,', 3.78, 4.5, { px: 92, y: 0.11, step: 0.12 }), S('İYİ UÇUŞLAR!', 4, 4.5, { px: 158, y: 0.18, c: 'gold' }),
       T('edge', 4.5, 5.5), S('YOL KAPALI MI?', 4.53, 5.48, { px: 140, y: 0.15, step: 0.13 }), S('AÇARIZ.', 5.05, 5.48, { px: 170, y: 0.24, c: 'gold' }),
       T('flash', 5.5, 5.68, { a: 0.7, col: '#a8ecff' }), T('slam', 5.5, 6.4, { lines: [[{ t: 'ŞOK' }], [{ t: 'DALGASI!' }]], px: 200, y: 0.2, c: 'neon' }),
       T('wipe', 6.38, 6.64), S('BİRLİKTE OYNA', 6.6, 7.46, { px: 138, y: 0.14, c: 'gold' }),
