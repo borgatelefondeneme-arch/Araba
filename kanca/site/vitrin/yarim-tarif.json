@@ -6,7 +6,7 @@
   "tur": "ask",
   "tema": "ask",
   "sesli": {
-    "1": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13],
+    "1": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13],
     "1a": [7, 10, 11],
     "1b": []
   },
@@ -207,7 +207,7 @@
           "yazi": "Beni unut",
           "kim": "Cemre",
           "soz": "'Beni unut' yazmış dedeme. Dedem atamamış.",
-          "kz": [0.07, 0.57, 1.24, 1.8, 2.94, 3.33]
+          "kz": [0.07, 0.39, 0.97, 1.46, 2.4, 2.76]
         },
         {
           "t": "soz",
@@ -226,7 +226,8 @@
           "yazi": "Beni unutma",
           "kim": "Yusuf",
           "soz": "Unut… ma.",
-          "efekt": "carpma"
+          "efekt": "carpma",
+          "kz": [0.06, 0.8]
         },
         {
           "t": "esya",

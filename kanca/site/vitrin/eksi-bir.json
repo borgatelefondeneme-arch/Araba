@@ -1,0 +1,577 @@
+{
+  "id": "eksi-bir",
+  "baslik": "Eksi Bir",
+  "slogan": "Asansör bozuk değildi. Seni görmeye çıktım.",
+  "ozet": "Asansör ustası Tolga, kapıcı babasıyla apartmanın eksi birinci katında oturuyor; altıncı kattaki İpek'i görmek için asansöre uydurma arıza yazıyor. Sonunda oturup bir mektup yazdı, ama İpek'in babası hem patronu hem ev sahibi.",
+  "tur": "ask",
+  "tema": "ask",
+  "gizli": "Hikmet'in kapıcı dairesini satın almak için Cevdet'e yolladığı 63 taksiti aracı Nezahat cebine attı, sahte makbuz verdi, Cevdet'e de kapıcının bedava oturup ona küfrettiğini anlattı; iki adamı hâlâ birbirine düşürüp zarf topluyor.",
+  "ipucu": "Nezahat'in tutumluluğundan Tolga'ya verdiği kullanılmış mektup zarfının köşesinde yeşil kalemle küçük bir 61 yazar; Tolga bunu eski öğretmeninin mektuba verdiği not sanır, oysa bu Hikmet'in Cevdet'e gitsin diye Nezahat'e teslim ettiği 61. taksit zarfıdır.",
+  "sesli": {
+    "1": [],
+    "1a": [],
+    "1b": []
+  },
+  "kadro": [
+    {
+      "ad": "Tolga",
+      "oyuncu": "e_mavi",
+      "rol": "Kapıcının oğlu, Cevdet'in firmasında asansör ustası. Yalanı bile doğru saymaya çalışır.",
+      "istek": "İpek'i arıza uydurmadan görebilmek, babasını da evinden etmemek.",
+      "sir": "Başka şehirden gelen iyi bir iş teklifini İpek'ten uzaklaşmamak için reddetti, babasından sakladı.",
+      "ses": "orta",
+      "konusma": "Kısa başlar, heyecanlanınca cümlesi uzar ve dolanır; kırıldığını söylemekten kaçıp lafı arızaya, kalorifere getirir.",
+      "unvan": "Kapıcının oğlu"
+    },
+    {
+      "ad": "İpek",
+      "oyuncu": "k_bakir",
+      "rol": "Patronun kızı, altıncı katta oturur. Tolga'nın bahanelerini baştan beri bilir, hoşuna gider.",
+      "istek": "Babasının gölgesinden çıkıp kendi kararıyla sevmek ve çalışmak.",
+      "sir": "Daire onun da üstüne kayıtlı: tahliye kâğıdında da binanın yıkım sözleşmesinde de imzası var, Tolga'ya söyleyemiyor.",
+      "ses": "ince",
+      "konusma": "Hızlı, şakacı, yarım cümlelerle konuşur; suçluluk duyduğu konuya gelince birden soru sormaya başlar.",
+      "unvan": "Patronun kızı"
+    },
+    {
+      "ad": "Cevdet",
+      "oyuncu": "e_patron",
+      "rol": "İpek'in babası, Tolga'nın patronu, binanın sahibi. Bağırmaz, sayar.",
+      "istek": "Binayı on dokuz gün içinde boşaltıp yıkıma vermek, batan firmasını ve 43 işçinin maaşını kurtarmak.",
+      "sir": "Firmanın iflasın eşiğinde olduğunu kızından da işçilerinden de gizliyor.",
+      "ses": "kalin",
+      "konusma": "Alçak sesle, tane tane, kısa cümleler kurar; en kuru lafı gülmeden söyler, tehdidini iyilik teklif eder gibi eder.",
+      "unvan": "Patron, ev sahibi"
+    },
+    {
+      "ad": "Hikmet",
+      "oyuncu": "e_dede",
+      "rol": "Tolga'nın babası, binanın kapıcısı. Cevdet'le küs, selamını almaz.",
+      "istek": "Oğluna kira derdi olmayan, tapulu bir ev bırakmak.",
+      "sir": "Oturdukları daireyi taksitle satın aldığını sanıyor, parayı elden yolladığı aracıya adını vermeyeceğine söz verdi.",
+      "ses": "yasli",
+      "konusma": "Anadolu ağzıyla ağır ağır, az sözle konuşur; paranın kime gittiği sorulunca susar ya da kaloriferden bahseder.",
+      "unvan": "Binanın kapıcısı"
+    },
+    {
+      "ad": "Nezahat",
+      "oyuncu": "k_ogretmen",
+      "rol": "Binadaki komşu, Tolga'nın eski öğretmeni. Kullanılmış zarfı bile atmaz, yeşil kalemle yazar.",
+      "istek": "Binadaki saygın yerini ve rahat hayatını ne pahasına olursa olsun korumak.",
+      "sir": "Kendi dairesini borç yüzünden çoktan sattı, kiracı olduğunu saklıyor ve kirasını Hikmet'in taksitleriyle ödüyor.",
+      "ses": "orta",
+      "konusma": "Düzgün, uzun, öğretmen cümleleri kurar ve karşısındakinin Türkçesini düzeltir; para sorulunca şefkatle konuyu değiştirir.",
+      "unvan": "Emekli öğretmen"
+    }
+  ],
+  "yay": [
+    {
+      "no": 1,
+      "baslik": "İki Zarf",
+      "olay": "Tolga bakım raporu yerine İpek'e yazdığı mektubu patronu Cevdet'e verir; Cevdet kızına yazılan mektuba, Tolga'nın babasını evden çıkaran kâğıtla karşılık verir.",
+      "kanca": "İpek altıncı kattan çağırıyor, babası eksi birde habersiz: Tolga hangi düğmeye basacak?"
+    },
+    {
+      "no": 2,
+      "baslik": "Altmış Üç Makbuz",
+      "olay": "Tahliye kâğıdını duyan Hikmet çıkmayı reddeder ve çekmeceden Cevdet imzalı 63 makbuz çıkarır: kapıcı dairesini taksitle satın almıştır.",
+      "kanca": "Cevdet parasını aldığı evden onları neden çıkarmak istiyor?"
+    },
+    {
+      "no": 3,
+      "baslik": "Kâğıt Kıyma Makinesi",
+      "olay": "Tolga makbuzları Cevdet'in önüne koyar; Cevdet tek kuruş almadığını söyler, yıkım gecikmesin diye 62 makbuzu bile bile makinede kıyar, sonuncusunu sahtecilik delili olarak kasasına kilitler.",
+      "kanca": "Kanıtı yok edilen Tolga gördüğünü anlatırsa İpek kime inanacak?"
+    },
+    {
+      "no": 4,
+      "baslik": "Eksik Sayfa",
+      "olay": "Cevdet kızına mektubun yalnız evden söz eden sayfasını okuyup Tolga'nın daire peşinde olduğunu söyler; İpek herkesin önünde Tolga'yla bağını koparır, akşam babasının ceketinde öteki sayfayı bulur.",
+      "kanca": "İpek babasından hesap mı soracak, yoksa gizlice eksi birinci kata mı inecek?"
+    },
+    {
+      "no": 5,
+      "baslik": "İki Kat Arası",
+      "olay": "İpek asansörü iki kat arasında durdurup Tolga'ya onu sevdiğini söyler, hemen ardından binanın yıkılacağını ve sözleşmede kendi imzasının da bulunduğunu itiraf eder.",
+      "kanca": "İpek imzasını çekerse Tolga'nın evi kurtulacak, ama 43 işçinin maaşı ne olacak?"
+    },
+    {
+      "no": 6,
+      "baslik": "Geri Çekilen İmza",
+      "olay": "İpek imzasını çeker, banka firmanın hesabını dondurur; Cevdet Tolga'yı kovar ve elindeki tek makbuzla Hikmet'i sahtecilikten şikâyet eder, Hikmet ise ifadesinde parayı kiminle yolladığını söylemez.",
+      "kanca": "Hikmet, kendisini hapse götürebilecek bu suskunlukla kimi koruyor?"
+    },
+    {
+      "no": 7,
+      "baslik": "Kasadaki Defter",
+      "olay": "Nezahat, Cevdet'in parayı aldığını gözüyle gördüğünü söyleyince Tolga, İpek'in anahtarıyla kasayı gizlice açar; içinde Cevdet'in 63 ay boyunca Hikmet için tek tek \"ödemedi\" yazdığı defteri bulur ve İpek'e yakalanır.",
+      "kanca": "Cevdet gerçekten para almadıysa bu zarflar kimin evine girdi?"
+    },
+    {
+      "no": 8,
+      "baslik": "Babamın İmzası",
+      "olay": "Cevdet, tahliye kâğıdı imzalanırsa şikâyetini geri çekeceğini söyler; babasını mahkemeden kurtarmak isteyen Tolga onun yerine sahte imza atar ve Hikmet bunu kapının eşiğinden görür.",
+      "kanca": "Hikmet oğlunun sahteciliğini açığa mı vuracak, yoksa evini susarak mı bırakacak?"
+    },
+    {
+      "no": 9,
+      "baslik": "Kapıdaki Kamyonet",
+      "olay": "Hikmet eşyasını kamyonete yükleyip oğluyla konuşmayı keser, İpek mektubu zarfıyla alıp babasının evini terk eder; asansörde ilk kez baş başa kalan Cevdet'le Hikmet, birbirlerine kızdıkları hakaretlerin hiçbirini söylemediklerini anlar.",
+      "kanca": "Bunca zaman iki adamın arasında laf ve para taşıyan kimdi?"
+    },
+    {
+      "no": 10,
+      "baslik": "Altmış Birinci Zarf",
+      "olay": "Tolga, mektup zarfındaki yeşil 61'in hocasının notu değil babasının 61. taksiti olduğunu anlar ve Nezahat'i, o sabah Hikmet'ten aldığı 64. zarf çantasındayken iki ailenin önünde yakalar.",
+      "kanca": "Tolga Nezahat'i şikâyet ederse kendi attığı sahte imza da ortaya çıkacak; buna rağmen konuşacak mı?"
+    }
+  ],
+  "bolumler": {
+    "1": {
+      "baslik": "İki Zarf",
+      "planlar": [
+        {
+          "t": "soz",
+          "kim": "Cevdet",
+          "duygu": "sakin",
+          "soz": "“İpek, asansör bozuk değildi. Seni görmeye çıktım.”",
+          "cekim": "cokyakin",
+          "mekan": "merdiven",
+          "muzik": "komedi"
+        },
+        {
+          "t": "soz",
+          "kim": "Tolga",
+          "duygu": "saskin",
+          "soz": "Yanlış zarf o Cevdet Bey. Rapor bende, acil.",
+          "cekim": "yakin",
+          "karsi": "Cevdet",
+          "mekan": "merdiven"
+        },
+        {
+          "t": "soz",
+          "kim": "Cevdet",
+          "duygu": "sakin",
+          "soz": "Rapor istedim usta. Kızımı istemişsin.",
+          "cekim": "ikili",
+          "karsi": "Tolga",
+          "karsiDuygu": "saskin",
+          "mekan": "merdiven"
+        },
+        {
+          "t": "esya",
+          "esya": "zarf",
+          "mekan": "merdiven",
+          "kim": "Cevdet",
+          "soz": "Köşesinde yeşil altmış bir. Bu ne?"
+        },
+        {
+          "t": "soz",
+          "kim": "Tolga",
+          "duygu": "uzgun",
+          "soz": "Zarf Nezahat Hocamdan. Mektuba not vermiş herhalde.",
+          "cekim": "gogus",
+          "karsi": "Cevdet",
+          "mekan": "merdiven"
+        },
+        {
+          "t": "soz",
+          "kim": "Cevdet",
+          "duygu": "sakin",
+          "soz": "Fazla vermiş.",
+          "cekim": "cokyakin",
+          "mekan": "merdiven"
+        },
+        {
+          "t": "soz",
+          "kim": "Tolga",
+          "duygu": "saskin",
+          "soz": "Arızaların biri hakikiydi ama. Düğmede sakız vardı.",
+          "cekim": "yakin",
+          "karsi": "Cevdet",
+          "mekan": "merdiven"
+        },
+        {
+          "t": "soz",
+          "kim": "Cevdet",
+          "duygu": "sinsi",
+          "soz": "Bu ay dokuz kere çıktın altıncı kata.",
+          "cekim": "gogus",
+          "karsi": "Tolga",
+          "karsiDuygu": "saskin",
+          "mekan": "merdiven"
+        },
+        {
+          "t": "esya",
+          "esya": "mektup",
+          "mekan": "merdiven",
+          "yazi": "Kapıcı dairesi 19 gün içinde boşaltılacaktır.",
+          "kim": "Cevdet",
+          "soz": "Sen kızıma yazmışsın. Ben de babana yazdım.",
+          "efekt": "carpma",
+          "muzik": "sus"
+        },
+        {
+          "t": "soz",
+          "kim": "Tolga",
+          "duygu": "uzgun",
+          "soz": "Babam giderse kaloriferi kim yakacak?",
+          "cekim": "cokyakin",
+          "mekan": "merdiven",
+          "muzik": "gerilim"
+        },
+        {
+          "t": "soz",
+          "kim": "Cevdet",
+          "duygu": "sakin",
+          "soz": "Kalorifer de kalmayacak. Babana imzalat da işinden olma.",
+          "cekim": "yakin",
+          "karsi": "Tolga",
+          "karsiDuygu": "uzgun",
+          "mekan": "merdiven"
+        },
+        {
+          "t": "soz",
+          "kim": "İpek",
+          "duygu": "mutlu",
+          "soz": "Tolga! Yine bozuldu de, çık hadi!",
+          "cekim": "gogus",
+          "mekan": "merdiven",
+          "muzik": "ask"
+        },
+        {
+          "t": "bakis",
+          "kim": "Tolga",
+          "duygu": "saskin",
+          "karsi": "Cevdet",
+          "karsiDuygu": "ofkeli",
+          "mekan": "merdiven",
+          "cekim": "gozler",
+          "efekt": "kalp",
+          "muzik": "sus"
+        },
+        {
+          "t": "soz",
+          "kim": "Cevdet",
+          "duygu": "sinsi",
+          "soz": "Buyur çık. Babana ben inerim.",
+          "cekim": "cokyakin",
+          "karsi": "Tolga",
+          "karsiDuygu": "saskin",
+          "mekan": "merdiven",
+          "efekt": "karart",
+          "muzik": "gerilim"
+        }
+      ],
+      "son": {
+        "soru": "Çıkarsa babasının evi gider, inerse İpek. Hangi düğmeye bassın?",
+        "a": {
+          "etiket": "Eksi bire insin",
+          "yon": "Tolga İpek'e asansörün sağlam olduğunu seslenip kâğıdı eksi bire indirir; babası hiç telaşlanmaz, çekmeceden başka kâğıtlar çıkarttırır."
+        },
+        "b": {
+          "etiket": "Altıncı kata çıksın",
+          "yon": "Cevdet asansörle inerken Tolga merdivenden İpek'e koşar; onu sevdiğini söyler, ama kâğıdın altında beklemediği bir imza, asansörde de bu kez gerçek bir arıza vardır."
+        }
+      },
+      "hatirla": "Tolga bakım raporu yerine İpek'e yazdığı mektubu Cevdet'e verdi: mektup Cevdet'te, asansörün sahiden arızalı olduğunu yazan acil rapor okunmadan Tolga'da kaldı; zarfın köşesindeki yeşil 61'i Tolga, zarfı veren Nezahat'in mektuba notu sanıyor. Cevdet bu ayki dokuz arızanın uydurma olduğunu anladı (Tolga birinde düğmede sakız bulmuştu), Hikmet'i 19 günde çıkaracak tahliye kâğıdını Tolga'ya verdi, imzalatmazsa Tolga işinden olacak; İpek arızaların bahane olduğunu biliyor ve Tolga'yı yukarı çağırıyor ama mektubu, kâğıdı ve babasının orada olduğunu bilmiyor, Hikmet hiçbir şey bilmiyor."
+    },
+    "1a": {
+      "baslik": "Arkadaki Diş",
+      "planlar": [
+        {
+          "t": "soz",
+          "kim": "Tolga",
+          "duygu": "uzgun",
+          "soz": "Bozuk değil İpek Hanım! Asansör sapasağlam.",
+          "cekim": "gogus",
+          "mekan": "merdiven",
+          "muzik": "huzun"
+        },
+        {
+          "t": "bakis",
+          "kim": "İpek",
+          "duygu": "uzgun",
+          "mekan": "merdiven",
+          "cekim": "yakin"
+        },
+        {
+          "t": "yer",
+          "mekan": "kapi",
+          "yazi": "Eksi birinci kat",
+          "kim": "Tolga",
+          "soz": "Baba, Cevdet Bey sana kâğıt yolladı."
+        },
+        {
+          "t": "soz",
+          "kim": "Hikmet",
+          "duygu": "ofkeli",
+          "soz": "Elime almam onun kâğıdını. Oku sen.",
+          "cekim": "yakin",
+          "karsi": "Tolga",
+          "mekan": "kapi",
+          "muzik": "komedi"
+        },
+        {
+          "t": "soz",
+          "kim": "Tolga",
+          "duygu": "uzgun",
+          "soz": "“Daire on dokuz günde boşaltılacak.” Bizi diyor baba.",
+          "cekim": "ikili",
+          "karsi": "Hikmet",
+          "karsiDuygu": "sakin",
+          "mekan": "kapi",
+          "muzik": "sus"
+        },
+        {
+          "t": "soz",
+          "kim": "Hikmet",
+          "duygu": "mutlu",
+          "soz": "Ev sahibi kendi evinden çıkar mı oğlum?",
+          "cekim": "cokyakin",
+          "mekan": "kapi",
+          "muzik": "gizem"
+        },
+        {
+          "t": "esya",
+          "esya": "cekmece",
+          "mekan": "kapi",
+          "kim": "Hikmet",
+          "soz": "Aç şu çekmeceyi. İpi çöz de say."
+        },
+        {
+          "t": "esya",
+          "esya": "mektup",
+          "mekan": "kapi",
+          "yazi": "Makbuz 63. Kapıcı dairesi taksiti. İmza: Cevdet",
+          "kim": "Tolga",
+          "soz": "Baba... Sen burayı satın mı aldın?",
+          "efekt": "carpma",
+          "muzik": "sus"
+        },
+        {
+          "t": "soz",
+          "kim": "Hikmet",
+          "duygu": "sakin",
+          "soz": "Altmış üç aydır yolluyorum. Bitsin, sana diyecektim.",
+          "cekim": "gogus",
+          "karsi": "Tolga",
+          "karsiDuygu": "saskin",
+          "mekan": "kapi",
+          "muzik": "huzun"
+        },
+        {
+          "t": "soz",
+          "kim": "Tolga",
+          "duygu": "uzgun",
+          "soz": "Dişini bu yüzden mi yaptırmadın?",
+          "cekim": "cokyakin",
+          "mekan": "kapi",
+          "efekt": "yavas"
+        },
+        {
+          "t": "soz",
+          "kim": "Hikmet",
+          "duygu": "mutlu",
+          "soz": "Arkadaki o. Kim görecek?",
+          "cekim": "yakin",
+          "karsi": "Tolga",
+          "karsiDuygu": "uzgun",
+          "mekan": "kapi"
+        },
+        {
+          "t": "esya",
+          "esya": "golge",
+          "mekan": "kapi",
+          "kim": "Cevdet",
+          "soz": "Küslüğe sonra devam ederiz Hikmet Efendi. İmza.",
+          "efekt": "carpma",
+          "muzik": "gerilim"
+        },
+        {
+          "t": "soz",
+          "kim": "Hikmet",
+          "duygu": "sakin",
+          "soz": "Buyur Cevdet Bey. Evime hoş geldin.",
+          "cekim": "ikili",
+          "karsi": "Cevdet",
+          "karsiDuygu": "sakin",
+          "mekan": "kapi"
+        },
+        {
+          "t": "soz",
+          "kim": "Cevdet",
+          "duygu": "saskin",
+          "soz": "Kimin evine?",
+          "cekim": "cokyakin",
+          "mekan": "kapi",
+          "efekt": "karart",
+          "muzik": "sus"
+        }
+      ],
+      "son": {
+        "soru": "Cevdet makbuzları alırsa evin kanıtı kalmaz. Yine de göstersin mi?",
+        "a": {
+          "etiket": "Makbuzları önüne sersin",
+          "yon": "63 makbuz Cevdet'in önüne serilir; Cevdet tek kuruş almadığını söyler ve babasının tek kanıtı onun eline geçer."
+        },
+        "b": {
+          "etiket": "Makbuzları İpek'e kaçırsın",
+          "yon": "Tolga babasını kapıda Cevdet'le bırakıp makbuzları az önce geri çevirdiği İpek'e çıkarır; İpek babasının imzasını görür ve taraf seçmek zorunda kalır."
+        }
+      },
+      "hatirla": "Tolga, İpek'e asansörün sağlam olduğunu seslenip onu geri çevirdi, 19 günlük tahliye kâğıdını Cevdet'le küs olan babasına okudu; Hikmet imzalamadı, çekmeceden Cevdet imzalı 63 taksit makbuzu çıkarıp daireyi satın aldığını açıkladı (dişini bile bu yüzden yaptırmamış) ama parayı bir aracıyla yolladığını söylemedi. Tolga artık Cevdet'in hem parayı aldığına hem onları attığına inanıyor; imza için kapıya inen Cevdet \"Evime hoş geldin\" sözüne sahiden şaşırdı, makbuzları henüz görmedi, İpek kırgın ve mektuptan da kâğıttan da habersiz, Hikmet mektubu ve uydurma arızaları bilmiyor."
+    },
+    "1b": {
+      "baslik": "Onuncu Arıza",
+      "planlar": [
+        {
+          "t": "soz",
+          "kim": "Tolga",
+          "duygu": "saskin",
+          "soz": "Binmeyin Cevdet Bey! Bu sefer sahiden bozuk!",
+          "cekim": "cokyakin",
+          "mekan": "merdiven",
+          "muzik": "aksiyon"
+        },
+        {
+          "t": "soz",
+          "kim": "Cevdet",
+          "duygu": "sakin",
+          "soz": "Onuncusunu yemem usta. Babana iniyorum.",
+          "cekim": "ikili",
+          "karsi": "Tolga",
+          "karsiDuygu": "saskin",
+          "mekan": "merdiven",
+          "muzik": "komedi"
+        },
+        {
+          "t": "esya",
+          "esya": "merdivenkos",
+          "mekan": "merdiven",
+          "yazi": "Altı kat sonra"
+        },
+        {
+          "t": "soz",
+          "kim": "İpek",
+          "duygu": "mutlu",
+          "soz": "Asansör çalışıyor. Sen niye koştun?",
+          "cekim": "yakin",
+          "karsi": "Tolga",
+          "mekan": "teras",
+          "muzik": "ask"
+        },
+        {
+          "t": "soz",
+          "kim": "Tolga",
+          "duygu": "saskin",
+          "soz": "Sana mektup yazdım, babana verdim. Yanlışlıkla.",
+          "cekim": "gogus",
+          "karsi": "İpek",
+          "karsiDuygu": "mutlu",
+          "mekan": "teras"
+        },
+        {
+          "t": "soz",
+          "kim": "İpek",
+          "duygu": "sinsi",
+          "soz": "Babam biliyor, ben bilmiyorum. Ne yazdın?",
+          "cekim": "cokyakin",
+          "mekan": "teras"
+        },
+        {
+          "t": "soz",
+          "kim": "Tolga",
+          "duygu": "sakin",
+          "soz": "Dokuz arızanın sekizi yalandı.",
+          "cekim": "yakin",
+          "karsi": "İpek",
+          "mekan": "teras",
+          "muzik": "sus"
+        },
+        {
+          "t": "soz",
+          "kim": "İpek",
+          "duygu": "mutlu",
+          "soz": "Dokuzu da yalandı. O sakız benimdi.",
+          "cekim": "cokyakin",
+          "mekan": "teras",
+          "muzik": "ask"
+        },
+        {
+          "t": "esya",
+          "esya": "yuzlesme",
+          "mekan": "teras",
+          "efekt": "yavas"
+        },
+        {
+          "t": "soz",
+          "kim": "Tolga",
+          "duygu": "uzgun",
+          "soz": "Bir arıza daha var. Baban bizi evden çıkarıyor.",
+          "cekim": "gogus",
+          "karsi": "İpek",
+          "karsiDuygu": "saskin",
+          "mekan": "teras",
+          "muzik": "huzun"
+        },
+        {
+          "t": "esya",
+          "esya": "mektup",
+          "mekan": "teras",
+          "yazi": "Daire 19 günde boşaltılacak. İmza: Cevdet, İpek",
+          "kim": "İpek",
+          "soz": "Sonunu okumadın mı sen?",
+          "efekt": "carpma",
+          "muzik": "sus"
+        },
+        {
+          "t": "soz",
+          "kim": "İpek",
+          "duygu": "uzgun",
+          "soz": "Ben de imzaladıktan sonra okudum.",
+          "cekim": "ikili",
+          "karsi": "Tolga",
+          "karsiDuygu": "uzgun",
+          "mekan": "teras",
+          "muzik": "huzun"
+        },
+        {
+          "t": "esya",
+          "esya": "telefon",
+          "mekan": "teras",
+          "kimden": "Cevdet Bey (patron)",
+          "tel": "ses",
+          "yazi": "Sesli mesaj",
+          "kim": "Cevdet",
+          "soz": "Usta... Asansör durdu. Ne yazıyordu o raporda?",
+          "muzik": "komedi"
+        },
+        {
+          "t": "soz",
+          "kim": "İpek",
+          "duygu": "sinsi",
+          "soz": "Dur, cevap verme. Önce kâğıdı geri alsın.",
+          "cekim": "cokyakin",
+          "karsi": "Tolga",
+          "karsiDuygu": "saskin",
+          "mekan": "teras",
+          "efekt": "karart",
+          "muzik": "gerilim"
+        }
+      ],
+      "son": {
+        "soru": "Kurtarırsa ev gider, bekletirse Cevdet'e benzer. Asansörü indirsin mi?",
+        "a": {
+          "etiket": "Hemen indirsin",
+          "yon": "Tolga makine dairesinden asansörü elle eksi bire indirir; kapı açılınca Cevdet'in karşısında, onu yıllardır selamsız geçen Hikmet durmaktadır ve kâğıdı ilk kez Cevdet'in ağzından duyar."
+        },
+        "b": {
+          "etiket": "Önce pazarlık etsin",
+          "yon": "Tolga sesli mesajla tahliyeden vazgeçmesini ister; Cevdet söz verir ama asansörden çıkınca elinde Tolga'nın kendi sesiyle bıraktığı bir şantaj kaydı vardır."
+        }
+      },
+      "hatirla": "Tolga İpek'e mektubu yanlışlıkla Cevdet'e verdiğini, dokuz arızanın sekizinin yalan olduğunu anlattı; İpek dokuzuncuyu da düğmeye sakız yapıştırarak kendisinin çıkardığını söyledi, ama 19 günlük tahliye kâğıdında ev sahibi olarak onun da imzası çıktı: önce imzalamış, sonra okumuş, binanın yıkılacağını bildiğini ise Tolga'dan sakladı. \"Onuncusunu yemem\" deyip sahiden arızalı asansöre binen Cevdet, Hikmet'e varamadan iki kat arasında kaldı ve okumadığı raporda ne yazdığını sesli mesajla soruyor; mektup hâlâ onda, kâğıt Tolga'da, Hikmet hiçbir şey bilmiyor, İpek \"önce kâğıdı geri alsın\" diyor."
+    }
+  }
+}

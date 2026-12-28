@@ -6,8 +6,8 @@
   "tur": "komedi",
   "tema": "komedi",
   "sesli": {
-    "1": [1, 2, 3, 4, 6, 7, 8, 9, 11, 13],
-    "1a": [6],
+    "1": [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 13],
+    "1a": [6, 8, 10, 13],
     "1b": []
   },
   "kadro": [
@@ -22,7 +22,7 @@
     },
     {
       "ad": "Mualla",
-      "oyuncu": "k_nine",
+      "oyuncu": "k_safir",
       "rol": "Mahmutpaşa'da tezgâhla başlamış düğme fabrikatörü. Yalıda hırkayla oturur, az konuşur, hep son sözü söyler.",
       "istek": "Kendi evinde kendi aklıyla ölmek.",
       "sir": "Gerçek Kemal'i üç yıl önce buldu. Kemal eve dönmek istemedi.",
@@ -130,7 +130,8 @@
           "soz": "Babaanne… Yok. Babaannem! Hah, bu.",
           "cekim": "cokyakin",
           "mekan": "kapi",
-          "muzik": "komedi"
+          "muzik": "komedi",
+          "kz": [0.06, 1.52, 2.44, 3.28, 3.95]
         },
         {
           "t": "soz",
@@ -234,7 +235,8 @@
           "karsi": "Mert",
           "karsiDuygu": "saskin",
           "mekan": "yali",
-          "muzik": "gizem"
+          "muzik": "gizem",
+          "kz": [0.07, 0.35, 0.95, 1.46, 1.66, 2.56, 2.68, 2.84, 3.45]
         },
         {
           "t": "soz",
@@ -371,7 +373,8 @@
           "karsi": "Mert",
           "karsiDuygu": "saskin",
           "mekan": "yali",
-          "muzik": "gizem"
+          "muzik": "gizem",
+          "kz": [0.07, 0.81, 1.41, 1.9, 2.3, 3.26, 3.74]
         },
         {
           "t": "soz",
@@ -390,7 +393,8 @@
           "soz": "Buldum. Üç yıl önce çay içtik. Bana 'hanımefendi' dedi.",
           "cekim": "cokyakin",
           "mekan": "yali",
-          "muzik": "huzun"
+          "muzik": "huzun",
+          "kz": [0.07, 1.43, 1.67, 1.87, 2.27, 2.53, 3.31, 3.65, 4.87]
         },
         {
           "t": "bakis",
@@ -420,7 +424,8 @@
           "karsiDuygu": "saskin",
           "mekan": "yali",
           "efekt": "kalp",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kz": [0.09, 0.39, 0.77, 0.97, 1.29, 1.85, 2.11, 2.39, 2.65, 2.87]
         }
       ],
       "son": {

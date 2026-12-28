@@ -42,7 +42,7 @@ const DUYGU = {
   saskin: { hiz: 0.99, g: 0.52, gs: 0.52, perde: 1.8, oynaklik: 1.38, duzey: 0.6, parlak: 1, nefes: 0.10, gergin: 0, bitis: 1.4 },
   sinsi: { hiz: 1.10, g: 0.40, gs: 0.40, perde: -1.0, oynaklik: 0.85, duzey: -0.8, parlak: -0.5, nefes: 0.20, gergin: 0, bitis: -0.6 },
 };
-const TABAN = { kadin: { f0: 202, alt: 120, ust: 400, g: 0.8 }, erkek: { f0: 108, alt: 62, ust: 260, g: 1 } };
+const TABAN = { kadin: { f0: 202, alt: 120, ust: 400, g: 0.8 }, erkek: { f0: 108, alt: 62, ust: 260, g: 0.75 } };
 const HEDEF_LUFS = -18;
 
 /** İstekten tek ses tanımı üretir */
@@ -220,7 +220,9 @@ function hazirla(metin, kimlik) {
       if (i && !s.bitisik) ek(' ', 1);
       const a = b.ids.length, son = i === q.sozler.length - 1; const h = [...s.ses];
       let uzat = h.length; if (son && (q.son === '…')) uzat = Math.max(0, h.map(c => 'aeɛæiɪoɔuʊyøœɯ'.includes(c)).lastIndexOf(true));
-      h.forEach((c, k) => ek(c, k >= uzat ? 1.45 : 1));
+      const un = c => c && 'aeɛæiɪoɔuʊyøœɯ'.includes(c), yan = (k, y) => { let j = k + y; if ('ˈˌ'.includes(h[j] || ' ')) j += y; return h[j]; };
+      // yumuşak g'den doğan yan yana ünlüler (düğün, ışığı) yutulmasın diye biraz uzatılır
+      h.forEach((c, k) => ek(c, k >= uzat ? 1.45 : un(c) && (un(yan(k, 1)) || un(yan(k, -1))) ? 1.22 : 1));
       b.soz.push({ ilk: a, son: b.ids.length, yazi: s.yazi }); say.n++;
     });
     const bitti = qi === p.length - 1, im = q.son || (bitti ? '.' : ',');

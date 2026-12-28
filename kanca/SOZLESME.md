@@ -27,7 +27,7 @@ Bolum = {
 { t:'yer',   mekan, yazi? }                                   // mekânı göster, isteğe bağlı üst yazı ("Üç yıl önce")
 { t:'soz',   kim, duygu, soz, cekim, karsi?, karsiDuygu?, mekan, efekt?, muzik? }
 { t:'bakis', kim, duygu, karsi?, karsiDuygu?, mekan, cekim, efekt?, muzik? }  // sözsüz an, tepki, bakışma
-{ t:'esya',  esya, yazi?, kimden?, soz?, kim?, efekt?, muzik? }        // nesne yakın çekimi; telefon ve mektupta yazi görünür
+{ t:'esya',  esya, mekan?, yazi?, kimden?, tel?, soz?, kim?, efekt?, muzik? }        // nesne yakın çekimi; telefon ve mektupta yazi görünür
 { t:'ic',    kim, duygu, soz, mekan, cekim }                    // iç ses / dış ses, ağız oynamaz
 ```
 
@@ -41,25 +41,38 @@ Bolum = {
 
 | kod | kim |
 |---|---|
-| k_zumrut | 29, uzun dalgalı kestane saç, zümrüt yeşili saten bluz; başrol kadın |
-| k_kot | 25, kısa siyah küt saç, çil, kot ceket; mahalle kızı |
-| k_sari | 34, bal sarısı saç, beyaz ceket, kırmızı ruj; soğuk iş kadını |
-| k_gozluk | 37, gözlük, at kuyruğu, gri ceket; doktor, avukat, polis |
-| k_gul | 30, gül kurusu başörtüsü, bej trençkot; öğretmen, gazeteci, girişimci |
-| k_bordo | 52, inci kolye, bordo ceket, saçında ak tutam; varlıklı aile büyüğü |
-| k_nine | 70, oyalı beyaz yazma, mor hırka; anneanne, köy bilgesi |
-| e_siyah | 33, kısa sakal, siyah takım; karizmatik erkek |
-| e_haki | 28, kıvırcık saç, haki ceket, kaşında iz; içten, emekçi |
-| e_kobalt | 27, taranmış kumral saç, kobalt palto, küpe; şımarık veliaht |
-| e_kadife | 40, gözlük, kır düşmüş sakal, kadife ceket; doktor, öğretmen |
-| e_deri | 42, kazınmış baş, keçi sakal, yüzünde iz, deri ceket; komiser ya da mafya |
-| e_patron | 58, gür bıyık, kır saç, lacivert yelekli takım; patron, baba |
-| e_dede | 72, kasket, ak sakal, örgü yelek; dede, esnaf |
-| c_yagmur | 9, iki örgü, sarı yağmurluk; kız çocuğu (asla aşk hikâyesinde değil) |
+| k_zumrut | 29 yaşında kadın, uzun dalgalı kestane saç, zümrüt yeşili bluz; güçlü ve kırılgan başrol |
+| k_kot | 25 yaşında kadın, kısa siyah küt saç, çil, kot ceket; mahalle kızı, hazırcevap |
+| k_sari | 34 yaşında kadın, bal sarısı saç, beyaz ceket, kırmızı ruj; soğukkanlı iş kadını |
+| k_gozluk | 37 yaşında kadın, gözlük, at kuyruğu, gri ceket; doktor, avukat, polis, memur |
+| k_gul | 30 yaşında kadın, gül kurusu başörtüsü, bej trençkot; öğretmen, gazeteci, girişimci |
+| k_bordo | 52 yaşında kadın, inci kolye, bordo ceket, saçında ak tutam; varlıklı aile büyüğü, anne, patroniçe |
+| k_nine | 70 yaşında kadın, oyalı beyaz yazma, mor hırka; anneanne, komşu teyze, köylü |
+| e_siyah | 33 yaşında erkek, kısa sakal, siyah takım; karizmatik, içine kapanık |
+| e_haki | 28 yaşında erkek, kıvırcık saç, haki ceket, kaşında iz; içten, emekçi |
+| e_kobalt | 27 yaşında erkek, taranmış kumral saç, kobalt palto, küpe; şımarık varis, çapkın, müzisyen |
+| e_kadife | 40 yaşında erkek, gözlük, kır düşmüş sakal, kadife ceket; doktor, öğretmen, yazar |
+| e_deri | 42 yaşında erkek, kazınmış baş, keçi sakal, yüzünde iz, deri ceket; komiser, tefeci, koruma |
+| e_patron | 58 yaşında erkek, gür bıyık, kır saç, lacivert yelekli takım; patron, baba, avukat |
+| e_dede | 72 yaşında erkek, kasket, ak sakal, örgü yelek; dede, esnaf, balıkçı |
+| c_yagmur | 9 yaşında kız çocuğu, iki örgü, sarı yağmurluk (yalnız aile ve sır hikâyelerinde, asla aşkta) |
+| k_ogretmen | 62 yaşında kadın, gümüş küt saç, turkuaz hırka; şehirli, emekli öğretmen, eczacı, komşu |
+| k_safir | 66 yaşında kadın, topuz küllü sarı saç, safir küpe, siyah kadife; çok varlıklı, soğuk hanımefendi |
+| k_mercan | 46 yaşında kadın, alçak topuz, mercan yelek; emekçi anne, terzi, aşçı, kapıcı |
+| k_bakir | 27 yaşında kadın, bakır kızılı kıvırcık saç, çil, hardal kazak; neşeli, aykırı, sanatçı, stajyer |
+| e_mavi | 31 yaşında erkek, tıraşlı, açık kumral saç, gök mavisi gömlek; öğretmen, muhabir, komşu, saf ve içten |
 
 ### Mekânlar (`mekan`)
 
-yali (yalı salonu, gece) | holding (cam ofis, gün batımı) | hastane (koridor, gece) | mahalle (yokuş sokak, sabah) | sahil (Boğaz kıyısı, akşam) | mutfak (mütevazı ev) | kapi (apartman kapısı, gece) | arasokak (yağmur sonrası, neon) | dugun (düğün salonu) | mahkeme (duruşma salonu) | araba (araç içi, gece) | teras (gün batımı) | avlu (taş ev avlusu, taşra) | yatakodasi (gece) | lokanta (fırın/lokanta, sabah) | metro (peron, gece) | depo (liman deposu, gece) | kulis (tiyatro kulisi)
+yali (yalı salonu, gece, Boğaz manzarası) | holding (cam duvarlı ofis katı, gün batımı) | hastane (hastane koridoru, gece) | mahalle (yokuşlu mahalle sokağı, sabah) | sahil (Boğaz kıyısı, akşam) | mutfak (mütevazı ev mutfağı) | kapi (apartman kapısı önü, gece) | arasokak (yağmurlu ara sokak, neon) | dugun (düğün salonu) | mahkeme (duruşma salonu) | araba (arabanın içi, gece) | teras (şehir manzaralı teras, gün batımı) | avlu (taş evin avlusu, taşra) | yatakodasi (yatak odası, gece) | lokanta (fırın ve lokanta, sabah) | metro (metro peronu, gece) | depo (liman deposu, gece) | kulis (tiyatro kulisi, aynalar) | oturma (orta halli evin oturma odası, akşam) | cadde (Anadolu şehrinin caddesi, gündüz) | merdiven (apartman merdiveni, akşam) | buro (açık ofis ya da çağrı merkezi, gece) | okul (okul koridoru, sabah) | hastaoda (hastane odası, yatak, şafak) | sorgu (polis sorgu odası) | otogar (otogar peronu, gece) | mezarlik (mezarlık, gece)
+
+Kullanıcının kendi fotoğrafı: `ozel:<dizi>:<no>` (yalnız o cihazda durur).
+
+### Eylem çekimleri (`t:'esya'`, `esya` alanına yazılır; tam kare, yüz görünmez)
+
+kapikolu (kapı kolunu indiren el) | golge (buzlu camın ardında bekleyen gölge) | gidenkadin (yağmurlu sokakta uzaklaşan KADIN) | gidenadam (koridorda uzaklaşan ERKEK) | merdivenkos (merdiveni koşarak çıkan ayaklar) | pencere (perdeyi aralayıp dışarı bakan biri, sırtından) | yuzlesme (gün batımında karşı karşıya duran kadın ve erkek) | sarilma (sıkıca sarılan eller) | elele (masada bir elin üstüne konan el) | cekmece (gizlice açılan çekmece, içinde eski mektuplar ve kutu) | imza (sözleşme imzalayan el) | direksiyon (gece yağmurda direksiyonu sıkan eller) | kirik (yere düşmüş çay tepsisi) | corba (sofrada çorbaya uzanan kaşık) | ocak (ocakta yanan yemek) | yirtik (iki elin yan yana getirdiği yırtık fotoğraf ya da kâğıt) | birlesen (makasla kesilmiş eski kâğıdın iki yarısını birleştiren eller) | ikicay (yan yana konan iki bardak çay) | dinleyen (kapı aralığını dinleyen genç kadın, sırtından)
+
+Eylemde `yazi` yalnız kısa üst yazıdır ("Bir saat sonra"). Telefonda `tel`: mesaj, giden, arama, aranan, ses.
 
 ## Modüller
 
