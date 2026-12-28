@@ -77,7 +77,7 @@ window.K = window.K || {};
   let yuzler = null, yuzSoz = null;
   const yuzYukle = () => yuzSoz || (yuzSoz = fetch('kadro/yuzler.json').then(r => r.json()).then(j => (yuzler = j)));
 
-  function olustur(tuval, { dpr = 2, ustOran = null } = {}) {
+  function olustur(tuval, { dpr = 2, ustOran = null, enCok = 16 } = {}) {
     const gl = tuval.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
     if (!gl) return null;
     const derle = (t, k) => { const s = gl.createShader(t); gl.shaderSource(s, k); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
@@ -90,7 +90,6 @@ window.K = window.K || {};
     };
     kur();
     const doku = new Map(); let sayac = 0;
-    const EN_COK = 20;
     const dokuYap = (kaynak, mip = true) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, kaynak); if (mip) gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; };
     const resim = yol => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('resim yüklenemedi: ' + yol)); i.src = yol; });
     function al(yol) {
@@ -99,7 +98,7 @@ window.K = window.K || {};
       d.soz = resim(yol).then(i => { if (!doku.has(yol)) return null; d.t = dokuYap(i); d.w = i.naturalWidth; d.h = i.naturalHeight; if (yol.startsWith('mekan/') && !yol.endsWith('_d.webp')) d.ort = ortalama(i); budama(); return d; }).catch(e => { doku.delete(yol); throw e; });
       return d.soz;
     }
-    const budama = () => { if (doku.size <= EN_COK) return; const s = [...doku.entries()].filter(x => x[1].t && !sabit.has(x[0])).sort((a, b) => a[1].son - b[1].son); while (doku.size > EN_COK && s.length) { const [k, d] = s.shift(); gl.deleteTexture(d.t); doku.delete(k); } };
+    const budama = () => { if (doku.size <= enCok) return; const s = [...doku.entries()].filter(x => x[1].t && !sabit.has(x[0])).sort((a, b) => a[1].son - b[1].son); while (doku.size > enCok && s.length) { const [k, d] = s.shift(); gl.deleteTexture(d.t); doku.delete(k); } };
     const sabit = new Set();
     const ortalama = i => { const c = document.createElement('canvas'); c.width = c.height = 6; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(i, 0, 0, 6, 6); const v = x.getImageData(0, 0, 6, 6).data; let r = 0, g = 0, b = 0, m = 0, mr = 0, mg = 0, mb = 0; for (let k = 0; k < v.length; k += 4) { r += v[k]; g += v[k + 1]; b += v[k + 2]; const l = v[k] * .3 + v[k + 1] * .59 + v[k + 2] * .11; if (l > m) { m = l; mr = v[k]; mg = v[k + 1]; mb = v[k + 2]; } } const n = v.length / 4 * 255; return { r: r / n, g: g / n, b: b / n, par: [mr / 255, mg / 255, mb / 255] }; };
 
@@ -154,8 +153,9 @@ window.K = window.K || {};
       const r = await Promise.allSettled(y.map(al)); return { m, k: k && yuzler[k.oyuncu] ? k : null, k2: k2 && yuzler[k2.oyuncu] ? k2 : null, tamam: r.every(x => x.status === 'fulfilled') };
     }
     /* Planı sahneye koyar. sure: tahmini saniye (kamera hızı için) */
+    let planNo = 0;
     async function plan(pl, { bul, sure = 4, simdi } = {}) {
-      const h = await yukle(pl, bul); if (!h.m && S) h.m = S.h.m; if (!h.m) { h.m = 'yali'; await Promise.allSettled([al('mekan/yali.webp'), al('mekan/yali_d.webp')]); }
+      const bu = ++planNo, h = await yukle(pl, bul); if (bu !== planNo) return null; if (!h.m && S) h.m = S.h.m; if (!h.m) { h.m = 'yali'; await Promise.allSettled([al('mekan/yali.webp'), al('mekan/yali_d.webp')]); if (bu !== planNo) return null; }
       const ayniKisi = S && S.h.k && h.k && S.h.k.oyuncu === h.k.oyuncu && S.pl.cekim === pl.cekim && S.h.m === h.m && pl.t !== 'esya' && S.pl.t !== 'esya' && S.pl.t !== 'yer';
       for (const [k, d] of [[h.k, pl.duygu], [h.k2, pl.karsiDuygu]]) if (k) { const q = kisiD(k.oyuncu), yl = yolK(k.oyuncu, d); if (ayniKisi && q.simdi && q.simdi.yol !== yl) { q.onceki = q.simdi; q.gecis = 0; } else if (!ayniKisi) { q.onceki = null; q.gecis = 1; } q.simdi = { yol: yl, o: k.oyuncu, d: DUYGU.includes(d) ? d : 'sakin' }; }
       const no = ++kareNo; const now = simdi ?? performance.now() / 1000; sabit.clear(); for (const y of [`mekan/${h.m}.webp`, `mekan/${h.m}_d.webp`]) sabit.add(y); for (const k of [h.k, h.k2]) if (k) { const q = kisiD(k.oyuncu); sabit.add(q.simdi.yol); q.onceki && sabit.add(q.onceki.yol); } if (pl.t === 'esya') sabit.add(`esya/${pl.esya}.webp`);
@@ -227,7 +227,7 @@ window.K = window.K || {};
   /* Küçük resim üretici: senaryo ve afişler için tek kare. Tek bir gizli sahneyi sırayla kullanır. */
   let kucuk = null, kuyruk = Promise.resolve();
   function kare(pl, bul, w = 216, h = 384, { tip = 'image/jpeg', kalite = .82, an = .9 } = {}) {
-    const is = async () => { if (!kucuk) { const t = document.createElement('canvas'); kucuk = olustur(t, { dpr: 1 }); if (!kucuk) return null; } const t = kucuk.tuval; t.width = w; t.height = h; Object.defineProperty(t, 'clientWidth', { value: w, configurable: true }); Object.defineProperty(t, 'clientHeight', { value: h, configurable: true }); await kucuk.plan(pl, { bul, sure: 4, simdi: 100 }); kucuk.ciz(100); kucuk.ciz(100 + an); return await new Promise(ok => t.toBlob(b => ok(b ? URL.createObjectURL(b) : null), tip, kalite)); };
+    const is = async () => { if (!kucuk) { const t = document.createElement('canvas'); kucuk = olustur(t, { dpr: 1, enCok: 7 }); if (!kucuk) return null; } const t = kucuk.tuval; t.width = w; t.height = h; Object.defineProperty(t, 'clientWidth', { value: w, configurable: true }); Object.defineProperty(t, 'clientHeight', { value: h, configurable: true }); await kucuk.plan(pl, { bul, sure: 4, simdi: 100 }); kucuk.ciz(100); kucuk.ciz(100 + an); return await new Promise(ok => t.toBlob(b => ok(b ? URL.createObjectURL(b) : null), tip, kalite)); };
     return (kuyruk = kuyruk.then(is, is).catch(() => null));
   }
   K.sahne = { olustur, kare, MEKAN, DUYGU, ESYA, yuzYukle };
