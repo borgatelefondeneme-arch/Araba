@@ -14,7 +14,7 @@ svg{width:22px;height:22px;fill:currentColor;flex:none}svg .c{fill:none;stroke:c
 .gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 [hidden]{display:none!important}
 
-#sasirt{white-space:nowrap}
+#sasirt{white-space:nowrap;flex:none}
 .ana,.ikinci,.tehlike{min-height:48px;padding:10px 18px;border-radius:14px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;line-height:1.2}
 .ana{background:var(--nane);color:var(--murekkep)}.ikinci{background:rgba(255,246,234,.16);color:var(--krem)}.ikinci.koyu{background:rgba(43,11,22,.1);color:var(--murekkep)}.tehlike{background:#ff8b7a;color:var(--murekkep)}
 .ana:disabled{background:rgba(255,246,234,.22);color:var(--krem);cursor:default}.genis{width:100%}
@@ -40,7 +40,7 @@ main{min-height:100%}
 .yazihane textarea{width:100%;resize:none;border:2px solid var(--murekkep);border-radius:14px;background:#fff;color:var(--murekkep);padding:13px 14px;font-size:18px;line-height:1.4;font-weight:550}.yazihane textarea::placeholder{color:#8d6d72;font-weight:450}
 .cipler{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding:2px 18px}.cipler::-webkit-scrollbar{display:none}
 .cip{flex:none;min-height:44px;padding:8px 16px;border-radius:22px;border:2px solid rgba(43,11,22,.22);font-weight:650;color:var(--murekkep)}.cip[aria-pressed=true]{background:var(--murekkep);color:var(--krem);border-color:var(--murekkep)}
-.basrol{display:flex;align-items:center;gap:12px;font-weight:650}.basrol span{flex:none}.basrol input{flex:1;background:#fff;color:var(--murekkep);border:2px solid rgba(43,11,22,.22);min-height:44px}.basrol input::placeholder{color:#8d6d72}
+.basrol{display:flex;align-items:center;gap:12px;font-weight:650}.basrol span{flex:none}.yazihane .basrol input{flex:1;background:#fff;color:var(--murekkep);border:2px solid rgba(43,11,22,.22);min-height:44px}.yazihane .basrol input::placeholder{color:#8d6d72}
 .yazihane .ana{background:var(--perde);color:var(--krem)}.yazihane :focus-visible{outline-color:var(--perde)}
 .not{font-size:14px;color:#6d4a51}
 .raf{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(142px,42%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -18px 0;padding:0 18px 4px;scrollbar-width:none}.raf::-webkit-scrollbar{display:none}
