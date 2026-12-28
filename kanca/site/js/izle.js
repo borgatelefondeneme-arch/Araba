@@ -7,7 +7,7 @@
   const etiketli = (ad, etiket, on, yazi) => { const d = ikonDugme(ad, etiket, on, { className: 'ikon yazili' }); d.append(el('small', { 'aria-hidden': 'true' }, yazi)); return d; };
 
   function senaryodanDon(g, y) {
-    if (!acik) return; if (g != null) { oyn.duraklat(false); if (y !== Y) return bolumBaslat(y, g); S.kart.hidden = true; S.kol.classList.remove('sonda'); oyn.yukle(D, Y, D.bolumler[Y]); dilimle(); oyn.git(g); return; }
+    if (!acik) return; if (g != null) { bolumBaslat.nes = null; oyn.duraklat(false); if (y !== Y) return bolumBaslat(y, g); S.kart.hidden = true; S.kol.classList.remove('sonda'); oyn.yukle(D, Y, D.bolumler[Y]); dilimle(); oyn.git(g); return; }
     if (!S.kart.hidden) { oyn.yukle(D, Y, D.bolumler[Y]); dilimle(); sonKart(); return; }
     if (D.bolumler[Y] !== oyn.bolum || oyn.plan >= D.bolumler[Y].planlar.length) { const i = Math.min(Math.max(0, oyn.plan), D.bolumler[Y].planlar.length - 1); oyn.yukle(D, Y, D.bolumler[Y]); dilimle(); oyn.git(i); } else { dilimle(); dilimBoya(oyn.plan); }
   }
@@ -28,7 +28,7 @@
   }
   const cekimGit = y => { oyn.duraklat(false); oyn[y](); };
   const komsuya = y => { const d = K.app.komsu(D, y); if (d && d !== D) K.app.oynat(d); };
-  const sesAyar = b => { sessiz = b; K.ses.sessiz(b); S.sesD.replaceChildren(ikon(b ? 'sessiz' : 'ses')); S.sesD.setAttribute('aria-label', b ? 'Sesi aç' : 'Sesi kapat'); };
+  const sesAyar = b => { sessiz = b; K.ses.sessiz(b); K.konusma.sustur(b); S.sesD.replaceChildren(ikon(b ? 'sessiz' : 'ses')); S.sesD.setAttribute('aria-label', b ? 'Sesi aç' : 'Sesi kapat'); };
   const dilimle = () => { const b = oyn.bolum, n = b.yaziliyor ? Math.max(13, b.planlar.length + 1) : b.planlar.length; if (S.dilim.childElementCount !== n) S.dilim.replaceChildren(...Array.from({ length: n }, () => el('i'))); };
   const dilimBoya = i => [...S.dilim.children].forEach((x, k) => { x.className = k < i ? 'dolu' : k === i ? 'simdi' : ''; if (k === i) x.style.setProperty('--s', oyn.planSure(oyn.bolum.planlar[i]) + 's'); });
   let birakD = null;
@@ -41,14 +41,14 @@
   const oynatilir = () => { if (oynaticiAl()) return true; bildir('Bu tarayıcı sahneyi çizemiyor. Senaryoyu okuyabilirsin.', 6); return false; };
 
   function ac(dizi, yol = '1', { basla = 0, kapaninca: kp, karta = false } = {}) {
-    K.ses.uyandir(); if (!oynatilir()) return; acilis = performance.now(); if (kp !== undefined) kapaninca = kp; if (!acik) { onceO = document.activeElement; onceD = dizi.id; } ayril(); bolumBaslat.nes = null; oyn.sus(); oyn.sessizMod(false); oyn.sahne.altYeri(0); D = dizi; sahneyeAl(); K.p.afis(dizi).then(u => { if (u) S.arka.style.backgroundImage = `url(${u})`; });
+    if (kaydediyor) return bildir('Önce video kaydını bitir ya da durdur.', 4); K.ses.uyandir(); if (!oynatilir()) return; if (D && D.id !== dizi.id) K.konusma.temizle(); acilis = performance.now(); if (kp !== undefined) kapaninca = kp; if (!acik) { onceO = document.activeElement; onceD = dizi.id; } ayril(); bolumBaslat.nes = null; oyn.sus(); oyn.sessizMod(false); oyn.sahne.altYeri(0); D = dizi; sahneyeAl(); K.p.afis(dizi).then(u => { if (u) S.arka.style.backgroundImage = `url(${u})`; });
     if (!dizi.bolumler[yol]) uret(yol); else if (karta) kartaGit(yol); else bolumBaslat(yol, basla); S.dokun.focus({ preventScroll: true });
   }
   const basliklar = (b, yol) => { S.ad.textContent = D.baslik; S.alt.textContent = bolumAdi(b, yol); };
   /* izlenmiş bölümün son karesine, doğrudan karara gider */
-  async function kartaGit(yol) { const d = D, b = d.bolumler[yol]; Y = yol; S.yaz.hidden = true; S.kol.classList.remove('yazimda'); S.kol.classList.add('sonda'); oyn.yukle(d, yol, b); basliklar(b, yol); S.kayD.hidden = S.senD.hidden = false; dilimle(); await oyn.goster(b.planlar[b.planlar.length - 1]); if (!acik || D !== d || Y !== yol) return; oyn.sahne.dondur(true); sonKart(); }
+  async function kartaGit(yol) { const d = D, b = d.bolumler[yol]; Y = yol; S.kart.hidden = S.yaz.hidden = true; S.kol.classList.remove('yazimda'); S.kol.classList.add('sonda'); oyn.yukle(d, yol, b); basliklar(b, yol); S.kayD.hidden = S.senD.hidden = false; dilimle(); await oyn.goster(b.planlar[b.planlar.length - 1]); if (!acik || D !== d || Y !== yol) return; oyn.sahne.dondur(true); sonKart(); }
   async function bolumBaslat(yol, basla = 0) {
-    acilis = performance.now(); Y = yol; const b = D.bolumler[yol]; S.kart.hidden = true; S.yaz.hidden = true; S.okunan.textContent = ''; S.kol.classList.remove('sonda', 'yazimda'); oyn.sus(); oyn.yukle(D, yol, b); basliklar(b, yol); S.kayD.hidden = S.senD.hidden = !!b.yaziliyor; dilimle(); for (const x of S.dilim.children) x.className = ''; oyn.sahne.dondur(false); K.ses.hazirla([...new Set([D.tema, ...b.planlar.map(p => p.muzik)])].filter(m => m && m !== 'sus'));
+    acilis = performance.now(); Y = yol; const b = D.bolumler[yol]; K.app.cizimIste(D, b); S.kart.hidden = true; S.yaz.hidden = true; S.okunan.textContent = ''; S.kol.classList.remove('sonda', 'yazimda'); oyn.sus(); oyn.yukle(D, yol, b); basliklar(b, yol); S.kayD.hidden = S.senD.hidden = !!b.yaziliyor; dilimle(); for (const x of S.dilim.children) x.className = ''; oyn.sahne.dondur(false); K.ses.hazirla([...new Set([D.tema, ...b.planlar.map(p => p.muzik)])].filter(m => m && m !== 'sus'));
     const nes = {}; bolumBaslat.nes = nes; if (basla === 0 && !kaydediyor) { await jenerik(b, yol); if (bolumBaslat.nes !== nes || !acik) return; } oyn.oynat(basla); if (document.hidden && !kaydediyor) oyn.duraklat(true);
   }
   async function jenerik(b, yol, tam, i = 0) { const d = D, p0 = b.planlar[i]; await oyn.goster(p0.t === 'esya' ? { t: 'yer', mekan: p0.mekan || 'yali' } : { ...p0, efekt: undefined, hareket: undefined, t: p0.t === 'yer' ? 'yer' : 'bakis', cekim: ['ikili', 'omuz', 'genis'].includes(p0.cekim) ? 'gogus' : p0.cekim }); K.ses.efekt('jenerik'); const t0 = oyn.saat(), alt = bolumAdi(b, yol); await new Promise(r => { const f = () => { const u = oyn.saat() - t0; if (!acik || D !== d || Y !== yol || u > 1.9 || (kaydediyor && kaydediyor.signal.aborted)) { oyn.sahne.jenerik(null); return r(); } oyn.sahne.jenerik(d.baslik, alt, Math.min(1, tam ? 1 : u / .2, (1.9 - u) / .3)); requestAnimationFrame(f); }; f(); }); }
@@ -76,8 +76,9 @@
     })(); w.soz.catch(() => { }); return w;
   }
   /* --- bölüm canlı yazılır, ilk çekimler gelince oynamaya başlar --- */
+  let uretNo = 0;
   async function uret(yol) {
-    ayril(); const d = D, ustYol = yol.slice(0, -1), onceki = d.bolumler[ustYol], karar = K.oda.yolSecim(d, yol), w = bagli = yazdir(d, yol), b = w.b; w.izleyen = true; const burada = () => acik && D === d && Y === yol && bagli === w;
+    const no = ++uretNo; ayril(); const d = D, ustYol = yol.slice(0, -1), onceki = d.bolumler[ustYol], karar = K.oda.yolSecim(d, yol), w = bagli = yazdir(d, yol), b = w.b; w.izleyen = true; const burada = () => acik && no === uretNo && D === d && Y === yol && bagli === w;
     oyn.sus(); Y = yol; S.kart.hidden = true; S.kol.classList.remove('sonda'); S.kol.classList.add('yazimda'); S.yaz.hidden = false; S.dilim.replaceChildren(); S.ad.textContent = d.baslik; S.alt.textContent = `${yol.length}. bölüm yazılıyor`;
     const bas = performance.now(), durum = el('p.durum', { role: 'status' }, karar ? 'Senarist kararını okuyor' : 'Senarist masaya oturuyor'), ozet = el('p.ozetSoz');
     /* beklerken televizyondaki gibi: geçen bölümden kareler */
@@ -105,7 +106,7 @@
       /* ilk kare boş kalmasın: başlık çizildikten sonra kayıt başlar, küçük resim de başlıklı çıkar */
       try { await oyn.goster(b.planlar[ilkP]); oyn.sahne.jenerik(D.baslik, bolumAdi(b, Y), 1); await new Promise(r => setTimeout(r, 260)); kes(); kayitci.start(1000); basladi = true; await jenerik(b, Y, true, ilkP); kes(); await new Promise((ok, no) => { const br = oyn.dinle(t => { if (t === 'son') { br(); ok(); } }); ip.signal.addEventListener('abort', () => { br(); no({ code: 'cancelled' }); }); oyn.oynat(ilkP); }); const z = oyn.saat(); await new Promise(r => { const f = () => { const u = oyn.saat() - z; oyn.sahne.soruKarti({ soru: b.son.soru, a: b.son.a.etiket, b: b.son.b.etiket }, Math.min(1, Math.max(0, (u - .5) / .4))); u > 4 || ip.signal.aborted ? r() : requestAnimationFrame(f); }; f(); }); } finally { clearInterval(sayi); if (kayitci.state !== 'inactive') kayitci.stop(); if (basladi) await Promise.race([bitti, new Promise(r => setTimeout(r, 5000))]); akis.getVideoTracks().forEach(t => t.stop()); }
       if (ip.signal.aborted) throw { code: 'cancelled' }; dosya = new Blob(parca, { type: tip.split(';')[0] });
-    } catch (e) { const m = hata(e); if (m) bildir('Video kaydedilemedi. ' + m, 6); }
+    } catch (e) { const m = e && e.code ? hata(e) : 'Bu tarayıcı kaydı tamamlayamadı. Yeniden dene.'; if (m) bildir('Video kaydedilemedi. ' + m, 6); }
     oyn.sus(); oyn.sahne.sabitle(null); K.konusma.kayit(false); K.ses.sessiz(sessiz); S.kol.classList.remove('kayitta'); S.kaySerit.hidden = true; kaydediyor = false; if (!acik) return; await kartaGit(Y); if (dosya && acik) videoGoster(dosya, tip);
   }
   /* dikey kapak: başrolün yüzü ve dizinin adı */
@@ -116,7 +117,7 @@
   async function videoGoster(dosya, tip) {
     const u = URL.createObjectURL(dosya), uz = /mp4/.test(tip) ? 'mp4' : 'webm', ad = `${D.baslik} ${Y.length}. bölüm.${uz}`; let ind = null; try { ind = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch { }
     const indir = async (isim, veri, soz) => { try { await ind.save({ filename: isim, data: veri }); bildir(soz, 6); return true; } catch (e) { if (e && e.code !== 'declined') bildir('Bu görünüm dosya kaydedemiyor. Sayfayı tarayıcıda açıp yeniden dene.', 6); return false; } };
-    let alindi = !ind; const cik = async () => { if (alindi || await sor('Video silinsin mi?', 'Videoyu henüz cihazına kaydetmedin.', 'Sil', true)) k.kapat(); }; const v = el('video', { src: u, controls: true, playsInline: true, loop: true }); const k = K.p.katman('video', 'Kaydedilen video', el('div.kutu', {}, el('div.kutuBas', {}, el('h2', {}, 'Video hazır'), ikonDugme('kapat', 'Kapat', () => cik())), v, ind ? el('p.not', {}, 'Önce cihazına kaydet. Sonra WhatsApp, Instagram ya da TikTok’ta galeriden seçip paylaş.') : el('p', {}, 'Bu görünüm dosya indiremiyor. Videoya basılı tutup kaydetmeyi dene.'), ind && dugme('ana.genis', 'kaydet', 'Videoyu cihaza kaydet', async () => { if (await indir(ad, dosya, 'Video kaydedildi. Galerinden paylaşabilirsin.')) alindi = true; }), ind && dugme('ikinci.koyu.genis', 'kaydet', 'Kapak resmini kaydet', async () => { const r = await kapakYap().catch(() => null); if (r) indir(`${D.baslik} kapak.jpg`, r, 'Kapak resmi kaydedildi.'); else bildir('Kapak resmi hazırlanamadı.'); }), dugme('ikinci.koyu.genis', null, 'Kapat', cik))); k.kapatIste = cik; k.kapaninca = () => { v.pause(); setTimeout(() => URL.revokeObjectURL(u), 2000); };
+    let alindi = !ind; const cik = async () => { if (alindi || await sor('Video silinsin mi?', 'Videoyu henüz cihazına kaydetmedin.', 'Sil', true)) k.kapat(); }; const v = el('video', { src: u, controls: true, playsInline: true, loop: true }); const k = K.p.katman('video', 'Kaydedilen video', el('div.kutu', {}, el('div.kutuBas', {}, el('h2', {}, 'Video hazır'), ikonDugme('kapat', 'Kapat', () => cik())), v, ind ? el('p.not', {}, 'Önce cihazına kaydet. Sonra WhatsApp, Instagram ya da TikTok’ta galeriden seçip paylaş.') : el('p', {}, 'Bu görünüm dosya indiremiyor. Videoya basılı tutup kaydetmeyi dene.'), ind && dugme('ana.genis', 'kaydet', 'Videoyu cihaza kaydet', async () => { if (await indir(ad, dosya, 'Video kaydedildi. Galerinden paylaşabilirsin.')) alindi = true; }), ind && dugme('ikinci.koyu.genis', 'kaydet', 'Kapak resmini kaydet', async () => { const r = await kapakYap().catch(() => null); if (r) indir(`${D.baslik} kapak.jpg`, r, 'Kapak resmi kaydedildi.'); else bildir('Kapak resmi hazırlanamadı.'); }), dugme('ikinci.koyu.genis', null, 'Kapat', cik))); k.kapatIste = cik; k.tut = () => !alindi; k.kapaninca = () => { v.pause(); setTimeout(() => URL.revokeObjectURL(u), 2000); };
   }
   K.izle = { ac, kapat, oynaticiAl, oynatilir, get acik() { return acik; }, bolumAdi, yaziliyor: (d, y) => isler.has(d.id + '|' + y) };
 }

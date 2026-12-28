@@ -8,9 +8,9 @@
   "gizli": "Hikmet'in kapıcı dairesini satın almak için Cevdet'e yolladığı 63 taksiti aracı Nezahat cebine attı, sahte makbuz verdi, Cevdet'e de kapıcının bedava oturup ona küfrettiğini anlattı; iki adamı hâlâ birbirine düşürüp zarf topluyor.",
   "ipucu": "Nezahat'in tutumluluğundan Tolga'ya verdiği kullanılmış mektup zarfının köşesinde yeşil kalemle küçük bir 61 yazar; Tolga bunu eski öğretmeninin mektuba verdiği not sanır, oysa bu Hikmet'in Cevdet'e gitsin diye Nezahat'e teslim ettiği 61. taksit zarfıdır.",
   "sesli": {
-    "1": [],
-    "1a": [],
-    "1b": []
+    "1": [0, 1, 2, 5, 6, 7, 8, 9, 10, 11],
+    "1a": [2, 3, 4, 6, 7, 8, 9, 10, 12, 13],
+    "1b": [3, 4, 5, 6, 7, 10, 11, 13]
   },
   "kadro": [
     {
@@ -137,7 +137,8 @@
           "soz": "“İpek, asansör bozuk değildi. Seni görmeye çıktım.”",
           "cekim": "cokyakin",
           "mekan": "merdiven",
-          "muzik": "komedi"
+          "muzik": "komedi",
+          "kz": [0.07, 1.01, 1.59, 1.99, 3.22, 3.46, 3.94]
         },
         {
           "t": "soz",
@@ -146,7 +147,8 @@
           "soz": "Yanlış zarf o Cevdet Bey. Rapor bende, acil.",
           "cekim": "yakin",
           "karsi": "Cevdet",
-          "mekan": "merdiven"
+          "mekan": "merdiven",
+          "kz": [0.09, 0.53, 0.81, 0.91, 1.34, 1.92, 2.3, 3.1]
         },
         {
           "t": "soz",
@@ -156,7 +158,8 @@
           "cekim": "genis",
           "karsi": "Tolga",
           "karsiDuygu": "saskin",
-          "mekan": "merdiven"
+          "mekan": "merdiven",
+          "kz": [0.12, 0.51, 0.94, 1.44, 1.76]
         },
         {
           "t": "esya",
@@ -180,7 +183,8 @@
           "duygu": "sakin",
           "soz": "Fazla vermiş.",
           "cekim": "cokyakin",
-          "mekan": "merdiven"
+          "mekan": "merdiven",
+          "kz": [0.1, 0.49]
         },
         {
           "t": "esya",
@@ -188,7 +192,8 @@
           "mekan": "asansor",
           "kim": "Tolga",
           "duygu": "saskin",
-          "soz": "Arızaların biri hakikiydi ama. Düğmede sakız vardı."
+          "soz": "Arızaların biri hakikiydi ama. Düğmede sakız vardı.",
+          "kz": [0.07, 0.63, 0.81, 1.44, 2.16, 2.54, 2.86]
         },
         {
           "t": "soz",
@@ -198,7 +203,8 @@
           "cekim": "gogus",
           "karsi": "Tolga",
           "karsiDuygu": "saskin",
-          "mekan": "merdiven"
+          "mekan": "merdiven",
+          "kz": [0.06, 0.25, 0.45, 0.84, 1.16, 2.02, 2.53]
         },
         {
           "t": "esya",
@@ -209,7 +215,8 @@
           "soz": "Sen kızıma yazmışsın. Ben de babana yazdım.",
           "efekt": "carpma",
           "muzik": "sus",
-          "kimden": "Tahliye ihtarı"
+          "kimden": "Tahliye ihtarı",
+          "kz": [0.07, 0.35, 0.73, 2.03, 2.25, 2.37, 2.73]
         },
         {
           "t": "soz",
@@ -219,7 +226,8 @@
           "cekim": "cokyakin",
           "mekan": "merdiven",
           "muzik": "gerilim",
-          "hareket": "irkilir"
+          "hareket": "irkilir",
+          "kz": [0.04, 0.39, 0.84, 1.4, 1.56]
         },
         {
           "t": "soz",
@@ -229,7 +237,8 @@
           "cekim": "yakin",
           "karsi": "Tolga",
           "karsiDuygu": "uzgun",
-          "mekan": "merdiven"
+          "mekan": "merdiven",
+          "kz": [0.07, 0.69, 0.83, 1.83, 2.35, 2.91, 3.03, 3.55]
         },
         {
           "t": "soz",
@@ -238,7 +247,8 @@
           "soz": "Tolga! Yine bozuldu de, çık hadi!",
           "cekim": "gogus",
           "mekan": "merdiven",
-          "muzik": "ask"
+          "muzik": "ask",
+          "kz": [0.06, 0.87, 1.09, 1.6, 2.0, 2.18]
         },
         {
           "t": "bakis",
@@ -302,7 +312,8 @@
           "mekan": "kapi",
           "yazi": "Eksi birinci kat",
           "kim": "Tolga",
-          "soz": "Baba, sana bir kâğıt var. Cevdet Bey'den."
+          "soz": "Baba, sana bir kâğıt var. Cevdet Bey'den.",
+          "kz": [0.07, 0.78, 1.04, 1.18, 1.5, 2.34, 2.71]
         },
         {
           "t": "soz",
@@ -312,7 +323,8 @@
           "cekim": "yakin",
           "karsi": "Tolga",
           "mekan": "kapi",
-          "muzik": "komedi"
+          "muzik": "komedi",
+          "kz": [0.06, 0.79, 1.55, 1.97, 3.26, 3.56]
         },
         {
           "t": "soz",
@@ -323,7 +335,8 @@
           "karsi": "Hikmet",
           "karsiDuygu": "sakin",
           "mekan": "kapi",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kz": [0.12, 0.51, 0.65, 0.97, 1.23, 2.03, 2.27, 2.51]
         },
         {
           "t": "soz",
@@ -340,7 +353,8 @@
           "esya": "cekmece",
           "mekan": "kapi",
           "kim": "Hikmet",
-          "soz": "Aç şu çekmeceyi. İpi çöz de say."
+          "soz": "Aç şu çekmeceyi. İpi çöz de say.",
+          "kz": [0.06, 0.55, 0.81, 2.26, 2.72, 3.01, 3.25]
         },
         {
           "t": "esya",
@@ -351,7 +365,8 @@
           "soz": "Baba... Sen burayı satın mı aldın?",
           "efekt": "carpma",
           "muzik": "sus",
-          "kimden": "Makbuz"
+          "kimden": "Makbuz",
+          "kz": [0.07, 1.72, 1.94, 2.22, 2.52, 2.64]
         },
         {
           "t": "soz",
@@ -362,7 +377,8 @@
           "karsi": "Tolga",
           "karsiDuygu": "saskin",
           "mekan": "kapi",
-          "muzik": "huzun"
+          "muzik": "huzun",
+          "kz": [0.06, 1.03, 1.27, 1.67, 2.33, 3.61, 4.69]
         },
         {
           "t": "soz",
@@ -371,7 +387,8 @@
           "soz": "Dişini bu yüzden mi yaptırmadın?",
           "cekim": "cokyakin",
           "mekan": "kapi",
-          "efekt": "yavas"
+          "efekt": "yavas",
+          "kz": [0.07, 0.39, 0.51, 0.81, 0.92]
         },
         {
           "t": "soz",
@@ -381,7 +398,8 @@
           "cekim": "yakin",
           "karsi": "Tolga",
           "karsiDuygu": "uzgun",
-          "mekan": "kapi"
+          "mekan": "kapi",
+          "kz": [0.09, 0.83, 1.49, 1.79]
         },
         {
           "t": "esya",
@@ -401,7 +419,8 @@
           "cekim": "genis",
           "karsi": "Cevdet",
           "karsiDuygu": "sakin",
-          "mekan": "kapi"
+          "mekan": "kapi",
+          "kz": [0.08, 0.51, 1.08, 1.86, 2.22, 2.52]
         },
         {
           "t": "soz",
@@ -411,7 +430,8 @@
           "cekim": "cokyakin",
           "mekan": "kapi",
           "efekt": "karart",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kz": [0.06, 0.35]
         }
       ],
       "son": {
@@ -465,7 +485,8 @@
           "cekim": "yakin",
           "karsi": "Tolga",
           "mekan": "teras",
-          "muzik": "ask"
+          "muzik": "ask",
+          "kz": [0.06, 0.54, 1.12, 1.34, 1.5]
         },
         {
           "t": "soz",
@@ -475,7 +496,8 @@
           "cekim": "gogus",
           "karsi": "İpek",
           "karsiDuygu": "mutlu",
-          "mekan": "teras"
+          "mekan": "teras",
+          "kz": [0.06, 0.45, 0.9, 1.38, 1.76, 2.2]
         },
         {
           "t": "soz",
@@ -483,7 +505,8 @@
           "duygu": "sinsi",
           "soz": "Babam biliyor, ben bilmiyorum. Ne yazdın?",
           "cekim": "cokyakin",
-          "mekan": "teras"
+          "mekan": "teras",
+          "kz": [0.07, 0.69, 1.09, 1.33, 1.81, 1.97]
         },
         {
           "t": "soz",
@@ -493,7 +516,8 @@
           "cekim": "yakin",
           "karsi": "İpek",
           "mekan": "teras",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kz": [0.07, 0.39, 0.82, 1.2]
         },
         {
           "t": "soz",
@@ -502,7 +526,8 @@
           "soz": "Dokuzu da yalandı. O sakız benimdi.",
           "cekim": "cokyakin",
           "mekan": "teras",
-          "muzik": "ask"
+          "muzik": "ask",
+          "kz": [0.07, 0.45, 0.59, 1.26, 1.34, 1.68]
         },
         {
           "t": "esya",
@@ -532,7 +557,8 @@
           "soz": "Sonunu okumadın mı sen?",
           "efekt": "carpma",
           "muzik": "sus",
-          "kimden": "Tahliye ihtarı"
+          "kimden": "Tahliye ihtarı",
+          "kz": [0.06, 0.67, 1.18, 1.32]
         },
         {
           "t": "soz",
@@ -543,7 +569,8 @@
           "karsi": "Tolga",
           "karsiDuygu": "uzgun",
           "mekan": "teras",
-          "muzik": "huzun"
+          "muzik": "huzun",
+          "kz": [0.07, 0.31, 0.45, 1.36, 1.72]
         },
         {
           "t": "soz",
@@ -566,7 +593,8 @@
           "mekan": "teras",
           "efekt": "karart",
           "muzik": "gerilim",
-          "hareket": "yaklasir"
+          "hareket": "yaklasir",
+          "kz": [0.3, 0.79, 1.2, 2.08, 2.38, 2.79, 3.13]
         }
       ],
       "son": {

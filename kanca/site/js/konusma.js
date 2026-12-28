@@ -34,22 +34,22 @@
   if (window.speechSynthesis) { try { speechSynthesis.getVoices(); speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', () => { trSes = null; }); } catch { } }
 
   /* Repliği söyler. Dönen: { bitti: Promise, sure, seviye(gecen), kelimeler, durdur() } */
-  async function soyle(dizi, yol, i, p) {
+  async function soyle(dizi, yol, i, p, enCok = 9000) {
     const metin = p.soz, tah = sureTahmin(metin, p.duygu);
     if (ayar.ses) {
       const bekle = hazirla(dizi, yol, i, p); if (bekle) {
-        const v = await Promise.race([bekle, zaman(p.kayit ? 5000 : 9000).then(() => 'gec')]);
+        const v = await Promise.race([bekle, zaman(Math.min(enCok, p.kayit ? 5000 : 9000)).then(() => 'gec')]);
         if (v && v !== 'gec') { try {
           if (v instanceof ArrayBuffer) { const c = await K.ses.cal(v.slice(0)); return { bitti: c.bitti, sure: c.sure, seviye: () => Math.min(1, c.seviye() * 1.25), kelimeler: p.kz && p.kz.length === metin.split(/\s+/).length ? p.kz : kelimeAni(metin, c.sure), durdur: c.durdur, sesli: true }; }
           const ac = K.ses.ac(), b = ac.createBuffer(1, v.pcm.length, v.oran); b.copyToChannel(v.pcm, 0); const c = await K.ses.cal(b); return { bitti: c.bitti, sure: c.sure, seviye: g => v.zarf ? (v.zarf[Math.floor(g * 60)] || 0) / 255 : c.seviye(), kelimeler: v.kelimeler && v.kelimeler.length === metin.split(/\s+/).length ? v.kelimeler : kelimeAni(metin, c.sure), durdur: c.durdur, sesli: true };
         } catch (e) { /* sıradaki kaynağa geç */ } }
       }
-      const s = !kayitSuruyor && sentezHata < 2 && sentezSes(); if (s) { const r = await sentez(s, dizi, p, tah); if (r) return r; sentezHata++; }
+      const s = !kayitSuruyor && !sustu && sentezHata < 2 && sentezSes(); if (s) { const r = await sentez(s, dizi, p, tah); if (r) return r; sentezHata++; }
     }
     return sessiz(p);
   }
   function sessiz(p) { const tah = sureTahmin(p.soz, p.duygu); let dur; const bitti = new Promise(r => { dur = r; }); return { bitti: Promise.race([bitti, sayac(tah)]), sure: tah, seviye: g => sahte(g, tah), kelimeler: kelimeAni(p.soz, tah), durdur: () => dur(), sesli: false }; }
-  let kayitSuruyor = false;
+  let kayitSuruyor = false, sustu = false;
   /* oynatıcı saatine bağlı bekleme: duraklatınca durur */
   let saat = () => performance.now() / 1000; const sayac = sn => new Promise(r => { const t0 = saat(); const f = () => saat() - t0 >= sn ? r() : setTimeout(f, 40); f(); });
   const sahte = (g, s) => g > s - .12 ? 0 : Math.max(0, .42 + .38 * Math.sin(g * 21) + .25 * Math.sin(g * 13.7 + 1)) * (Math.sin(g * 4.1) > -.86 ? 1 : 0);
@@ -57,9 +57,10 @@
   let sentezHata = 0; if (window.speechSynthesis) document.addEventListener('click', () => { try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch { } }, { once: true, capture: true });
   async function sentez(ses, dizi, p, tah) {
     const k = konusan(dizi, p), u = new SpeechSynthesisUtterance(metinTemiz(p.soz)); u.voice = ses; u.lang = 'tr-TR'; const kadin = (k.oyuncu || 'k')[0] !== 'e'; const no = [...(k.oyuncu || '')].reduce((a, c) => a + c.charCodeAt(0), 0) % 5; u.pitch = String(k.oyuncu)[0] === 'c' ? 1.7 : (kadin ? 1.02 + no * .07 : .52 + no * .06) - (k.ses === 'kalin' ? .1 : 0) - (k.ses === 'yasli' ? .08 : 0); u.rate = ({ ofkeli: 1.14, mutlu: 1.08, saskin: 1.1, uzgun: .9, sinsi: .93 }[p.duygu] || 1.02) * (k.ses === 'yasli' ? .88 : 1); u.volume = p.t === 'ic' ? .8 : 1;
-    let bit, bas; const bitti = new Promise(r => { bit = r; }), basladi = new Promise(r => { bas = r; }); u.onstart = () => bas(true); u.onend = () => { bas(true); bit(); }; u.onerror = () => { bas(false); bit(); }; try { speechSynthesis.cancel(); speechSynthesis.speak(u); } catch { bas(false); } setTimeout(() => bas(false), 1500);
+    let bit, bas; const bitti = new Promise(r => { bit = r; }), basladi = new Promise(r => { bas = r; }); u.onstart = () => bas(true); const t0 = saat(), kes = () => { /* ses kapatıldıysa replik yazıyla süresini tamamlar */ if (sustu) sayac(Math.max(0, tah - (saat() - t0))).then(bit); else bit(); }; u.onend = () => { bas(true); kes(); }; u.onerror = () => { bas(false); kes(); }; try { speechSynthesis.cancel(); speechSynthesis.speak(u); } catch { bas(false); } setTimeout(() => bas(false), 1500);
     if (!await basladi) { try { speechSynthesis.cancel(); } catch { } return null; } sayac(tah * 2.2 + 3).then(bit);
     return { bitti, sure: tah, seviye: g => sahte(g, tah * 1.4), kelimeler: kelimeAni(p.soz, tah), durdur: () => { try { speechSynthesis.cancel(); } catch { } bit(); }, sesli: true };
   }
-  K.konusma = { ayar, hazirla, soyle, sessiz, sureTahmin, kelimeAni, saatKur: f => { saat = f; }, sayac, kayit: b => { kayitSuruyor = b; }, ilerlemeDinle: f => { dinleyen.add(f); return () => dinleyen.delete(f); }, ttsGerek: dizi => !!(K.tts && K.tts.destek() && !ttsKapali && !K.tts.hazir()), ttsYukle: dizi => ttsYukle(dizi), temizle: () => { if (K.tts && K.tts.iptal && K.tts.destek()) { K.tts.iptal(); ttsVeri.clear(); } }, duraklat: b => { try { window.speechSynthesis && (b ? speechSynthesis.pause() : speechSynthesis.resume()); } catch { } } };
+  const sustur = b => { sustu = b; if (b) try { window.speechSynthesis && speechSynthesis.cancel(); } catch { } };
+  K.konusma = { sustur, ayar, hazirla, soyle, sessiz, sureTahmin, kelimeAni, saatKur: f => { saat = f; }, sayac, kayit: b => { kayitSuruyor = b; }, ilerlemeDinle: f => { dinleyen.add(f); return () => dinleyen.delete(f); }, ttsGerek: dizi => !!(K.tts && K.tts.destek() && !ttsKapali && !K.tts.hazir()), ttsYukle: dizi => ttsYukle(dizi), temizle: () => { if (K.tts && K.tts.iptal && K.tts.destek()) { K.tts.iptal(); ttsVeri.clear(); } }, duraklat: b => { try { window.speechSynthesis && (b ? speechSynthesis.pause() : speechSynthesis.resume()); } catch { } } };
 }

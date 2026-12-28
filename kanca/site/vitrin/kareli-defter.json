@@ -8,7 +8,7 @@
   "gizli": "Uğur o sınavdan geçmişti: 17 + 22 + 15 = 54 eder. Kâğıdı toplarken eldeyi unutan Müzeyyen'di; Uğur bunu yıllardır biliyor, kimseye söylemiyor, hocasının yanlışını kendi bulmasını bekliyor.",
   "ipucu": "Planın arkasındaki sınav kâğıdında puanlar 17+22+15=44 diye toplanmıştır. Kimse yeniden toplamaz; doğrusu 54'tür.",
   "sesli": {
-    "1": [],
+    "1": [0, 1],
     "1a": [],
     "1b": []
   },
@@ -137,7 +137,8 @@
           "soz": "Bu soygunda yakalanırlar. Toplama yanlış.",
           "cekim": "cokyakin",
           "mekan": "mutfak",
-          "muzik": "gizem"
+          "muzik": "gizem",
+          "kz": [0.15, 0.49, 0.95, 2.22, 2.66]
         },
         {
           "t": "esya",
@@ -146,7 +147,8 @@
           "kim": "Müzeyyen",
           "soz": "Seksen beş eder. Eldeyi unutmuş.",
           "mekan": "mutfak",
-          "kagit": "kareli"
+          "kagit": "kareli",
+          "kz": [0.07, 0.55, 0.77, 1.34, 1.72]
         },
         {
           "t": "soz",
@@ -512,6 +514,7 @@
           "t": "esya",
           "esya": "mektup",
           "yazi": "Emanet: Müzeyyen Hoca, 11 bilezik",
+          "kagit": "kareli",
           "kim": "Uğur",
           "soz": "Defter benim yazım, bana inanmazlar. Kasayı polis kendi görsün.",
           "mekan": "oturma"
