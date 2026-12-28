@@ -1,7 +1,7 @@
 /* Kanca uygulama: ana ekran, yazar odası ve dizi sayfası. */
 {
   const { el, koy, dugme, ikonDugme, bildir, hata, katman, sor, secSor, afisResmi, yuzResmi } = K.p; const $ = id => document.getElementById(id);
-  const VITRIN = ['sesli-mesaj', 'sahte-torun', 'yarim-tarif']; let ham = [], vitrin = [], tur = null, kahraman = 0, vitrinHata = false;
+  const VITRIN = ['sesli-mesaj', 'eksi-bir', 'sahte-torun', 'yarim-tarif']; let ham = [], vitrin = [], tur = null, kahraman = 0, vitrinHata = false;
   const TURAD = K.oda.TUR; const ls = f => { try { return f(window.localStorage); } catch { return null; } };
   for (const [k, v] of Object.entries(K.depo.fotolar())) K.sahne.ozelMekan(k, v);
 

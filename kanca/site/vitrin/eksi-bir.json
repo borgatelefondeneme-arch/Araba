@@ -1,7 +1,7 @@
 {
   "id": "eksi-bir",
   "baslik": "Eksi Bir",
-  "slogan": "Asansör bozuk değildi. Seni görmeye çıktım.",
+  "slogan": "Aşk mektubu İpek'eydi. Zarfı babası açtı.",
   "ozet": "Asansör ustası Tolga, kapıcı babasıyla apartmanın eksi birinci katında oturuyor; altıncı kattaki İpek'i görmek için asansöre uydurma arıza yazıyor. Sonunda oturup bir mektup yazdı, ama İpek'in babası hem patronu hem ev sahibi.",
   "tur": "ask",
   "tema": "ask",
@@ -300,7 +300,7 @@
           "mekan": "kapi",
           "yazi": "Eksi birinci kat",
           "kim": "Tolga",
-          "soz": "Baba, Cevdet Bey sana kâğıt yolladı."
+          "soz": "Baba, sana bir kâğıt var. Cevdet Bey'den."
         },
         {
           "t": "soz",
@@ -353,7 +353,7 @@
           "t": "soz",
           "kim": "Hikmet",
           "duygu": "sakin",
-          "soz": "Altmış üç aydır yolluyorum. Bitsin, sana diyecektim.",
+          "soz": "Altmış üç aydır yolluyorum parasını. Bitsin, diyecektim.",
           "cekim": "gogus",
           "karsi": "Tolga",
           "karsiDuygu": "saskin",
@@ -420,7 +420,7 @@
           "yon": "Tolga babasını kapıda Cevdet'le bırakıp makbuzları az önce geri çevirdiği İpek'e çıkarır; İpek babasının imzasını görür ve taraf seçmek zorunda kalır."
         }
       },
-      "hatirla": "Tolga, İpek'e asansörün sağlam olduğunu seslenip onu geri çevirdi, 19 günlük tahliye kâğıdını Cevdet'le küs olan babasına okudu; Hikmet imzalamadı, çekmeceden Cevdet imzalı 63 taksit makbuzu çıkarıp daireyi satın aldığını açıkladı (dişini bile bu yüzden yaptırmamış) ama parayı bir aracıyla yolladığını söylemedi. Tolga artık Cevdet'in hem parayı aldığına hem onları attığına inanıyor; imza için kapıya inen Cevdet \"Evime hoş geldin\" sözüne sahiden şaşırdı, makbuzları henüz görmedi, İpek kırgın ve mektuptan da kâğıttan da habersiz, Hikmet mektubu ve uydurma arızaları bilmiyor."
+      "hatirla": "Tolga, İpek'e asansörün sağlam olduğunu seslenip onu geri çevirdi, 19 günlük tahliye kâğıdını Cevdet'le küs olan babasına okudu; Hikmet imzalamadı, çekmeceden Cevdet imzalı 63 taksit makbuzu çıkarıp daireyi satın aldığını açıkladı (dişini bile bu yüzden yaptırmamış) ama parayı kiminle yolladığını söylemedi. Tolga artık Cevdet'in hem parayı aldığına hem onları attığına inanıyor; imza için kapıya inen Cevdet \"Evime hoş geldin\" sözüne sahiden şaşırdı, makbuzları henüz görmedi, İpek kırgın ve mektuptan da kâğıttan da habersiz, Hikmet mektubu ve uydurma arızaları bilmiyor."
     },
     "1b": {
       "baslik": "Onuncu Arıza",
