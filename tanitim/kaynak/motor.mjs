@@ -9,9 +9,9 @@ const vals = new Set(['olcek', 'fps', 'isci', 'kare', 'cikti', 'planlar'].map(n 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.jpg': 'image/jpeg', '.png': 'image/png', '.glb': 'model/gltf-binary', '.css': 'text/css', '.json': 'application/json', '.wav': 'audio/wav', '.mp3': 'audio/mpeg' };
 const MAP = [['/vendor/three/', path.join(NM, 'three')], ['/vendor/qr/', path.join(NM, 'qrcode-generator')], ['/vendor/bvh/', path.join(NM, 'three-mesh-bvh')], ['/__film/', HERE], ['/__out/', OUT]];
 export function serve() { return new Promise(ok => { const s = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split('?')[0]); if (u === '/') u = '/index.html'; let b = path.join(ROOT, 'public'), rel = u; for (const [p, d] of MAP) if (u.startsWith(p)) { b = d; rel = u.slice(p.length - 1); } const f = path.join(b, path.normalize(rel)); fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); }); s.listen(0, '127.0.0.1', () => ok(s)); }); }
-export async function openGame(port, W, H) {
+export async function openGame(port, W, H, dpr = 1) {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const p = await b.newPage({ viewport: { width: W, height: H } }); p.on('pageerror', e => console.log('  HATA', e.message)); p.on('console', m => { if (m.type() === 'error' && !/404|WebSocket|ERR_/.test(m.text())) console.log('  konsol', m.text().slice(0, 300)); });
+  const p = await b.newPage({ viewport: { width: Math.round(W / dpr), height: Math.round(H / dpr) }, deviceScaleFactor: dpr }); p.on('pageerror', e => console.log('  HATA', e.message)); p.on('console', m => { if (m.type() === 'error' && !/404|WebSocket|ERR_/.test(m.text())) console.log('  konsol', m.text().slice(0, 300)); });
   await p.addInitScript(() => { let t = 1000; performance.now = () => t; window.requestAnimationFrame = () => 1; window.__adv = (ms) => { t += ms; }; try { localStorage.setItem('turbo-koy-save-v1', JSON.stringify({ quality: 'high', levelsV: 2, unlocked: 40, sound: false, music: false })); } catch {} });
   await p.goto(`http://127.0.0.1:${port}/`); await p.waitForFunction(() => window.__turboReady, null, { polling: 100, timeout: 60000 });
   await p.evaluate(() => import('/__film/sahne.js')); return { b, p };
@@ -26,7 +26,7 @@ async function main() {
     let g = null; while (todo.length) {
       const { id } = todo.shift(), s = SHOTS.find(x => x.id === id); let tries = 0;
       while (tries++ < 2) try {
-        const w = s.size ? even(s.size[0] * SC) : W, h = s.size ? even(s.size[1] * SC) : H; if (g && (g.w !== w || g.h !== h || g.n >= 6)) { await g.b.close(); g = null; } if (!g) { g = await openGame(port, w, h); g.w = w; g.h = h; g.n = 0; } g.n++;
+        const w = s.size ? even(s.size[0] * SC) : W, h = s.size ? even(s.size[1] * SC) : H; if (g && (g.w !== w || g.h !== h || g.n >= 6)) { await g.b.close(); g = null; } if (!g) { g = await openGame(port, w, h, s.hud ? (s.dpr ?? 2) * SC : 1); g.w = w; g.h = h; g.n = 0; } g.n++;
         const t1 = Date.now(); await g.p.evaluate(async ([f, id, v, w, h]) => { const m = await import('/__film/' + f); const s0 = m.SHOTS.find(x => x.id === id); await window.Film.setup(v && s0.v ? { ...s0, ...s0.v } : s0, w, h); }, [path.relative(HERE, FILE), id, V, w, h]);
         const dur = V && s.v?.dur ? s.v.dur : s.dur, name = id + (V ? '-d' : '');
         if (stills) { let at = 0; for (const T of stills) { const f = Math.round(Math.min(T, dur - 1 / FPS) * FPS); while (at < f) { await g.p.evaluate(([dt, d]) => { window.Film.step(dt); if (d) window.Film.draw(); }, [1 / FPS, at === f - 2]); at++; } if (s.hud) { await g.p.evaluate(() => window.Film.draw()); await g.p.screenshot({ type: 'jpeg', quality: 92, path: path.join(OUT, `${name}@${T}.jpg`) }); } else fs.writeFileSync(path.join(OUT, `${name}@${T}.jpg`), Buffer.from(await g.p.evaluate(() => window.Film.grab(0.92)), 'base64')); } }
