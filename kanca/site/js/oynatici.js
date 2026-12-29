@@ -22,8 +22,9 @@
     const kosul = f => new Promise(r => { const n = nesil; const g = () => n !== nesil || f() ? r() : setTimeout(g, 80); g(); });
 
     let yedekte = new Set(), kacan = [];   /* çekimine yetişmeyen çizimler: gelince iki çekim arasında kısaca gösterilir */
+    let adsiz = false, gosterilen = null;   /* başlık yazısının altında duran çekim: bölüm başlayınca nesnesi ikinci kez belirmez */
     let gecSay = 0;   /* üst üste geciken replik: ses motoru yavaşsa her seferinde uzun beklenmez */
-    async function oynat(basla = 0, bitis = Infinity) {
+    async function oynat(basla = 0, bitis = Infinity, { tam = false } = {}) {   /* tam: ilk çekim belirmeden, eksiksiz başlar (kaydın ilk karesi küçük resim olur) */
       const n = ++nesil; atla = null; durdurSes(); i = basla - 1; kacan = []; yedekte = new Set(); if (basla === 0) isim = new Set(); let ortamSon;
       for (; ;) {
         i++; if (i > bitis) break; if (i >= bolum.planlar.length) { if (!bolum.yaziliyor) break; yay('bekliyor', true); await kosul(() => bolum.planlar.length > i || !bolum.yaziliyor); yay('bekliyor', false); if (n !== nesil) return; if (i >= bolum.planlar.length) break; }
@@ -35,10 +36,10 @@
         const yok = k => K.sahne.cizimMi(k) && !K.sahne.cizimVar(k), bek = [p.esya, p.nesne].find(yok); if (bek && !sessizOku && K.app && K.app.cizSurer && K.app.cizSurer(bek)) { await Promise.race([kosul(() => atla || K.sahne.cizimVar(bek)), new Promise(r => setTimeout(r, K.app.cizKalan(bek) < 12 ? 14000 : 1200))]); if (n !== nesil) return; if (yok(bek)) kacan.push(bek); }
         let q = p; if (p.mekan && K.sahne.cizimMi(p.mekan)) { const mb = K.sahne.sahneBilgi(p.mekan), yd = (mb && mb.yedek) || 'mahalle'; if (yok(p.mekan) && !yedekte.has(p.mekan)) { if (!sessizOku && K.app && K.app.cizSurer && K.app.cizSurer(p.mekan) && K.app.cizKalan(p.mekan) < 18) { atla = null; yay('bekliyor', true); await Promise.race([kosul(() => atla || K.sahne.cizimVar(p.mekan)), new Promise(r => setTimeout(r, 20000))]); yay('bekliyor', false); if (n !== nesil) return; } if (yok(p.mekan)) yedekte.add(p.mekan); } if (yedekte.has(p.mekan)) q = p = { ...p, mekan: yd }; }   /* çizimi yetişmeyen mekân, bu izleyişin sonuna dek en yakın hazır mekânda geçer */
         if (yok(p.esya)) { const onc = bolum.planlar.slice(0, i).reverse().find(x => x.kim && bul(x.kim) && x.t !== 'esya' && x.t !== 'yer'); q = p.soz && bul(p.kim) ? { ...p, t: 'soz', esya: undefined, cekim: 'yakin', duygu: p.duygu || 'sakin' } : onc ? { t: 'bakis', kim: onc.kim, duygu: 'saskin', cekim: 'cokyakin', mekan: p.mekan || onc.mekan } : { ...p, t: 'yer', esya: undefined }; }
-        const sr = planSure(p); await sahne.plan(q, { bul, sure: sr, simdi: saat(), ...yonu(i) }); if (n !== nesil) return; yay('plan', i);
+        const sr = planSure(p); await sahne.plan(q, { bul, sure: sr, simdi: saat(), ...yonu(i), tam: i === basla && (tam || gosterilen === bolum.planlar[i]) }); if (n !== nesil) return; yay('plan', i);
         if (!sessizOku) { if (p.muzik) { muzikSon = p.muzik; K.ses.muzik(p.muzik, { gecis: p.muzik === 'sus' ? .5 : 1.2 }); } else if (i === basla && !muzikSon) K.ses.muzik(muzikSon = muzikBul(i) || dizi.tema); K.ses.yogunluk(Math.min(1, .15 + .85 * i / Math.max(8, bolum.planlar.length - 1))); { const o = p.t === 'esya' && EYLEM_ORTAM[p.esya] ? EYLEM_ORTAM[p.esya] : p.mekan ? ORTAM[p.mekan] || ORTAM[(K.sahne.sahneBilgi(p.mekan) || {}).yedek] || null : ortamSon; if (o !== ortamSon) K.ses.ortam(ortamSon = o || null); } sesEfekt(p); }
         sahne.ustYazi(p.yazi && (p.t === 'yer' || (p.t === 'esya' && K.sahne.EYLEM[p.esya])) ? p.yazi : null);
-        ilkRol = null; const kk = p.t !== 'esya' && p.t !== 'yer' && bul(p.kim); if (kk && !isim.has(kk.ad) && p.cekim !== 'gozler' && !p.dis) { isim.add(kk.ad); const rol = kk.unvan || rolKisa(kk.rol); if (p.soz && !p.dis) { ilkRol = rol; isimAd = null; sahne.isim(null); } else { isimAd = { ad: kk.ad, rol, ust: p.cekim === 'ikili' }; isimT = saat(); } } else if (isimAd && (!kk || isimAd.ad !== kk.ad)) { isimAd = null; sahne.isim(null); }
+        ilkRol = null; const kk = p.t !== 'esya' && p.t !== 'yer' && bul(p.kim); if (kk && !adsiz && !isim.has(kk.ad) && p.cekim !== 'gozler' && !p.dis) { isim.add(kk.ad); const rol = kk.unvan || rolKisa(kk.rol); if (p.soz && !p.dis) { ilkRol = rol; isimAd = null; sahne.isim(null); } else { isimAd = { ad: kk.ad, rol, ust: p.cekim === 'ikili' }; isimT = saat(); } } else if (isimAd && (!kk || isimAd.ad !== kk.ad)) { isimAd = null; sahne.isim(null); }
         const t0 = saat(); if (p.soz) { await bekle(p.t === 'esya' || p.t === 'yer' ? .7 : p.dis ? .36 : .22); if (n !== nesil) return; if (!atla) { if (!sessizOku) K.ses.kis(true); const c = sessizOku ? K.konusma.sessiz(p) : await K.konusma.soyle(dizi, yol, i, p, 700); if (n !== nesil) { c.durdur(); return; } kon0 = saat(); konus = { ...c, metin: p.soz, kim: p.dis ? (bul(p.dis) ? p.dis : '') : !bul(p.kim) ? '' : gizliSes(p) ? 'Bir ses' : p.kim, ic: p.t !== 'soz', rol: ilkRol }; yay('soz', konus); await Promise.race([c.bitti, kosul(() => atla)]); c.durdur(); if (n !== nesil) return; sahne.agiz(0); if (!sessizOku) K.ses.kis(false); await bekle(.3); konus = null; sahne.altyazi(null); } } if (n !== nesil) return; const kalan = sr - (saat() - t0); if ((!p.soz || p.dis || p.t === 'esya' || p.t === 'yer') && kalan > 0) await bekle(kalan); if (n !== nesil) return;
         if (atla === 'geri') { i = Math.max(-1, i - 2); durdurSes(); } else if (atla === 'ileri') durdurSes();
       }
@@ -53,10 +54,10 @@
     return {
       sahne, dinle: f => { D.add(f); return () => D.delete(f); }, planSure,
       yukle(d, y, b) { dizi = d; yol = y; bolum = b; muzikSon = null; i = -1; }, oynat,
-      async goster(p, simdi, gece) { await sahne.plan(p, { bul, sure: 6, gece, simdi: simdi ?? saat() }); },
+      async goster(p, simdi, gece) { gosterilen = p; await sahne.plan(p, { bul, sure: 6, gece, simdi: simdi ?? saat(), tam: true }); },
       ileri() { atla = 'ileri'; }, geri() { atla = 'geri'; }, git(k) { sahne.dondur(false); return oynat(k); },
       duraklat(b) { if (b === durak) return; if (b) { durT = performance.now() / 1000; durak = true; } else { donuk += performance.now() / 1000 - durT; durak = false; } if (!sessizOku) { K.ses.duraklat(b); K.konusma.duraklat(b); } yay('durak', b); }, get durak() { return durak; }, get plan() { return i; }, get yol() { return yol; }, get dizi() { return dizi; }, get bolum() { return bolum; }, saat, bekle,
-      sus() { nesil++; durdurSes(); if (!sessizOku) { K.ses.muzik('sus', { gecis: .4 }); K.ses.ortam(null); } isimAd = null; sahne.isim(null); sahne.ustYazi(null); sahne.jenerik(null); sahne.soruKarti(null); muzikSon = null; if (durak) this.duraklat(false); }, sessizMod(b) { sessizOku = b; }, gorunur(b) { gorunur = b; },
+      sus() { nesil++; durdurSes(); if (!sessizOku) { K.ses.muzik('sus', { gecis: .4 }); K.ses.ortam(null); } isimAd = null; sahne.isim(null); sahne.ustYazi(null); sahne.jenerik(null); sahne.soruKarti(null); muzikSon = null; if (durak) this.duraklat(false); }, sessizMod(b, adsizMi) { sessizOku = b; adsiz = !!adsizMi; }, gorunur(b) { gorunur = b; },
       birak() { removeEventListener('resize', donus); nesil++; durdurSes(); cancelAnimationFrame(cizim); D.clear(); sahne.birak(); }
     };
   }
