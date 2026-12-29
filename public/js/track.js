@@ -133,7 +133,7 @@ function makeCollectible(kind) {
 let copGlow = null;
 function addPoliceLights(car) {
   if (!copGlow) { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const g = x.createRadialGradient(32, 32, 2, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.35, 'rgba(255,255,255,.45)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); copGlow = new THREE.CanvasTexture(c); }
-  const mk = (col, xo) => { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.14, 0.25), new THREE.MeshBasicMaterial({ color: col })); const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: copGlow, color: col, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); s.scale.setScalar(3); g.add(b, s); g.position.set(xo, car.userData.height + 0.1, 0); car.add(g); return g; };
+  const mk = (col, xo) => { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.14, 0.25), new THREE.MeshBasicMaterial({ color: col })); const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: copGlow, color: col, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); s.scale.setScalar(3); g.add(b, s); g.position.set(xo, car.userData.height - 0.05, 0); car.add(g); return g; };
   car.userData.cop = [mk(0xff2020, -0.25), mk(0x3070ff, 0.25)];
 }
 // Hız şeridi: yerde parlayan ok desenli şerit

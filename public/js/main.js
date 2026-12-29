@@ -238,11 +238,11 @@ function raceEnded(r) {
   $('r-body').innerHTML = `<div class="reward"><span>★ <b data-say="${r.stars + bonusStars}"></b></span><span>◆ <b data-say="${r.diamonds + bonusDia}"></b></span></div>
     <p class="muted olc"><span>Puan: <b>${r.score}</b></span><span>Kıl payı: <b>${r.nearMisses}</b></span><span>Yıldız: <b>${r.stars}</b></span><span>${r.success ? `Süre: <b>${r.time.toFixed(1)} sn</b>` : `Yol: <b>%${Math.round(r.dist / l.length * 100)}</b>`}</span></p>
     ${r.standings ? `<ul class="results">${r.standings.map(x => `<li class="${x.me ? 'me' : ''}"><span>${x.place}. ${x.name}</span><span>${x.place === 1 ? '🏆' : x.place === 2 ? '🥈' : x.place === 3 ? '🥉' : ''}</span></li>`).join('')}</ul>` : ''}
-    ${r.success && r.rating < 3 ? `<p class="hint">${r.mode === 'race' ? '3 yıldız için birinci ol!' : r.mode === 'police' ? '3 yıldız için hiç yakalanma!' : '3 yıldız için yıldızların %70\'ini topla ve hiç çarpma!'}</p>` : ''}`;
+    ${r.success && r.rating < 3 ? `<p class="hint">${r.mode === 'race' ? '3 yıldız için birinci ol!' : r.mode === 'police' ? '3 yıldız için hiç yakalanma!' : '3 yıldız için yıldızların %70\'ini topla ve hiç çarpma!'}</p>` : ''}${!r.success ? `<p class="hint">${r.dist / l.length > 0.7 ? 'Çok az kalmıştı! Bir daha dene 💪' : r.caught ? 'İpucu: Polis yaklaşınca nitroya bas, sıkışırsan şok dalgası at.' : 'İpucu: Engele varmadan şerit değiştir; şok dalgası önünü açar.'}</p>` : ''}`;
   const btns = $('r-buttons'); btns.innerHTML = '';
   const B = (t, cls, f) => { const b = document.createElement('button'); b.className = 'btn ' + cls; b.textContent = t; b.onclick = () => { sfx.click(); f(); }; btns.appendChild(b); };
   B('Harita', '', () => exitRace('map'));
-  B('Tekrar', '', () => startRace(l, { mp: false }));
+  B(r.success ? 'Tekrar' : '↻ Tekrar Dene', r.success && l.n < LEVELS.length ? '' : 'primary', () => startRace(l, { mp: false }));
   if (r.success && l.n < LEVELS.length) B('Sonraki ▶', 'primary', () => startRace(LEVELS[l.n], { mp: false }));
   $('result').querySelector('.card').classList.toggle('iki', !!r.standings); kartAc('result'); say();
 }

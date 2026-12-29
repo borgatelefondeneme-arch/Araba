@@ -40,11 +40,11 @@ export class Kamera {
     else if (ad === 'rampa') { this.big = true; this.side = this.r.x > 0.4 ? -1 : this.r.x < -0.4 ? 1 : (Math.random() < 0.5 ? -1 : 1); this.kF.vur(100); }
     else if (ad === 'inis') { this.big = false; this.kY.vur(-6); this.kF.vur(70); }
     else if (ad === 'bitis') { /* rakip olmayan taraftan çek */ { const r = this.r; let q = r.x * 0.2; for (const a of [...r.rivals, ...r.police]) if (a.d - r.dist > -40 && a.d - r.dist < 14) q += Math.sign(a.x - r.x) * 3; for (const a of r.remotes.values()) if (Math.abs(a.rd - r.dist) < 30) q += Math.sign(a.rx - r.x) * 3; this.bit = { t: 0, z: r.level.length + 11, s: q > 0 ? -1 : 1 }; } this.yavas(0.36, 0.85); this.kes = true; }
-    else if (ad === 'son') { this.son = 0; }
+    else if (ad === 'son') { this.son = 0; const x = this.r.x; this.side = x > 0.5 ? 1 : x < -0.5 ? -1 : (this.r.police.find(p => !p.pass)?.x || 0) > 0 ? -1 : 1; } /* polis yolun içinden yanaşır, kamera öbür yanda kalır */
   }
   // arkaya bakan çekimde dünyanın arkası da kurulmalı
   get geri() { const r = this.r; return this.film && (!!this.bit || r.level.length - r.dist < 150 || ((r.state === 'countdown' || r.state === 'wait') && r.cd > 1.6)); }
-  get sinema() { const r = this.r; return this.film && (!!this.bit || r.state === 'wait' || (r.state === 'countdown' && r.cd > 0.5)); } // düğmeler gizlenir, siyah bantlar iner
+  get sinema() { const r = this.r; return this.film && (!!this.bit || (this.son !== undefined && r.state === 'crashed') || r.state === 'wait' || (r.state === 'countdown' && r.cd > 0.5)); } // düğmeler gizlenir, siyah bantlar iner
 
   takip(sp, por) { // sürüş kamerası (arabaya göre: x sağ, y yukarı, z geri)
     const r = this.r, h = clamp(r.car.userData.height || 1.4, 1.2, 2.9), N = this.N, A = this.A, F = this.film;
