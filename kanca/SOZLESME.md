@@ -40,7 +40,7 @@ Bolum = {
 - `bolum.plan`: bölümün yenilediği sezon haritası satırları `[{no, baslik, olay, kanca}]`; `K.oda.yayi(dizi, yol)` geçerli haritayı verir.
 - `efekt`: yok | carpma (ani zum + vuruş) | flas | sarsinti | kalp (kalp atışı) | karart | yavas
 - `muzik`: huzun | ask | gerilim | komedi | gizem | aksiyon | sus (sessizlik). Yalnız değiştiği planda yazılır.
-- `esya`: telefon | mektup | yuzuk | anahtar | zarf | dosya | kolye | patik | saat | usb | foto | evrak
+- `esya`: telefon | mektup | yuzuk | anahtar | zarf | dosya | kolye | patik | saat | usb | foto | evrak | gazete (`yazi` manşet, `yuz` haber fotoğrafı)
 
 ### Oyuncular (`oyuncu`)
 

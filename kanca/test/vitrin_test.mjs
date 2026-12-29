@@ -101,7 +101,7 @@ function denetle(dosya) {
       if (x.t === 'esya') {
         const cz = (d.yildiz && x.esya === d.yildiz.kod) || !!(d.cizimler || {})[x.esya]; de(y, ESYA.has(x.esya) || cz, `esya ${x.esya}`);
         if (x.soz) de(y, adlar.has(x.kim), `kim ${x.kim}`);
-        if (!cz && x.esya !== 'evrak') de(y, existsSync(join(KOK, '..', ODA.EYLEM[x.esya] ? 'plan' : 'esya', x.esya + '.webp')), `resmi yok: ${x.esya}`);
+        if (!cz && x.esya !== 'evrak' && x.esya !== 'gazete') de(y, existsSync(join(KOK, '..', ODA.EYLEM[x.esya] ? 'plan' : 'esya', x.esya + '.webp')), `resmi yok: ${x.esya}`);
         if (x.esya === 'telefon') de(y, dolu(x.kimden) && dolu(x.yazi), 'telefonda kimden ve yazi gerekli');
         if (x.esya === 'evrak') de(y, dolu(x.kimden) && dolu(x.yazi), 'evrakta kimden (belgenin adı) ve yazi gerekli');
         if (['foto', 'golge', 'yuzlesme'].includes(x.esya)) de(y, adlar.has(x.yuz) && (x.esya !== 'yuzlesme' || (adlar.has(x.yuz2) && x.yuz2 !== x.yuz)), `${x.esya}: kim olduğu (yuz) yazılmalı`);
