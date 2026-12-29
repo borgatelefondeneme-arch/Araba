@@ -5,7 +5,7 @@
 - `kapak-yatay.jpg`, `kapak-dikey.jpg`: kapak görselleri
 
 Görüntünün tamamı oyunun kendi 3D sahnesinden, en yüksek grafik ayarında ve sahte saatle kare kare çekildi.
-Müzik ve efektler oyunun kendi dosyalarıdır; yalnız üç geçiş sesi (vuruş gümbürtüsü, yükselen ses, polis sireni) kodla üretildi.
+Müzik ve efektler oyunun kendi dosyalarıdır; yalnız geçiş ve vurgu sesleri (hışırtı, gümbürtü, patlama kuyruğu, yükselen ses, siren) kodla üretildi.
 
 ## Yeniden üretmek
 
