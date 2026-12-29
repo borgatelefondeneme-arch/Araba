@@ -95,7 +95,8 @@ export const NIGHTS = [null,
 // Zorluk eğrisi: ilk iki gece öğretici, sonra kalabalık ve dayanıklılık birlikte artar
 const sert = (n) => Math.max(0, Math.min(1, (n - 3) / 7)); // birlikler, üretim ve yeni bölgeler geldikçe düşman da güçlenir
 const uzun = (n) => Math.max(0, Math.min(1, (n - 2) / 8)); // uzun günlerin getirdiği fazladan kaynağı karşılar
-const usta = (n) => (1 + .035 * Math.max(0, Math.min(n, 14) - 6)) * (n > 15 ? 1.3 + .1 * Math.min(n - 16, 8) : 1); // yalnız yapılara güvenen köy geç gecelerde zorlanır, kralın savaşması fark yaratır
+const orta = (n) => ({ 4: 1.3, 5: 1.25, 6: 1.4, 7: 1.4, 8: 1.3, 9: 1.08 })[n] || 1; // ilk haftanın sonunda kral kapıda beklemekle yetinmesin
+const usta = (n) => orta(n) * (1 + .035 * Math.max(0, Math.min(n, 14) - 6)) * (n > 15 ? 1.3 + .1 * Math.min(n - 16, 8) : 1); // yalnız yapılara güvenen köy geç gecelerde zorlanır, kralın savaşması fark yaratır
 export const ZOR = { hp: (n) => (1 + .24 * (n - 1) + .026 * (n - 1) ** 2) * (1 + sert(n)) * (1 + .15 * uzun(n)) * usta(n), dmg: (n) => (1 + .14 * (n - 1) + .006 * (n - 1) ** 2) * (1 + .5 * sert(n)) * (1 + .12 * uzun(n)), adet: (n) => n < 3 ? 1 : 1.14 + .035 * Math.min(n, 15), hiz: (n) => 1 + .012 * Math.min(n, 20), altin: (n) => 1 + .012 * n, boss: 1.9 };
 export function gece(n) {
   const w = (n <= LAST ? NIGHTS[n] : endless(n)).map(a => [...a]), k = ZOR.adet(n); let son = 0; for (const a of w) { if (ENEMY[a[2]].boss) continue; a[3] = Math.round(a[3] * k); a[4] /= Math.sqrt(k); son = Math.max(son, a[0] + a[3] * a[4]); }
@@ -117,7 +118,7 @@ export const CARDS = {
   cift: { ad: 'Çatal Ok', ac: 'Her atışta bir ok daha', max: 3, ik: 'cokok' },
   sekme: { ad: 'Seken Ok', ac: 'Oklar bir düşmana daha seker', max: 3, ik: 'sek' },
   alev: { ad: 'Kor Uçlar', ac: 'Oklar düşmanı tutuşturur', max: 3, ik: 'alev' },
-  can: { ad: 'Demir Yürek', ac: 'Canın %30 artar, daha hızlı iyileşirsin', max: 5, ik: 'kalp' },
+  can: { ad: 'Demir Yürek', ac: 'Canın %30 artar, saniyede 1,5 can daha iyileşirsin', max: 5, ik: 'kalp' },
   adim: { ad: 'Rüzgâr Adımı', ac: '%12 daha hızlı koşarsın', max: 3, ik: 'cizme' },
   kan: { ad: 'Zafer Nefesi', ac: 'Her öldürüşte 2 can kazanırsın', max: 3, ik: 'nefes' },
   kule: { ad: 'Usta Nişancılar', ac: 'Kuleler %30 daha güçlü vurur', max: 4, ik: 'kule' },
@@ -126,7 +127,7 @@ export const CARDS = {
   kritik: { ad: 'Kral Gözü', ac: 'Kritik vuruş şansı %12 artar (2 kat hasar)', max: 4, ik: 'goz' },
   bereket: { ad: 'Bereket', ac: 'Her vuruşta 1 kaynak fazla toplarsın', max: 3, ik: 'odun' },
   hazine: { ad: 'Hazine Burnu', ac: 'Düşmanlardan %40 fazla altın', max: 3, ik: 'altin' },
-  patlama: { ad: 'Taşan Kor', ac: 'Kor Patlaması daha çabuk dolar', max: 3, ik: 'patlama', need: 'skill' },
+  patlama: { ad: 'Taşan Kor', ac: 'Düşen iskeletler Kor Patlaması’nı %30 daha çok doldurur', max: 3, ik: 'patlama', need: 'skill' },
 };
 export const FORGE = {
   dmg: { ad: 'Arbalet', ne: 'Hasar', c: 20, k: 1.42, max: 15, ik: 'ok' }, hp: { ad: 'Zırh', ne: 'Can', c: 18, k: 1.4, max: 12, ik: 'kalkan' }, rate: { ad: 'Kurma Kolu', ne: 'Saniyede atış', c: 25, k: 1.5, max: 8, ik: 'hiz' },
