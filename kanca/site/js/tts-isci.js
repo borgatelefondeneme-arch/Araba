@@ -60,6 +60,7 @@ const DUYGU = {
   mutlu: { hiz: 0.96, g: 0.52, gs: 0.50, perde: 1.3, oynaklik: 1.28, duzey: 0.8, parlak: 1.5, nefes: 0, gergin: 0, bitis: 0.6 },
   ofkeli: { hiz: 0.93, g: 0.55, gs: 0.45, perde: 1.2, oynaklik: 1.30, duzey: 2, parlak: 2.5, nefes: 0, gergin: 0.5, bitis: -0.8 },
   uzgun: { hiz: 1.13, g: 0.40, gs: 0.45, perde: -0.9, oynaklik: 0.78, duzey: -1.5, parlak: -2.5, nefes: 0.22, gergin: 0, bitis: -1.2 },
+  kirgin: { hiz: 1.10, g: 0.40, gs: 0.45, perde: -0.6, oynaklik: 0.86, duzey: -1.0, parlak: -1.5, nefes: 0.10, gergin: 0, bitis: -1.0 },
   saskin: { hiz: 0.99, g: 0.52, gs: 0.52, perde: 1.8, oynaklik: 1.38, duzey: 0.6, parlak: 1, nefes: 0.10, gergin: 0, bitis: 1.4 },
   korkmus: { hiz: 0.97, g: 0.55, gs: 0.55, perde: 1.5, oynaklik: 1.22, duzey: -1.2, parlak: 0.5, nefes: 0.28, gergin: 0, bitis: 0.8 },
   sinsi: { hiz: 1.10, g: 0.40, gs: 0.40, perde: -1.0, oynaklik: 0.85, duzey: -0.8, parlak: -0.5, nefes: 0.20, gergin: 0, bitis: -0.6 },

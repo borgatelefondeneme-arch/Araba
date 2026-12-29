@@ -45,7 +45,7 @@
 
   function ac(dizi, yol = '1', { basla = 0, kapaninca: kp, karta = false } = {}) {
     if (kaydediyor) return bildir('Önce video kaydını bitir ya da durdur.', 4); K.ses.uyandir(); if (!oynatilir()) return; if (D && D.id !== dizi.id) K.konusma.temizle(); acilis = performance.now(); if (kp !== undefined) kapaninca = kp; if (!acik) { onceO = document.activeElement; onceD = dizi.id; } ayril(); bolumBaslat.nes = null; oyn.sus(); oyn.sessizMod(false); oyn.sahne.altYeri(0); D = dizi; sahneyeAl(); K.p.afis(dizi).then(u => { if (u) S.arka.style.backgroundImage = `url(${u})`; });
-    if (!dizi.bolumler[yol]) uret(yol); else if (karta) kartaGit(yol); else bolumBaslat(yol, basla); S.dokun.focus({ preventScroll: true });
+    const is = isler.get(dizi.id + '|' + yol); if (!dizi.bolumler[yol] || (!karta && !basla && is && surer(is))) uret(yol); else if (karta) kartaGit(yol); else bolumBaslat(yol, basla); S.dokun.focus({ preventScroll: true });
   }
   const basliklar = (b, yol) => { S.ad.textContent = D.baslik; S.alt.textContent = bolumAdi(b, yol); };
   /* izlenmiş bölümün son karesine, doğrudan karara gider */
@@ -69,7 +69,7 @@
   function sec(h) { K.ses.uyandir(); K.ses.efekt('secim'); const y = Y + h; D.secimler = { ...(D.secimler || {}), [Y]: h }; K.app.kaydet(D); if (D.bolumler[y]) bolumBaslat(y); else uret(y); }
 
   /* --- yazım işi: ekrandan bağımsız yürür, aynı bölüm için ikinci çağrı açılmaz --- */
-  const isler = new Map();
+  const isler = new Map(), surer = w => w.ciz.some(k => K.app.cizSurer(k) && !K.sahne.cizimVar(k));
   function yazdir(d, yol) {
     const an = d.id + '|' + yol; if (isler.has(an)) return isler.get(an); const ic = new AbortController(), b = { baslik: '', planlar: [], son: null, hatirla: '', yaziliyor: true }, w = { d, yol, b, ic, dinle: null, izleyen: false, ciz: [] }; isler.set(an, w);
     const vazgec = new Promise((_, no) => ic.signal.addEventListener('abort', () => no({ code: 'cancelled' })));
@@ -78,8 +78,8 @@
         if (!await Promise.race([K.oda.hazir(), vazgec])) throw { code: 'yok' };
         const r = await Promise.race([vazgec, K.oda.bolum(d, yol, { sinyal: ic.signal, olay: (t, v) => { if (ic.signal.aborted) return; if (t === 'baslik') b.baslik = v; else if (t === 'ciz') { K.app.cizdir(d, v); w.ciz.push(v); } else if (t === 'kisi') K.app.kostumVer(d, v); else if (t === 'plan') { b.planlar.push(v); K.konusma.hazirla(d, yol, b.planlar.length - 1, v); } w.dinle && w.dinle(t, v); } })]);
         Object.assign(b, { baslik: r.baslik, son: r.son, hatirla: r.hatirla, ...(r.plan && { plan: r.plan }) }); if (r.planlar.length > b.planlar.length) b.planlar.push(...r.planlar.slice(b.planlar.length)); b.yaziliyor = false; if (!K.depo.al(d.id)) throw { code: 'cancelled' }; d.bolumler[yol] = b; K.app.kaydet(d);
-        if (!w.izleyen) for (let g = 0; g < 100 && w.ciz.some(k => K.app.cizSurer(k) && !K.sahne.cizimVar(k)); g++) await new Promise(r => setTimeout(r, 1000));   // arka planda yazılan bölüm çizimleri bitince duyurulur
-        if (!w.izleyen) bildir(`“${d.baslik}”, ${yol.length}. bölüm hazır.`, 8, { etiket: 'İzle', dizi: d.id, on: () => K.app.oynat(d, yol) }); return b;
+        for (let g = 0; g < 100 && !w.izleyen && surer(w); g++) await new Promise(r => setTimeout(r, 1000));   // arka planda yazılan bölüm çizimleri bitince duyurulur
+        if (!w.izleyen) bildir(`“${d.baslik}”, ${yol.length}. bölüm hazır.`, acik ? 5 : 8, { etiket: 'İzle', dizi: d.id, on: () => K.app.oynat(d, yol) }); return b;
       } catch (e) { if (b.yaziliyor && d.bolumler[yol] === b) delete d.bolumler[yol]; b.yaziliyor = false; if (!w.izleyen && !ic.signal.aborted) { const m = hata(e, ic.signal); if (m) bildir(`“${d.baslik}”, ${yol.length}. bölüm yazılamadı. ${m}`, 8); } throw e; } finally { isler.delete(an); K.app.yazimBitti(d); }
     })(); w.soz.catch(() => { }); return w;
   }
@@ -92,7 +92,7 @@
     /* beklerken televizyondaki gibi: geçen bölümden kareler */
     oyn.sahne.altYeri(-1); if (onceki) oyn.yukle(d, ustYol, onceki); const ozetP = onceki ? onceki.planlar.filter(p => p.soz && p.t !== 'esya' && p.t !== 'yer').slice(-7) : []; let kn = 0; const kart = () => { if (!burada()) return; if (!ozetP.length) { if (!kn++) oyn.goster({ t: 'yer', mekan: 'arasokak' }); return; } const p = ozetP[kn++ % ozetP.length]; oyn.sahne.dondur(false); oyn.goster(p); ozet.replaceChildren(el('b', {}, p.dis || p.kim), p.soz); ozet.classList.remove('yeni'); void ozet.offsetWidth; ozet.classList.add('yeni'); }; kart(); const kt = setInterval(kart, 4200);
     const st = setInterval(() => { const sn = (performance.now() - bas) / 1000; if (!b.planlar.length) durum.textContent = sn < 9 ? (karar ? 'Senarist kararını okuyor' : 'Senarist masaya oturuyor') : sn < 20 ? 'Bölümün sonunu buluyor' : sn < 45 ? 'Replikleri konuşturuyor' : 'Son rötuşlar sürüyor'; }, 1000);
-    koy(S.yaz, karar && el('p.karar', {}, 'Kararın: ', el('b', {}, karar.etiket)), ozetP.length && el('p.gecen', {}, 'Geçen bölümde'), ozet, durum, el('p.ipucu', {}, 'Genelde bir buçuk, iki dakika sürer. Beklemek zorunda değilsin: çıkarsan arkada yazılır, hazır olunca haber veririz.'), dugme('yazi', 'kapat', 'Yazmayı durdur', () => w.ic.abort()));
+    koy(S.yaz, karar && el('p.karar', {}, 'Kararın: ', el('b', {}, karar.etiket)), ozetP.length && el('p.gecen', {}, 'Geçen bölümde'), ozet, durum, el('p.ipucu', {}, 'Bir buçuk, iki dakika sürer. Çıkarsan arkada yazılır, hazır olunca haber veririz.'), dugme('yazi', 'kapat', 'Yazmayı durdur', () => w.ic.abort()));
     let basladi = false, bitir = () => { clearInterval(kt); clearInterval(st); }; const basla = () => { if (basladi || !burada() || w.ic.signal.aborted) return; basladi = true; bitir(); oyn.sahne.altYeri(0); d.bolumler[yol] = b; bolumBaslat(yol); };
     /* bölüme çizilen nesne ilk izleyişte yerinde olsun: çizimin biteceği an, o çekime gelinen andan sonraysa biraz daha beklenir */
     let ilkT = 0; const hizli = dugme('ikinci', 'oynat', 'Çizimi beklemeden izle', () => basla()); hizli.hidden = true; durum.after(hizli);
@@ -122,8 +122,10 @@
     } catch (e) { const m = e && e.code ? hata(e) : 'Bu tarayıcı kaydı tamamlayamadı. Yeniden dene.'; if (m) bildir('Video kaydedilemedi. ' + m, 6); }
     oyn.sus(); oyn.sahne.sabitle(null); K.konusma.kayit(false); K.ses.sessiz(sessiz); S.kol.classList.remove('kayitta'); S.kaySerit.hidden = true; kaydediyor = false; if (!acik) return; await kartaGit(Y); if (dosya && acik) videoGoster(dosya, tip, ne);
   }
+  /* uzun metin cümle sonundan, yoksa kelime arasından kısalır */
+  const kisa = (s, n) => { s = String(s).trim(); if (s.length <= n) return s; const c = s.slice(0, n), i = Math.max(c.lastIndexOf('. '), c.lastIndexOf('! '), c.lastIndexOf('? ')); return i > n * .45 ? c.slice(0, i + 1) : c.slice(0, n - 1).replace(/[\s,;:]+\S*$/, '') + '…'; };
   /* yorumlarda seçilen karar, sonraki bölümün videosunu açar: önce soru, altında seçilen */
-  const kararBul = () => { if (Y.length < 2) return null; const o = D.bolumler[Y.slice(0, -1)], h = Y.slice(-1), s = o && o.son && (o.son[h] || (o.son.ozel || {})[h]); return s && s.etiket ? { soru: o.son.soru, secim: s.etiket.length > 64 ? s.etiket.slice(0, 62).trim() + '…' : s.etiket } : null; };
+  const kararBul = () => { if (Y.length < 2) return null; const o = D.bolumler[Y.slice(0, -1)], h = Y.slice(-1), s = o && o.son && (o.son[h] || (o.son.ozel || {})[h]); return s && s.etiket ? { soru: o.son.soru, secim: kisa(s.etiket, 130) } : null; };
   const kararAni = (q, dur) => { K.ses.muzik(D.tema, { gecis: .6 }); K.ses.efekt('secim'); const z = oyn.saat(), SN = 2.5; return new Promise(r => { const f = () => { const u = oyn.saat() - z; if (u > SN || dur.aborted) { oyn.sahne.soruKarti(null, 0); return r(); } oyn.sahne.soruKarti(q, Math.max(0, Math.min(1, (u - .3) / .3, (SN - u) / .3))); requestAnimationFrame(f); }; f(); }); };
   /* videoya ne girsin: bölümün hangi parçası, dizi adı nasıl, sonda soru var mı, hangi boyda */
   let kayitAyar = null; const HIZ = {};
@@ -131,7 +133,7 @@
   function hizli1080() { if (HIZ.v != null) return HIZ.v; const g = oyn.sahne.gl, px = new Uint8Array(4); try { oyn.sahne.sabitle(1080, 1920); const t0 = performance.now(); let n = 0; while (n < 8 && performance.now() - t0 < 260) { oyn.sahne.ciz(oyn.saat()); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); n++; } HIZ.v = (performance.now() - t0) / n < 24; } catch { HIZ.v = false; } finally { oyn.sahne.sabitle(null); oyn.sahne.ciz(oyn.saat()); } return HIZ.v; }
   const kayitSor = b => new Promise(ok => {
     const P = b.planlar, N = P.length, topla = (x, y) => P.slice(x, y + 1).reduce((t, p) => t + oyn.planSure(p), 0); let son = N - 1; while (son > 0 && topla(son, N - 1) < 11) son--;
-    const a = { ne: 'tam', ilkP: son, sonP: N - 1, ad: 'ust', soru: '1', karar: '1', boy: hizli1080() ? '1080' : '720', ...(kayitAyar && kayitAyar.secim) }; if (a.kod !== D.id + Y) { a.ilkP = son; a.sonP = N - 1; a.kod = D.id + Y; if (a.ne === 'kendi') a.ne = 'tam'; }
+    const a = { ne: 'tam', ilkP: son, sonP: N - 1, ad: 'ust', soru: '1', karar: '1', boy: hizli1080() ? '1080' : '720', ...(kayitAyar && kayitAyar.secim) }; if (a.kod !== D.id + Y) { a.ilkP = son; a.sonP = N - 1; a.kod = D.id + Y; if (a.ne === 'kendi') { a.ne = 'tam'; a.soru = '1'; } }
     const adi = (p, i) => { const m = p.soz || p.yazi || (p.t === 'yer' ? 'mekân' : p.t === 'esya' ? (K.sahne.cizimMi(p.esya) ? K.p.buyuk((K.oda.cizKayit(D, p.esya) || {}).ad || 'nesne') : K.oda.nesneAdi(p.esya) || 'nesne') : p.kim ? 'sessiz bakış' : 'çekim'), sy = p.soz && p.dis ? p.dis : p.kim, s = `${i + 1}. ${sy && sy !== 'Anlatıcı' ? sy + ': ' : ''}${m}`; return s.length > 42 ? s.slice(0, 40).trim() + '…' : s; };
     const sec = (ad, dg, liste, on) => el('label.alan', {}, el('span', {}, ad), el('select', { onchange: e => on(e.target.value) }, liste.map(([v, m]) => el('option', { value: v, selected: String(v) === String(dg) }, m))));
     const kq = kararBul(), kararVar = () => !!kq && a.karar === '1' && aralik()[0] === 0;
@@ -140,7 +142,7 @@
     const taze = () => { kendi.hidden = a.ne !== 'kendi'; if (kq) kararA.hidden = aralik()[0] !== 0; bas.textContent = `Kaydet, ${sure()} saniye`; alt.textContent = 'Video, bölüm bir kez oynarken kaydedilir; bu sırada sayfa açık kalsın.' + (a.boy === '1080' && !HIZ.v ? ' Bu telefonda net kayıt takılabilir; takılırsa küçük dosyayı seç.' : ''); };
     const sonS = () => sec('Şu çekime', a.sonP, P.map((p, i) => [i, adi(p, i)]).slice(a.ilkP), v => { a.sonP = +v; const s = k.el.querySelector('#kayitSoru select'), g = a.sonP < N - 1 ? '0' : '1'; if (a.soru !== g) { a.soru = g; s.value = g; } taze(); }), araKur = () => kendi.replaceChildren(sec('Şu çekimden', a.ilkP, P.map((p, i) => [i, adi(p, i)]), v => { a.ilkP = +v; a.sonP = Math.max(a.sonP, a.ilkP); kendi.lastChild.replaceWith(sonS()); taze(); }), sonS());
     const kararA = kq && sec('Başında karar', a.karar, [['1', 'Siz seçtiniz: ' + (kq.secim.length > 26 ? kq.secim.slice(0, 24).trim() + '…' : kq.secim)], ['0', 'Yazmasın']], v => { a.karar = v; taze(); });
-    const k = K.p.katman('sor', 'Video olarak kaydet', el('div.kutu.kayitK', {}, el('h2', {}, 'Video olarak kaydet'), sec('Neresi', a.ne, [['tam', 'Bütün bölüm'], ['son', 'Son sahne'], ['kendi', 'Kendim seçeyim']], v => { a.ne = v; if (v === 'kendi') araKur(); taze(); }), kendi,
+    const k = K.p.katman('sor', 'Video olarak kaydet', el('div.kutu.kayitK', {}, el('h2', {}, 'Video olarak kaydet'), sec('Neresi', a.ne, [['tam', 'Bütün bölüm'], ['son', 'Son sahne'], ['kendi', 'Kendim seçeyim']], v => { a.ne = v; if (v === 'kendi') araKur(); const g = v === 'kendi' && a.sonP < N - 1 ? '0' : '1'; if (a.soru !== g) { a.soru = g; k.el.querySelector('#kayitSoru select').value = g; } taze(); }), kendi,
       el('div.alanlar', {}, sec('Dizinin adı', a.ad, [['ust', 'Üstte, küçük'], ['orta', 'Başta, büyük'], ['yok', 'Yazmasın']], v => { a.ad = v; taze(); }), Object.assign(sec('Sondaki soru', a.soru, [['1', 'Çıksın'], ['0', 'Çıkmasın']], v => { a.soru = v; taze(); }), { id: 'kayitSoru' }), sec('Görüntü', a.boy, [['1080', 'Net'], ['720', 'Küçük dosya']], v => { a.boy = v; taze(); })), kararA || '', alt, el('div.kayitAlt', {}, bas, dugme('yazi', null, 'Vazgeç', () => k.kapat())))); araKur(); taze(); k.kapaninca = () => ok(null);
   });
   /* yayınlarken yapıştırılacak hazır metin */
@@ -148,8 +150,8 @@
   const paylasimYazisi = (ne = {}) => {
     const b = D.bolumler[Y], et = s => '#' + s.toLocaleLowerCase('tr').replace(/[^\p{L}\p{N}]/gu, ''), P = b.planlar, x = ne.ilkP ?? 0, y = ne.sonP ?? P.length - 1, tam = y >= P.length - 1, l = P.slice(x, y + 1).filter(p => p.soz && p.t !== 'ic' && p.kim && p.kim !== 'Anlatıcı');
     /* yalnız bir sahne paylaşılıyorsa sahnenin en vurucu sözü öne çıkar; bölüm sonunun sorusu yalnız video ona varıyorsa yazılır */
-    const vur = l.filter(p => p.soz.length > 11 && p.soz.length < 80).map((p, i) => [i / l.length + (/[?!]$/.test(p.soz) ? .5 : 0) + (p.efekt ? .4 : 0), p]).sort((a, c) => c[0] - a[0]).map(q => q[1])[0], bas = x > 0 || !tam ? (vur ? `“${vur.soz}”\n${D.baslik}, ${Y.length}. bölüm` : `${D.baslik}, ${Y.length}. bölüm`) : `${D.baslik}, ${Y.length}. bölüm${b.baslik ? ': ' + b.baslik : ''}\n${(D.slogan || D.ozet || '').trim()}`;
-    return `${ne.karar ? `Siz “${ne.karar.secim}” dediniz.\n` : ''}${bas}\n\n${b.son && tam && ne.soru !== false ? `${b.son.soru}\nA: ${b.son.a.etiket}\nB: ${b.son.b.etiket}\nYorumlara yaz.\n\n` : tam ? '' : 'Sonra ne oldu dersin?\n\n'}#dizi #kısadizi #minidizi ${ETIKET[D.tema] || '#ailedizisi'} ${et(D.baslik)}`.replace(/\n{3,}/g, '\n\n');
+    const vur = l.filter(p => p.soz.length > 11 && p.soz.length < 80).map((p, i) => [i / l.length + (/[?!]$/.test(p.soz) ? .5 : 0) + (p.efekt ? .4 : 0), p]).sort((a, c) => c[0] - a[0]).map(q => q[1])[0], sorar = !vur ? 'Sonra ne oldu dersin?' : /\?$/.test(vur.soz) ? 'Sen olsan ne cevap verirdin?' : /!$/.test(vur.soz) ? 'Haklı mı, haksız mı?' : `Sence ${vur.dis || vur.kim} doğruyu mu söylüyor?`, bas = x > 0 || !tam ? (vur ? `“${vur.soz}”\n${D.baslik}, ${Y.length}. bölüm` : `${D.baslik}, ${Y.length}. bölüm`) : `${D.baslik}, ${Y.length}. bölüm${b.baslik ? ': ' + b.baslik : ''}\n${(D.slogan || D.ozet || '').trim()}`;
+    return `${ne.karar ? `Siz “${ne.karar.secim}” dediniz.\n` : ''}${bas}\n\n${b.son && tam && ne.soru !== false ? `${b.son.soru}\nA: ${b.son.a.etiket}\nB: ${b.son.b.etiket}\nYorumlara yaz.\n\n` : tam ? '' : `${sorar}\n\n`}#dizi #kısadizi #minidizi ${ETIKET[D.tema] || '#ailedizisi'} ${et(D.baslik)}`.replace(/\n{3,}/g, '\n\n');
   };
   /* dikey kapak: başrolün yüzü ve dizinin adı */
   async function kapakYap() {
