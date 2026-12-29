@@ -1,0 +1,55 @@
+// Boş Taht: gidip bir daha dönmeyen İlk Ata
+export default {
+  kisi: { muhafiz: ['Suskun Muhafız', ''], boszirh: ['Boş Zırh', ''], ilkata: ['İlk Ata', ''], ata: ['Ata', 'Alaz’ın Babası', 'ilkata'], poyraz: ['Poyraz', 'Uçurtmacı Çocuk'], ayca: ['Ayça', 'Seyis Kız'], kazim: ['Kâzım Dayı', 'Madenci'], nane: ['Nane Nine', 'Otacı'], tiktik: ['Tıktık', 'Kurmalı Oyuncak'] }, soguk: ['muhafiz', 'boszirh', 'ilkata'],
+  giris: [
+    ['d12', 'Beş düğümlü ip kara mermer bir salona girdi, altın bir tahtın ayağında bitti. Taht boştu. Üstünde toz bile yoktu.'],
+    ['d12', 'Tahtın önünde uzun bir sofra vardı. Yedi tabak. Hepsi temiz, hepsi boş.'],
+  ],
+  varis: {
+    once: [['boran', 'Sofra kurulu. Yemek yok. Zalimlik bu.'], ['kuzgun', 'İpin ucu burada. Ama tutan yok.'], ['ece', 'Taht boş. Peki tozunu kim alıyor?'], ['aras', 'Yakınlarda biri var. Ocağı yakalım, belki üşümüştür.']],
+    sonra: [['mira', 'Beş diyarda beş yarım söz. Hepsinin sahibi burada olmalı.'], ['aras', 'Alaz’ın babası. İlk Ata. Beş armağanı dağıtıp giden adam.'], ['boran', 'Senin kaç kere büyük deden oluyor bu?'], ['aras', 'Saymadım.'], ['boran', 'Dedenin dedesinin dedesi… Neyse, dede.']],
+  },
+  sabah: {
+    2: [['ece', 'Bu gece ne eser, ne koşar, ne kararır?'], ['kuzgun', 'Hepsi. Bütün öte diyarların derdi buraya akıyor.'], ['mira', 'Kuzeydoğu kapısında bir uçurtma gördüm. Tanıdık bir uçurtma.']],
+    3: [['poyraz', 'İpin peşinden geldim! Beş düğüm oldu, elim hepsinde takıldı!'], ['boran', 'Tek başına mı?'], ['poyraz', 'Yok. Ötekiler de geliyor. İpin öbür yerlerini tutuyorlar.']],
+    4: [['aras', 'Sabah sofraya bir tabak yemek koydum. Şimdi baktım, bitmiş.'], ['ece', 'Boran?'], ['boran', 'Vallahi ben değilim. Bu sefer.'], ['kuzgun', 'Tabağı da yıkamış.']],
+    6: [['kuzgun', 'Tahtın önünde bir muhafız duruyor. Bin yıldır konuşmamış.'], ['aras', 'Neyi bekliyor?'], ['kuzgun', 'Boş bir sandalyeyi.']],
+    7: [['poyraz', 'Ayça, Kâzım Dayı, Nane Nine, Tıktık! Doğudaki heykelin orada kalmışlar! Uçurtmadan gördüm!'], ['boran', 'Tıktık’ı kim kuruyor?'], ['poyraz', 'Kâzım Dayı. Ters yöne.']],
+    9: [['nane', 'Bu salonda biri nane kaynatmış. Taze. Benimkinden kötü.'], ['kazim', 'Duvar titreşiyor. Biri geceleri yürüyor, tahtın çevresinde. Hiç oturmadan.'], ['ayca', 'İz de var. Gidiyor, dönüyor, gidiyor. Eşiğe kadar. Eşikte duruyor.']],
+    11: [['tiktik', 'Boş Zırh yürüyor! İçine baktım! İçinde kimse yok!'], ['boran', 'Nasıl yürüyor o zaman?'], ['kuzgun', 'Alışkanlıktan.']],
+    12: [['mira', 'Taht salonunun arkasında bir duvar var. Üstü çizik dolu.'], ['kazim', 'Çizik değil. Mektup. Hepsi “Çocuklarım” diye başlıyor. Hiçbiri bitmiyor.'], ['aras', 'Gidip bakalım.']],
+    13: [['aras', 'Boş Zırh bu gece gelecek. Ata’nın eski zırhıymış.'], ['mira', 'İçi boş. Sesi yalnız “görev” diyor.'], ['boran', 'Görevi bitti. Yatıralım gitsin.']],
+    14: [['ece', 'Alaz’ın adı da var duvarda. “Alaz üşür. Ona iki kor bırakmalıydım.”'], ['aras', '… Bilmiyordum.'], ['mira', 'Bin yıldır düşünüyor bunu.']],
+    16: [['aras', 'Yedi tabak. Beş çocuk, bir anne, bir de kendisi.'], ['ece', 'Her sabah siliyor hepsini.'], ['aras', 'Kimse gelmesin diye savaşıyor. Biri gelse diye de sofra kuruyor.']],
+    17: [['poyraz', 'Uçurtmanın notunu o yazmış! “Bulan geri getirsin!” Yazı aynı!'], ['ayca', 'Uçurtmayı mı, kendini mi?'], ['nane', 'İnsan kendini isteyemez, yavrum. Uçurtma ister.']],
+    18: [['kuzgun', 'Dün gece karanlıkta karşılaştık. Yaşlı bir adam. Bana baktı, “Üstünü ört” dedi. Gitti.'], ['boran', 'Dede bu ya.']],
+    19: [['ece', 'On iki diyar. Yarın son gece.'], ['boran', 'Ben çorbayı yaptım. Tam yedi tabaklık. Bir de tencerede kaldı, bana.'], ['tiktik', 'Beni yavaş kurun. Bu gece uzun sürsün istiyorum.'], ['aras', 'Hepiniz geldiniz. Ben bir ip tuttum sanıyordum. Meğer hepiniz tutuyormuşsunuz.']],
+    20: [['aras', 'Ona ne diyeceğimi biliyorum.'], ['kuzgun', 'Söyleme. Orada söyle.'], ['aras', 'Tek kelime zaten.']],
+    21: [['nane', 'Ata sabah kahvaltıya indi. Yedi tabak, yedisi de dolu.'], ['boran', 'Sekiz. Ben de oturdum.'], ['aras', 'Yolunu arayan herkes bu ışığa yürüyor. Son nöbet bizim olsun.']],
+  },
+  sohbet: [
+    [['poyraz', 'Ata bana uçurtma yaptı! Notsuz!'], ['ayca', 'Neden notsuz?'], ['poyraz', '“Artık elden veriyorum” dedi.']],
+    [['kazim', 'Ata bana bir şey anlattı.'], ['ece', 'Ne anlattı?'], ['kazim', 'Bilmem. Ama uzun anlattı. İyi geldi ona.']],
+    [['tiktik', 'Tahta oturdum! Çok rahatsız!'], ['aras', 'Ondan kimse oturmuyor işte.'], ['nane', 'Minder koyun şuna. Kedi yatsın.']],
+  ],
+  gorev: [
+    { yer: 'boran', gun: 2, m: 'poyraz', sc: .68, kim: 'poyraz', bekci: ['yelkus', 'er', 'boga', 'okcu', 'er'], ik: 'kilic', yazi: 'Kapıdaki uçurtmaya git', konus: [['poyraz', 'Aras! İpi çektim, çektim, sen çıktın!'], ['aras', 'Tek başına onca yolu mu geldin?'], ['poyraz', 'Tek değildim ki. Her düğümde biri vardı. “Aras oradan geçti” dediler.'], ['poyraz', 'Bulut Kral da selam söyledi. Kardeşiyle kavga ediyorlar. Çok mutlular.']], katil: ['İpin ucunu hiç bırakmadı.', 'Gökyüzünün tek uçurtmacısı'] },
+    { yer: 'mira', gun: 7, bekci: ['kertenkele', 'zirh', 'er', 'otomat', 'er', 'kurbaga', 'carkbocek'], ik: 'kalkan', yazi: 'Heykeldeki dostlarını kurtar', kim: 'ayca', kim2: ['nane', 'nane', .84], kim3: ['tiktik', 'tiktik', .66], m: 'ayca', sc: .8, konus: [['ayca', 'Yağız’la geldik. Kâzım Dayı yolu sordu, üç kere yanlış duydu.'], ['kazim', 'Kapıda kaldık! Zili çaldım! Zil yokmuş!'], ['nane', 'Zayıflamışsın, oğlum. Hepiniz zayıflamışsınız. Sen hariç, Boran.'], ['tiktik', 'BEN DE GELDİM! TERS KURULDUM! GERİ GERİ YÜRÜYORUM!']], katil: ['Öte diyarların dostları aynı ocakta.', 'İpin beş düğümü tamam'] },
+    { yer: 'kuzgun', gun: 12, bekci: ['zirh', 'otomat', 'er', 'buyucu', 'bahcivan', 'zirh', 'boga', 'kertenkele', 'er'], ik: 'kitap', yazi: 'Tahtın arkasındaki duvarı oku', konus: [['mira', '“Çocuklarım, size altıncı armağanı da söyledim: bırakmak.”'], ['mira', '“Ben de bıraktım ve gittim. Bunun iyilik olduğunu sandım.”'], ['ece', 'Sonrası?'], ['mira', '“Meğer bırakmak ile terk etmek ayrıymış. Dönmeye utandım. Yedincisini ben de bilmiyorum.”'], ['aras', 'Ben biliyorum galiba.']] },
+  ],
+  patron: { muhafiz: [['muhafiz', '…'], ['kuzgun', 'Konuşmuyor.'], ['boran', 'Ben de çorba içerken konuşmam. Saygı duyuyorum. Vuruyorum.']], boszirh: [['boszirh', 'Görev. Görev. Görev.'], ['tiktik', 'Kurulmuş ama kuranı unutmuş. Zavallı.']], ilkata: [['ilkata', 'Dönün. Burada görecek bir şey yok. Yalnızca yaşlı bir hata.'], ['aras', 'Sofrada yedi tabak gördüm, dede.'], ['ilkata', '… Dede mi dedin?']] },
+  veda: { muhafiz: { h: 'boran', L: [['muhafiz', 'Çekilebilir miyim?'], ['boran', 'Konuştu!'], ['muhafiz', 'Bin yıldır kimse “çekilebilirsin” demedi.'], ['boran', 'Çekilebilirsin, yiğidim. Çorba sağda.']] }, boszirh: { h: 'mira', L: [['mira', 'Zırh dağıldı. İçinden bir çocuk çizimi düştü. Beş çubuk çocuk, bir büyük adam.'], ['aras', 'Arkasında ne yazıyor?'], ['mira', '“Baba, zırhın üşütür. Bunu içine koy. Alaz.”']] } },
+  final: {
+    soz: 'Dönmek de bir armağan.', yoruldu: 'İlk Ata yoruldu! İpi ona götür.', ik: 'yuva', gorev: 'İpin ucunu İlk Ata’ya uzat', renk: [3, 2.2, .8], kim: 'poyraz',
+    once: [['ilkata', 'Beş diyarda beş söz söyledim. Beşini de yarım bıraktım. Dönünce tamamlarım dedim.'], ['aras', 'Tamamladık, dede. Beşi de burada, ipin üstünde.'], ['ilkata', 'Alaz… Alaz üşüdü mü?'], ['aras', 'Çok. Sonra ısındı. En son onun yanındaydım.']],
+    sonra: [['ata', 'Dönmeye yüzüm yok. Bana kızmışlardır.'], ['poyraz', 'Ben uçurtmaya çok kızdım. Dönünce hiç kızmadım.'], ['aras', 'Altıncı armağan bırakmaktı. Yedincisini yolda öğrendik.'], ['ata', 'Neymiş?'], ['aras', 'Dönmek.'], ['ata', '… O kadar mı?'], ['boran', 'O kadar. Çorba soğuyor, dede. Hadi.']],
+  },
+  son: [
+    ['d12s', 'İpin bir ucunu Ata tuttu, bir ucunu çocuklar. Eve kadar kimse bırakmadı.'],
+    ['d12s', 'O akşam Ulu Ocak’ın yanına uzun bir sofra kuruldu. Yedinci tabağa sıcak çorba kondu. Kimse “geç kaldın” demedi.'],
+    ['hikaye1', 'Uçurtmayı altın halkanın altına astılar. Kuyruğundaki notu değiştirdiler: “Getirdik.”'],
+  ],
+  ipucu: { 1: ['kuzgun', 'Tahtın çevresinde ayak sesi var. Düşman değil. İzliyor.'], 2: ['mira', 'Her gece başka bir diyarın kuralı. Saate dokun, hangisi olduğunu gör.'], 6: ['boran', 'Yukarıdan mermer yağıyor! Halkasız tek yer var, oraya!'], 13: ['tiktik', 'Zırhı on darbe dayanır! Sayıyorum!'], 20: ['aras', 'Geçtiğim yerlere vuruyor. Aynı yoldan dönmeyeceğim!'] },
+  kuruldu: { mancinik: ['ece', 'Altı Diyarın Topu. Ne çıkacağını ben de bilmiyorum. Heyecanlı!'], anit: ['aras', 'Altın Halka. Altından geçen herkes bir an kral. Boran on kere geçti.'], b_koru: ['ayca', 'Ata Ormanı. Yalnız yaşlı dalları alıyoruz. Ağaçlar da razı.'], b_altin: ['boran', 'Koca hazine boş duruyormuş. Çorbaya harcayacağız.'], b_tas: ['kazim', 'Bu mermer çok konuşkan! Bütün gece anlattı!'], b_eski: ['nane', 'Yedi Kişilik Sofra. On iki kişi oturduk. Sığdık.'], b_buz: ['mira', 'Tacındaki taşların kardeşleri bunlar. Hepsi ılık.'], b_guney: ['poyraz', 'Salıncağın ipini ben kontrol ettim! Sağlam!'] },
+  armagan: { 14: { o: { w: 90, s: 90, g: 140 }, soz: ['boran', 'On bir diyardan paket var: 90 odun, 90 taş, 140 altın! Üstünde “Son bölüm, asılın” yazıyor.'] } },
+};

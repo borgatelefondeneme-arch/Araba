@@ -20,7 +20,7 @@ export const Ordu = {
   orduGuc(tam) { // seviye, kart ve komutan etkileri
     const S = this.S, O = S.ordu, g = this.army() * (1 + .055 * S.day) * (1 + .1 * Math.max(0, (S.b.kisla || 1) - 1)); for (const u of this.units) if (u.soldier && !u.dead) { const T = D.ASKER[u.tur], kom = O?.b[u.bl]?.kom, k = kom ? 1.2 : 1, hp = u.hp / u.max, m = T.hp * g * k * (kom === 'boran' ? 1.5 : 1); u.max = m; u.hp = tam ? m : m * hp; u.dmg = T.dmg * g * k * (kom === 'ece' && u.tur === 'o' ? 1.5 : 1); u.rate = T.rate * (kom === 'kuzgun' ? 1.4 : 1); u.yak = kom === 'mira'; u.guc = g * k; }
   },
-  kapasite() { return D.ORDU.kap[this.S.b.kisla || 0]; },
+  kapasite() { return D.ORDU.kap[this.S.b.kisla || 0] + (this.S.yad?.tabak && this.S.b.kisla ? 2 : 0); },
   enBos() { const O = this.S.ordu; let i = -1, m = 1e9; O.b.forEach((b, j) => { const n = this.askerler(j).length - (b.kom ? .5 : 0); if (n < m) { m = n; i = j; } }); return i; },
   egit() { const O = this.S.ordu, lv = this.S.b.kisla || 0, tur = lv < 2 ? 'k' : O.tur === 'ko' ? (this.askerler().filter(u => u.tur === 'o').length * 2 < this.askerler().length ? 'o' : 'k') : O.tur, u = this.asker(O.oto ? this.enBos() : -1, tur); this.say(); this.fx.dust(u.x, u.z, 8); this.fx.ring(u.x, u.z, .4, 1.8, .4, [2, 1.3, .5]); this.ses.play('kart', .5); this.emit('asker', u); return u; },
   stepKisla(dt) { if (!this.S.b.kisla || this.phase === 'final' || this.phase === 'yenilgi') return; const O = this.S.ordu; if (this.askerler().length >= this.kapasite()) { O.e = 0; return; } O.e += dt / D.ORDU.sure[this.S.b.kisla]; if (O.e >= 1) { O.e = 0; this.egit(); } },

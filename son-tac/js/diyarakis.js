@@ -1,4 +1,4 @@
-// 2.–6. diyarların hikâye akışı: varış, sabahlar, görevler, patronlar, final ve göç (Senaryo sınıfına eklenir)
+// 2.–12. diyarların hikâye akışı: varış, sabahlar, görevler, patronlar, final ve göç (Senaryo sınıfına eklenir)
 import * as D from './veri.js';
 import { POI, HALF } from './dunya.js';
 import { NO, W, SONNO, diyarBasi } from './diyar.js';
@@ -11,7 +11,13 @@ const GOC_SOZ = { // finalden sonra yeni diyara çağrı
   3: [['marti', 'Dağdan gelen o ses var ya… Tak, tak, tak. Yunus “Tunç o” diyor.'], ['boran', 'Dağ mı? İçinde sıcak su var mı?'], ['marti', 'Var, Boran. Bak, adını bildim. Hadi yolunuz açık olsun.']],
   4: [['demir', 'Çizmelerinizin çivilerini çaktım. Orman yolu yumuşak, dağ yolu taşlık.'], ['kuzgun', 'Ormana ben götürürüm. Yolunu biliyorum.'], ['ece', 'Sen nereden biliyorsun?'], ['kuzgun', 'Oradan geldim.']],
   5: [['mira', 'Beş taş da yandı, Aras. Taç yolu gösteriyor. Yukarıyı.'], ['findik', 'Yukarısı neresi?'], ['kuzgun', 'Yolların bittiği yer. Sen babamın başında dur, masal bilirsin.']],
-  6: [['boran', 'Eve döndük, çorba içtik. Canım yine yol çekti.'], ['ece', 'Diyarlarda hâlâ yolunu şaşıranlar var. Bir kez daha dolaşsak mı?'], ['aras', 'Bu kez yolu biliyoruz. Onlar da bizi biliyor.']],
+  6: [['boran', 'Eve döndük, çorba içtik. Rahatız. Değil mi? Neden kimse bir şey demiyor?'], ['marti', 'Açık kapıdan bir uçurtma düşmüş, kral. İpi hâlâ yukarı gidiyor. Kuyruğunda bir not: “Bulan geri getirsin.”'], ['mira', 'Yazı çok eski. İlk Ata’nın yazısına benziyor.'], ['aras', 'Altı armağanı topladık. Belki yedincisi o ipin ucundadır.'], ['ece', 'Yol uzunsa bu sefer kazanı ben taşırım.']],
+  7: [['poyraz', 'İp aşağı iniyor. Altın rengi bir yere. Otlar bele kadar!'], ['boran', 'Otlar mı, başaklar mı?'], ['poyraz', 'Başak!'], ['boran', 'Ekmek. Gidiyoruz.']],
+  8: [['ayca', 'Yağız ipin girdiği deliği buldu. Aşağıdan tak tak diye ses geliyor.'], ['kuzgun', 'Karanlık. Severim.'], ['ayca', 'Tolga Han size bir şey söyledi: “Giderken el sallayın.”'], ['aras', 'Sallayacağız.']],
+  9: [['kazim', 'Yukarıda çiçek kokusu var! Çok koku! Kötü koku!'], ['billur', 'Kâzım Dayı, burnun da mı keskin?'], ['kazim', 'Kesin, kızım, kesin!'], ['aras', 'Çiçek kokusunun peşinden gidiyoruz o zaman.']],
+  10: [['nane', 'İp bacaların olduğu yere gidiyor. Hava kuru orada. Şu şişeyi alın.'], ['boran', 'Nane limon mu?'], ['nane', 'Nane limon. Bir de hırka. Ağzını aç, bu da yolluk.']],
+  11: [['tiktik', 'İp gerildi! Kendi kendine! Biri çekiyor!'], ['mira', 'Beş düğüm oldu. Son durak bu.'], ['tiktik', 'Beni kurup gidin! Dönene kadar yeter mi?'], ['boran', 'Yetmezse geri gelir, yine kurarım.']],
+  12: [['boran', 'Dede çorbayı beğendi. Tarifini istedi. Vermedim, gel yine iç dedim.'], ['ece', 'Yolunu şaşıranlar hâlâ var. On bir diyar bir ip boyu uzakta.'], ['aras', 'Bir kez daha dolaşalım. Bu sefer dönmeyi biliyoruz.']],
 };
 const isik = (g, a, b, col, n = 40) => { for (let i = 0; i < n; i++) setTimeout(() => { const t = i / n; g.fx.p({ x: a.x + (b.x - a.x) * t, y: 1.3 + Math.sin(t * 3.1) * 1.3, z: a.z + (b.z - a.z) * t, vx: rnd(-.3, .3), vy: rnd(.1, .6), vz: 0, l: 1.1, s0: .8, s1: .1, c: 'glow', ad: 1, col, a: 1, r: 0, vr: 0 }); }, i * 32); };
 
@@ -41,7 +47,7 @@ export const Akis = {
       await this.gocSor();
     } catch (e) { if (e !== this.GECTI) throw e; } finally { if (n === this.nesil) { this.mesgul = false; this.kurtarma = false; } }
   },
-  burada(k) { const q = W.rehber?.find(r => r[0] === k); return !q || !!this.g.S.flags['q_' + q[2]] || NO === 6; }, // rehber henüz kurtarılmadıysa konuşmaz
+  burada(k) { const q = W.rehber?.find(r => r[0] === k); return !q || !!this.g.S.flags['q_' + q[2]] || NO === 6 || NO === 12; }, // rehber henüz kurtarılmadıysa konuşmaz
 
   // ---------- görevler ----------
   async gorevD(q) {
@@ -65,7 +71,7 @@ export const Akis = {
     ui.hudGoster(false); d = ui.perdeSiz(); k.ry = Math.atan2(u.x - k.x, u.z - k.z); u.ry = Math.atan2(k.x - u.x, k.z - u.z); const yan = (q) => { const dx = u.z - k.z, dz = k.x - u.x, m = hyp(dx, dz) || 1; Object.assign(q, { x: k.x + dx / m * 1.9, z: k.z + dz / m * 1.9, hide: false, dead: 0, vx: 0, vz: 0, tx: k.x + dx / m * 1.9, tz: k.z + dz / m * 1.9, tt: 99 }); q.ry = Math.atan2(u.x - q.x, u.z - q.z); };
     const r = H.kim ? g.units.find(q => q.kisi === H.kim) : H.yoldas ? g[H.yoldas] || (g.reviveHeroes(true), g[H.yoldas]) : null; if (r) { yan(r); if (H.yoldas) g.stay = { [H.yoldas]: [r.x, r.z] }; g.fx.dust(r.x, r.z, 8, [.8, .8, .9]); }
     k.an.once('Interact', .8, true); g.pan((k.x + u.x) / 2, (k.z + u.z) / 2, .7, 1.4); ses.play('ates'); isik(g, { x: k.x, z: k.z }, { x: u.x, z: u.z }, H.renk); await this.w(1.7); g.fx.light(u.x, u.z, 13, H.renk.map(v => v * .5), 3); g.fx.burst(u.x, 2.6, u.z, 40, { sp: 5, up: 5, l: 1.6, s0: .7, cell: 'glow', ad: 1, col: [H.renk, [3, 2, .8]], dr: 1.5 }); await ui.konus(H.sonra);
-    S.flags.bitti = 1; S.son = 1; S.saf = 1; S.oz = ''; g.save(); g.warmTo = 200; g.setEnv('safak', .45); ses.play('bahar'); g.e.shake = .3; for (let i = 0; i < 60; i++) setTimeout(() => g.fx.p({ x: u.x + rnd(-1.2, 1.2), y: rnd(.4, 4), z: u.z + rnd(-1, 1), vx: rnd(-.8, .8), vy: rnd(1, 3), vz: rnd(-.5, .5), l: rnd(1.4, 2.6), s0: .4, s1: .1, c: i % 2 ? 'leaf' : 'glow', ad: i % 2 ? 0 : 1, col: i % 2 ? [1.2, .9, .5] : H.renk, a: 1, r: rnd(0, 6), vr: 2 }), i * 25); await this.w(1.1); u.gone = true; g.units = g.units.filter(q => q !== u); g.bossU = null; g.stay = {}; await g.pan(k.x, k.z + 3, 1.25, 2.6); await this.w(1.2);
+    this.puanla(); S.flags.bitti = 1; S.son = 1; S.saf = 1; S.oz = ''; g.save(); g.warmTo = 200; g.setEnv('safak', .45); ses.play('bahar'); g.e.shake = .3; for (let i = 0; i < 60; i++) setTimeout(() => g.fx.p({ x: u.x + rnd(-1.2, 1.2), y: rnd(.4, 4), z: u.z + rnd(-1, 1), vx: rnd(-.8, .8), vy: rnd(1, 3), vz: rnd(-.5, .5), l: rnd(1.4, 2.6), s0: .4, s1: .1, c: i % 2 ? 'leaf' : 'glow', ad: i % 2 ? 0 : 1, col: i % 2 ? [1.2, .9, .5] : H.renk, a: 1, r: rnd(0, 6), vr: 2 }), i * 25); await this.w(1.1); u.gone = true; g.units = g.units.filter(q => q !== u); g.bossU = null; g.stay = {}; await g.pan(k.x, k.z + 3, 1.25, 2.6); await this.w(1.2);
     await this.sonPerde(); ui.hudGoster(true); g.release(); d(); g.gizleSur('N', true); this.finalde = false; ui.beceriGizli = false; g.phase = 'gece'; g.winNight();
   },
   // bitiş panelleri, sonuç ve göç çağrısı; yarıda kapanırsa kayıttan sürer

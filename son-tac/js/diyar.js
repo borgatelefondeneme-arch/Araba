@@ -1,11 +1,12 @@
-// Diyarlar: altı dünyanın görünüşü, haritası, düşmanı ve kuralı. Hangi diyarda olunduğu kayıttan okunur;
+import { ote } from './ote.js';
+// Diyarlar: on iki dünyanın görünüşü, haritası, düşmanı ve kuralı. Hangi diyarda olunduğu kayıttan okunur;
 // diyar değişince sayfa yeniden açılır, bütün dünya yeni tanıma göre kurulur.
 // GEC: diyar değişirken bir önceki sayfadan gelen not ('1' yeni diyara varış, 'yeni' ilk diyarda yeni oyun); depolama kapalıysa kayıt da pencere adıyla taşınır
 const AD = (() => { const s = window.name || ''; if (!s.startsWith('sontac|')) return null; window.name = ''; const i = s.indexOf('|', 7); try { return { im: s.slice(7, i), S: JSON.parse(s.slice(i + 1) || 'null') }; } catch { return null; } })();
 export const GEC = (() => { try { const k = sessionStorage.getItem('sontac_gec'); sessionStorage.removeItem('sontac_gec'); return k || AD?.im || ''; } catch { return AD?.im || ''; } })();
 // js/basla.js hesaptaki kaydı bulduysa SONTAC_KAYIT olarak bırakır
 const oku = () => { if (AD?.S) return AD.S; if (globalThis.SONTAC_KAYIT) return globalThis.SONTAC_KAYIT; try { return JSON.parse(localStorage.getItem('sontac_v1')); } catch { return null; } };
-export const SONNO = 6, KAYITLI = oku(), NO = Math.max(1, Math.min(SONNO, KAYITLI?.v === 1 && KAYITLI.dunya || 1)), TUR_NO = KAYITLI?.tur || 0;
+export const SONNO = 12, KAYITLI = oku(), NO = Math.max(1, Math.min(SONNO, KAYITLI?.v === 1 && KAYITLI.dunya || 1)), TUR_NO = KAYITLI?.tur || 0;
 
 /* gor: zemin [çim koyu, açık, benek], yol, maden toprağı, ortu [koyu, açık, yolda] (ateşin ulaşmadığı yer), ortuTip, nesne: örtünün nesnelerdeki rengi,
    su [koyu, açık], donuk: ateşten uzakta suyun hâli, boya: dunya.png hücreleri (0,3 çatı; 1,2 yaprak; 0,2 ve 2,1 otlak; 2,2 kaya; 2,0 taş duvar),
@@ -153,6 +154,7 @@ export const DIYAR = [null,
     dusman: { Y: ['akrep', 'yengec', 'kozbocek', 'orumcek'], O: ['kazici', 'sifaci', 'topcu', 'golge'] }, adlar: { er: 'Yankı Er', okcu: 'Yankı Okçu', zirh: 'Yankı Muhafız', buyucu: 'Yankı Büyücü' }, patron: { 6: 'bekci', 13: 'mevsim', 20: 'golgearas' },
     geceler: 'c b2 g i d1 f k1 l2 e h j2 p1 m q o1 r n s r2 t1',
   },
+  ...ote(G1, ek),
 ];
 export const W = DIYAR[NO], GOR = W.gor;
 // Yeni diyara taşınanlar: yoldaşlar, ustalıkları, yadigârlar. Köy sıfırdan kurulur
@@ -162,6 +164,6 @@ export function diyarBasi(S, no, tur = S?.tur || 0) {
 }
 // Kaydını yitiren ya da ileriden başlamak isteyen için hazır kervan: o diyara gelmiş bir oyuncunun ortalama eşyasıyla
 export function diyarHazir(no) {
-  if (no < 2) return null; const usta = {}, H = ['boran', 'mira', 'kuzgun', 'ece'], yad = {}; for (let i = 0; i < (no - 2) * 3; i++) usta[H[i % 4]] = (usta[H[i % 4]] || 0) + 1; for (const k of ['sancak', 'kor', 'tohum', 'kalkan', 'alet', 'fener', 'yay', 'boru', 'kese', 'cizme', 'pusula'].slice(0, no - 1)) yad[k] = 1;
+  if (no < 2) return null; const usta = {}, H = ['boran', 'mira', 'kuzgun', 'ece'], yad = {}; for (let i = 0; i < (no - 2) * 3; i++) usta[H[i % 4]] = (usta[H[i % 4]] || 0) + 1; for (const k of ['sancak', 'kor', 'tohum', 'kalkan', 'alet', 'fener', 'yay', 'boru', 'kese', 'cizme', 'ip', 'pusula'].slice(0, no - 1)) yad[k] = 1;
   return diyarBasi({ v: 1, flags: {}, usta, yad, gecmis: Array.from({ length: no - 1 }, (_, i) => ({ no: i + 1, gun: 0, tur: 0, atla: 1 })) }, no, 0);
 }

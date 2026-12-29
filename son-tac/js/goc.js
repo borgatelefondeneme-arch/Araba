@@ -7,12 +7,12 @@ const el = (h) => { const t = document.createElement('template'); t.innerHTML = 
 const YE = { ece: 'ye', boran: 'a', mira: 'ya', kuzgun: 'a' };
 export const diyarRes = (n) => n > 1 ? `img/d${n}.jpg` : 'img/kapak.jpg';
 export const kuralBilgi = (id) => DIYAR.find(d => d?.kural?.id === id)?.kural || null;
-export const sonraki = () => NO < SONNO ? NO + 1 : 2; // altı diyar bitince yol baştan, daha zor yürünür
+export const sonraki = () => NO < SONNO ? NO + 1 : 2; // on iki diyar bitince yol baştan, daha zor yürünür
 
 export const Goc = {
   gocEkrani(S) { // true: yola çık
     const n = sonraki(), d = DIYAR[n], tur = NO === SONNO; return new Promise(r => {
-      const e = this.ac(el(`<div class="tam gocek"><div class="kapak" style="background-image:url(${diyarRes(n)})"></div><div class="gic"><span class="kac">${tur ? `${(S.tur || 0) + 2}. yolculuk, ${n}. diyar` : `${n}. diyar`}</span><h2>${d.ad}</h2><p class="gal">${d.alt}</p><p>${tur ? 'Altı diyarı da gezdin. Yolu baştan yürüyebilirsin: düşman daha kalabalık, sen daha ustasın.' : d.ozet}</p><ul><li>${ik('tik')}Yoldaşların, ustalıkları ve yadigârların seninle gelir</li><li>${ik('tac')}Yeni diyarda sıfırdan bir köy kurarsın, ${d.son} gün sürer</li><li>${ik('yuva')}${W.ad} geride kalır, buraya dönülmez</li></ul><div class="dugs"><button class="dug sade" data-b="kal">Biraz daha kalalım</button><button class="dug" data-b="git">Yola çık</button></div></div></div>`)), t0 = Date.now();
+      const e = this.ac(el(`<div class="tam gocek"><div class="kapak" style="background-image:url(${diyarRes(n)})"></div><div class="gic"><span class="kac">${tur ? `${(S.tur || 0) + 2}. yolculuk, ${n}. diyar` : `${n}. diyar`}</span><h2>${d.ad}</h2><p class="gal">${d.alt}</p><p>${tur ? 'On iki diyarı da gezdin. Yolu baştan yürüyebilirsin: düşman daha kalabalık, sen daha ustasın.' : d.ozet}</p><ul><li>${ik('tik')}Yoldaşların, ustalıkları ve yadigârların seninle gelir</li><li>${ik('tac')}Yeni diyarda sıfırdan bir köy kurarsın, ${d.son} gün sürer</li><li>${ik('yuva')}${W.ad} geride kalır, buraya dönülmez</li></ul><div class="dugs"><button class="dug sade" data-b="kal">Biraz daha kalalım</button><button class="dug" data-b="git">Yola çık</button></div></div></div>`)), t0 = Date.now();
       e.onclick = (q) => { const b = q.target.closest('[data-b]')?.dataset.b; if (!b || Date.now() - t0 < 600) return; this.ses.play('dugme'); this.kapa(e); r(b === 'git'); };
     });
   },

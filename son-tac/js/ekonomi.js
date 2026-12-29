@@ -32,7 +32,7 @@ export const Ekonomi = {
   },
 
   // ---------- kendiliğinden üretim ----------
-  hiz(id, lv = this.S.b[id] || 0) { return lv ? D.BUILD[id].uret?.[lv - 1] || null : null; }, // dakikada
+  hiz(id, lv = this.S.b[id] || 0) { const u = lv ? D.BUILD[id].uret?.[lv - 1] || null : null; return u && this.S.yad?.anahtar ? Object.fromEntries(Object.entries(u).map(([k, v]) => [k, Math.round(v * 1.3)])) : u; }, // dakikada
   toplamHiz() { const o = { w: 0, s: 0, g: 0 }; for (const id in this.S.b) { const u = this.hiz(id); for (const k in u) o[k] += u[k]; } return o; },
   stepUret(dt) {
     if (this.phase === 'yenilgi' || this.phase === 'final') return; const t = this.e.target; for (const id in this.builds) { const B = this.builds[id], u = this.hiz(id); if (!u) continue; const a = B.bir ||= {}; for (const k in u) { a[k] = (a[k] || 0) + u[k] * dt / 60; const esik = Math.max(1, Math.round(u[k] / 14)); if (a[k] < esik) continue; const n = Math.floor(a[k]); a[k] -= n; this.S.res[k] += n; if (hyp(B.x - t.x, B.z - t.z) < 19 && !this.cs) { this.fx.send(KN[k], B.x, 1.6, B.z + B.r * .5, () => [B.x, (B.ust || 4) + 1.1, B.z], null, .8, .4); this.fx.text(B.x + .3, B.ust || 4, B.z, '+' + n, { w: [1, .78, .5], s: [.85, .92, 1], g: [1, .85, .3] }[k], .85); } } }
@@ -55,7 +55,7 @@ export const Ekonomi = {
     const b = D.BUILD[id], S = this.S, o = []; if (!lv) return o; const n = (v) => Math.round(v), sr = 1 + .3 * (S.cards.sur || 0);
     if (id === 'ocak') o.push(['Dayanıklılık', n(D.HEARTH_HP[lv] * sr)], ['Bahar halkası', n(D.WARM[lv]) + ' adım']); if (b.wall) o.push(['Dayanıklılık', n(D.WALL_HP[lv] * sr)]);
     if (b.tower) { const T = D.TOWER[lv]; o.push(['Hasar', n(T.dmg * this.kuleGuc())], ['Ok sayısı', T.n], ['Saniyede atış', T.rate.toLocaleString('tr')], ['Menzil', n(T.range) + ' adım']); } if (b.cata) { const T = D.CATA[lv]; o.push(['Hasar', n(T.dmg * this.kuleGuc())], ['Menzil', n(T.range) + ' adım'], ['Etki alanı', T.sp.toLocaleString('tr') + ' adım']); }
-    for (const k in b.uret?.[lv - 1]) o.push([{ w: 'Odun', s: 'Taş', g: 'Altın' }[k] + ' (dakikada)', b.uret[lv - 1][k]]); if (b.tax) o.push(['Sabah vergisi', b.tax[lv - 1]]);
+    for (const k in b.uret?.[lv - 1]) o.push([{ w: 'Odun', s: 'Taş', g: 'Altın' }[k] + ' (dakikada)', this.hiz(id, lv)[k]]); if (b.tax) o.push(['Sabah vergisi', b.tax[lv - 1]]);
     if (b.anit) o.push([b.ek, '%' + n((1 - D.ANIT_GUC[lv]) * 100)], ['Asker ve yoldaş gücü', '+%' + lv * 10]); if (id === 'kisla') o.push(['En çok asker', D.ORDU.kap[lv]], ['Birlik sayısı', D.ORDU.birlik[lv]], ['Yeni asker', D.ORDU.sure[lv] + ' sn’de bir'], ['Okçu eğitimi', lv > 1 ? 'Var' : 'Yok']); if (id === 'asevi') o.push(['Kral iyileşmesi', '+' + lv * 2 + ' / sn'], ['Ordu iyileşmesi', '+' + ((1 + lv) * 1.5).toLocaleString('tr') + ' / sn']); if (id === 'kale') o.push(['Kral ve ordu gücü', '+%' + n((D.KALE[lv] - 1) * 100)]); if (id === 'pazar') { const a = D.PAZAR.al[lv]; o.push(['10 altına odun', n(a.w * 10)], ['10 altına taş', n(a.s * 10)]); } if (id === 'demirci') o.push(['Geliştirme', Object.values(S.up).reduce((a, v) => a + v, 0) + ' kez']);
     return o;
   },

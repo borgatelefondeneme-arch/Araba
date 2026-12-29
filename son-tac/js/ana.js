@@ -9,9 +9,10 @@ import { Senaryo } from './senaryo.js';
 import { NO, TUR_NO, W, GEC, KAYITLI, diyarHazir } from './diyar.js';
 import { bulut, yerel, coz, enYeni, eskisi, bekle } from './bulut.js';
 import { diyarRes } from './goc.js';
+import { defter, ortak } from './defter.js';
 import { dunyaBoya, karakterBoya } from './boya.js';
 
-const AYAR = 'sontac_ayar', HIKAYE = { 2: () => import('./hikaye/d2.js'), 3: () => import('./hikaye/d3.js'), 4: () => import('./hikaye/d4.js'), 5: () => import('./hikaye/d5.js'), 6: () => import('./hikaye/d6.js') };
+const AYAR = 'sontac_ayar', HIKAYE = { 2: () => import('./hikaye/d2.js'), 3: () => import('./hikaye/d3.js'), 4: () => import('./hikaye/d4.js'), 5: () => import('./hikaye/d5.js'), 6: () => import('./hikaye/d6.js'), 7: () => import('./hikaye/d7.js'), 8: () => import('./hikaye/d8.js'), 9: () => import('./hikaye/d9.js'), 10: () => import('./hikaye/d10.js'), 11: () => import('./hikaye/d11.js'), 12: () => import('./hikaye/d12.js') };
 const oku = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, yaz = (k, v) => { try { localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); } catch { /* depolama kapalıysa oyun yine çalışır */ } };
 const $ = (i) => document.getElementById(i), P = new URLSearchParams(location.search);
 
@@ -28,9 +29,10 @@ async function basla() {
   // köy fenerleri ocak büyüyünce dikilir
   const fener = POSTS.map(([x, z]) => { const m = pack.mesh('post_lantern', .95); m.position.set(x, 0, z); m.rotation.y = x > 0 ? Math.PI : 0; m.visible = false; eng.scene.add(m); return m; });
   const kal = () => { const q = ayar.kalite === 'oto' ? ayar.oto : ayar.kalite; if (eng.qname !== q) eng.setQuality(q); fx.k = eng.q.fx; world.snowU.k.value = q === 'dusuk' ? .5 : 1; }; kal(); ui.onAyar = (k) => { if (k === 'kalite') kal(); if (k === 'kendi') { g.kendi = ayar.kendi !== false; ui.kahramanlar(); } if (k === 'gece') { g.geceAyar = ayar.gece; g.tutGun = 0; } yaz(AYAR, ayar); };
+  const topla = () => { for (const S of [KAYITLI, yerel.oku(), yerel.yedek(), bulut.kayit, bulut.yedek]) defter.kat(S?.dft); }; defter.oku(); topla(); bulut.dinle(topla); g.on('puan', () => ortak.gonder(bulut, g.S));
   g.on('save', (s) => { if (g.gocuyor) return; g.sonKayit = s; yerel.yaz(s); bulut.yaz(s); });
   // diyar değişince sayfa yeniden açılır; kayıt önce hesaba ulaşsın diye kısa bir süre beklenir
-  const gec = async (S, im) => { g.gocuyor = 1; if (S) S.an = Date.now(); const s = S ? JSON.stringify(S) : ''; let tamam = S ? yerel.yaz(s) : yerel.sil(); if (S) await Promise.race([bulut.yaz(s, true), bekle(4000)]); try { sessionStorage.setItem('sontac_gec', im); tamam = tamam && sessionStorage.getItem('sontac_gec') === im; } catch { tamam = false; } if (!tamam) window.name = `sontac|${im}|${s}`; setTimeout(() => location.reload(), 60); }; g.on('goc', gec);
+  const gec = async (S, im) => { g.gocuyor = 1; if (S) { S.an = Date.now(); defter.kat(S.dft); S.dft = defter.disa(); } const s = S ? JSON.stringify(S) : ''; let tamam = S ? yerel.yaz(s) : yerel.sil(); if (S) await Promise.race([bulut.yaz(s, true), bekle(4000)]); try { sessionStorage.setItem('sontac_gec', im); tamam = tamam && sessionStorage.getItem('sontac_gec') === im; } catch { tamam = false; } if (!tamam) window.name = `sontac|${im}|${s}`; setTimeout(() => location.reload(), 60); }; g.on('goc', gec);
   const boy = () => { const w = innerWidth, h = innerHeight; if (w && h && (w !== eng.w || h !== eng.h)) eng.resize(w, h); }; addEventListener('resize', boy); addEventListener('orientationchange', () => setTimeout(boy, 250));
 
   // ---- döngü ----
