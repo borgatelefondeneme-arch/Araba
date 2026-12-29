@@ -204,9 +204,12 @@
           "kz": [0.06]
         },
         {
-          "t": "esya",
-          "esya": "kapikolu",
-          "kim": "Leman",
+          "t": "bakis",
+          "kim": "Müzeyyen",
+          "duygu": "kirgin",
+          "cekim": "gogus",
+          "disDuygu": "sinsi",
+          "dis": "Leman",
           "soz": "İyi. Kapıyı çekeyim o zaman.",
           "mekan": "mutfak",
           "muzik": "gerilim",

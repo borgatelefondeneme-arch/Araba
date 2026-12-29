@@ -30,6 +30,7 @@ const OYUNCU = {
   k_hemsire: { ses: 'kadin', perde: 1.07, formant: 1.025, hiz: 1.00, alt: -0.5, ust: 0.5, orta: [2700, 0.5], nefes: 0.08, oynaklik: 1.0 },
   k_yakut: { ses: 'kadin', perde: 0.86, formant: 0.950, hiz: 0.98, alt: 1.5, ust: 0.5, orta: [1500, 2], nefes: 0, oynaklik: 1.15 },
   k_gelin: { ses: 'kadin', perde: 1.03, formant: 1.010, hiz: 1.02, alt: 0, ust: 0.5, orta: [2500, 0.5], nefes: 0.14, oynaklik: 1.05 },
+  k_kina: { ses: 'kadin', perde: 1.03, formant: 1.010, hiz: 1.02, alt: 0, ust: 0.5, orta: [2500, 0.5], nefes: 0.14, oynaklik: 1.05 },
   k_lila: { ses: 'kadin', perde: 1.15, formant: 1.060, hiz: 0.95, alt: -1.5, ust: 1, orta: [3200, 0.5], nefes: 0.06, oynaklik: 1.15 },
   k_polis: { ses: 'kadin', perde: 0.93, formant: 0.970, hiz: 0.95, alt: 0.5, ust: 0.5, orta: [2000, 1.5], nefes: 0, oynaklik: 0.8 },
   e_genc: { ses: 'erkek', perde: 1.18, formant: 1.045, hiz: 0.96, alt: -1, ust: 1, orta: [2300, 0.5], nefes: 0, oynaklik: 1.1 },

@@ -12,7 +12,7 @@ const TUR = kume('ask|sir|intikam|gerilim|komedi|aile|fantastik');
 const TEMA = kume('huzun|ask|gerilim|komedi|gizem|aksiyon');
 const MUZIK = new Set([...TEMA, 'sus']);
 const SES = kume('ince|orta|kalin|yasli|cocuk');
-const DUYGU = kume('sakin|mutlu|ofkeli|uzgun|saskin|sinsi');
+const DUYGU = kume('sakin|mutlu|ofkeli|uzgun|kirgin|saskin|korkmus|sinsi');
 const CEKIM = kume('genis|gogus|yakin|cokyakin|omuz|ikili|gozler');
 const HAREKET = kume('girer|cikar|yaklasir|irkilir|egilir');
 const ACI = kume('duz|alttan|ustten|egik');
@@ -22,7 +22,7 @@ const ESYA = new Set([...ODA.ESYA, ...Object.keys(ODA.EYLEM)]), MEKAN = new Set(
 const ALAN = {
   yer: kume('t mekan yazi soz kim duygu kz efekt muzik kalabalik'),
   soz: kume('t kim duygu soz cekim aci hareket kalabalik karsi karsiDuygu nesne nesneYer mekan efekt muzik kz'),
-  bakis: kume('t kim duygu karsi karsiDuygu nesne nesneYer mekan cekim aci hareket kalabalik efekt muzik'),
+  bakis: kume('t kim duygu dis disDuygu soz kz karsi karsiDuygu nesne nesneYer mekan cekim aci hareket kalabalik efekt muzik'),
   esya: kume('t esya yuz yuz2 yazi kimden tel kagit kalem mekan soz kim duygu efekt muzik kz'),
   ic: kume('t kim duygu soz nesne nesneYer mekan cekim aci hareket kalabalik efekt muzik kz'),
 };
