@@ -123,7 +123,7 @@ export const DIYAR = [null,
     top: 'isik', anit: ['Ay Feneri', 'Işığı ölüleri yatırır. Düşen iskeletler daha seyrek kalkar, askerlerin de güçlenir.', 'Dirilişe direnç'],
     kural: { id: 'dirilis', ad: 'Uykusuz ölüler', kisa: 'Düşen yeniden kalkar', ac: 'Bu gece yere düşen bir daha kalkabilir. Ateşle düşen kalkmaz, koru bol kullan.', gece: [2, 4, 7, 10, 12, 15, 18, 19] },
     dusman: { Y: 'orumcek', O: 'golge' }, adlar: { er: 'Uyurgezer', okcu: 'Gece Okçusu', zirh: 'Kara Muhafız', buyucu: 'Kâbus Büyücüsü' }, patron: { 6: 'agana', 13: 'adsiz', 20: 'uykusuz' },
-    geceler: 'a1 d c2 b g f2 e1 i l h1 j k q2 m1 n2 p r o1 s2 t',
+    geceler: 'a1 d c2 b g f2 l i e1 h1 j k q2 m1 n2 p r o1 s2 t',
   },
 
   // ---------------------------------------------------------------- 6: eşik
@@ -150,7 +150,7 @@ export const DIYAR = [null,
     top: 'yildiz', anit: ['Eşik Kapısı', 'Bütün diyarların yükünü hafifletir. Hangi kural gelirse gelsin etkisi azalır, askerlerin de güçlenir.', 'Her kurala direnç'],
     kural: { id: 'hepsi', ad: 'Eşik', gece: [2, 4, 5, 7, 8, 10, 11, 12, 14, 15, 16, 17, 18, 19], sira: ['firtina', 'kabarma', 'lavtopu', 'dirilis'] },
     dusman: { Y: ['akrep', 'yengec', 'kozbocek', 'orumcek'], O: ['kazici', 'sifaci', 'topcu', 'golge'] }, adlar: { er: 'Yankı Er', okcu: 'Yankı Okçu', zirh: 'Yankı Muhafız', buyucu: 'Yankı Büyücü' }, patron: { 6: 'bekci', 13: 'mevsim', 20: 'golgearas' },
-    geceler: 'c b2 g i d1 f e l2 k1 h j2 p1 m q o1 r n s r2 t1',
+    geceler: 'c b2 g i d1 f k1 l2 e h j2 p1 m q o1 r n s r2 t1',
   },
 ];
 export const W = DIYAR[NO], GOR = W.gor;

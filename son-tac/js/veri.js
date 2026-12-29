@@ -105,7 +105,7 @@ const OR = { 4: 1.3, 5: 1.25, 6: 1.4, 7: 1.4, 8: 1.3, 9: 1.08 }, orta = (n) => {
 const usta = (n) => orta(n) * (1 + .035 * Math.max(0, Math.min(n, 14) - 6)) * (n > 15 ? 1.1 + .06 * Math.min(n - 16, 10) : 1); // yalnız yapılara güvenen köy geç gecelerde zorlanır, kralın savaşması fark yaratır
 const ZOR1 = { hp: (n) => (1 + .24 * (n - 1) + .026 * (n - 1) ** 2) * (1 + sert(n)) * (1 + .15 * uzun(n)) * usta(n), dmg: (n) => (1 + .14 * (n - 1) + .006 * (n - 1) ** 2) * (1 + .5 * sert(n)) * (1 + .12 * uzun(n)), adet: (n) => n < 3 ? 1 : 1.14 + .035 * Math.min(n, 15), hiz: (n) => 1 + .012 * Math.min(n, 20), altin: (n) => 1 + .012 * n, boss: 1.9 };
 // yeni diyarlarda aynı eğri, diyarın gecesine göre okunur; yadigârlar biriktikçe düşman da biraz sertleşir
-const DK = [, 1, 1, 1.07, 1.14, 1.21, 1.3][NO] * (1 + .3 * TUR_NO), E = (n) => NO > 1 ? etki(n) : n;
+const DK = [, 1, 1.08, 1.1, 1.14, 1.21, 1.3][NO] * (1 + .3 * TUR_NO), E = (n) => NO > 1 ? etki(n) : n;
 export const ZOR = { hp: (n) => ZOR1.hp(E(n)) * DK, dmg: (n) => ZOR1.dmg(E(n)) * (1 + (DK - 1) * .6), adet: (n) => ZOR1.adet(E(n)), hiz: (n) => ZOR1.hiz(E(n)), altin: ZOR1.altin, boss: ZOR1.boss * DK };
 export function gece(n) {
   const w = (NO > 1 ? diyarGece(n) : n <= LAST ? NIGHTS[n] : endless(n)).map(a => [...a]), k = ZOR.adet(n); let son = 0; for (const a of w) { if (ENEMY[a[2].replace('!', '')].boss) continue; a[3] = Math.round(a[3] * k); a[4] /= Math.sqrt(k); son = Math.max(son, a[0] + a[3] * a[4]); }
