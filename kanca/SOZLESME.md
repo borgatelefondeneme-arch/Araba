@@ -78,6 +78,9 @@ Bolum = {
 | k_lila | 22 yaşında kadın, kâküllü uzun siyah saç, lila kapüşonlu; öğrenci, yayıncı, küçük kardeş |
 | k_polis | 35 yaşında kadın, sıkı topuz, lacivert üniforma; polis, güvenlik amiri (yalnız bu işteki karakter) |
 | e_genc | 20 yaşında erkek, yanları kısa siyah saç, lacivert eşofman üstü; öğrenci, kurye, futbolcu |
+| e_kivircik | 18 yaşında erkek, kıvırcık siyah saç, yuvarlak gözlük, gri kapüşonlu, sırt çantası; öğrenci |
+| k_lise | 18 yaşında kadın, koyu kumral at kuyruğu, lacivert süveter, sırt çantası; öğrenci |
+| e_kolej | 19 yaşında erkek, asker tıraşı, bordo kolej ceketi; öğrenci, sporcu |
 | e_doktor | 45 yaşında erkek, kır şakaklar, beyaz önlük, stetoskop (yalnız doktor ya da eczacı karakter) |
 | e_bez | 68 yaşında erkek, kel, gür ak bıyık, lacivert iş önlüğü; kapıcı, tamirci, usta, emekli |
 | k_zincir | 63 yaşında kadın, kızıl kısa dalgalı saç, boynunda zincirli gözlük, hardal hırka; emekli öğretmen, komşu, memur |
