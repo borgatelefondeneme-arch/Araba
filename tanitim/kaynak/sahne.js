@@ -194,6 +194,7 @@ class RaceStage {
     if (s.gameCam) { delete r.updateCamera; }
     r.wind.material.opacity = 0; if (!s.wind) r.updateWind = () => { r.wind.visible = false; };
     if (s.region === 'city' || s.key) { const kk = s.key ?? 1; const K = this.keyL = new THREE.SpotLight(0xffd9b0, 24 * kk, 26, 0.75, 1, 1.4), B = this.rimL = new THREE.SpotLight(0x7fb0ff, 40 * kk, 26, 0.8, 1, 1.4); r.scene.add(K, K.target, B, B.target); }
+    if (s.halo) r.scene.traverse(o => { if (o.isSprite && o.material.blending === THREE.AdditiveBlending && o.scale.x > 2.5) { o.scale.multiplyScalar(0.62); o.material.opacity *= s.halo; } }); // uçan polis lambaları top gibi durmasın
     this.far = r.scene.fog.density; if (s.prep) s.prep({ r, THREE, stage: this, buildCar, applyMods });
     this.post?.dispose(); this.post = new FilmPost(eng.renderer, W, H); this.done = new Set(); { const T = r.tracks; for (let d = r.dist - 170; d < r.dist; d += 0.5) T.put(0, d, r.x, true, 0); } this.g = -pre; this.t = 0; this.frame = 0; this.log = []; this.prevPos = new Map();
     // ön koşu: fizik yerleşsin

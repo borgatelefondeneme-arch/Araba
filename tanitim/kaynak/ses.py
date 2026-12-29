@@ -2,6 +2,7 @@
 # Kullanım: python ses.py kurgu.json klip_klasoru cikti.wav
 import json, sys, os, numpy as np, soundfile as sf, librosa
 from scipy.signal import butter, sosfilt, sosfiltfilt
+from scipy.ndimage import maximum_filter1d, uniform_filter1d
 tl, clips, out = sys.argv[1:4]; T = json.load(open(tl)); SR = 48000; HERE = os.path.dirname(os.path.abspath(__file__)); SFX = os.path.join(HERE, '../../public/sfx/')
 N = int(round(T['frames'] / T['fps'] * SR)); rng = np.random.default_rng(3); _c = {}
 def load(p):
@@ -37,7 +38,9 @@ def riser(d=1.6):
     for k in range(12): c = 400 * 18 ** (k / 11); o += sosfilt(butter(2, [c * .85, min(c * 1.2, 20000)], 'band', fs=SR, output='sos'), x) * np.exp(-((t - k / 11) / .16) ** 2)
     f = 180 * 2 ** (t * 2.3); s = np.sin(2 * np.pi * np.cumsum(f) / SR) * .35; o = o / np.abs(o).max() + s; o *= t ** 2.2; return (o / np.abs(o).max()).astype(np.float32)
 def revcym(d=1.2): y = whoosh(d, 2500, 9000); n = y.shape[1]; return y * np.linspace(0, 1, n) ** 2
-SYN = {'whoosh': whoosh, 'boom': boom, 'riser': riser, 'cym': revcym}
+def blast(d=.8): # patlamanın telefonda da duyulan orta bantlı kuyruğu
+    n = int(d * SR); t = np.arange(n) / SR; m = np.stack([sosfilt(butter(2, [380, 4200], 'band', fs=SR, output='sos'), rng.standard_normal(n)) for _ in range(2)]); m = m / np.abs(m).max() * (np.exp(-t * 4.2) * .75 + np.exp(-t * 30) * .5) * np.minimum(1, (d - t) / .15); return (np.tanh(m * 1.8) * .8).astype(np.float32)
+SYN = {'blast': blast, 'whoosh': whoosh, 'boom': boom, 'riser': riser, 'cym': revcym}
 music = np.zeros((2, N), np.float32); fx = np.zeros((2, N), np.float32); eng = np.zeros((2, N), np.float32); vo = np.zeros((2, N), np.float32)
 A = T['audio']
 for m in A['music']:
@@ -47,6 +50,9 @@ if A.get('lowpass'): # ağır çekimde müzik suyun altına iner
     lp = filt(music, 520, 'low'); k = env([(0, 0)] + [tuple(p) for p in A['lowpass']] + [(N / SR, 0)]); music = music * (1 - k) + lp * k * 1.35
 # --- oyunun kendi ses olayları
 MAP = {'star': ('coin2.wav', -15), 'diamond': ('diamond.mp3', -9), 'power': ('powerup.mp3', -11), 'crash': ('crash2.wav', -7), 'bump': ('bump.mp3', -8), 'jump': ('jump.mp3', -8), 'land': ('land.mp3', -5), 'nitro': ('nitro2.wav', -5), 'win': ('win.mp3', -7), 'tires': ('tires.mp3', -11), 'horn': ('horn.mp3', -12), 'pop': ('shift.wav', -4), 'shift': ('shift.wav', -10), 'buy': ('powerup.mp3', -12), 'go': ('go.mp3', -8), 'countdown': ('countdown.mp3', -8)}
+LEAD = {'shift.wav': .055, 'bump.mp3': .085, 'land.mp3': .14, 'horn.mp3': .1} # dosyanın başındaki gecikme: asıl vuruş ana otursun
+def nitro(): # dosyada iki ayrı püskürme var; güçlü olan başa alınır, arkada sahipsiz ses kalmaz
+    y = load(SFX + 'nitro2.wav'); a = y[:, :int(.72 * SR)].copy(); a[:, -int(.1 * SR):] *= np.linspace(1, 0, int(.1 * SR)); b = y[:, int(1.085 * SR):int(1.55 * SR)].copy(); f = int(.18 * SR); b[:, -f:] *= np.linspace(1, 0, f); g = int(.004 * SR); b[:, :g] *= np.linspace(0, 1, g); a[:, :b.shape[1]] += b * .62; return a / max(1., np.abs(a).max())
 LAY = [('eng_idle.wav', 900), ('eng_low.wav', 2500), ('eng_mid.wav', 4500), ('eng_high.wav', 6800)]; GE = [9, 15, 22, 30, 40, 70]
 for s in T['shots']:
     p = os.path.join(clips, s['clip'] + '.json')
@@ -64,9 +70,12 @@ for s in T['shots']:
             if dd >= 2: continue
             yakin[k].append(t)
         r = .55 + .45 * min(1, kk(t)) if kk(t) < .95 else 1
-        if k == 'shock': add(fx, rate(load(SFX + 'crash2.wav'), .6), s['at'] + t, db(-6 + g0)); add(fx, load(SFX + 'crash2.wav'), s['at'] + t, db(-7 + g0)); add(fx, boom(1.6), s['at'] + t, db(-6 + g0)); continue
+        if k == 'shock': add(fx, rate(load(SFX + 'crash2.wav'), .6), s['at'] + t, db(-6 + g0)); add(fx, load(SFX + 'crash2.wav'), s['at'] + t, db(-7 + g0)); continue
         if k == 'nearMiss': add(fx, whoosh(.35, 700, 6000), s['at'] + t - .12, db(-9 + g0)); add(fx, rate(load(SFX + 'tires.mp3'), 1.3), s['at'] + t, db(-14 + g0)); continue
-        if k in MAP: f, g = MAP[k]; j = 1 + (rng.random() - .5) * .08; add(fx, rate(load(SFX + f), r * j), s['at'] + t, db(g + g0 - 6 * dd))
+        if k == 'nitro': # planın kesmesini aşmaz
+            y = rate(nitro(), max(r, .75))[:, :max(1, int((dur - t) * SR))].copy(); f = min(y.shape[1], int(.05 * SR)); y[:, -f:] *= np.linspace(1, 0, f); add(fx, y, s['at'] + t, db(-6 + g0)); continue
+        if k == 'bump' and dd == 0: add(fx, rate(load(SFX + 'crash2.wav'), 1.35), s['at'] + t, db(-15 + g0))
+        if k in MAP: f, g = MAP[k]; j = 1 + (rng.random() - .5) * .08; add(fx, rate(load(SFX + f), r * j), s['at'] + t - LEAD.get(f, 0) / (r * j), db(g + g0 - 6 * dd))
     if s.get('eng', 0) is None or log[:, 0].max() < 1: continue
     # motor: audio.js'teki 4 katmanlı kayıt karışımı
     n = int(dur * SR); ft = np.arange(len(log)) / T['fps']; tt = np.arange(n) / SR; v = log[:, 0]; rp = np.zeros(len(v)); g = next((i for i, x in enumerate(GE) if v[0] <= x), 5); rpm = 4200.
@@ -81,13 +90,14 @@ for s in T['shots']:
         ph = np.floor((tt + s['at']) / .4137931) % 2; fr = np.where(ph > 0, 987.8, 659.3); k = int(.03 * SR); fr = np.convolve(np.pad(fr, (k, k), 'edge'), np.ones(k) / k, 'same')[k:-k][:n]; q = np.sign(np.sin(2 * np.pi * np.cumsum(fr) / SR)); q = filt(q[None], 1800, 'low', 2)[0]; q[:f] *= np.linspace(0, 1, f); q[-f:] *= np.linspace(1, 0, f); add(fx, np.stack([q, q]) * db(-25 + np.linspace(*(s['siren'] if isinstance(s['siren'], list) else [s['siren']] * 2), n)), s['at'])
 for h in A.get('hits', []):
     if h['k'] in SYN: y = SYN[h['k']](**({'d': h['d']} if 'd' in h else {})); add(fx, y, h['at'] - (y.shape[1] / SR if h['k'] in ('riser', 'cym') else (.3 * y.shape[1] / SR * 1.6 if h['k'] == 'whoosh' else 0)), db(h.get('g', -8)), h.get('pan', 0))
-    else: f, g = MAP[h['k']]; add(fx, rate(load(SFX + f), h.get('r', 1)), h['at'], db(h.get('g', g)), h.get('pan', 0))
+    else: f, g = MAP[h['k']]; add(fx, rate(load(SFX + f), h.get('r', 1)), h['at'] - LEAD.get(f, 0) / h.get('r', 1), db(h.get('g', g)), h.get('pan', 0))
 for v in A.get('vo', []):
     if not os.path.exists(v['f']): print('ses yok', v['f']); continue
     y = load(v['f']).copy(); y = filt(y, 90, 'high', 2); pk = np.sqrt((y ** 2).mean() + 1e-9) ; y *= db(-17) / max(pk, 1e-4) ; y = np.tanh(y * 1.25) / 1.1; add(vo, y, v['at'], db(v.get('g', 0)))
 # --- seslendirme altında müzik ve efekt kısılır
 a = np.abs(vo).max(0); k = int(.02 * SR); a = np.convolve(a, np.ones(k) / k, 'same'); on = (a > .02).astype(np.float32); on = np.convolve(np.pad(on, int(.18 * SR), 'edge'), np.hanning(int(.36 * SR)) / np.hanning(int(.36 * SR)).sum(), 'same')[int(.18 * SR):-int(.18 * SR)][:N]; on = np.clip(on * 1.6, 0, 1); du = 1 - on * (1 - db(-6.5)); df = 1 - on * (1 - db(-5))
 kick = np.abs(fx).max(0); mix = music * db(A.get('mg', -4)) * du + fx * df * db(A.get('fg', 0)) + eng * df * db(A.get('eg', 0)) + vo * db(A.get('vg', 1.5))
+lo = filt(mix, 150, 'low'); hi = mix - lo; e = uniform_filter1d(maximum_filter1d(np.abs(lo).max(0), int(.03 * SR)), int(.02 * SR)); lo *= np.minimum(1, .34 / np.maximum(e, 1e-4)); mix = lo + hi # bas ayrı sınırlanır, müziği ezmez
 if A.get('end'): mix *= env([(0, 1), (A['end'][0], 1), (A['end'][1], 0)])
 mix = np.tanh(mix * .9) ; mix /= max(1, np.abs(mix).max() / .97); sf.write(out, mix.T, SR, subtype='PCM_24')
 for n_, b in [('müzik', music), ('efekt', fx), ('motor', eng), ('ses', vo)]: print(n_, 'tepe', round(float(np.abs(b).max()), 2), 'rms dB', round(float(20 * np.log10(np.sqrt((b ** 2).mean()) + 1e-9)), 1))
