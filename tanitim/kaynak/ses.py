@@ -98,6 +98,6 @@ for v in A.get('vo', []):
 a = np.abs(vo).max(0); k = int(.02 * SR); a = np.convolve(a, np.ones(k) / k, 'same'); on = (a > .02).astype(np.float32); on = np.convolve(np.pad(on, int(.18 * SR), 'edge'), np.hanning(int(.36 * SR)) / np.hanning(int(.36 * SR)).sum(), 'same')[int(.18 * SR):-int(.18 * SR)][:N]; on = np.clip(on * 1.6, 0, 1); du = 1 - on * (1 - db(-6.5)); df = 1 - on * (1 - db(-5))
 kick = np.abs(fx).max(0); mix = music * db(A.get('mg', -4)) * du + fx * df * db(A.get('fg', 0)) + eng * df * db(A.get('eg', 0)) + vo * db(A.get('vg', 1.5))
 lo = filt(mix, 150, 'low'); hi = mix - lo; e = uniform_filter1d(maximum_filter1d(np.abs(lo).max(0), int(.03 * SR)), int(.02 * SR)); lo *= np.minimum(1, .34 / np.maximum(e, 1e-4)); mix = lo + hi # bas ayrı sınırlanır, müziği ezmez
-if A.get('end'): mix *= env([(0, 1), (A['end'][0], 1), (A['end'][1], 0)])
+if A.get('end'): mix *= env([(0, 0), (.012, 1), (A['end'][0], 1), (A['end'][1], 0)])
 mix = np.tanh(mix * .9) ; mix /= max(1, np.abs(mix).max() / .97); sf.write(out, mix.T, SR, subtype='PCM_24')
 for n_, b in [('müzik', music), ('efekt', fx), ('motor', eng), ('ses', vo)]: print(n_, 'tepe', round(float(np.abs(b).max()), 2), 'rms dB', round(float(20 * np.log10(np.sqrt((b ** 2).mean()) + 1e-9)), 1))
