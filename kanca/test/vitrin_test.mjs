@@ -23,7 +23,7 @@ const ALAN = {
   yer: kume('t mekan yazi soz kim duygu kz efekt muzik kalabalik'),
   soz: kume('t kim duygu soz cekim aci hareket kalabalik karsi karsiDuygu nesne nesneYer mekan efekt muzik kz'),
   bakis: kume('t kim duygu dis disDuygu soz kz karsi karsiDuygu nesne nesneYer mekan cekim aci hareket kalabalik efekt muzik'),
-  esya: kume('t esya yuz yuz2 yazi kimden tel kagit kalem mekan soz kim duygu efekt muzik kz'),
+  esya: kume('t arka eski yakin esya yuz yuz2 yazi kimden tel kagit kalem mekan soz kim duygu efekt muzik kz'),
   ic: kume('t kim duygu soz nesne nesneYer mekan cekim aci hareket kalabalik efekt muzik kz'),
 };
 
@@ -107,7 +107,7 @@ function denetle(dosya) {
         if (!cz && x.esya !== 'evrak' && x.esya !== 'gazete') de(y, existsSync(join(KOK, '..', ODA.EYLEM[x.esya] ? 'plan' : 'esya', x.esya + '.webp')), `resmi yok: ${x.esya}`);
         if (x.esya === 'telefon') de(y, dolu(x.kimden) && dolu(x.yazi), 'telefonda kimden ve yazi gerekli');
         if (x.esya === 'evrak') de(y, dolu(x.kimden) && dolu(x.yazi), 'evrakta kimden (belgenin adı) ve yazi gerekli');
-        if (['foto', 'golge', 'yuzlesme'].includes(x.esya)) de(y, adlar.has(x.yuz) && (x.esya !== 'yuzlesme' || (adlar.has(x.yuz2) && x.yuz2 !== x.yuz)), `${x.esya}: kim olduğu (yuz) yazılmalı`);
+        if (['foto', 'golge', 'yuzlesme'].includes(x.esya)) de(y, x.arka || adlar.has(x.yuz) && (x.esya !== 'yuzlesme' || (adlar.has(x.yuz2) && x.yuz2 !== x.yuz)), `${x.esya}: kim olduğu (yuz) yazılmalı`);
         if (x.esya === 'mektup') de(y, dolu(x.yazi), 'mektupta yazi gerekli');
         if (x.yazi) de(y, x.yazi.length <= 60, `yazi uzun (${x.yazi.length})`);
       }

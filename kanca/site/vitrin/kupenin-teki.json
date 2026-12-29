@@ -1,0 +1,752 @@
+{
+  "id": "kupenin-teki",
+  "baslik": "Küpenin Teki",
+  "slogan": "Kayıp küpem, küs komşumun çöpünden çıktı.",
+  "ozet": "Nermin, otuz yıldır tek kelime etmediği karşı komşusu Şükran'ın 4 gün sonra taşınacağını merdivene dizilen kolilerden öğreniyor. Sevinmesi gerekirken gözü kapıda, çünkü bir zamanlar kardeş bildiği bu kadına soramadığı tek bir soru var.",
+  "tur": "aile",
+  "tema": "gizem",
+  "gizli": "Cemile altınları Turgut'un aldığını söylerken doğruyu söylüyor, ama Nermin'in küpesini boş kutuya iki dostu ayırmak için kendi eliyle koyduğunu bilerek saklıyor.",
+  "ipucu": "Eski fotoğrafın kesik kenarında, Nermin'in omzuna konmuş, parmağında yüksük olan üçüncü bir el",
+  "kadro": [
+    {
+      "ad": "Nermin",
+      "oyuncu": "k_zincir",
+      "rol": "Emekli terzi, Erdem'in annesi",
+      "istek": "Şükran gitmeden, otuz yıl önce neden sırt çevirdiğini onun ağzından duymak istiyor.",
+      "sir": "Küpenin öbür tekini dikiş kutusunda saklıyor ve Şükran'ı özlediğini kimseye söylemedi.",
+      "ses": "orta",
+      "konusma": "Kısa, iğneli cümleler kurar, lafı dikişe nakışa getirir; özlediğini söylemekten kaçıp kızgınmış gibi yapar.",
+      "tanit": "Herkesin söküğünü diktim, kendiminkini hep sonraya bıraktım.",
+      "kostum": 1
+    },
+    {
+      "ad": "Şükran",
+      "oyuncu": "k_orgu",
+      "rol": "Nermin'in küs komşusu",
+      "istek": "4 gün içinde evi boşaltıp kimseyle vedalaşmadan gitmek istiyor.",
+      "sir": "Tenekeyi çöpe dalgınlıkla değil, Nermin görsün diye onun geçeceği saatte bıraktı.",
+      "ses": "yasli",
+      "konusma": "Ağır ağır, az kelimeyle konuşur, sorulara soruyla karşılık verir; kırıldığını söylemez, yalnız kapıyı gösterir.",
+      "tanit": "Ben kapımı bir kere kaparım, evladım, bir kere.",
+      "kostum": 1
+    },
+    {
+      "ad": "Turgut",
+      "oyuncu": "e_bez",
+      "rol": "Nermin'in kocası, emekli tesisatçı",
+      "istek": "Taşınma bitene kadar karısının karşı kapıya hiç yaklaşmamasını istiyor.",
+      "sir": "İki kadının ortak dükkân için biriktirdiği 43 altını otuz yıl önce o aldı ve suçun Şükran'da kalmasına göz yumdu.",
+      "ses": "kalin",
+      "konusma": "Emir verir gibi kesik konuşur, sıkışınca musluktan borudan söz açar; geçmişle ilgili her soruyu yemekle, işle geçiştirir.",
+      "tanit": "Bu apartmanda damlayan her musluğu ben susturdum.",
+      "kostum": 1
+    },
+    {
+      "ad": "Erdem",
+      "oyuncu": "e_kazak",
+      "rol": "Nermin'in oğlu, bağlama ustası",
+      "istek": "Annesini arka odayı ona atölye olarak vermeye ikna etmek istiyor.",
+      "sir": "İşiten kulağının da zayıfladığını, yakında yaptığı sazları duyamayacağını ailesinden saklıyor.",
+      "ses": "orta",
+      "konusma": "Yumuşak ve duraklayarak konuşur, duymadığını belli etmemek için şakaya vurur; kendi sağlığından söz etmekten kaçar.",
+      "tanit": "Saz yaparım, sesini önce parmağımla dinlerim.",
+      "kostum": 1
+    },
+    {
+      "ad": "Cemile",
+      "oyuncu": "k_nine",
+      "rol": "Alt kat komşusu, Nermin'in sırdaşı",
+      "istek": "Nermin'i taşınma telaşından uzak tutup her akşamki gibi çaya indirmek istiyor.",
+      "sir": "Ortak dükkâna alınmadığı için merdivende bulduğu küpeyi boş tenekeye koydu, sonra iki kadına da yıllarca yalan laf taşıdı.",
+      "ses": "ince",
+      "konusma": "Tatlı tatlı, uzun uzun anlatır, araya dua ve ikram sokar; tam önemli yerde susup karşısındakinin tamamlamasını bekler.",
+      "tanit": "Benim çaydanlık iner kalkar, bu apartmanın derdi bitmez.",
+      "kostum": 1
+    }
+  ],
+  "yay": [
+    {
+      "no": 1,
+      "baslik": "Çöpteki Teneke",
+      "olay": "Nermin, Şükran'ın çöpe bıraktığı tenekede kayıp küpesini ve ikisinin fotoğrafını bulur, fotoğrafın arkasında Şükran'ın el yazısını okur: \"43 altını aldın, küpeni unuttun.\"",
+      "kanca": "Altınları Nermin almadıysa küpesi o kutuya nasıl girdi?"
+    },
+    {
+      "no": 2,
+      "baslik": "Otuz Yıllık Zil",
+      "olay": "Nermin küpeyle Şükran'ın zilini çalar, Şükran onu boş tenekenin içinde bulduğunu söylerken Turgut araya girip küpenin bir düğünde düştüğü yalanını uydurur ve kapı Nermin'in yüzüne kapanır.",
+      "kanca": "Turgut, karısının gözünün içine bakarak neden yalan söyledi?"
+    },
+    {
+      "no": 3,
+      "baslik": "Kolideki Küpe",
+      "olay": "Turgut gece küpeyi evden alıp Şükran'ın kolisine gizler, sabah da bütün apartmanın önünde koliyi açtırıp Şükran'ı hırsızlıkla suçlar.",
+      "kanca": "Babasını gece merdivende gören Erdem konuşacak mı, susacak mı?"
+    },
+    {
+      "no": 4,
+      "baslik": "Oğlun Gördüğü",
+      "olay": "Erdem gördüğünü annesine anlatır, Nermin komşuları yeniden merdivene toplayıp Şükran'ın suçsuz olduğunu ve küpeyi koliye kocasının koyduğunu herkesin önünde söyler.",
+      "kanca": "Turgut, küçücük bir küpeden kurtulmak için neden kendini rezil etmeyi göze aldı?"
+    },
+    {
+      "no": 5,
+      "baslik": "Cemile'nin Çayı",
+      "olay": "Cemile, otuz yıl önce tenekeyi Turgut'un kolunun altında gördüğünü Nermin'e anlatır, köşeye sıkışan Turgut da 43 altını aldığını itiraf eder.",
+      "kanca": "Eve tek kuruş girmediyse Turgut o altınları nereye harcadı?"
+    },
+    {
+      "no": 6,
+      "baslik": "Altının Sesi",
+      "olay": "Turgut altınların on yaşındaki Erdem'in kulak ameliyatına gittiğini açıklar ve Nermin'i, Şükran'a tek kelime ederse oğluna her şeyi anlatmakla tehdit eder.",
+      "kanca": "Nermin dostunun hakkını mı verecek, oğlunun huzurunu mu koruyacak?"
+    },
+    {
+      "no": 7,
+      "baslik": "Kolideki Bilezikler",
+      "olay": "Nermin susmayı seçip bileziklerini gizlice Şükran'ın kolisine koyar, onları bulan Şükran bunu suçun itirafı sayar ve küpeyi Nermin'in avucuna geri bırakır.",
+      "kanca": "Nermin, oğlu öğrenmesin diye yapmadığı hırsızlığı üstlenecek mi?"
+    },
+    {
+      "no": 8,
+      "baslik": "Ulaşmayan Haber",
+      "olay": "Kavgayı duyan Erdem gerçeği öğrenip Şükran'dan özür dilemeye gider, Şükran ise o yıl altınların ameliyata harcanması için Nermin'e Cemile'yle haber yolladığını söyler.",
+      "kanca": "Otuz yıllık küslüğü önleyecek o haber neden Nermin'e hiç ulaşmadı?"
+    },
+    {
+      "no": 9,
+      "baslik": "İki Yemin",
+      "olay": "Nermin herkesi yüzleştirir, Cemile haberi Turgut'a ilettiğini söyler, Turgut ise altınları aldığını ama küpeye o gün hiç dokunmadığını haykırır ve Nermin onu evden gönderir.",
+      "kanca": "Turgut bu kez doğru söylüyorsa küpeyi boş kutuya kim koydu?"
+    },
+    {
+      "no": 10,
+      "baslik": "Omuzdaki El",
+      "olay": "Kamyon yüklenirken Nermin, fotoğrafta omzuna konmuş yüksüklü elin Cemile'ye ait olduğunu anlar ve Cemile, dükkâna alınmadığı için küpeyi kutuya kendisinin koyduğunu itiraf eder.",
+      "kanca": "Nermin küpenin öbür tekini de alıp Şükran'ın peşinden kamyona mı koşacak, yoksa önce Cemile'yle mi hesaplaşacak?"
+    }
+  ],
+  "bolumler": {
+    "1": {
+      "baslik": "Çöpteki Teneke",
+      "planlar": [
+        {
+          "t": "soz",
+          "mekan": "merdiven",
+          "kim": "Nermin",
+          "duygu": "sinsi",
+          "cekim": "genis",
+          "soz": "Turgut, sor şuna, nereye taşınıyormuş?",
+          "karsi": "Şükran",
+          "karsiDuygu": "sakin",
+          "muzik": "gerilim"
+        },
+        {
+          "t": "soz",
+          "mekan": "merdiven",
+          "kim": "Şükran",
+          "duygu": "sakin",
+          "cekim": "yakin",
+          "soz": "Söyle ona, dört gün daha dayanamaz mıymış?",
+          "hareket": "cikar"
+        },
+        {
+          "t": "soz",
+          "mekan": "merdiven",
+          "kim": "Turgut",
+          "duygu": "ofkeli",
+          "cekim": "omuz",
+          "soz": "Kırk üç altını yedi, hâlâ konuşuyor. Bırak gitsin.",
+          "karsi": "Nermin",
+          "karsiDuygu": "kirgin"
+        },
+        {
+          "t": "soz",
+          "mekan": "merdiven",
+          "kim": "Nermin",
+          "duygu": "kirgin",
+          "cekim": "yakin",
+          "soz": "Dükkân açacaktık onunla. Kardeşim derdim ben.",
+          "muzik": "huzun"
+        },
+        {
+          "t": "yer",
+          "mekan": "kapi",
+          "yazi": "Aynı akşam",
+          "kim": "Turgut",
+          "soz": "Çöpü bırak, Şükran'ın attıklarını elleme!",
+          "muzik": "gizem"
+        },
+        {
+          "t": "esya",
+          "mekan": "kapi",
+          "esya": "cizim:7pxvba",
+          "kim": "Nermin",
+          "soz": "Bu teneke… Altınlar bunun içindeydi!",
+          "efekt": "carpma"
+        },
+        {
+          "t": "esya",
+          "mekan": "kapi",
+          "esya": "cizim:17hvhwd",
+          "kim": "Nermin",
+          "soz": "Küpem bu benim. Kayıp teki."
+        },
+        {
+          "t": "esya",
+          "mekan": "oturma",
+          "esya": "foto",
+          "yuz": "Nermin",
+          "yuz2": "Şükran",
+          "eski": true,
+          "efekt": "yavas"
+        },
+        {
+          "t": "esya",
+          "mekan": "oturma",
+          "esya": "cizim:1x3rg75",
+          "kim": "Nermin",
+          "soz": "Fotoğrafı böyle yamuk kesen Şükran mı?",
+          "efekt": "carpma",
+          "muzik": "sus"
+        },
+        {
+          "t": "esya",
+          "mekan": "oturma",
+          "esya": "foto",
+          "yazi": "43 altını aldın, küpeni unuttun.",
+          "kim": "Nermin",
+          "soz": "Kırk üç altını aldın, küpeni unuttun.",
+          "arka": true,
+          "eski": true
+        },
+        {
+          "t": "soz",
+          "mekan": "oturma",
+          "kim": "Nermin",
+          "duygu": "saskin",
+          "cekim": "yakin",
+          "soz": "Beni hırsız bilmiş… Ben de onu.",
+          "aci": "ustten",
+          "nesne": "cizim:17hvhwd",
+          "nesneYer": "on",
+          "efekt": "kalp"
+        },
+        {
+          "t": "soz",
+          "mekan": "oturma",
+          "kim": "Turgut",
+          "duygu": "korkmus",
+          "cekim": "ikili",
+          "soz": "Bırak küpeyi… Mutfakta musluk damlatıyor.",
+          "karsi": "Nermin",
+          "karsiDuygu": "ofkeli",
+          "muzik": "gerilim"
+        },
+        {
+          "t": "esya",
+          "mekan": "merdiven",
+          "esya": "cizim:1v3rlsd",
+          "kim": "Nermin",
+          "soz": "Küpemi o tenekeye kim koydu, Turgut?",
+          "efekt": "yavas"
+        }
+      ],
+      "son": {
+        "soru": "Basarsa evindeki huzur gider. Kapıyı mı açtırsın, kocasını mı konuştursun?",
+        "a": {
+          "etiket": "Zile bassın",
+          "yon": "Nermin otuz yıl sonra Şükran'la yüz yüze gelir ama Turgut da araya girip kendi yalanını kurmaya fırsat bulur."
+        },
+        "b": {
+          "etiket": "Turgut'u sıkıştırsın",
+          "yon": "Nermin kocasının küpeden neden korktuğunu kurcalar ama gürültüyü duyan Şükran kapısını içeriden kilitler."
+        }
+      },
+      "hatirla": "Dört gün sonra taşınacak Şükran'ın çöpe bıraktığı eski altın tenekesinden Nermin'in kayıp nar küpesi ve ikisinin kesik kenarlı fotoğrafı çıktı; arkasında Şükran'ın yazısıyla \"43 altını aldın, küpeni unuttun.\" yazıyor, yani otuz yıldır ikisi de birbirini hırsız biliyormuş. Turgut küpeyi görünce korktu, altınları kendisinin aldığını söylemedi; Nermin küpesinin tenekeye nasıl girdiğini bilmiyor, fotoğraftaki yüksüklü üçüncü ele dikkat etmedi ve parmağı Şükran'ın zilinde kaldı.",
+      "juri": {
+        "egri": [
+          66,
+          76,
+          70,
+          68,
+          38,
+          82,
+          74,
+          40,
+          62,
+          55,
+          80,
+          86,
+          72,
+          84
+        ],
+        "izleyici": [
+          {
+            "ad": "Gülten",
+            "puan": 7,
+            "kacis": null,
+            "yorum": "İki kadın da birbirini hırsız bilmiş, içim yandı. Zili bekliyorum."
+          },
+          {
+            "ad": "Emirhan",
+            "puan": 5,
+            "kacis": 5,
+            "yorum": "Komşu lafı idare eder de kapı yazısında parmağım kaydı gitti."
+          },
+          {
+            "ad": "Selin",
+            "puan": 6,
+            "kacis": null,
+            "yorum": "Atışma iyi, ama kocanın parmağı olduğu fazla erken belli oluyor."
+          },
+          {
+            "ad": "Hakan",
+            "puan": 5,
+            "kacis": null,
+            "yorum": "Otuz yıllık teneke bugün çöpten çıkıyor. Kim attı, niye şimdi?"
+          },
+          {
+            "ad": "Nisa",
+            "puan": 7,
+            "kacis": null,
+            "yorum": "Nermin'in kardeşim derdim demesi yetti, ikisinin barışmasını istiyorum."
+          }
+        ],
+        "sorun": [
+          {
+            "no": 6,
+            "neden": "Teneke kimin çöpünde, neden şimdi ortaya çıktı, anlaşılmıyor.",
+            "oneri": "Çöpün kime ait olduğu ve tenekeyi kimin attığı sezdirilsin."
+          },
+          {
+            "no": 10,
+            "neden": "Arka yazıdan söz ediliyor, resimde kesik ön yüz var.",
+            "oneri": "Söz kesik kenara ve yüksüklü ele bağlansın; yazı sonraya kalsın."
+          },
+          {
+            "no": 13,
+            "neden": "Turgut hemen açık veriyor; üçüncü çekimle birlikte suçlu belli.",
+            "oneri": "Turgut telaşını musluk, iş bahanesiyle örtsün; şüphe yavaş büyüsün."
+          }
+        ],
+        "puan": 6,
+        "oto": true,
+        "eski": true
+      },
+      "duzeltme": 4
+    },
+    "1a": {
+      "baslik": "Otuz Yıllık Zil",
+      "planlar": [
+        {
+          "t": "esya",
+          "mekan": "merdiven",
+          "esya": "cizim:1v3rlsd",
+          "kim": "Nermin",
+          "soz": "Otuz yıldır sökük bu Turgut, yeter!",
+          "duygu": "ofkeli",
+          "muzik": "gerilim"
+        },
+        {
+          "t": "esya",
+          "mekan": "merdiven",
+          "esya": "cizim:vgzp27",
+          "kim": "Şükran",
+          "soz": "Otuz yıl sonra zil mi çalıyorsun?",
+          "duygu": "saskin",
+          "efekt": "carpma"
+        },
+        {
+          "t": "soz",
+          "mekan": "merdiven",
+          "kim": "Nermin",
+          "duygu": "ofkeli",
+          "cekim": "genis",
+          "soz": "Küpem senin tenekende ne arıyor?",
+          "karsi": "Şükran",
+          "karsiDuygu": "sakin",
+          "hareket": "yaklasir"
+        },
+        {
+          "t": "esya",
+          "mekan": "merdiven",
+          "esya": "cizim:17hvhwd",
+          "kim": "Şükran",
+          "soz": "Kırk üç altınımız gitmişti, içinde bu kaldı.",
+          "duygu": "sakin",
+          "muzik": "gizem"
+        },
+        {
+          "t": "bakis",
+          "mekan": "merdiven",
+          "kim": "Şükran",
+          "duygu": "saskin",
+          "cekim": "cokyakin",
+          "dis": "Nermin",
+          "soz": "Ben almadım ki! Sen aldın sandım.",
+          "disDuygu": "saskin"
+        },
+        {
+          "t": "soz",
+          "mekan": "merdiven",
+          "kim": "Şükran",
+          "duygu": "saskin",
+          "cekim": "ikili",
+          "soz": "Sen almadıysan, o altınları kim…",
+          "karsi": "Nermin",
+          "karsiDuygu": "saskin"
+        },
+        {
+          "t": "esya",
+          "mekan": "merdiven",
+          "esya": "cizim:uosmfz",
+          "kim": "Turgut",
+          "soz": "Düğünde düştü o küpe! Gözümle gördüm!",
+          "duygu": "korkmus",
+          "efekt": "carpma",
+          "muzik": "gerilim"
+        },
+        {
+          "t": "soz",
+          "mekan": "merdiven",
+          "kim": "Nermin",
+          "duygu": "saskin",
+          "cekim": "yakin",
+          "soz": "Hangi düğünde?"
+        },
+        {
+          "t": "soz",
+          "mekan": "merdiven",
+          "kim": "Turgut",
+          "duygu": "sinsi",
+          "cekim": "gogus",
+          "soz": "Halanın kızınınkinde. Şükran yerden aldı, sustu.",
+          "aci": "alttan"
+        },
+        {
+          "t": "soz",
+          "mekan": "merdiven",
+          "kim": "Şükran",
+          "duygu": "kirgin",
+          "cekim": "omuz",
+          "soz": "Sen de inandın mı buna?",
+          "karsi": "Nermin",
+          "karsiDuygu": "saskin"
+        },
+        {
+          "t": "bakis",
+          "mekan": "merdiven",
+          "kim": "Nermin",
+          "duygu": "kirgin",
+          "cekim": "yakin",
+          "nesne": "cizim:17hvhwd",
+          "nesneYer": "on",
+          "efekt": "yavas"
+        },
+        {
+          "t": "esya",
+          "mekan": "merdiven",
+          "esya": "cizim:1yfs6rt",
+          "kim": "Şükran",
+          "soz": "Kolilerim bekliyor. Hadi evine.",
+          "duygu": "kirgin",
+          "efekt": "sarsinti",
+          "muzik": "sus"
+        },
+        {
+          "t": "bakis",
+          "mekan": "merdiven",
+          "kim": "Turgut",
+          "duygu": "korkmus",
+          "cekim": "cokyakin",
+          "dis": "Nermin",
+          "soz": "O düğüne sen gelmedin ki.",
+          "disDuygu": "sakin",
+          "hareket": "irkilir"
+        },
+        {
+          "t": "soz",
+          "mekan": "merdiven",
+          "kim": "Turgut",
+          "duygu": "sinsi",
+          "cekim": "yakin",
+          "soz": "Ver şu küpeyi… Yemek soğuyor.",
+          "efekt": "kalp",
+          "muzik": "gerilim"
+        }
+      ],
+      "son": {
+        "soru": "Avucundaki tek kanıt gidiyor. Kocasına mı versin, kapının altından mı atsın?",
+        "a": {
+          "etiket": "Küpeyi kocasına versin",
+          "yon": "Turgut rahatlar ve gece küpeden kurtulmaya kalkar, Nermin de uyur gibi yapıp onun ne yapacağını izler ama kanıtı elinden çıkmış olur."
+        },
+        "b": {
+          "etiket": "Kapının altından atsın",
+          "yon": "Küpe Şükran'ın eline geçer ve Nermin'in ona inandığını gösterir, ama Turgut'a da Şükran'ı hırsızlıkla suçlama fırsatı doğar."
+        }
+      },
+      "hatirla": "Nermin aynı akşam Şükran'ın zilini çaldı; Şükran 43 altın gidince tenekede yalnız nar küpenin kaldığını söyledi, Nermin altınları kendisinin almadığını, Şükran'dan bildiğini açıkladı, tam altınları kimin aldığı sorulurken Turgut araya girip küpenin otuz yıl önce Nermin'in halasının kızının düğününde düştüğü ve Şükran'ın yerden aldığı yalanını uydurdu. Nermin susunca Şükran kapıyı yüzüne kapattı; Nermin, Turgut'un o düğüne hiç gelmediğini yüzüne söyledi ama altınları onun aldığını henüz bilmiyor, küpe Nermin'in avucunda ve Turgut'un eli ona uzanıyor."
+    },
+    "1b": {
+      "baslik": "Kilitli Kapı",
+      "planlar": [
+        {
+          "t": "soz",
+          "mekan": "merdiven",
+          "kim": "Nermin",
+          "duygu": "ofkeli",
+          "cekim": "genis",
+          "soz": "Bırak musluğu, küpeden niye korktun sen?",
+          "karsi": "Turgut",
+          "karsiDuygu": "korkmus",
+          "hareket": "yaklasir",
+          "muzik": "gerilim"
+        },
+        {
+          "t": "esya",
+          "mekan": "merdiven",
+          "esya": "cizim:17hvhwd",
+          "kim": "Turgut",
+          "soz": "Ne korkması? Kardeşimin düğününde düştü o."
+        },
+        {
+          "t": "soz",
+          "mekan": "merdiven",
+          "kim": "Nermin",
+          "duygu": "ofkeli",
+          "cekim": "yakin",
+          "soz": "Düğünde düşen küpe tenekeye nasıl girmiş?"
+        },
+        {
+          "t": "esya",
+          "mekan": "merdiven",
+          "esya": "cizim:1yfs6rt",
+          "efekt": "carpma"
+        },
+        {
+          "t": "bakis",
+          "mekan": "merdiven",
+          "kim": "Nermin",
+          "duygu": "saskin",
+          "cekim": "cokyakin",
+          "dis": "Turgut",
+          "soz": "Bak, suçlu olmasa kapıyı kilitler miydi?",
+          "disDuygu": "sinsi"
+        },
+        {
+          "t": "soz",
+          "mekan": "merdiven",
+          "kim": "Nermin",
+          "duygu": "sinsi",
+          "cekim": "omuz",
+          "soz": "Teneke boşaldığı gün sen neredeydin?",
+          "karsi": "Turgut",
+          "karsiDuygu": "saskin"
+        },
+        {
+          "t": "soz",
+          "mekan": "merdiven",
+          "kim": "Turgut",
+          "duygu": "sakin",
+          "cekim": "yakin",
+          "soz": "Bolu'da, şantiyede. Bir hafta boru döşedim ya!"
+        },
+        {
+          "t": "soz",
+          "mekan": "merdiven",
+          "kim": "Nermin",
+          "duygu": "sinsi",
+          "cekim": "gogus",
+          "soz": "Yok yok, küpemi oraya sen koydun.",
+          "nesne": "cizim:17hvhwd",
+          "nesneYer": "on",
+          "muzik": "sus"
+        },
+        {
+          "t": "soz",
+          "mekan": "merdiven",
+          "kim": "Turgut",
+          "duygu": "ofkeli",
+          "cekim": "ikili",
+          "soz": "Koymadım! Baktım, bomboştu, küpe falan yoktu içinde!",
+          "karsi": "Nermin",
+          "karsiDuygu": "saskin",
+          "efekt": "sarsinti"
+        },
+        {
+          "t": "soz",
+          "mekan": "merdiven",
+          "kim": "Nermin",
+          "duygu": "sakin",
+          "cekim": "cokyakin",
+          "soz": "Dikişin attı bak. Hani Bolu'daydın?"
+        },
+        {
+          "t": "bakis",
+          "mekan": "merdiven",
+          "kim": "Turgut",
+          "duygu": "korkmus",
+          "cekim": "yakin",
+          "dis": "Şükran",
+          "soz": "İçini ne zaman gördün, Turgut?",
+          "disDuygu": "sakin",
+          "aci": "ustten",
+          "hareket": "irkilir",
+          "muzik": "gizem"
+        },
+        {
+          "t": "soz",
+          "mekan": "merdiven",
+          "kim": "Nermin",
+          "duygu": "kirgin",
+          "cekim": "genis",
+          "soz": "Otuz yıl sustu… İlk lafı sana mı etti?",
+          "karsi": "Turgut",
+          "karsiDuygu": "korkmus"
+        },
+        {
+          "t": "soz",
+          "mekan": "merdiven",
+          "kim": "Turgut",
+          "duygu": "sinsi",
+          "cekim": "omuz",
+          "soz": "O kapı açılırsa ben bu eve dönmem.",
+          "karsi": "Nermin",
+          "karsiDuygu": "saskin",
+          "hareket": "yaklasir",
+          "muzik": "gerilim"
+        },
+        {
+          "t": "esya",
+          "mekan": "merdiven",
+          "esya": "cizim:gaphi0",
+          "kim": "Şükran",
+          "soz": "Küpeyi ver Nermin. Kocan dışarıda kalsın.",
+          "efekt": "yavas"
+        }
+      ],
+      "son": {
+        "soru": "Küpe giderse elinde kanıt kalmaz. Kendisi mi versin, Turgut'a mı verdirsin?",
+        "a": {
+          "etiket": "Küpeyi kendisi versin",
+          "yon": "Nermin küpeyi Şükran'ın avucuna bırakıp içeri girer ama dışarıda kalan Turgut, kapı açıkken kolilere yaklaşmanın yolunu bulur."
+        },
+        "b": {
+          "etiket": "Turgut'a verdirsin",
+          "yon": "Nermin küpeyi kocasının eline tutuşturup Şükran'la yüzleştirir ama Turgut küpeyi cebine atıp merdivenden aşağı kaçar."
+        }
+      },
+      "hatirla": "Nermin sıkıştırınca Turgut küpenin kardeşinin düğününde düştüğünü, 43 altın kaybolduğunda bir hafta Bolu'da şantiyede olduğunu söyledi; sonra tenekeye baktığını, boş olduğunu ve içinde küpe olmadığını ağzından kaçırdı, ama altınları aldığını söylemedi. Gürültüden korkup kapısını kilitleyen Şükran bunu duydu, otuz yıl sonra ilk sözünü Turgut'a etti, kapıyı zincirli aralayıp Nermin'den küpeyi istedi; Turgut kapı açılırsa eve dönmeyeceğini söyledi, küpe hâlâ Nermin'in elinde ve tenekeye kimin koyduğunu bilmiyor."
+    }
+  },
+  "yildiz": {
+    "ad": "nar küpe",
+    "kod": "cizim:17hvhwd",
+    "tarif": "Nar biçiminde tek altın küpe, kırmızı mineli, parmak ucu kadar; tepesindeki küçük tacın bir dişi kırık",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 800\" width=\"1000\" height=\"1000\"><defs><radialGradient id=\"gb\" cx=\"32%\" cy=\"24%\" r=\"85%\"><stop offset=\"0\" stop-color=\"#f3d998\"/><stop offset=\"0.3\" stop-color=\"#d0a24f\"/><stop offset=\"0.65\" stop-color=\"#94662b\"/><stop offset=\"1\" stop-color=\"#4a2a17\"/></radialGradient><radialGradient id=\"en\" cx=\"34%\" cy=\"27%\" r=\"80%\"><stop offset=\"0\" stop-color=\"#d9604c\"/><stop offset=\"0.25\" stop-color=\"#b5322f\"/><stop offset=\"0.55\" stop-color=\"#8a1c25\"/><stop offset=\"0.8\" stop-color=\"#5c101d\"/><stop offset=\"1\" stop-color=\"#360a16\"/></radialGradient><linearGradient id=\"cr\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0.3\"><stop offset=\"0\" stop-color=\"#e9c67c\"/><stop offset=\"0.3\" stop-color=\"#d3a653\"/><stop offset=\"0.65\" stop-color=\"#9a6b2e\"/><stop offset=\"1\" stop-color=\"#55321a\"/></linearGradient><linearGradient id=\"bk\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#c0914a\"/><stop offset=\"0.4\" stop-color=\"#8b5e2b\"/><stop offset=\"0.75\" stop-color=\"#573319\"/><stop offset=\"1\" stop-color=\"#2d1611\"/></linearGradient><linearGradient id=\"wr\" gradientUnits=\"userSpaceOnUse\" x1=\"390\" y1=\"90\" x2=\"560\" y2=\"290\"><stop offset=\"0\" stop-color=\"#ecca84\"/><stop offset=\"0.35\" stop-color=\"#cb9d4d\"/><stop offset=\"0.7\" stop-color=\"#9c6e32\"/><stop offset=\"1\" stop-color=\"#77502a\"/></linearGradient><linearGradient id=\"rb\" gradientUnits=\"userSpaceOnUse\" x1=\"300\" y1=\"350\" x2=\"480\" y2=\"690\"><stop offset=\"0\" stop-color=\"#f0d08a\"/><stop offset=\"0.35\" stop-color=\"#cc9c4b\"/><stop offset=\"0.7\" stop-color=\"#93652c\"/><stop offset=\"1\" stop-color=\"#5e3a1c\"/></linearGradient><radialGradient id=\"gl\" cx=\"50%\" cy=\"50%\" r=\"50%\"><stop offset=\"0\" stop-color=\"#ffe3b8\" stop-opacity=\"0.75\"/><stop offset=\"0.45\" stop-color=\"#f6a983\" stop-opacity=\"0.35\"/><stop offset=\"1\" stop-color=\"#d9604c\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"bn\" cx=\"50%\" cy=\"50%\" r=\"50%\"><stop offset=\"0\" stop-color=\"#d8683f\" stop-opacity=\"0.5\"/><stop offset=\"1\" stop-color=\"#8a1c25\" stop-opacity=\"0\"/></radialGradient><linearGradient id=\"sh\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1d0b13\" stop-opacity=\"0.65\"/><stop offset=\"1\" stop-color=\"#1d0b13\" stop-opacity=\"0\"/></linearGradient><clipPath id=\"ce\"><path d=\"M400 358C465 346 566 392 571 516C574 615 495 680 400 688C305 680 226 615 229 516C234 392 335 346 400 358Z\"/></clipPath><clipPath id=\"cb\"><path d=\"M400 332C470 318 592 370 597 515C600 632 510 704 400 713C290 704 200 632 203 515C208 370 330 318 400 332Z\"/></clipPath></defs><g transform=\"rotate(14 400 400)\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M400 332C470 318 592 370 597 515C600 632 510 704 400 713C290 704 200 632 203 515C208 370 330 318 400 332Z\" fill=\"url(#gb)\" stroke=\"#1d0b13\" stroke-width=\"6\"/><g clip-path=\"url(#cb)\"><path d=\"M212 520C214 400 300 344 380 342\" fill=\"none\" stroke=\"#fff0c4\" stroke-opacity=\"0.65\" stroke-width=\"5\"/><path d=\"M590 470C602 590 530 676 440 702\" fill=\"none\" stroke=\"#a9c3d2\" stroke-opacity=\"0.7\" stroke-width=\"4\"/><path d=\"M216 570C236 640 300 692 380 702\" fill=\"none\" stroke=\"#3a1d12\" stroke-opacity=\"0.35\" stroke-width=\"7\"/><path d=\"M222 452L230 440M218 548L225 562M318 688L330 690M540 420L550 432\" fill=\"none\" stroke=\"#4a2a17\" stroke-opacity=\"0.6\" stroke-width=\"2\"/></g><path d=\"M400 358C465 346 566 392 571 516C574 615 495 680 400 688C305 680 226 615 229 516C234 392 335 346 400 358Z\" fill=\"url(#en)\" stroke=\"#2a0a12\" stroke-width=\"3\"/><g clip-path=\"url(#ce)\"><path d=\"M400 356C290 430 290 610 400 690C510 610 510 430 400 356Z\" fill=\"#c8443a\" fill-opacity=\"0.14\"/><path d=\"M400 356C510 430 510 610 400 690C500 690 580 620 575 510C570 390 470 340 400 356Z\" fill=\"#26060f\" fill-opacity=\"0.28\"/><path d=\"M240 590C300 660 480 670 566 560L570 700L230 700Z\" fill=\"#26060f\" fill-opacity=\"0.25\"/><ellipse cx=\"440\" cy=\"625\" rx=\"110\" ry=\"48\" fill=\"url(#bn)\"/><ellipse cx=\"312\" cy=\"445\" rx=\"82\" ry=\"98\" fill=\"url(#gl)\" transform=\"rotate(24 312 445)\"/><path d=\"M320 340L480 340C500 372 470 404 400 406C335 404 300 376 320 340Z\" fill=\"url(#sh)\"/><path d=\"M400 354C288 430 288 612 400 692M400 354C512 430 512 612 400 692\" fill=\"none\" stroke=\"#25080f\" stroke-width=\"13\"/><path d=\"M400 354C288 430 288 612 400 692M400 354C512 430 512 612 400 692\" fill=\"none\" stroke=\"url(#rb)\" stroke-width=\"8\"/><path d=\"M368 384C296 460 298 590 372 664\" fill=\"none\" stroke=\"#fff0c4\" stroke-opacity=\"0.7\" stroke-width=\"2\"/><path d=\"M446 400C494 470 494 570 450 638\" fill=\"none\" stroke=\"#f3d998\" stroke-opacity=\"0.4\" stroke-width=\"2\"/><path d=\"M508 556L526 548L540 560L534 578L542 592L522 598L506 584L512 570Z\" fill=\"#a87a38\" stroke=\"#2a0a12\" stroke-width=\"2\"/><path d=\"M512 560L526 553L536 562\" fill=\"none\" stroke=\"#3a1510\" stroke-opacity=\"0.7\" stroke-width=\"4\"/><path d=\"M516 590L532 588\" fill=\"none\" stroke=\"#efcf8c\" stroke-opacity=\"0.8\" stroke-width=\"2\"/><path d=\"M508 584L494 604L498 622M540 560L554 546\" fill=\"none\" stroke=\"#25060e\" stroke-opacity=\"0.75\" stroke-width=\"2\"/><path d=\"M352 498L388 462M362 512L380 494M262 560L286 584M420 576L446 556M272 520L280 540\" fill=\"none\" stroke=\"#f2b79a\" stroke-opacity=\"0.3\" stroke-width=\"2\"/><path d=\"M560 450C574 540 540 618 478 660\" fill=\"none\" stroke=\"#a9c3d2\" stroke-opacity=\"0.45\" stroke-width=\"3\"/><path d=\"M264 462C268 424 290 396 316 386C324 384 324 392 316 398C296 412 286 434 280 462C277 474 263 474 264 462Z\" fill=\"#fff3dc\" fill-opacity=\"0.85\"/><ellipse cx=\"270\" cy=\"494\" rx=\"6\" ry=\"9\" fill=\"#fff3dc\" fill-opacity=\"0.7\"/></g><path d=\"M334 282C336 256 346 230 356 208C370 226 382 246 396 264C412 246 428 226 446 210C456 232 464 256 466 284L440 318L360 318Z\" fill=\"url(#bk)\" stroke=\"#1d0b13\" stroke-width=\"5\"/><path d=\"M356 222C350 240 346 258 345 274M446 224C452 242 455 258 456 272\" fill=\"none\" stroke=\"#e9c67c\" stroke-opacity=\"0.45\" stroke-width=\"2\"/><ellipse cx=\"400\" cy=\"292\" rx=\"58\" ry=\"22\" fill=\"#2a1210\" fill-opacity=\"0.8\"/><path d=\"M400 300L400 238\" fill=\"none\" stroke=\"#1d0b13\" stroke-width=\"16\"/><path d=\"M400 300L400 238\" fill=\"none\" stroke=\"#b38541\" stroke-width=\"10\"/><circle cx=\"400\" cy=\"216\" r=\"22\" fill=\"none\" stroke=\"#1d0b13\" stroke-width=\"16\"/><circle cx=\"400\" cy=\"216\" r=\"22\" fill=\"none\" stroke=\"url(#cr)\" stroke-width=\"10\"/><path d=\"M381 208C385 199 392 195 400 195\" fill=\"none\" stroke=\"#fff0c4\" stroke-opacity=\"0.8\" stroke-width=\"3\"/><path d=\"M402 212C390 196 394 180 396 164C400 118 412 86 452 85C510 84 526 150 532 226C534 256 542 276 556 288\" fill=\"none\" stroke=\"#1d0b13\" stroke-width=\"17\"/><path d=\"M402 212C390 196 394 180 396 164C400 118 412 86 452 85C510 84 526 150 532 226C534 256 542 276 556 288\" fill=\"none\" stroke=\"url(#wr)\" stroke-width=\"10\"/><path d=\"M394 172C398 122 412 86 448 83\" fill=\"none\" stroke=\"#fff3d0\" stroke-opacity=\"0.8\" stroke-width=\"3\"/><path d=\"M508 122C526 156 532 196 535 236\" fill=\"none\" stroke=\"#a9c3d2\" stroke-opacity=\"0.65\" stroke-width=\"2\"/><path d=\"M420 106L427 112M518 172L525 170M526 214L532 212\" fill=\"none\" stroke=\"#4a2a17\" stroke-opacity=\"0.6\" stroke-width=\"2\"/><path d=\"M346 346C350 322 338 292 308 246C334 254 354 270 368 290C378 280 390 268 402 258C414 268 426 280 434 292L446 286L452 290L460 281L467 286L476 280C464 306 452 326 455 346C430 360 370 360 346 346Z\" fill=\"url(#cr)\" stroke=\"#1d0b13\" stroke-width=\"5\"/><path d=\"M434 292L446 286L452 290L460 281L467 286L476 280L470 293L461 293L453 300L445 296L436 302Z\" fill=\"#f0dba6\" stroke=\"#3a1d12\" stroke-width=\"2\"/><path d=\"M448 299L444 312L449 322\" fill=\"none\" stroke=\"#1d0b13\" stroke-opacity=\"0.8\" stroke-width=\"2\"/><path d=\"M368 292C372 308 372 322 370 340M434 304C430 318 429 328 430 342\" fill=\"none\" stroke=\"#3a1d12\" stroke-opacity=\"0.6\" stroke-width=\"3\"/><path d=\"M320 256C342 282 354 306 356 334\" fill=\"none\" stroke=\"#fff3d0\" stroke-opacity=\"0.75\" stroke-width=\"4\"/><path d=\"M400 268C390 280 384 294 383 314\" fill=\"none\" stroke=\"#fff0c4\" stroke-opacity=\"0.6\" stroke-width=\"3\"/><path d=\"M404 272C416 290 420 314 416 344L446 342C444 322 450 308 458 296L436 302Z\" fill=\"#3a1d12\" fill-opacity=\"0.25\"/><path d=\"M468 298C458 314 452 328 452 340\" fill=\"none\" stroke=\"#a9c3d2\" stroke-opacity=\"0.65\" stroke-width=\"2\"/><path d=\"M392 306L404 298M340 290L348 286M398 324L408 328\" fill=\"none\" stroke=\"#4a2a17\" stroke-opacity=\"0.5\" stroke-width=\"2\"/><path d=\"M338 344C350 334 372 342 400 342C428 342 450 334 462 344C466 354 460 360 450 362C420 370 380 370 350 362C340 360 334 354 338 344Z\" fill=\"url(#cr)\" stroke=\"#1d0b13\" stroke-width=\"3\"/><path d=\"M348 348C364 352 384 353 404 353\" fill=\"none\" stroke=\"#fff3d0\" stroke-opacity=\"0.8\" stroke-width=\"3\"/><path d=\"M352 361C384 368 420 368 450 360\" fill=\"none\" stroke=\"#3a1d12\" stroke-opacity=\"0.5\" stroke-width=\"3\"/></g></svg>"
+  },
+  "cizimler": {
+    "cizim:7pxvba": {
+      "ad": "Küpe düşüyor",
+      "tarif": "Nermin'in hardal hırkalı eli çöpün yanındaki paslı bisküvi tenekesini kaldırıyor; kapak açılmış, kırmızı nar küpe ile eski fotoğraf havada",
+      "yer": "olay",
+      "isik": "akşamüstü",
+      "vakit": "gunduz",
+      "kim": [
+        "Nermin"
+      ],
+      "duygu": "saskin",
+      "hareket": "duser",
+      "foto": {
+        "yuz": "Nermin",
+        "yuz2": "Şükran",
+        "eski": true
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 1280\" width=\"864\" height=\"1536\"><defs><linearGradient id=\"duvar\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#ecd2ac\"/><stop offset=\"40%\" stop-color=\"#d3b596\"/><stop offset=\"75%\" stop-color=\"#ab9288\"/><stop offset=\"100%\" stop-color=\"#83737a\"/></linearGradient><linearGradient id=\"yer\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#a48b7c\"/><stop offset=\"40%\" stop-color=\"#75625f\"/><stop offset=\"75%\" stop-color=\"#4a3c43\"/><stop offset=\"100%\" stop-color=\"#2f262e\"/></linearGradient><linearGradient id=\"kapi\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#a98f7b\"/><stop offset=\"50%\" stop-color=\"#8c766d\"/><stop offset=\"100%\" stop-color=\"#6b5b60\"/></linearGradient><linearGradient id=\"cop\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#8f9187\"/><stop offset=\"35%\" stop-color=\"#a9a698\"/><stop offset=\"70%\" stop-color=\"#73746f\"/><stop offset=\"100%\" stop-color=\"#575761\"/></linearGradient><radialGradient id=\"gunes\"><stop offset=\"0%\" stop-color=\"#ffe9b8\" stop-opacity=\".85\"/><stop offset=\"50%\" stop-color=\"#ffd796\" stop-opacity=\".4\"/><stop offset=\"100%\" stop-color=\"#ffd08a\" stop-opacity=\"0\"/></radialGradient><linearGradient id=\"alt\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#2a1c24\" stop-opacity=\"0\"/><stop offset=\"100%\" stop-color=\"#2a1c24\" stop-opacity=\".8\"/></linearGradient><radialGradient id=\"ic\" cx=\"35%\" cy=\"25%\" r=\"85%\"><stop offset=\"0%\" stop-color=\"#fff0c4\"/><stop offset=\"30%\" stop-color=\"#e9cd8e\"/><stop offset=\"62%\" stop-color=\"#c19a58\"/><stop offset=\"85%\" stop-color=\"#8d6335\"/><stop offset=\"100%\" stop-color=\"#5b3820\"/></radialGradient><linearGradient id=\"kenar\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#f3dca4\"/><stop offset=\"30%\" stop-color=\"#c99a56\"/><stop offset=\"65%\" stop-color=\"#8a5a31\"/><stop offset=\"90%\" stop-color=\"#5d3a28\"/><stop offset=\"100%\" stop-color=\"#a9b9c6\"/></linearGradient><linearGradient id=\"bos\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#7d5a35\"/><stop offset=\"35%\" stop-color=\"#54371f\"/><stop offset=\"70%\" stop-color=\"#321d18\"/><stop offset=\"100%\" stop-color=\"#1f1014\"/></linearGradient><linearGradient id=\"govde\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#1f4a4c\"/><stop offset=\"16%\" stop-color=\"#4f9089\"/><stop offset=\"42%\" stop-color=\"#33736f\"/><stop offset=\"75%\" stop-color=\"#1d4b50\"/><stop offset=\"100%\" stop-color=\"#12303a\"/></linearGradient><linearGradient id=\"golge\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#1a0d14\" stop-opacity=\"0\"/><stop offset=\"20%\" stop-color=\"#1a0d14\" stop-opacity=\".3\"/><stop offset=\"48%\" stop-color=\"#1a0d14\" stop-opacity=\".76\"/><stop offset=\"100%\" stop-color=\"#1a0d14\" stop-opacity=\".9\"/></linearGradient><radialGradient id=\"pas\" cx=\"40%\" cy=\"35%\" r=\"65%\"><stop offset=\"0%\" stop-color=\"#d9833f\"/><stop offset=\"35%\" stop-color=\"#ae5727\"/><stop offset=\"70%\" stop-color=\"#7a381c\"/><stop offset=\"100%\" stop-color=\"#4c2116\"/></radialGradient><linearGradient id=\"altin\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#f8e2a4\"/><stop offset=\"35%\" stop-color=\"#d0a354\"/><stop offset=\"70%\" stop-color=\"#94672f\"/><stop offset=\"100%\" stop-color=\"#5e3d20\"/></linearGradient><clipPath id=\"kk\"><path d=\"M88 616Q89 596 110 596H620Q641 596 642 616L656 880H74Z\"/></clipPath><clipPath id=\"kg\"><path d=\"M30 965H700L690 1480H50Z\"/></clipPath></defs><g id=\"arka\"><rect width=\"720\" height=\"1280\" fill=\"url(#duvar)\"/><path d=\"M470 90H690V820H470Z\" fill=\"url(#kapi)\"/><path d=\"M500 130H660V430H500Z\" fill=\"#c9ae91\" opacity=\".5\"/><path d=\"M500 480H660V780H500Z\" fill=\"#6f5d5c\" opacity=\".35\"/><path d=\"M0 60L300 0H440L0 420Z\" fill=\"#ffe3ac\" opacity=\".35\"/><path d=\"M0 520L420 90V210L0 690Z\" fill=\"#ffdfa6\" opacity=\".25\"/><ellipse cx=\"90\" cy=\"180\" rx=\"380\" ry=\"360\" fill=\"url(#gunes)\"/><path d=\"M0 800H720V1280H0Z\" fill=\"url(#yer)\"/><path d=\"M0 780H470V815H0Z\" fill=\"#8f796f\" opacity=\".6\"/><path d=\"M440 820H720V880H420Z\" fill=\"#b59b85\" opacity=\".5\"/><ellipse cx=\"110\" cy=\"1130\" rx=\"230\" ry=\"50\" fill=\"#2a2029\" opacity=\".45\"/><path d=\"M-40 650H200L180 1120H-10Z\" fill=\"url(#cop)\"/><ellipse cx=\"80\" cy=\"650\" rx=\"128\" ry=\"34\" fill=\"#b9b3a2\"/><ellipse cx=\"80\" cy=\"654\" rx=\"104\" ry=\"22\" fill=\"#55505a\"/><path d=\"M0 880L720 830V930L0 1010Z\" fill=\"#ffd595\" opacity=\".15\"/><rect y=\"1000\" width=\"720\" height=\"280\" fill=\"url(#alt)\"/></g><g id=\"on\"><g transform=\"rotate(-7 365 930)\"><path d=\"M66 602Q68 574 98 574H632Q662 574 664 602L682 884H48Z\" fill=\"url(#kenar)\" stroke=\"#1d0b13\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M88 616Q89 596 110 596H620Q641 596 642 616L656 880H74Z\" fill=\"url(#ic)\" stroke=\"#1d0b13\" stroke-width=\"3\"/><g clip-path=\"url(#kk)\"><path d=\"M74 596H190L120 890H60Z\" fill=\"#fff6d8\" opacity=\".3\"/><path d=\"M250 590H290L210 890H160Z\" fill=\"#fff6d8\" opacity=\".22\"/><path d=\"M656 590V890H560Q622 780 600 590Z\" fill=\"#4a2a1c\" opacity=\".35\"/><path d=\"M70 800Q110 806 122 838Q160 846 168 890H60Z\" fill=\"url(#pas)\" opacity=\".85\"/><path d=\"M650 590H560Q572 622 604 624Q616 660 650 668Z\" fill=\"url(#pas)\" opacity=\".85\"/><path d=\"M520 890Q530 852 572 850Q600 822 660 826V890Z\" fill=\"url(#pas)\" opacity=\".7\"/><ellipse cx=\"150\" cy=\"780\" rx=\"9\" ry=\"6\" fill=\"#8e4a22\" opacity=\".7\"/><ellipse cx=\"548\" cy=\"676\" rx=\"7\" ry=\"5\" fill=\"#8e4a22\" opacity=\".7\"/><ellipse cx=\"530\" cy=\"806\" rx=\"11\" ry=\"7\" fill=\"#8e4a22\" opacity=\".6\"/><path d=\"M112 690L176 662M130 716L166 700M520 740L586 716M534 764L570 750\" stroke=\"#7a4d28\" stroke-width=\"2\" opacity=\".55\" fill=\"none\"/></g><path d=\"M76 604Q80 582 104 582H400\" fill=\"none\" stroke=\"#fff8df\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\".85\"/><path d=\"M656 612L672 868\" stroke=\"#b9d3e6\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\".75\"/><path d=\"M54 880H676L700 965H30Z\" fill=\"url(#bos)\" stroke=\"#1d0b13\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M54 880H676L682 902H48Z\" fill=\"#a87a42\" opacity=\".55\"/><path d=\"M54 880L30 965H76L92 900Z\" fill=\"#c4935a\" opacity=\".45\"/><path d=\"M150 868H226V892H150ZM500 868H576V892H500Z\" fill=\"url(#altin)\" stroke=\"#1d0b13\" stroke-width=\"3\"/><path d=\"M158 874H200M508 874H544\" stroke=\"#fff3cb\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><path d=\"M470 618L456 690M530 612L522 700M600 590L602 668\" stroke=\"#fff3d4\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".4\"/><rect id=\"foto\" x=\"451\" y=\"304\" width=\"230\" height=\"271\" transform=\"rotate(14 566 440)\" fill=\"#eadfc8\"/><path d=\"M196 640L186 770M222 628L214 700M488 720L496 830M172 700L168 790\" stroke=\"#fffaf0\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".5\"/><g transform=\"rotate(18 345 745)\"><g transform=\"translate(175 575) scale(0.425)\"><defs><radialGradient id=\"n0_gb\" cx=\"32%\" cy=\"24%\" r=\"85%\"><stop offset=\"0\" stop-color=\"#f3d998\"/><stop offset=\"0.3\" stop-color=\"#d0a24f\"/><stop offset=\"0.65\" stop-color=\"#94662b\"/><stop offset=\"1\" stop-color=\"#4a2a17\"/></radialGradient><radialGradient id=\"n0_en\" cx=\"34%\" cy=\"27%\" r=\"80%\"><stop offset=\"0\" stop-color=\"#d9604c\"/><stop offset=\"0.25\" stop-color=\"#b5322f\"/><stop offset=\"0.55\" stop-color=\"#8a1c25\"/><stop offset=\"0.8\" stop-color=\"#5c101d\"/><stop offset=\"1\" stop-color=\"#360a16\"/></radialGradient><linearGradient id=\"n0_cr\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0.3\"><stop offset=\"0\" stop-color=\"#e9c67c\"/><stop offset=\"0.3\" stop-color=\"#d3a653\"/><stop offset=\"0.65\" stop-color=\"#9a6b2e\"/><stop offset=\"1\" stop-color=\"#55321a\"/></linearGradient><linearGradient id=\"n0_bk\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#c0914a\"/><stop offset=\"0.4\" stop-color=\"#8b5e2b\"/><stop offset=\"0.75\" stop-color=\"#573319\"/><stop offset=\"1\" stop-color=\"#2d1611\"/></linearGradient><linearGradient id=\"n0_wr\" gradientUnits=\"userSpaceOnUse\" x1=\"390\" y1=\"90\" x2=\"560\" y2=\"290\"><stop offset=\"0\" stop-color=\"#ecca84\"/><stop offset=\"0.35\" stop-color=\"#cb9d4d\"/><stop offset=\"0.7\" stop-color=\"#9c6e32\"/><stop offset=\"1\" stop-color=\"#77502a\"/></linearGradient><linearGradient id=\"n0_rb\" gradientUnits=\"userSpaceOnUse\" x1=\"300\" y1=\"350\" x2=\"480\" y2=\"690\"><stop offset=\"0\" stop-color=\"#f0d08a\"/><stop offset=\"0.35\" stop-color=\"#cc9c4b\"/><stop offset=\"0.7\" stop-color=\"#93652c\"/><stop offset=\"1\" stop-color=\"#5e3a1c\"/></linearGradient><radialGradient id=\"n0_gl\" cx=\"50%\" cy=\"50%\" r=\"50%\"><stop offset=\"0\" stop-color=\"#ffe3b8\" stop-opacity=\"0.75\"/><stop offset=\"0.45\" stop-color=\"#f6a983\" stop-opacity=\"0.35\"/><stop offset=\"1\" stop-color=\"#d9604c\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"n0_bn\" cx=\"50%\" cy=\"50%\" r=\"50%\"><stop offset=\"0\" stop-color=\"#d8683f\" stop-opacity=\"0.5\"/><stop offset=\"1\" stop-color=\"#8a1c25\" stop-opacity=\"0\"/></radialGradient><linearGradient id=\"n0_sh\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1d0b13\" stop-opacity=\"0.65\"/><stop offset=\"1\" stop-color=\"#1d0b13\" stop-opacity=\"0\"/></linearGradient><clipPath id=\"n0_ce\"><path d=\"M400 358C465 346 566 392 571 516C574 615 495 680 400 688C305 680 226 615 229 516C234 392 335 346 400 358Z\"/></clipPath><clipPath id=\"n0_cb\"><path d=\"M400 332C470 318 592 370 597 515C600 632 510 704 400 713C290 704 200 632 203 515C208 370 330 318 400 332Z\"/></clipPath></defs><g transform=\"rotate(14 400 400)\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M400 332C470 318 592 370 597 515C600 632 510 704 400 713C290 704 200 632 203 515C208 370 330 318 400 332Z\" fill=\"url(#n0_gb)\" stroke=\"#1d0b13\" stroke-width=\"6\"/><g clip-path=\"url(#n0_cb)\"><path d=\"M212 520C214 400 300 344 380 342\" fill=\"none\" stroke=\"#fff0c4\" stroke-opacity=\"0.65\" stroke-width=\"5\"/><path d=\"M590 470C602 590 530 676 440 702\" fill=\"none\" stroke=\"#a9c3d2\" stroke-opacity=\"0.7\" stroke-width=\"4\"/><path d=\"M216 570C236 640 300 692 380 702\" fill=\"none\" stroke=\"#3a1d12\" stroke-opacity=\"0.35\" stroke-width=\"7\"/><path d=\"M222 452L230 440M218 548L225 562M318 688L330 690M540 420L550 432\" fill=\"none\" stroke=\"#4a2a17\" stroke-opacity=\"0.6\" stroke-width=\"2\"/></g><path d=\"M400 358C465 346 566 392 571 516C574 615 495 680 400 688C305 680 226 615 229 516C234 392 335 346 400 358Z\" fill=\"url(#n0_en)\" stroke=\"#2a0a12\" stroke-width=\"3\"/><g clip-path=\"url(#n0_ce)\"><path d=\"M400 356C290 430 290 610 400 690C510 610 510 430 400 356Z\" fill=\"#c8443a\" fill-opacity=\"0.14\"/><path d=\"M400 356C510 430 510 610 400 690C500 690 580 620 575 510C570 390 470 340 400 356Z\" fill=\"#26060f\" fill-opacity=\"0.28\"/><path d=\"M240 590C300 660 480 670 566 560L570 700L230 700Z\" fill=\"#26060f\" fill-opacity=\"0.25\"/><ellipse cx=\"440\" cy=\"625\" rx=\"110\" ry=\"48\" fill=\"url(#n0_bn)\"/><ellipse cx=\"312\" cy=\"445\" rx=\"82\" ry=\"98\" fill=\"url(#n0_gl)\" transform=\"rotate(24 312 445)\"/><path d=\"M320 340L480 340C500 372 470 404 400 406C335 404 300 376 320 340Z\" fill=\"url(#n0_sh)\"/><path d=\"M400 354C288 430 288 612 400 692M400 354C512 430 512 612 400 692\" fill=\"none\" stroke=\"#25080f\" stroke-width=\"13\"/><path d=\"M400 354C288 430 288 612 400 692M400 354C512 430 512 612 400 692\" fill=\"none\" stroke=\"url(#n0_rb)\" stroke-width=\"8\"/><path d=\"M368 384C296 460 298 590 372 664\" fill=\"none\" stroke=\"#fff0c4\" stroke-opacity=\"0.7\" stroke-width=\"2\"/><path d=\"M446 400C494 470 494 570 450 638\" fill=\"none\" stroke=\"#f3d998\" stroke-opacity=\"0.4\" stroke-width=\"2\"/><path d=\"M508 556L526 548L540 560L534 578L542 592L522 598L506 584L512 570Z\" fill=\"#a87a38\" stroke=\"#2a0a12\" stroke-width=\"2\"/><path d=\"M512 560L526 553L536 562\" fill=\"none\" stroke=\"#3a1510\" stroke-opacity=\"0.7\" stroke-width=\"4\"/><path d=\"M516 590L532 588\" fill=\"none\" stroke=\"#efcf8c\" stroke-opacity=\"0.8\" stroke-width=\"2\"/><path d=\"M508 584L494 604L498 622M540 560L554 546\" fill=\"none\" stroke=\"#25060e\" stroke-opacity=\"0.75\" stroke-width=\"2\"/><path d=\"M352 498L388 462M362 512L380 494M262 560L286 584M420 576L446 556M272 520L280 540\" fill=\"none\" stroke=\"#f2b79a\" stroke-opacity=\"0.3\" stroke-width=\"2\"/><path d=\"M560 450C574 540 540 618 478 660\" fill=\"none\" stroke=\"#a9c3d2\" stroke-opacity=\"0.45\" stroke-width=\"3\"/><path d=\"M264 462C268 424 290 396 316 386C324 384 324 392 316 398C296 412 286 434 280 462C277 474 263 474 264 462Z\" fill=\"#fff3dc\" fill-opacity=\"0.85\"/><ellipse cx=\"270\" cy=\"494\" rx=\"6\" ry=\"9\" fill=\"#fff3dc\" fill-opacity=\"0.7\"/></g><path d=\"M334 282C336 256 346 230 356 208C370 226 382 246 396 264C412 246 428 226 446 210C456 232 464 256 466 284L440 318L360 318Z\" fill=\"url(#n0_bk)\" stroke=\"#1d0b13\" stroke-width=\"5\"/><path d=\"M356 222C350 240 346 258 345 274M446 224C452 242 455 258 456 272\" fill=\"none\" stroke=\"#e9c67c\" stroke-opacity=\"0.45\" stroke-width=\"2\"/><ellipse cx=\"400\" cy=\"292\" rx=\"58\" ry=\"22\" fill=\"#2a1210\" fill-opacity=\"0.8\"/><path d=\"M400 300L400 238\" fill=\"none\" stroke=\"#1d0b13\" stroke-width=\"16\"/><path d=\"M400 300L400 238\" fill=\"none\" stroke=\"#b38541\" stroke-width=\"10\"/><circle cx=\"400\" cy=\"216\" r=\"22\" fill=\"none\" stroke=\"#1d0b13\" stroke-width=\"16\"/><circle cx=\"400\" cy=\"216\" r=\"22\" fill=\"none\" stroke=\"url(#n0_cr)\" stroke-width=\"10\"/><path d=\"M381 208C385 199 392 195 400 195\" fill=\"none\" stroke=\"#fff0c4\" stroke-opacity=\"0.8\" stroke-width=\"3\"/><path d=\"M402 212C390 196 394 180 396 164C400 118 412 86 452 85C510 84 526 150 532 226C534 256 542 276 556 288\" fill=\"none\" stroke=\"#1d0b13\" stroke-width=\"17\"/><path d=\"M402 212C390 196 394 180 396 164C400 118 412 86 452 85C510 84 526 150 532 226C534 256 542 276 556 288\" fill=\"none\" stroke=\"url(#n0_wr)\" stroke-width=\"10\"/><path d=\"M394 172C398 122 412 86 448 83\" fill=\"none\" stroke=\"#fff3d0\" stroke-opacity=\"0.8\" stroke-width=\"3\"/><path d=\"M508 122C526 156 532 196 535 236\" fill=\"none\" stroke=\"#a9c3d2\" stroke-opacity=\"0.65\" stroke-width=\"2\"/><path d=\"M420 106L427 112M518 172L525 170M526 214L532 212\" fill=\"none\" stroke=\"#4a2a17\" stroke-opacity=\"0.6\" stroke-width=\"2\"/><path d=\"M346 346C350 322 338 292 308 246C334 254 354 270 368 290C378 280 390 268 402 258C414 268 426 280 434 292L446 286L452 290L460 281L467 286L476 280C464 306 452 326 455 346C430 360 370 360 346 346Z\" fill=\"url(#n0_cr)\" stroke=\"#1d0b13\" stroke-width=\"5\"/><path d=\"M434 292L446 286L452 290L460 281L467 286L476 280L470 293L461 293L453 300L445 296L436 302Z\" fill=\"#f0dba6\" stroke=\"#3a1d12\" stroke-width=\"2\"/><path d=\"M448 299L444 312L449 322\" fill=\"none\" stroke=\"#1d0b13\" stroke-opacity=\"0.8\" stroke-width=\"2\"/><path d=\"M368 292C372 308 372 322 370 340M434 304C430 318 429 328 430 342\" fill=\"none\" stroke=\"#3a1d12\" stroke-opacity=\"0.6\" stroke-width=\"3\"/><path d=\"M320 256C342 282 354 306 356 334\" fill=\"none\" stroke=\"#fff3d0\" stroke-opacity=\"0.75\" stroke-width=\"4\"/><path d=\"M400 268C390 280 384 294 383 314\" fill=\"none\" stroke=\"#fff0c4\" stroke-opacity=\"0.6\" stroke-width=\"3\"/><path d=\"M404 272C416 290 420 314 416 344L446 342C444 322 450 308 458 296L436 302Z\" fill=\"#3a1d12\" fill-opacity=\"0.25\"/><path d=\"M468 298C458 314 452 328 452 340\" fill=\"none\" stroke=\"#a9c3d2\" stroke-opacity=\"0.65\" stroke-width=\"2\"/><path d=\"M392 306L404 298M340 290L348 286M398 324L408 328\" fill=\"none\" stroke=\"#4a2a17\" stroke-opacity=\"0.5\" stroke-width=\"2\"/><path d=\"M338 344C350 334 372 342 400 342C428 342 450 334 462 344C466 354 460 360 450 362C420 370 380 370 350 362C340 360 334 354 338 344Z\" fill=\"url(#n0_cr)\" stroke=\"#1d0b13\" stroke-width=\"3\"/><path d=\"M348 348C364 352 384 353 404 353\" fill=\"none\" stroke=\"#fff3d0\" stroke-opacity=\"0.8\" stroke-width=\"3\"/><path d=\"M352 361C384 368 420 368 450 360\" fill=\"none\" stroke=\"#3a1d12\" stroke-opacity=\"0.5\" stroke-width=\"3\"/></g></g></g><g transform=\"rotate(-7 365 930)\"><path d=\"M30 965H700L690 1480H50Z\" fill=\"url(#govde)\" stroke=\"#1d0b13\" stroke-width=\"7\" stroke-linejoin=\"round\"/><g clip-path=\"url(#kg)\"><path d=\"M60 1040H672V1052H60Z\" fill=\"url(#altin)\" opacity=\".8\"/><path d=\"M365 1072Q500 1072 520 1170Q500 1268 365 1268Q230 1268 210 1170Q230 1072 365 1072Z\" fill=\"#245a5a\" stroke=\"url(#altin)\" stroke-width=\"7\"/><path d=\"M365 1100Q398 1130 365 1168Q332 1130 365 1100ZM300 1140Q344 1136 356 1176Q312 1184 300 1140ZM430 1140Q386 1136 374 1176Q418 1184 430 1140Z\" fill=\"url(#altin)\" stroke=\"#1d0b13\" stroke-width=\"2\"/><path d=\"M365 1176V1240M365 1210Q320 1212 290 1186M365 1210Q410 1212 440 1186\" fill=\"none\" stroke=\"#c89a50\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M110 1080Q170 1090 176 1150M620 1080Q560 1090 554 1150\" fill=\"none\" stroke=\"#c89a50\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\".8\"/><path d=\"M20 990H150Q166 1024 128 1040Q120 1086 84 1094Q80 1150 20 1160Z\" fill=\"url(#pas)\"/><path d=\"M710 990H590Q568 1012 604 1030Q612 1076 648 1080Q660 1130 710 1140Z\" fill=\"url(#pas)\"/><path d=\"M330 990H450Q446 1016 414 1014Q396 1040 372 1018Q340 1020 330 990Z\" fill=\"url(#pas)\"/><path d=\"M408 1016V1062M96 1090V1140M628 1078V1120\" stroke=\"#8b431f\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M190 1026L262 1012M206 1036L244 1028M490 1066L560 1054\" stroke=\"#a9d0c4\" stroke-width=\"2\" opacity=\".6\"/><path d=\"M150 1000H200L190 1480H140Z\" fill=\"#d9f0dc\" opacity=\".14\"/><rect x=\"20\" y=\"965\" width=\"690\" height=\"520\" fill=\"url(#golge)\"/></g><path d=\"M694 1000L688 1300\" stroke=\"#a9cbe2\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\".6\"/><path d=\"M28 956Q28 948 38 948H692Q702 948 702 956V984Q702 992 692 992H38Q28 992 28 984Z\" fill=\"url(#kenar)\" stroke=\"#1d0b13\" stroke-width=\"5\"/><path d=\"M44 957H420\" stroke=\"#fff6d6\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M446 957H476M500 957H510\" stroke=\"#fffdf2\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M270 990Q282 968 312 974Q330 962 352 990ZM560 990Q580 964 610 976Q632 968 644 990Z\" fill=\"url(#pas)\" opacity=\".9\"/><path d=\"M150 982H250M400 982H540\" stroke=\"#4a2818\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".6\"/></g><path d=\"M590 800L622 786L638 808L616 830L594 822Z\" fill=\"url(#pas)\" stroke=\"#1d0b13\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M600 802L620 794\" stroke=\"#ffd09a\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M112 850L136 838L150 856L132 874Z\" fill=\"url(#pas)\" stroke=\"#1d0b13\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M650 700L668 694L674 710L658 718Z\" fill=\"url(#pas)\" stroke=\"#1d0b13\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M540 660L552 654L558 666L546 672Z\" fill=\"url(#pas)\" stroke=\"#1d0b13\" stroke-width=\"2\"/><path d=\"M684 632L694 628L698 638L688 642Z\" fill=\"url(#pas)\" stroke=\"#1d0b13\" stroke-width=\"2\"/><path d=\"M606 838L598 896M132 880L130 926M662 724L660 770\" stroke=\"#ffe2b4\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".4\"/><circle cx=\"520\" cy=\"868\" r=\"5\" fill=\"#ffe0a8\" opacity=\".7\"/><circle cx=\"560\" cy=\"742\" r=\"4\" fill=\"#ffe0a8\" opacity=\".7\"/><circle cx=\"156\" cy=\"720\" r=\"4\" fill=\"#fff0cc\" opacity=\".7\"/><circle cx=\"640\" cy=\"654\" r=\"3\" fill=\"#fff0cc\" opacity=\".7\"/></g><rect id=\"yuz\" x=\"160\" y=\"230\" width=\"180\" height=\"240\" fill=\"none\"/><circle id=\"el_tut_1_sol\" cx=\"68\" cy=\"1000\" r=\"20\" fill=\"none\"/></svg>"
+    },
+    "cizim:1x3rg75": {
+      "ad": "Kesik kenar",
+      "tarif": "Bir kadın eli eski fotoğrafı tutuyor, fotoğrafın sağ kenarı makasla yamuk kesilmiş. Fotoğrafın üstünde başka el olmasın.",
+      "yer": "olay",
+      "isik": "gece, sarı lamba ışığı",
+      "vakit": "gece",
+      "hareket": "yaklasir",
+      "mekan": "oturma",
+      "foto": {
+        "yuz": "Nermin",
+        "yuz2": "Şükran",
+        "eski": true
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 1280\" width=\"864\" height=\"1536\"><defs><linearGradient id=\"duvar\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#d0a660\"/><stop offset=\".4\" stop-color=\"#a27d4c\"/><stop offset=\".75\" stop-color=\"#6f543b\"/><stop offset=\"1\" stop-color=\"#45332b\"/></linearGradient><linearGradient id=\"gece\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2f3a50\"/><stop offset=\"1\" stop-color=\"#4a4a58\"/></linearGradient><linearGradient id=\"tul\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#e2c795\"/><stop offset=\".5\" stop-color=\"#b59c7b\"/><stop offset=\"1\" stop-color=\"#8a7768\"/></linearGradient><linearGradient id=\"kanepe\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#b98458\"/><stop offset=\".4\" stop-color=\"#96654a\"/><stop offset=\".75\" stop-color=\"#6d473a\"/><stop offset=\"1\" stop-color=\"#472d2b\"/></linearGradient><linearGradient id=\"minder\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ae7a54\"/><stop offset=\".5\" stop-color=\"#80543f\"/><stop offset=\"1\" stop-color=\"#4a2f2b\"/></linearGradient><linearGradient id=\"hali\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#7d4338\"/><stop offset=\".4\" stop-color=\"#54292a\"/><stop offset=\"1\" stop-color=\"#1f1016\"/></linearGradient><linearGradient id=\"abajur\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffedb4\"/><stop offset=\".5\" stop-color=\"#f6cd78\"/><stop offset=\"1\" stop-color=\"#cf9145\"/></linearGradient><radialGradient id=\"isik\"><stop offset=\"0\" stop-color=\"#ffe8a4\" stop-opacity=\".85\"/><stop offset=\".35\" stop-color=\"#f6c868\" stop-opacity=\".42\"/><stop offset=\"1\" stop-color=\"#e0a040\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"kenar\" cx=\".42\" cy=\".35\" r=\".85\"><stop offset=\".4\" stop-color=\"#1d0b13\" stop-opacity=\"0\"/><stop offset=\"1\" stop-color=\"#1d0b13\" stop-opacity=\".7\"/></radialGradient><linearGradient id=\"altk\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1d0b13\" stop-opacity=\"0\"/><stop offset=\".5\" stop-color=\"#1d0b13\" stop-opacity=\".6\"/><stop offset=\"1\" stop-color=\"#1d0b13\" stop-opacity=\".85\"/></linearGradient><linearGradient id=\"kapak\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"340\" x2=\"660\" y2=\"1020\"><stop offset=\"0\" stop-color=\"#b8423c\"/><stop offset=\".35\" stop-color=\"#8c2a2f\"/><stop offset=\".7\" stop-color=\"#5c1a25\"/><stop offset=\"1\" stop-color=\"#360f1a\"/></linearGradient><linearGradient id=\"yan\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"985\" x2=\"0\" y2=\"1005\"><stop offset=\"0\" stop-color=\"#d8b684\"/><stop offset=\".4\" stop-color=\"#a67f58\"/><stop offset=\".7\" stop-color=\"#7a563f\"/><stop offset=\"1\" stop-color=\"#4a2f28\"/></linearGradient><linearGradient id=\"sayfa\" gradientUnits=\"userSpaceOnUse\" x1=\"60\" y1=\"370\" x2=\"600\" y2=\"985\"><stop offset=\"0\" stop-color=\"#8f6248\"/><stop offset=\".3\" stop-color=\"#6d4637\"/><stop offset=\".65\" stop-color=\"#4b2d29\"/><stop offset=\"1\" stop-color=\"#2d181b\"/></linearGradient><linearGradient id=\"solsayfa\" gradientUnits=\"userSpaceOnUse\" x1=\"-300\" y1=\"0\" x2=\"30\" y2=\"0\"><stop offset=\"0\" stop-color=\"#9a6b4c\"/><stop offset=\".5\" stop-color=\"#8a5b43\"/><stop offset=\".85\" stop-color=\"#5d3a30\"/><stop offset=\"1\" stop-color=\"#2c161a\"/></linearGradient><linearGradient id=\"kat\" gradientUnits=\"userSpaceOnUse\" x1=\"30\" y1=\"0\" x2=\"120\" y2=\"0\"><stop offset=\"0\" stop-color=\"#1d0b13\" stop-opacity=\".75\"/><stop offset=\".4\" stop-color=\"#1d0b13\" stop-opacity=\".3\"/><stop offset=\"1\" stop-color=\"#1d0b13\" stop-opacity=\"0\"/></linearGradient><linearGradient id=\"kose\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fbe3a8\"/><stop offset=\".35\" stop-color=\"#d3a659\"/><stop offset=\".7\" stop-color=\"#966a38\"/><stop offset=\"1\" stop-color=\"#5a3823\"/></linearGradient><linearGradient id=\"golge\" gradientUnits=\"userSpaceOnUse\" x1=\"460\" y1=\"640\" x2=\"505\" y2=\"648\"><stop offset=\"0\" stop-color=\"#14060c\" stop-opacity=\".8\"/><stop offset=\".5\" stop-color=\"#14060c\" stop-opacity=\".35\"/><stop offset=\"1\" stop-color=\"#14060c\" stop-opacity=\"0\"/></linearGradient><linearGradient id=\"parlak\" gradientUnits=\"userSpaceOnUse\" x1=\"175\" y1=\"434\" x2=\"300\" y2=\"540\"><stop offset=\"0\" stop-color=\"#ffe9b0\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#ffe9b0\" stop-opacity=\"0\"/></linearGradient><linearGradient id=\"dip\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"770\" x2=\"0\" y2=\"847\"><stop offset=\"0\" stop-color=\"#3a1b18\" stop-opacity=\"0\"/><stop offset=\"1\" stop-color=\"#3a1b18\" stop-opacity=\".4\"/></linearGradient></defs><g id=\"arka\"><rect x=\"0\" y=\"0\" width=\"720\" height=\"1280\" fill=\"url(#duvar)\"/><rect x=\"410\" y=\"0\" width=\"310\" height=\"420\" fill=\"url(#gece)\"/><path d=\"M400 0H720V460H384Q412 230 400 0Z\" fill=\"url(#tul)\" opacity=\".82\"/><path d=\"M430 0H462Q470 230 448 460H420Q438 230 430 0Z\" fill=\"#f3dcae\" opacity=\".4\"/><path d=\"M510 0H546Q540 230 556 460H520Q504 230 510 0Z\" fill=\"#ead2a6\" opacity=\".3\"/><path d=\"M600 0H630Q642 230 624 460H596Q610 230 600 0Z\" fill=\"#dcc6a2\" opacity=\".25\"/><path d=\"M474 0H496Q500 230 490 460H470Q482 230 474 0Z\" fill=\"#5b4a48\" opacity=\".3\"/><path d=\"M566 0H586Q580 230 584 460H566Q558 230 566 0Z\" fill=\"#4d4146\" opacity=\".3\"/><path d=\"M664 0H720V460H650Q676 230 664 0Z\" fill=\"#6d3b34\" opacity=\".85\"/><rect x=\"380\" y=\"0\" width=\"340\" height=\"22\" fill=\"#6b4731\"/><path d=\"M190 330Q200 262 280 258H650Q720 262 720 320V900H190Z\" fill=\"url(#kanepe)\"/><path d=\"M212 330Q220 282 290 278H440V660H212Z\" fill=\"#b27c55\" opacity=\".5\"/><path d=\"M456 278H640Q696 284 700 330V660H456Z\" fill=\"#7d5240\" opacity=\".5\"/><circle cx=\"290\" cy=\"322\" r=\"24\" fill=\"#d9a66c\" opacity=\".45\"/><circle cx=\"382\" cy=\"304\" r=\"20\" fill=\"#7c8059\" opacity=\".45\"/><circle cx=\"520\" cy=\"312\" r=\"24\" fill=\"#c4915f\" opacity=\".4\"/><circle cx=\"626\" cy=\"330\" r=\"26\" fill=\"#6e7152\" opacity=\".45\"/><circle cx=\"680\" cy=\"450\" r=\"24\" fill=\"#b88457\" opacity=\".35\"/><circle cx=\"650\" cy=\"560\" r=\"22\" fill=\"#6e7152\" opacity=\".35\"/><path d=\"M180 650H720V800H180Z\" fill=\"url(#minder)\"/><path d=\"M640 540Q700 500 720 520V930H640Z\" fill=\"#5a3a32\"/><path d=\"M0 520H150V900H0Z\" fill=\"#5d4030\"/><path d=\"M0 500H168V530H0Z\" fill=\"#8b6040\"/><path d=\"M76 260H100L112 480Q90 500 62 480Z\" fill=\"#9b6e3e\"/><path d=\"M40 90H140L186 270H-8Z\" fill=\"url(#abajur)\"/><path d=\"M-8 262H186V274H-8Z\" fill=\"#b57d3f\"/><path d=\"M0 890H720V1280H0Z\" fill=\"url(#hali)\"/><path d=\"M0 930H720V952H0Z\" fill=\"#c08f5c\" opacity=\".35\"/><path d=\"M130 980L250 1040L130 1100L10 1040Z\" fill=\"#a8704a\" opacity=\".35\"/><path d=\"M390 980L520 1040L390 1100L260 1040Z\" fill=\"#8a5a42\" opacity=\".35\"/><path d=\"M640 980L760 1040L640 1100L530 1040Z\" fill=\"#7a4a3c\" opacity=\".35\"/><ellipse cx=\"100\" cy=\"200\" rx=\"430\" ry=\"480\" fill=\"url(#isik)\"/><rect x=\"0\" y=\"0\" width=\"720\" height=\"1280\" fill=\"url(#kenar)\"/><rect x=\"0\" y=\"960\" width=\"720\" height=\"320\" fill=\"url(#altk)\"/></g><g id=\"on\"><g transform=\"rotate(-7 350 640)\"><path d=\"M-300 346L20 352L640 346Q654 346 654 362L660 996Q660 1012 644 1012L20 1018L-300 1012Z\" fill=\"url(#kapak)\" stroke=\"#1d0b13\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M40 358L638 353\" fill=\"none\" stroke=\"#f0a078\" stroke-width=\"3\" opacity=\".7\"/><path d=\"M651 372L656 990\" fill=\"none\" stroke=\"#a9c4d8\" stroke-width=\"3\" opacity=\".65\"/><path d=\"M30 980L636 976L638 996L30 1004L-300 998V976Z\" fill=\"url(#yan)\" stroke=\"#1d0b13\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M-300 990L30 992L636 986M34 998L636 991\" fill=\"none\" stroke=\"#4a2f28\" stroke-width=\"2\" opacity=\".6\"/><path d=\"M-300 372Q-80 356 30 380V984Q-80 966 -300 978Z\" fill=\"url(#solsayfa)\" stroke=\"#1d0b13\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M30 380Q120 362 300 367L632 368L636 980L300 978Q120 972 30 984Z\" fill=\"url(#sayfa)\" stroke=\"#1d0b13\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M30 380Q80 368 120 368V976Q70 977 30 984Z\" fill=\"url(#kat)\"/><path d=\"M130 372Q210 368 300 371L626 372\" fill=\"none\" stroke=\"#e2ae7c\" stroke-width=\"3\" opacity=\".6\"/><path d=\"M628 384L631 968\" fill=\"none\" stroke=\"#a9c4d8\" stroke-width=\"3\" opacity=\".5\"/><path d=\"M160 444L186 422H520V870H196L160 852Z\" fill=\"#14060c\" opacity=\".22\"/><path d=\"M168 446L186 430H500V860H190L168 846Z\" fill=\"#14060c\" opacity=\".35\"/></g><rect id=\"foto\" x=\"175\" y=\"434\" width=\"350\" height=\"413\" transform=\"rotate(-7 350 640)\" fill=\"#eadfc8\"/><g transform=\"rotate(-7 350 640)\"><path d=\"M175 434H290L175 580Z\" fill=\"url(#parlak)\"/><path d=\"M175 770H440V847H175Z\" fill=\"url(#dip)\"/><path d=\"M506 424L499 506L484 514L474 622L458 630L446 736L430 743L418 862H542V424Z\" fill=\"url(#sayfa)\"/><path d=\"M506 434L499 506L484 514L474 622L458 630L446 736L430 743L419 847H552V434Z\" fill=\"#1d0b13\" opacity=\".2\"/><path d=\"M506 436L499 506L484 514L474 622L458 630L446 736L430 743L419 852L452 858L464 750L480 742L492 636L508 628L518 520L530 512L536 440Z\" fill=\"url(#golge)\"/><path d=\"M505 434L498 505L483 513L473 621L457 629L445 735L429 742L418 847\" fill=\"none\" stroke=\"#1d0b13\" stroke-width=\"10\" stroke-linejoin=\"round\"/><path d=\"M503 436L496 504L481 512L471 620L455 628L443 734L427 741L416 845\" fill=\"none\" stroke=\"#fff4d6\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M499 440L492 502L477 510L467 618L451 626L439 732L423 739L412 843\" fill=\"none\" stroke=\"#a98660\" stroke-width=\"2\" stroke-linejoin=\"round\" opacity=\".7\"/><path d=\"M505 434H175V847H418\" fill=\"none\" stroke=\"#1d0b13\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M180 439H498\" fill=\"none\" stroke=\"#fffbe8\" stroke-width=\"3\" opacity=\".9\"/><path d=\"M180 442V690\" fill=\"none\" stroke=\"#fffbe8\" stroke-width=\"3\" opacity=\".75\"/><path d=\"M184 843H412\" fill=\"none\" stroke=\"#8d6a4c\" stroke-width=\"3\" opacity=\".6\"/><path d=\"M175 482L222 434\" fill=\"none\" stroke=\"#7c5a40\" stroke-width=\"2\" opacity=\".6\"/><path d=\"M178 484L225 437\" fill=\"none\" stroke=\"#fffbe8\" stroke-width=\"2\" opacity=\".7\"/><path d=\"M481 512L462 516M455 628L437 633M427 741L410 746\" fill=\"none\" stroke=\"#5e3f30\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".75\"/><path d=\"M360 846L352 828L358 816M296 435L302 448\" fill=\"none\" stroke=\"#7c5a40\" stroke-width=\"2\" opacity=\".5\"/><path d=\"M534 416H574V458Z\" fill=\"url(#kose)\" stroke=\"#1d0b13\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M546 420H570V445\" fill=\"none\" stroke=\"#fff3cc\" stroke-width=\"2\" opacity=\".8\"/><path d=\"M534 866H574V824Z\" fill=\"url(#kose)\" stroke=\"#1d0b13\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M544 862L570 835\" fill=\"none\" stroke=\"#fff3cc\" stroke-width=\"2\" opacity=\".7\"/><path d=\"M574 470V812\" fill=\"none\" stroke=\"#c49468\" stroke-width=\"2\" opacity=\".35\"/><path d=\"M590 560L610 552M586 690L604 698M598 760L618 754\" fill=\"none\" stroke=\"#b58560\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".4\"/><path d=\"M220 910L262 906M300 930L372 926M470 916L520 920\" fill=\"none\" stroke=\"#c49468\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".35\"/><path d=\"M604 980L636 948V980Z\" fill=\"#1d0b13\" opacity=\".4\"/><path d=\"M606 976L632 950\" fill=\"none\" stroke=\"#c49468\" stroke-width=\"2\" opacity=\".6\"/><circle cx=\"62\" cy=\"470\" r=\"9\" fill=\"url(#kose)\" stroke=\"#1d0b13\" stroke-width=\"3\"/><circle cx=\"62\" cy=\"900\" r=\"9\" fill=\"url(#kose)\" stroke=\"#1d0b13\" stroke-width=\"3\"/><path d=\"M62 470Q46 474 30 472M62 900Q46 906 30 902\" fill=\"none\" stroke=\"#1d0b13\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M62 470Q46 474 30 472M62 900Q46 906 30 902\" fill=\"none\" stroke=\"#d9a955\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"59\" cy=\"467\" r=\"3\" fill=\"#fff6d8\"/><circle cx=\"59\" cy=\"897\" r=\"3\" fill=\"#fff6d8\"/><path d=\"M196 439H232\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"502\" cy=\"439\" r=\"3\" fill=\"#ffffff\"/><circle cx=\"482\" cy=\"514\" r=\"3\" fill=\"#ffffff\"/><path d=\"M150 372L190 370\" fill=\"none\" stroke=\"#fff0c8\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\".8\"/><path d=\"M560 1002L598 1001M646 420L648 470\" fill=\"none\" stroke=\"#d98a70\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".6\"/></g></g><circle id=\"el_tut_nermin_sol\" cx=\"191\" cy=\"780\" r=\"85\" fill=\"none\"/></svg>"
+    },
+    "cizim:1v3rlsd": {
+      "ad": "Zile uzanan parmak",
+      "tarif": "Nermin'in hardal hırkalı eli, parmağı eski pirinç kapı ziline değmek üzere; yanındaki ahşap daire kapısı kapalı",
+      "yer": "olay",
+      "isik": "gece, loş apartman ışığı",
+      "vakit": "gece",
+      "kim": [
+        "Nermin"
+      ],
+      "duygu": "saskin",
+      "hareket": "yaklasir",
+      "mekan": "merdiven",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 1280\" width=\"864\" height=\"1536\"><defs><linearGradient id=\"aw\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#a08a5c\"/><stop offset=\".35\" stop-color=\"#75704f\"/><stop offset=\".7\" stop-color=\"#4d5145\"/><stop offset=\"1\" stop-color=\"#31363a\"/></linearGradient><radialGradient id=\"al\"><stop offset=\"0\" stop-color=\"#ffe9a8\" stop-opacity=\".95\"/><stop offset=\".25\" stop-color=\"#f5c765\" stop-opacity=\".55\"/><stop offset=\".6\" stop-color=\"#d79a45\" stop-opacity=\".2\"/><stop offset=\"1\" stop-color=\"#d79a45\" stop-opacity=\"0\"/></radialGradient><linearGradient id=\"as\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8b8168\"/><stop offset=\".5\" stop-color=\"#666250\"/><stop offset=\"1\" stop-color=\"#414440\"/></linearGradient><linearGradient id=\"ak\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ab8558\"/><stop offset=\"1\" stop-color=\"#6b5340\"/></linearGradient><linearGradient id=\"af\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8d8a78\"/><stop offset=\".5\" stop-color=\"#5a5a55\"/><stop offset=\"1\" stop-color=\"#24252b\"/></linearGradient><linearGradient id=\"w\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#d9bd78\"/><stop offset=\".3\" stop-color=\"#b3a066\"/><stop offset=\".6\" stop-color=\"#7d7d56\"/><stop offset=\"1\" stop-color=\"#3c4a42\"/></linearGradient><linearGradient id=\"e\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#f0d593\"/><stop offset=\".4\" stop-color=\"#b99d60\"/><stop offset=\".8\" stop-color=\"#77704a\"/><stop offset=\"1\" stop-color=\"#4d5140\"/></linearGradient><linearGradient id=\"c\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#c47a42\"/><stop offset=\".3\" stop-color=\"#96502a\"/><stop offset=\".7\" stop-color=\"#64301c\"/><stop offset=\"1\" stop-color=\"#3a1914\"/></linearGradient><linearGradient id=\"d\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\".7\"><stop offset=\"0\" stop-color=\"#b4622f\"/><stop offset=\".3\" stop-color=\"#8f4522\"/><stop offset=\".65\" stop-color=\"#65291a\"/><stop offset=\"1\" stop-color=\"#351413\"/></linearGradient><linearGradient id=\"p\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#70331c\"/><stop offset=\".3\" stop-color=\"#9c4f27\"/><stop offset=\".65\" stop-color=\"#78361d\"/><stop offset=\"1\" stop-color=\"#3f1a14\"/></linearGradient><linearGradient id=\"r\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#d98d4c\"/><stop offset=\".25\" stop-color=\"#a95c2c\"/><stop offset=\".65\" stop-color=\"#6e331c\"/><stop offset=\"1\" stop-color=\"#381612\"/></linearGradient><linearGradient id=\"m\" x1=\"0\" y1=\"0\" x2=\".6\" y2=\"1\"><stop offset=\"0\" stop-color=\"#4c5f58\"/><stop offset=\".35\" stop-color=\"#34453f\"/><stop offset=\".7\" stop-color=\"#202b2c\"/><stop offset=\"1\" stop-color=\"#11151b\"/></linearGradient><linearGradient id=\"b\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#8b9a8b\"/><stop offset=\".3\" stop-color=\"#4c5c56\"/><stop offset=\".7\" stop-color=\"#26302f\"/><stop offset=\"1\" stop-color=\"#141a1e\"/></linearGradient><radialGradient id=\"z\" cx=\".32\" cy=\".25\" r=\".85\"><stop offset=\"0\" stop-color=\"#ffeeb0\"/><stop offset=\".25\" stop-color=\"#e6b449\"/><stop offset=\".55\" stop-color=\"#b57a24\"/><stop offset=\".8\" stop-color=\"#794818\"/><stop offset=\"1\" stop-color=\"#452412\"/></radialGradient><radialGradient id=\"y\" cx=\".68\" cy=\".75\" r=\".85\"><stop offset=\"0\" stop-color=\"#f6cf6c\"/><stop offset=\".35\" stop-color=\"#c58c31\"/><stop offset=\".7\" stop-color=\"#84501b\"/><stop offset=\"1\" stop-color=\"#4a2712\"/></radialGradient><radialGradient id=\"i\" cx=\".35\" cy=\".28\" r=\".8\"><stop offset=\"0\" stop-color=\"#fffbe6\"/><stop offset=\".35\" stop-color=\"#f0dcae\"/><stop offset=\".7\" stop-color=\"#c39a66\"/><stop offset=\"1\" stop-color=\"#74482f\"/></radialGradient><linearGradient id=\"k\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#120a12\" stop-opacity=\"0\"/><stop offset=\".22\" stop-color=\"#120a12\" stop-opacity=\".6\"/><stop offset=\"1\" stop-color=\"#120a12\" stop-opacity=\".92\"/></linearGradient></defs><g id=\"arka\"><rect width=\"720\" height=\"1280\" fill=\"url(#aw)\"/><path d=\"M0 640L0 500L60 500L60 440L130 440L130 380L200 380L200 320L270 320L270 260L340 260L340 200L410 200L410 140L720 140L720 760L0 760Z\" fill=\"url(#as)\"/><path d=\"M0 500H60V512H0ZM60 440H130V452H60ZM130 380H200V392H130ZM200 320H270V332H200ZM270 260H340V272H270ZM340 200H410V212H340Z\" fill=\"#c9b98c\" opacity=\".6\"/><path d=\"M2 408L56 402V500H2Z\" fill=\"url(#ak)\"/><path d=\"M68 356L126 350V440H68Z\" fill=\"url(#ak)\"/><path d=\"M272 178L334 172V260H272Z\" fill=\"url(#ak)\"/><path d=\"M24 406H34V500H24ZM92 354H102V440H92ZM298 176H308V260H298Z\" fill=\"#d0b27c\" opacity=\".5\"/><path d=\"M0 330L400 -10\" stroke=\"#5b3c2c\" stroke-width=\"16\" fill=\"none\"/><path d=\"M30 310V500M95 254V440M165 195V380M235 135V320M305 76V260M375 16V200\" stroke=\"#33393a\" stroke-width=\"7\" fill=\"none\" opacity=\".75\"/><rect y=\"750\" width=\"720\" height=\"530\" fill=\"url(#af)\"/><path d=\"M0 750H90L20 830H0ZM180 750H270L235 830H130ZM360 750H450L485 830H360ZM540 750H630L720 820V830H600Z\" fill=\"#25262b\" opacity=\".7\"/><path d=\"M20 830H130L60 950H0V860ZM235 830H360V950H195ZM485 830H600L690 950H530Z\" fill=\"#25262b\" opacity=\".7\"/><path d=\"M60 950H195L130 1280H0V1050ZM360 950H530L620 1280H360Z\" fill=\"#1d1e24\" opacity=\".7\"/><ellipse cx=\"135\" cy=\"110\" rx=\"330\" ry=\"310\" fill=\"url(#al)\"/><path d=\"M135 0V66\" stroke=\"#4a3a2c\" stroke-width=\"7\"/><ellipse cx=\"135\" cy=\"106\" rx=\"46\" ry=\"42\" fill=\"#ffe7a0\"/><path d=\"M92 86Q135 38 178 86Z\" fill=\"#8a6536\"/></g><g id=\"on\" stroke=\"#1d0b13\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-200 740L402 676V1480H-200Z\" fill=\"url(#m)\" stroke-width=\"6\"/><g fill=\"url(#b)\" stroke-width=\"3\"><path d=\"M-140 734H-118V1480H-140Z\"/><path d=\"M-40 724H-18V1480H-40Z\"/><path d=\"M60 714H82V1480H60Z\"/><path d=\"M160 704H182V1480H160Z\"/><path d=\"M260 694H282V1480H260Z\"/><path d=\"M354 684H374V1480H354Z\"/><path d=\"M-200 1010L396 990V1012L-200 1034Z\"/></g><g fill=\"none\"><path id=\"s1\" d=\"M121 990C72 950 78 868 121 850C164 868 170 950 121 990M121 850C92 830 94 790 121 778C148 790 150 830 121 850\" stroke-width=\"15\"/><path d=\"M121 990C72 950 78 868 121 850C164 868 170 950 121 990M121 850C92 830 94 790 121 778C148 790 150 830 121 850\" stroke=\"#5d6f67\" stroke-width=\"8\"/><path d=\"M318 982C270 940 276 860 318 842C360 860 366 940 318 982M318 842C290 822 292 780 318 768C344 780 346 822 318 842\" stroke-width=\"15\"/><path d=\"M318 982C270 940 276 860 318 842C360 860 366 940 318 982M318 842C290 822 292 780 318 768C344 780 346 822 318 842\" stroke=\"#4b5c56\" stroke-width=\"8\"/><path d=\"M21 992C-28 952 -22 872 21 856C64 872 70 952 21 992\" stroke-width=\"15\"/><path d=\"M21 992C-28 952 -22 872 21 856C64 872 70 952 21 992\" stroke=\"#66786f\" stroke-width=\"8\"/><path d=\"M88 896Q94 868 116 858M286 886Q292 860 312 850M-12 900Q-6 872 14 864M64 740V850M164 730V830M264 720V810\" stroke=\"#c9d0ae\" stroke-width=\"2\" opacity=\".7\"/><path d=\"M78 880L82 894L77 910M174 900L170 918M276 880L280 902\" stroke=\"#8d4a2b\" stroke-width=\"3\" opacity=\".8\"/></g><circle cx=\"121\" cy=\"850\" r=\"13\" fill=\"url(#z)\" stroke-width=\"3\"/><circle cx=\"318\" cy=\"842\" r=\"13\" fill=\"url(#z)\" stroke-width=\"3\"/><path d=\"M-200 698Q-206 676 -190 672L404 624V690L-200 754Z\" fill=\"url(#r)\" stroke-width=\"6\"/><path d=\"M-190 730L400 667\" fill=\"none\" stroke-width=\"2\" opacity=\".7\"/><path d=\"M-180 684L396 637\" fill=\"none\" stroke=\"#ffd092\" stroke-width=\"5\" opacity=\".75\"/><path d=\"M20 694L110 686M150 690L250 680M40 712L96 707M280 662L350 656\" fill=\"none\" stroke=\"#4a1f14\" stroke-width=\"2\" opacity=\".65\"/><path d=\"M418 -200H920V1480H388Z\" fill=\"url(#w)\" stroke-width=\"6\"/><path d=\"M418 -200H434L404 1480H388Z\" fill=\"url(#e)\" stroke-width=\"2\"/><path d=\"M424 60L446 72L440 96L456 112M414 520L430 532L426 548M500 180L512 220L504 250L516 280M452 1000L470 1020L464 1046\" fill=\"none\" stroke=\"#4e4a34\" stroke-width=\"2\" opacity=\".7\"/><path d=\"M440 330Q470 300 520 320Q500 380 450 390Z\" fill=\"#e8cf8c\" stroke=\"none\" opacity=\".25\"/><path d=\"M556 112L920 -30V1480H540Z\" fill=\"url(#c)\" stroke-width=\"6\"/><path d=\"M566 124L556 1480\" fill=\"none\" stroke=\"#f0ad6c\" stroke-width=\"3\" opacity=\".7\"/><path d=\"M590 150L920 30V1480H578Z\" fill=\"url(#d)\" stroke-width=\"5\"/><path d=\"M578 1480L590 150L598 147L588 1480Z\" fill=\"#220d10\" stroke=\"none\" opacity=\".75\"/><path d=\"M628 236L900 150V566L624 548Z\" fill=\"url(#c)\" stroke-width=\"3\"/><path d=\"M646 258L884 184V544L642 530Z\" fill=\"url(#p)\" stroke-width=\"3\"/><path d=\"M622 640L900 672V1290L616 1190Z\" fill=\"url(#c)\" stroke-width=\"3\"/><path d=\"M640 664L884 692V1260L634 1168Z\" fill=\"url(#p)\" stroke-width=\"3\"/><g fill=\"none\"><path d=\"M650 264L880 192M648 268L645 524M644 670L880 697M643 676L638 1000\" stroke=\"#e79a58\" stroke-width=\"3\" opacity=\".65\"/><path d=\"M668 290Q660 380 670 500M690 280Q704 350 688 420Q680 470 692 512M660 720Q672 800 660 930M686 730Q672 850 690 1010M606 300Q612 420 604 560M604 700Q610 760 602 800\" stroke=\"#451a12\" stroke-width=\"2\" opacity=\".6\"/><path d=\"M608 590L632 594M656 610L700 616M664 440L676 470M654 900L668 940\" stroke=\"#d58a52\" stroke-width=\"2\" opacity=\".6\"/><path d=\"M717 60V228M717 565V648M717 700V1000\" stroke=\"#9fc4d6\" stroke-width=\"3\" opacity=\".6\"/></g><path d=\"M596 838Q612 826 628 840L626 1010Q610 1022 594 1008Z\" fill=\"url(#z)\" stroke-width=\"4\"/><path d=\"M606 972Q612 964 618 972L615 996H608Z\" fill=\"#1d0b13\" stroke-width=\"2\"/><path d=\"M603 880Q606 862 624 866L700 878Q716 884 710 900Q704 910 688 904L622 898Q604 898 603 880Z\" fill=\"url(#z)\" stroke-width=\"5\"/><path d=\"M616 874L690 886M600 848V950\" fill=\"none\" stroke=\"#fff6cf\" stroke-width=\"3\" opacity=\".85\"/><ellipse cx=\"480\" cy=\"740\" rx=\"72\" ry=\"98\" fill=\"url(#z)\" stroke-width=\"6\"/><ellipse cx=\"480\" cy=\"740\" rx=\"62\" ry=\"86\" fill=\"none\" stroke-width=\"2\" opacity=\".75\"/><ellipse cx=\"480\" cy=\"740\" rx=\"51\" ry=\"66\" fill=\"url(#y)\" stroke-width=\"3\"/><ellipse cx=\"479\" cy=\"739\" rx=\"39\" ry=\"50\" fill=\"url(#z)\" stroke-width=\"3\"/><ellipse cx=\"478\" cy=\"739\" rx=\"27\" ry=\"34\" fill=\"url(#y)\" stroke-width=\"3\"/><ellipse cx=\"475\" cy=\"737\" rx=\"21\" ry=\"27\" fill=\"url(#i)\" stroke-width=\"3\"/><ellipse cx=\"480\" cy=\"664\" rx=\"7\" ry=\"8\" fill=\"url(#y)\" stroke-width=\"2\"/><ellipse cx=\"480\" cy=\"816\" rx=\"7\" ry=\"8\" fill=\"url(#y)\" stroke-width=\"2\"/><g fill=\"none\"><path d=\"M475 667L485 661M476 812L484 820\" stroke-width=\"2\"/><path d=\"M418 716Q426 670 458 652M438 712Q446 690 460 684\" stroke=\"#fffbe0\" stroke-width=\"4\"/><path d=\"M546 704Q554 752 536 796M523 716Q528 746 519 772\" stroke=\"#a9d3e2\" stroke-width=\"3\" opacity=\".8\"/><path d=\"M500 668L520 690M508 806L524 788M440 800L452 812M526 740L534 752M496 814L502 810\" stroke=\"#5b3413\" stroke-width=\"2\" opacity=\".75\"/><path d=\"M430 780Q440 806 456 820\" stroke=\"#6d8f6c\" stroke-width=\"4\" opacity=\".55\"/></g><path d=\"M464 724Q468 715 476 716Q470 722 467 732Z\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"452\" cy=\"660\" r=\"4\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"450\" cy=\"704\" r=\"3\" fill=\"#fff\" stroke=\"none\"/><rect x=\"-200\" y=\"980\" width=\"1120\" height=\"500\" fill=\"url(#k)\" stroke=\"none\"/></g><rect id=\"yuz\" x=\"160\" y=\"280\" width=\"180\" height=\"240\" fill=\"none\"/><circle id=\"el_cimdik_1_sol\" cx=\"440\" cy=\"742\" r=\"20\" fill=\"none\"/></svg>"
+    },
+    "cizim:1yfs6rt": {
+      "ad": "Şükran kapıyı kilitliyor",
+      "tarif": "Eski ahşap kapının ardında korkmuş Şükran, pirinç kilitteki anahtarı telaşla çeviriyor; kapı sımsıkı kapalı, yakın plan",
+      "yer": "olay",
+      "isik": "loş antreye kapı aralığından sızan soluk sarı merdiven ışığı",
+      "kim": [
+        "Şükran"
+      ],
+      "duygu": "korkmus",
+      "hareket": "durur",
+      "mekan": "merdiven",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 1280\" width=\"864\" height=\"1536\"><defs><linearGradient id=\"wall\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#a8925f\"/><stop offset=\".4\" stop-color=\"#7d6d50\"/><stop offset=\".75\" stop-color=\"#574c45\"/><stop offset=\"1\" stop-color=\"#393238\"/></linearGradient><radialGradient id=\"glow\"><stop offset=\"0\" stop-color=\"#ffe9a6\" stop-opacity=\".95\"/><stop offset=\".3\" stop-color=\"#f3cb70\" stop-opacity=\".55\"/><stop offset=\".7\" stop-color=\"#d6a550\" stop-opacity=\".18\"/><stop offset=\"1\" stop-color=\"#d6a550\" stop-opacity=\"0\"/></radialGradient><linearGradient id=\"stair\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8b7d68\"/><stop offset=\".5\" stop-color=\"#645a53\"/><stop offset=\"1\" stop-color=\"#3d373b\"/></linearGradient><linearGradient id=\"floor\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#a39a86\"/><stop offset=\".5\" stop-color=\"#777069\"/><stop offset=\"1\" stop-color=\"#37323a\"/></linearGradient><linearGradient id=\"oak\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"100\" x2=\"600\" y2=\"1200\"><stop offset=\"0\" stop-color=\"#e0b478\"/><stop offset=\".35\" stop-color=\"#c8945a\"/><stop offset=\".65\" stop-color=\"#a87042\"/><stop offset=\".85\" stop-color=\"#70442c\"/><stop offset=\"1\" stop-color=\"#43261f\"/></linearGradient><linearGradient id=\"jamb\" gradientUnits=\"userSpaceOnUse\" x1=\"604\" y1=\"0\" x2=\"780\" y2=\"0\"><stop offset=\"0\" stop-color=\"#5a3525\"/><stop offset=\".15\" stop-color=\"#b98350\"/><stop offset=\".5\" stop-color=\"#966039\"/><stop offset=\"1\" stop-color=\"#4b2c25\"/></linearGradient><linearGradient id=\"bevel\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#5c3522\"/><stop offset=\".4\" stop-color=\"#8d5a35\"/><stop offset=\".75\" stop-color=\"#cf9c62\"/><stop offset=\"1\" stop-color=\"#efc88c\"/></linearGradient><linearGradient id=\"panel\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#b57d4a\"/><stop offset=\".3\" stop-color=\"#95623b\"/><stop offset=\".6\" stop-color=\"#6a402a\"/><stop offset=\"1\" stop-color=\"#3a211d\"/></linearGradient><linearGradient id=\"brass\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffe9a0\"/><stop offset=\".22\" stop-color=\"#e3b551\"/><stop offset=\".55\" stop-color=\"#b57f2c\"/><stop offset=\".82\" stop-color=\"#7a4d1d\"/><stop offset=\"1\" stop-color=\"#4e2f18\"/></linearGradient><linearGradient id=\"bolt\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8d6124\"/><stop offset=\".3\" stop-color=\"#fff0b4\"/><stop offset=\".6\" stop-color=\"#c8963e\"/><stop offset=\"1\" stop-color=\"#5a3719\"/></linearGradient><radialGradient id=\"rose\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#fff0ae\"/><stop offset=\".35\" stop-color=\"#dba945\"/><stop offset=\".7\" stop-color=\"#98662a\"/><stop offset=\"1\" stop-color=\"#553318\"/></radialGradient><linearGradient id=\"iron\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#857f86\"/><stop offset=\".3\" stop-color=\"#48434c\"/><stop offset=\".7\" stop-color=\"#26222b\"/><stop offset=\"1\" stop-color=\"#131018\"/></linearGradient><linearGradient id=\"red\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f0645a\"/><stop offset=\".35\" stop-color=\"#cf2f34\"/><stop offset=\".7\" stop-color=\"#961c2a\"/><stop offset=\"1\" stop-color=\"#560f1e\"/></linearGradient><linearGradient id=\"slit\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffe7a0\"/><stop offset=\".5\" stop-color=\"#ffd673\"/><stop offset=\".75\" stop-color=\"#d99a44\"/><stop offset=\"1\" stop-color=\"#6b4023\"/></linearGradient><linearGradient id=\"shade\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1d0b13\" stop-opacity=\"0\"/><stop offset=\".35\" stop-color=\"#1d0b13\" stop-opacity=\".45\"/><stop offset=\".6\" stop-color=\"#1d0b13\" stop-opacity=\".68\"/><stop offset=\"1\" stop-color=\"#1d0b13\" stop-opacity=\".8\"/></linearGradient><linearGradient id=\"frost\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff3cf\" stop-opacity=\".6\"/><stop offset=\".4\" stop-color=\"#e8e2cc\" stop-opacity=\".35\"/><stop offset=\".8\" stop-color=\"#cfdce0\" stop-opacity=\".12\"/><stop offset=\"1\" stop-color=\"#cfdce0\" stop-opacity=\"0\"/></linearGradient></defs><g id=\"arka\"><rect width=\"720\" height=\"1280\" fill=\"url(#wall)\"/><path d=\"M0 860L720 800V1280H0Z\" fill=\"url(#floor)\"/><g fill=\"#2f2b33\" opacity=\".6\"><path d=\"M0 900L130 890L70 960L0 966Z\"/><path d=\"M260 880L390 868L370 936L215 948Z\"/><path d=\"M520 858L640 848L670 912L520 924Z\"/><path d=\"M70 960L215 948L140 1050L0 1062V1040Z\"/><path d=\"M370 936L520 924L530 1022L340 1036Z\"/><path d=\"M140 1050L340 1036L300 1170L40 1190Z\"/><path d=\"M530 1022L710 1010L720 1140L545 1154Z\"/></g><path d=\"M720 250H640V340H560V430H480V520H400V610H320V700H240V790H160V880L720 830Z\" fill=\"url(#stair)\"/><g fill=\"#c0ae88\" opacity=\".45\"><rect x=\"640\" y=\"250\" width=\"80\" height=\"16\"/><rect x=\"560\" y=\"340\" width=\"80\" height=\"16\"/><rect x=\"480\" y=\"430\" width=\"80\" height=\"16\"/><rect x=\"400\" y=\"520\" width=\"80\" height=\"16\"/><rect x=\"320\" y=\"610\" width=\"80\" height=\"16\"/></g><path d=\"M150 640L720 30\" stroke=\"#2c2830\" stroke-width=\"18\" fill=\"none\" opacity=\".75\"/><path d=\"M190 600V850M270 515V760M350 430V670M430 345V580M510 258V490M590 172V400M670 86V310\" stroke=\"#2c2830\" stroke-width=\"10\" fill=\"none\" opacity=\".6\"/><circle cx=\"190\" cy=\"180\" r=\"380\" fill=\"url(#glow)\"/><path d=\"M190 0V120\" stroke=\"#3b3233\" stroke-width=\"8\"/><ellipse cx=\"190\" cy=\"162\" rx=\"46\" ry=\"42\" fill=\"#ffedb0\"/></g><g id=\"on\"><g transform=\"rotate(-3 360 640)\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"604\" y=\"-220\" width=\"340\" height=\"1740\" fill=\"url(#jamb)\" stroke=\"#1d0b13\" stroke-width=\"6\"/><path d=\"M668 -200V1500\" stroke=\"#3b2019\" stroke-width=\"7\" fill=\"none\"/><path d=\"M676 -200V1500\" stroke=\"#dca86c\" stroke-width=\"3\" fill=\"none\" opacity=\".6\"/><path d=\"M640 80Q650 260 638 420M644 1000Q634 1110 646 1240M700 200Q710 500 698 760\" stroke=\"#5b3523\" stroke-width=\"2\" fill=\"none\" opacity=\".6\"/><path fill-rule=\"evenodd\" d=\"M-220 -220H596V1520H-220ZM120 76V592H556V76Z\" fill=\"url(#oak)\" stroke=\"#1d0b13\" stroke-width=\"6\"/><path fill-rule=\"evenodd\" d=\"M96 52H580V616H96ZM120 76V592H556V76Z\" fill=\"url(#bevel)\" stroke=\"#1d0b13\" stroke-width=\"3\"/><path d=\"M96 52L120 76M580 52L556 76M96 616L120 592M580 616L556 592\" stroke=\"#1d0b13\" stroke-width=\"2\"/><path d=\"M122 590H554\" stroke=\"#ffe0a0\" stroke-width=\"3\" opacity=\".7\"/><path d=\"M123 79H250Q160 120 123 250Z\" fill=\"url(#frost)\"/><path d=\"M123 589V500Q140 565 205 589Z\" fill=\"url(#frost)\"/><path d=\"M553 79V170Q535 100 470 79Z\" fill=\"url(#frost)\"/><path d=\"M600 -200V1500\" stroke=\"url(#slit)\" stroke-width=\"1\" fill=\"none\"/><rect x=\"597\" y=\"-200\" width=\"6\" height=\"1700\" fill=\"url(#slit)\"/><path d=\"M590 -200V1500\" stroke=\"#ffdf9a\" stroke-width=\"3\" opacity=\".55\"/><g fill=\"none\" stroke=\"#6b3f26\" stroke-width=\"2\" opacity=\".6\"><path d=\"M-10 660Q120 645 260 662T570 650\"/><path d=\"M-10 690Q90 700 200 686\"/><path d=\"M20 760Q130 740 180 775T20 800\"/><path d=\"M50 778Q110 764 140 778\"/><path d=\"M-10 850Q140 830 270 856\"/><path d=\"M-10 905Q100 925 270 900\"/><path d=\"M30 1000Q180 980 340 1012\"/><path d=\"M40 60Q60 260 44 420T56 620\"/><path d=\"M76 120Q66 300 78 520\"/></g><path d=\"M30 650Q120 638 230 650M10 830L90 822M52 150V330\" stroke=\"#ffe0a6\" stroke-width=\"3\" fill=\"none\" opacity=\".5\"/><path d=\"M205 952L238 940M222 966L246 957M560 690L578 676\" stroke=\"#3f2119\" stroke-width=\"3\" fill=\"none\"/><rect x=\"40\" y=\"1070\" width=\"500\" height=\"460\" fill=\"url(#bevel)\" stroke=\"#1d0b13\" stroke-width=\"4\"/><rect x=\"66\" y=\"1096\" width=\"448\" height=\"440\" fill=\"url(#panel)\" stroke=\"#1d0b13\" stroke-width=\"3\"/><path d=\"M280 744H588V940H296Q280 940 280 924Z\" fill=\"#2a1216\" opacity=\".55\" transform=\"translate(-6 12)\"/><rect x=\"582\" y=\"806\" width=\"50\" height=\"50\" fill=\"url(#bolt)\" stroke=\"#1d0b13\" stroke-width=\"3\"/><path d=\"M614 768H680Q690 768 690 778V888Q690 898 680 898H614Z\" fill=\"url(#brass)\" stroke=\"#1d0b13\" stroke-width=\"5\"/><path d=\"M622 777H676\" stroke=\"#fff6cf\" stroke-width=\"3\"/><path d=\"M683 784V884\" stroke=\"#a9c6d6\" stroke-width=\"3\" opacity=\".8\"/><circle cx=\"654\" cy=\"792\" r=\"8\" fill=\"url(#rose)\" stroke=\"#1d0b13\" stroke-width=\"2\"/><circle cx=\"654\" cy=\"874\" r=\"8\" fill=\"url(#rose)\" stroke=\"#1d0b13\" stroke-width=\"2\"/><path d=\"M649 796L659 788M650 870L658 878\" stroke=\"#1d0b13\" stroke-width=\"2\"/><rect x=\"284\" y=\"738\" width=\"304\" height=\"196\" rx=\"12\" fill=\"url(#brass)\" stroke=\"#1d0b13\" stroke-width=\"6\"/><rect x=\"298\" y=\"752\" width=\"276\" height=\"168\" rx=\"6\" fill=\"none\" stroke=\"#6b431b\" stroke-width=\"3\"/><path d=\"M300 756H480M301 756V850\" stroke=\"#fff5c8\" stroke-width=\"3\" fill=\"none\"/><path d=\"M582 754V918\" stroke=\"#a9c6d6\" stroke-width=\"3\" opacity=\".8\"/><g fill=\"url(#rose)\" stroke=\"#1d0b13\" stroke-width=\"2\"><circle cx=\"314\" cy=\"768\" r=\"9\"/><circle cx=\"558\" cy=\"768\" r=\"9\"/><circle cx=\"314\" cy=\"904\" r=\"9\"/><circle cx=\"558\" cy=\"904\" r=\"9\"/></g><path d=\"M308 772L320 764M552 764L564 772M309 900L319 908M553 908L563 900\" stroke=\"#1d0b13\" stroke-width=\"2\"/><path d=\"M480 880L530 862M496 892L520 884M330 880L352 890M520 790L540 800\" stroke=\"#fbe09a\" stroke-width=\"2\" opacity=\".6\"/><ellipse cx=\"386\" cy=\"846\" rx=\"40\" ry=\"48\" fill=\"url(#rose)\" stroke=\"#1d0b13\" stroke-width=\"4\"/><path d=\"M360 822Q370 804 388 804\" stroke=\"#fffbe2\" stroke-width=\"4\" fill=\"none\"/><path d=\"M386 830a13 13 0 0 1 8 23l6 24h-28l6 -24a13 13 0 0 1 8 -23Z\" fill=\"#1d0b13\"/><path d=\"M320 846A66 66 0 0 0 440 886\" stroke=\"#fff0b8\" stroke-width=\"5\" fill=\"none\" opacity=\".5\"/><path d=\"M334 876A58 58 0 0 0 424 894\" stroke=\"#fff0b8\" stroke-width=\"3\" fill=\"none\" opacity=\".45\"/><path d=\"M459 868A78 78 0 0 0 464 838\" stroke=\"#fff0b8\" stroke-width=\"4\" fill=\"none\" opacity=\".5\"/><path d=\"M379 838L418 793L431 804L393 851Q383 850 379 838Z\" fill=\"url(#bolt)\" stroke=\"#1d0b13\" stroke-width=\"4\"/><path d=\"M388 836L420 800\" stroke=\"#fff6cf\" stroke-width=\"3\"/><path d=\"M409 797L429 814\" stroke=\"#1d0b13\" stroke-width=\"9\"/><path d=\"M410 797L428 812\" stroke=\"#e6b850\" stroke-width=\"5\"/><path fill-rule=\"evenodd\" d=\"M421 800C404 780 418 750 442 748C468 746 482 772 468 792C456 810 434 814 421 800ZM433 790C442 798 454 792 458 782C462 770 452 762 442 764C430 767 425 781 433 790Z\" fill=\"url(#brass)\" stroke=\"#1d0b13\" stroke-width=\"4\"/><path d=\"M419 780Q421 760 438 754\" stroke=\"#fffbe0\" stroke-width=\"3\" fill=\"none\"/><path d=\"M473 772Q474 788 462 798\" stroke=\"#a9c6d6\" stroke-width=\"2\" fill=\"none\"/><path d=\"M456 792Q478 806 486 826\" stroke=\"#1d0b13\" stroke-width=\"9\" fill=\"none\"/><path d=\"M456 792Q478 806 486 826\" stroke=\"#cf2f34\" stroke-width=\"5\" fill=\"none\"/><path d=\"M479 838L500 832Q520 862 532 902L520 898L516 910L506 900L498 912L492 900L482 906Q486 870 479 838Z\" fill=\"url(#red)\" stroke=\"#1d0b13\" stroke-width=\"4\"/><path d=\"M490 846Q500 872 499 900M497 844Q512 870 517 897\" stroke=\"#560f1e\" stroke-width=\"2\" fill=\"none\"/><path d=\"M486 848Q491 866 489 888\" stroke=\"#ff9c8a\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"488\" cy=\"832\" r=\"12\" fill=\"url(#red)\" stroke=\"#1d0b13\" stroke-width=\"3\"/><path d=\"M470 908Q455 896 452 872M474 922Q446 910 440 890\" stroke=\"#ffd9b0\" stroke-width=\"2\" fill=\"none\" opacity=\".45\"/><ellipse cx=\"520\" cy=\"998\" rx=\"32\" ry=\"34\" fill=\"url(#iron)\" stroke=\"#1d0b13\" stroke-width=\"5\"/><path d=\"M526 980Q450 972 380 986Q350 992 346 1010Q352 1022 370 1016Q440 1002 524 1014Q540 998 526 980Z\" fill=\"url(#iron)\" stroke=\"#1d0b13\" stroke-width=\"5\"/><path d=\"M376 994Q440 981 512 987\" stroke=\"#e9dcc6\" stroke-width=\"3\" fill=\"none\" opacity=\".8\"/><path d=\"M547 984Q552 1000 545 1016\" stroke=\"#9fc0d2\" stroke-width=\"3\" fill=\"none\"/><g stroke=\"#ffe9b4\" stroke-width=\"3\" fill=\"none\" opacity=\".4\"><path d=\"M574 640V728\"/><path d=\"M582 660V716\"/><path d=\"M620 650V750\"/><path d=\"M630 690V744\"/><path d=\"M618 916V1010\"/></g><g fill=\"#e8bd80\" stroke=\"#1d0b13\" stroke-width=\"1\"><path d=\"M612 926L624 934L616 942Z\"/><path d=\"M628 962L636 966L629 973Z\"/><path d=\"M610 988L616 992L611 997Z\"/></g><rect x=\"-220\" y=\"960\" width=\"1160\" height=\"560\" fill=\"url(#shade)\"/></g></g><rect id=\"yuz\" x=\"272\" y=\"232\" width=\"176\" height=\"235\" fill=\"none\"/><rect id=\"duzen_is\" width=\"1\" height=\"1\" fill=\"none\"/><circle id=\"el_dayan_1_sol\" cx=\"270\" cy=\"725\" r=\"20\" fill=\"none\"/><circle id=\"el_cimdik_1_sag\" cx=\"450\" cy=\"752\" r=\"20\" fill=\"none\"/></svg>"
+    },
+    "cizim:gaphi0": {
+      "ad": "Avuca uzanan küpe",
+      "tarif": "Zincirli eski ahşap kapı aralığından Şükran'ın yaşlı açık avucu uzanmış; Nermin'in hardal kollu eli kırmızı nar küpeyi üstünde tutuyor",
+      "yer": "olay",
+      "isik": "akşam, loş sarı apartman lambası",
+      "hareket": "yaklasir",
+      "mekan": "merdiven",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 1280\" width=\"864\" height=\"1536\"><defs><linearGradient id=\"duvar\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#d9b878\"/><stop offset=\".4\" stop-color=\"#b8965f\"/><stop offset=\".75\" stop-color=\"#8c7050\"/><stop offset=\"1\" stop-color=\"#5d4a3e\"/></linearGradient><linearGradient id=\"yer\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#c4ae88\"/><stop offset=\".4\" stop-color=\"#948168\"/><stop offset=\".75\" stop-color=\"#54473f\"/><stop offset=\"1\" stop-color=\"#2c2326\"/></linearGradient><linearGradient id=\"karo\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#61544a\"/><stop offset=\".5\" stop-color=\"#40363a\"/><stop offset=\"1\" stop-color=\"#1c1519\"/></linearGradient><linearGradient id=\"bas\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#c0a67c\"/><stop offset=\".5\" stop-color=\"#977f62\"/><stop offset=\"1\" stop-color=\"#66544a\"/></linearGradient><radialGradient id=\"hale\"><stop offset=\"0\" stop-color=\"#fff0b4\" stop-opacity=\".95\"/><stop offset=\".3\" stop-color=\"#ffd673\" stop-opacity=\".55\"/><stop offset=\".65\" stop-color=\"#f5b94e\" stop-opacity=\".2\"/><stop offset=\"1\" stop-color=\"#e8a640\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"kure\" cx=\".42\" cy=\".4\"><stop offset=\"0\" stop-color=\"#fffbe2\"/><stop offset=\".5\" stop-color=\"#ffe598\"/><stop offset=\"1\" stop-color=\"#e5ab4c\"/></radialGradient><linearGradient id=\"dip\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1d1218\" stop-opacity=\"0\"/><stop offset=\".5\" stop-color=\"#1d1218\" stop-opacity=\".6\"/><stop offset=\"1\" stop-color=\"#160c12\" stop-opacity=\".92\"/></linearGradient><linearGradient id=\"mese\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#8a5529\"/><stop offset=\".2\" stop-color=\"#b67a3e\"/><stop offset=\".6\" stop-color=\"#d49b57\"/><stop offset=\".88\" stop-color=\"#c48746\"/><stop offset=\"1\" stop-color=\"#9a6130\"/></linearGradient><linearGradient id=\"ayna\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#a86e36\"/><stop offset=\".35\" stop-color=\"#cf9552\"/><stop offset=\".7\" stop-color=\"#b87b3f\"/><stop offset=\"1\" stop-color=\"#84502a\"/></linearGradient><linearGradient id=\"kenar\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#e9bb76\"/><stop offset=\".3\" stop-color=\"#b57a41\"/><stop offset=\".75\" stop-color=\"#7b4826\"/><stop offset=\"1\" stop-color=\"#4c2a1d\"/></linearGradient><linearGradient id=\"kasa\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#d9a462\"/><stop offset=\".3\" stop-color=\"#b87d42\"/><stop offset=\".7\" stop-color=\"#8f592e\"/><stop offset=\"1\" stop-color=\"#5a331f\"/></linearGradient><linearGradient id=\"ic\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#160a10\"/><stop offset=\".35\" stop-color=\"#2b151a\"/><stop offset=\".7\" stop-color=\"#40211f\"/><stop offset=\"1\" stop-color=\"#1c0d12\"/></linearGradient><linearGradient id=\"cam\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fbeec2\"/><stop offset=\".35\" stop-color=\"#d9cfa6\"/><stop offset=\".7\" stop-color=\"#a3a58f\"/><stop offset=\"1\" stop-color=\"#6f7a78\"/></linearGradient><linearGradient id=\"demir\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#7c7072\"/><stop offset=\".3\" stop-color=\"#433a40\"/><stop offset=\".7\" stop-color=\"#231a21\"/><stop offset=\"1\" stop-color=\"#110a10\"/></linearGradient><linearGradient id=\"pirinc\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffeeb0\"/><stop offset=\".3\" stop-color=\"#d9ab55\"/><stop offset=\".65\" stop-color=\"#9a6d30\"/><stop offset=\"1\" stop-color=\"#583619\"/></linearGradient></defs><g id=\"arka\"><rect width=\"720\" height=\"1280\" fill=\"url(#duvar)\"/><path d=\"M0 560H720V870H0Z\" fill=\"#6f6a50\" opacity=\".32\"/><rect y=\"860\" width=\"720\" height=\"420\" fill=\"url(#yer)\"/><g fill=\"url(#karo)\" opacity=\".85\"><path d=\"M-36 860H63L9 900H-108ZM162 860H261L243 900H126ZM360 860H459L477 900H360ZM558 860H657L711 900H594Z\"/><path d=\"M9 900H126L72 960H-72ZM243 900H360V960H216ZM477 900H594L648 960H504ZM711 900H828L936 960H792Z\"/><path d=\"M72 960H216L175 1050H-10ZM360 960H504L545 1050H360ZM648 960H792L915 1050H730Z\"/><path d=\"M175 1050H360V1180H117ZM545 1050H730L846 1180H603ZM-195 1050H-10L-126 1180H-369Z\"/><path d=\"M-126 1180H117L63 1300H-234ZM360 1180H603L657 1300H360Z\"/></g><path d=\"M330 860V805H262V750H194V695H126V640H58V585H-10V860Z\" fill=\"url(#bas)\"/><path d=\"M262 805H336V817H262ZM194 750H268V762H194ZM126 695H200V707H126ZM58 640H132V652H58ZM-10 585H64V597H-10Z\" fill=\"#ead3a0\" opacity=\".8\"/><path d=\"M296 805V595M228 750V540M160 695V485M92 640V430M24 585V375\" stroke=\"#433940\" stroke-width=\"10\" fill=\"none\" opacity=\".8\"/><path d=\"M330 860V622L-20 339\" stroke=\"#393037\" stroke-width=\"20\" stroke-linejoin=\"round\" fill=\"none\" opacity=\".85\"/><path d=\"M322 608L-20 331\" stroke=\"#d9ac68\" stroke-width=\"5\" fill=\"none\" opacity=\".5\"/><circle cx=\"120\" cy=\"170\" r=\"330\" fill=\"url(#hale)\"/><rect x=\"104\" y=\"82\" width=\"32\" height=\"50\" rx=\"10\" fill=\"#6b4c32\"/><circle cx=\"120\" cy=\"172\" r=\"52\" fill=\"url(#kure)\"/><rect y=\"960\" width=\"720\" height=\"320\" fill=\"url(#dip)\"/></g><g id=\"on\"><g transform=\"rotate(4 360 640)\" stroke=\"#1d0b13\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"440\" y=\"-220\" width=\"230\" height=\"1720\" fill=\"url(#ic)\" stroke=\"none\"/><path d=\"M590 -220H646V1500H570Z\" fill=\"#8a4a2c\" opacity=\".22\" stroke=\"none\"/><rect x=\"214\" y=\"-220\" width=\"50\" height=\"1720\" fill=\"url(#kasa)\" stroke-width=\"6\"/><path d=\"M230 -220V1500M250 -220V1500\" fill=\"none\" stroke-width=\"2\" opacity=\".6\"/><path d=\"M220 -220V1100\" fill=\"none\" stroke=\"#ffe0a0\" stroke-width=\"3\" opacity=\".7\"/><rect x=\"264\" y=\"-220\" width=\"188\" height=\"1720\" fill=\"url(#mese)\" stroke-width=\"5\"/><rect x=\"452\" y=\"-220\" width=\"28\" height=\"1720\" fill=\"url(#kenar)\" stroke-width=\"5\"/><path d=\"M455 -220V1080\" fill=\"none\" stroke=\"#ffe2a6\" stroke-width=\"3\" opacity=\".8\"/><path d=\"M477 -220V1080\" fill=\"none\" stroke=\"#8fb0c4\" stroke-width=\"2\" opacity=\".6\"/><path d=\"M284 60L414 30V346L284 356Z\" fill=\"url(#kenar)\" stroke-width=\"4\"/><path d=\"M298 76L400 53V328L298 338Z\" fill=\"url(#cam)\" stroke-width=\"3\"/><path d=\"M304 180L372 64L394 60V92L304 246Z\" fill=\"#fffbe0\" opacity=\".4\" stroke=\"none\"/><path d=\"M304 298L394 150V178L318 332L304 333Z\" fill=\"#fff6d0\" opacity=\".2\" stroke=\"none\"/><path d=\"M349 66V332M299 206L399 192\" fill=\"none\" stroke=\"#f9efcf\" stroke-width=\"2\" opacity=\".35\"/><path d=\"M303 81L394 60\" fill=\"none\" stroke=\"#fffdf0\" stroke-width=\"4\" opacity=\".9\"/><path d=\"M284 446L408 436V1500H284Z\" fill=\"url(#kenar)\" stroke-width=\"4\"/><path d=\"M300 464L394 456V1500H300Z\" fill=\"url(#ayna)\" stroke-width=\"3\"/><path d=\"M288 451L404 441\" fill=\"none\" stroke=\"#ffe3aa\" stroke-width=\"3\" opacity=\".8\"/><path d=\"M304 1100V469L390 461\" fill=\"none\" stroke=\"#f6cd8b\" stroke-width=\"2\" opacity=\".7\"/><g fill=\"none\" stroke=\"#6a3c1e\" stroke-width=\"2\" opacity=\".5\"><path d=\"M318 480C326 600 310 720 320 860S314 1010 319 1090\"/><path d=\"M340 470C332 620 352 700 342 800C334 890 350 980 342 1080\"/><path d=\"M366 462C374 590 356 690 368 830S360 990 367 1090\"/><path d=\"M348 868C338 890 339 920 348 940C358 920 358 890 348 868Z\"/><path d=\"M274 -60C280 120 270 300 276 480S270 800 275 1040\"/><path d=\"M428 -80C420 100 436 260 426 420S434 700 425 850\"/><path d=\"M290 384C330 372 370 392 440 376M288 410C340 402 380 414 442 400\"/></g><path d=\"M438 560L443 604M434 640L438 662M271 700L276 742M312 1010L330 1000M440 806L446 830\" fill=\"none\" stroke=\"#f3cf95\" stroke-width=\"3\" opacity=\".6\"/><path d=\"M452 560L460 572L453 590ZM452 838L458 846L453 858Z\" fill=\"#5b321c\" stroke-width=\"2\"/><rect x=\"414\" y=\"876\" width=\"34\" height=\"136\" rx=\"14\" fill=\"url(#demir)\" stroke-width=\"5\"/><circle cx=\"431\" cy=\"890\" r=\"4\" fill=\"url(#pirinc)\" stroke-width=\"2\"/><circle cx=\"431\" cy=\"998\" r=\"4\" fill=\"url(#pirinc)\" stroke-width=\"2\"/><path d=\"M426 962H436L438 984H424Z\" fill=\"#0b0509\" stroke=\"#6d6064\" stroke-width=\"2\"/><path d=\"M438 912C442 926 436 940 422 940C388 938 360 930 330 942C316 947 306 938 311 927C318 912 350 908 380 912C402 914 420 900 438 912Z\" fill=\"url(#demir)\" stroke-width=\"5\"/><path d=\"M322 928C346 917 376 920 408 921\" fill=\"none\" stroke=\"#e8d3b4\" stroke-width=\"4\" opacity=\".75\"/><circle cx=\"428\" cy=\"918\" r=\"4\" fill=\"#fff3d2\" stroke=\"none\"/><path d=\"M419 890V990\" fill=\"none\" stroke=\"#a8989a\" stroke-width=\"2\" opacity=\".7\"/><rect x=\"650\" y=\"-220\" width=\"290\" height=\"1720\" fill=\"url(#kasa)\" stroke-width=\"6\"/><path d=\"M672 -220V1500M700 -220V1500\" fill=\"none\" stroke-width=\"3\" opacity=\".6\"/><path d=\"M655 -220V1080\" fill=\"none\" stroke=\"#ffdf9e\" stroke-width=\"3\" opacity=\".75\"/><path d=\"M662 470C668 620 658 760 664 940M686 420C680 600 692 760 684 960\" fill=\"none\" stroke=\"#5f351c\" stroke-width=\"2\" opacity=\".5\"/><rect x=\"446\" y=\"276\" width=\"30\" height=\"100\" rx=\"8\" fill=\"url(#pirinc)\" stroke-width=\"5\"/><path d=\"M461 296V354\" fill=\"none\" stroke-width=\"7\"/><circle cx=\"461\" cy=\"286\" r=\"4\" fill=\"#6b4520\" stroke-width=\"2\"/><rect x=\"656\" y=\"300\" width=\"40\" height=\"86\" rx=\"8\" fill=\"url(#pirinc)\" stroke-width=\"5\"/><circle cx=\"677\" cy=\"314\" r=\"5\" fill=\"#6b4520\" stroke-width=\"2\"/><circle cx=\"677\" cy=\"372\" r=\"5\" fill=\"#6b4520\" stroke-width=\"2\"/><path d=\"M484 366Q566 424 650 380M492 384Q568 442 644 400\" fill=\"none\" stroke=\"#ffe3a4\" stroke-width=\"2\" opacity=\".22\"/><g fill=\"none\"><g transform=\"rotate(30 486 337)\"><ellipse cx=\"486\" cy=\"337\" rx=\"25\" ry=\"13\" stroke-width=\"14\"/><ellipse cx=\"486\" cy=\"337\" rx=\"25\" ry=\"13\" stroke=\"url(#pirinc)\" stroke-width=\"8\"/></g><g transform=\"rotate(12 556 369)\"><ellipse cx=\"556\" cy=\"369\" rx=\"25\" ry=\"13\" stroke-width=\"14\"/><ellipse cx=\"556\" cy=\"369\" rx=\"25\" ry=\"13\" stroke=\"url(#pirinc)\" stroke-width=\"8\"/></g><g transform=\"rotate(-14 627 367)\"><ellipse cx=\"627\" cy=\"367\" rx=\"25\" ry=\"13\" stroke-width=\"14\"/><ellipse cx=\"627\" cy=\"367\" rx=\"25\" ry=\"13\" stroke=\"url(#pirinc)\" stroke-width=\"8\"/></g></g><g fill=\"url(#pirinc)\" stroke-width=\"4\"><rect x=\"496\" y=\"350\" width=\"50\" height=\"13\" rx=\"6\" transform=\"rotate(24 521 356)\"/><rect x=\"567\" y=\"366\" width=\"50\" height=\"13\" rx=\"6\" transform=\"rotate(-1 592 372)\"/><rect x=\"636\" y=\"346\" width=\"44\" height=\"13\" rx=\"6\" transform=\"rotate(-26 658 352)\"/></g><path d=\"M472 317L482 321M540 353L554 355M612 358L624 354M508 349L518 353M578 370H590\" fill=\"none\" stroke=\"#fffbe6\" stroke-width=\"4\"/><path d=\"M572 383L578 378M643 377L648 370M503 357L506 351\" fill=\"none\" stroke=\"#a9c6d6\" stroke-width=\"2\" opacity=\".8\"/><rect x=\"211\" y=\"960\" width=\"730\" height=\"540\" fill=\"url(#dip)\" stroke=\"none\"/></g><g stroke=\"none\" fill=\"#000\" stroke-width=\"1\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-dasharray=\"none\" fill-opacity=\"1\" stroke-opacity=\"1\"><g transform=\"translate(250 530) scale(0.275)\"><defs><radialGradient id=\"n0_gb\" cx=\"32%\" cy=\"24%\" r=\"85%\"><stop offset=\"0\" stop-color=\"#f3d998\"/><stop offset=\"0.3\" stop-color=\"#d0a24f\"/><stop offset=\"0.65\" stop-color=\"#94662b\"/><stop offset=\"1\" stop-color=\"#4a2a17\"/></radialGradient><radialGradient id=\"n0_en\" cx=\"34%\" cy=\"27%\" r=\"80%\"><stop offset=\"0\" stop-color=\"#d9604c\"/><stop offset=\"0.25\" stop-color=\"#b5322f\"/><stop offset=\"0.55\" stop-color=\"#8a1c25\"/><stop offset=\"0.8\" stop-color=\"#5c101d\"/><stop offset=\"1\" stop-color=\"#360a16\"/></radialGradient><linearGradient id=\"n0_cr\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0.3\"><stop offset=\"0\" stop-color=\"#e9c67c\"/><stop offset=\"0.3\" stop-color=\"#d3a653\"/><stop offset=\"0.65\" stop-color=\"#9a6b2e\"/><stop offset=\"1\" stop-color=\"#55321a\"/></linearGradient><linearGradient id=\"n0_bk\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#c0914a\"/><stop offset=\"0.4\" stop-color=\"#8b5e2b\"/><stop offset=\"0.75\" stop-color=\"#573319\"/><stop offset=\"1\" stop-color=\"#2d1611\"/></linearGradient><linearGradient id=\"n0_wr\" gradientUnits=\"userSpaceOnUse\" x1=\"390\" y1=\"90\" x2=\"560\" y2=\"290\"><stop offset=\"0\" stop-color=\"#ecca84\"/><stop offset=\"0.35\" stop-color=\"#cb9d4d\"/><stop offset=\"0.7\" stop-color=\"#9c6e32\"/><stop offset=\"1\" stop-color=\"#77502a\"/></linearGradient><linearGradient id=\"n0_rb\" gradientUnits=\"userSpaceOnUse\" x1=\"300\" y1=\"350\" x2=\"480\" y2=\"690\"><stop offset=\"0\" stop-color=\"#f0d08a\"/><stop offset=\"0.35\" stop-color=\"#cc9c4b\"/><stop offset=\"0.7\" stop-color=\"#93652c\"/><stop offset=\"1\" stop-color=\"#5e3a1c\"/></linearGradient><radialGradient id=\"n0_gl\" cx=\"50%\" cy=\"50%\" r=\"50%\"><stop offset=\"0\" stop-color=\"#ffe3b8\" stop-opacity=\"0.75\"/><stop offset=\"0.45\" stop-color=\"#f6a983\" stop-opacity=\"0.35\"/><stop offset=\"1\" stop-color=\"#d9604c\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"n0_bn\" cx=\"50%\" cy=\"50%\" r=\"50%\"><stop offset=\"0\" stop-color=\"#d8683f\" stop-opacity=\"0.5\"/><stop offset=\"1\" stop-color=\"#8a1c25\" stop-opacity=\"0\"/></radialGradient><linearGradient id=\"n0_sh\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1d0b13\" stop-opacity=\"0.65\"/><stop offset=\"1\" stop-color=\"#1d0b13\" stop-opacity=\"0\"/></linearGradient><clipPath id=\"n0_ce\"><path d=\"M400 358C465 346 566 392 571 516C574 615 495 680 400 688C305 680 226 615 229 516C234 392 335 346 400 358Z\"/></clipPath><clipPath id=\"n0_cb\"><path d=\"M400 332C470 318 592 370 597 515C600 632 510 704 400 713C290 704 200 632 203 515C208 370 330 318 400 332Z\"/></clipPath></defs><g transform=\"rotate(14 400 400)\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M400 332C470 318 592 370 597 515C600 632 510 704 400 713C290 704 200 632 203 515C208 370 330 318 400 332Z\" fill=\"url(#n0_gb)\" stroke=\"#1d0b13\" stroke-width=\"6\"/><g clip-path=\"url(#n0_cb)\"><path d=\"M212 520C214 400 300 344 380 342\" fill=\"none\" stroke=\"#fff0c4\" stroke-opacity=\"0.65\" stroke-width=\"5\"/><path d=\"M590 470C602 590 530 676 440 702\" fill=\"none\" stroke=\"#a9c3d2\" stroke-opacity=\"0.7\" stroke-width=\"4\"/><path d=\"M216 570C236 640 300 692 380 702\" fill=\"none\" stroke=\"#3a1d12\" stroke-opacity=\"0.35\" stroke-width=\"7\"/><path d=\"M222 452L230 440M218 548L225 562M318 688L330 690M540 420L550 432\" fill=\"none\" stroke=\"#4a2a17\" stroke-opacity=\"0.6\" stroke-width=\"2\"/></g><path d=\"M400 358C465 346 566 392 571 516C574 615 495 680 400 688C305 680 226 615 229 516C234 392 335 346 400 358Z\" fill=\"url(#n0_en)\" stroke=\"#2a0a12\" stroke-width=\"3\"/><g clip-path=\"url(#n0_ce)\"><path d=\"M400 356C290 430 290 610 400 690C510 610 510 430 400 356Z\" fill=\"#c8443a\" fill-opacity=\"0.14\"/><path d=\"M400 356C510 430 510 610 400 690C500 690 580 620 575 510C570 390 470 340 400 356Z\" fill=\"#26060f\" fill-opacity=\"0.28\"/><path d=\"M240 590C300 660 480 670 566 560L570 700L230 700Z\" fill=\"#26060f\" fill-opacity=\"0.25\"/><ellipse cx=\"440\" cy=\"625\" rx=\"110\" ry=\"48\" fill=\"url(#n0_bn)\"/><ellipse cx=\"312\" cy=\"445\" rx=\"82\" ry=\"98\" fill=\"url(#n0_gl)\" transform=\"rotate(24 312 445)\"/><path d=\"M320 340L480 340C500 372 470 404 400 406C335 404 300 376 320 340Z\" fill=\"url(#n0_sh)\"/><path d=\"M400 354C288 430 288 612 400 692M400 354C512 430 512 612 400 692\" fill=\"none\" stroke=\"#25080f\" stroke-width=\"13\"/><path d=\"M400 354C288 430 288 612 400 692M400 354C512 430 512 612 400 692\" fill=\"none\" stroke=\"url(#n0_rb)\" stroke-width=\"8\"/><path d=\"M368 384C296 460 298 590 372 664\" fill=\"none\" stroke=\"#fff0c4\" stroke-opacity=\"0.7\" stroke-width=\"2\"/><path d=\"M446 400C494 470 494 570 450 638\" fill=\"none\" stroke=\"#f3d998\" stroke-opacity=\"0.4\" stroke-width=\"2\"/><path d=\"M508 556L526 548L540 560L534 578L542 592L522 598L506 584L512 570Z\" fill=\"#a87a38\" stroke=\"#2a0a12\" stroke-width=\"2\"/><path d=\"M512 560L526 553L536 562\" fill=\"none\" stroke=\"#3a1510\" stroke-opacity=\"0.7\" stroke-width=\"4\"/><path d=\"M516 590L532 588\" fill=\"none\" stroke=\"#efcf8c\" stroke-opacity=\"0.8\" stroke-width=\"2\"/><path d=\"M508 584L494 604L498 622M540 560L554 546\" fill=\"none\" stroke=\"#25060e\" stroke-opacity=\"0.75\" stroke-width=\"2\"/><path d=\"M352 498L388 462M362 512L380 494M262 560L286 584M420 576L446 556M272 520L280 540\" fill=\"none\" stroke=\"#f2b79a\" stroke-opacity=\"0.3\" stroke-width=\"2\"/><path d=\"M560 450C574 540 540 618 478 660\" fill=\"none\" stroke=\"#a9c3d2\" stroke-opacity=\"0.45\" stroke-width=\"3\"/><path d=\"M264 462C268 424 290 396 316 386C324 384 324 392 316 398C296 412 286 434 280 462C277 474 263 474 264 462Z\" fill=\"#fff3dc\" fill-opacity=\"0.85\"/><ellipse cx=\"270\" cy=\"494\" rx=\"6\" ry=\"9\" fill=\"#fff3dc\" fill-opacity=\"0.7\"/></g><path d=\"M334 282C336 256 346 230 356 208C370 226 382 246 396 264C412 246 428 226 446 210C456 232 464 256 466 284L440 318L360 318Z\" fill=\"url(#n0_bk)\" stroke=\"#1d0b13\" stroke-width=\"5\"/><path d=\"M356 222C350 240 346 258 345 274M446 224C452 242 455 258 456 272\" fill=\"none\" stroke=\"#e9c67c\" stroke-opacity=\"0.45\" stroke-width=\"2\"/><ellipse cx=\"400\" cy=\"292\" rx=\"58\" ry=\"22\" fill=\"#2a1210\" fill-opacity=\"0.8\"/><path d=\"M400 300L400 238\" fill=\"none\" stroke=\"#1d0b13\" stroke-width=\"16\"/><path d=\"M400 300L400 238\" fill=\"none\" stroke=\"#b38541\" stroke-width=\"10\"/><circle cx=\"400\" cy=\"216\" r=\"22\" fill=\"none\" stroke=\"#1d0b13\" stroke-width=\"16\"/><circle cx=\"400\" cy=\"216\" r=\"22\" fill=\"none\" stroke=\"url(#n0_cr)\" stroke-width=\"10\"/><path d=\"M381 208C385 199 392 195 400 195\" fill=\"none\" stroke=\"#fff0c4\" stroke-opacity=\"0.8\" stroke-width=\"3\"/><path d=\"M402 212C390 196 394 180 396 164C400 118 412 86 452 85C510 84 526 150 532 226C534 256 542 276 556 288\" fill=\"none\" stroke=\"#1d0b13\" stroke-width=\"17\"/><path d=\"M402 212C390 196 394 180 396 164C400 118 412 86 452 85C510 84 526 150 532 226C534 256 542 276 556 288\" fill=\"none\" stroke=\"url(#n0_wr)\" stroke-width=\"10\"/><path d=\"M394 172C398 122 412 86 448 83\" fill=\"none\" stroke=\"#fff3d0\" stroke-opacity=\"0.8\" stroke-width=\"3\"/><path d=\"M508 122C526 156 532 196 535 236\" fill=\"none\" stroke=\"#a9c3d2\" stroke-opacity=\"0.65\" stroke-width=\"2\"/><path d=\"M420 106L427 112M518 172L525 170M526 214L532 212\" fill=\"none\" stroke=\"#4a2a17\" stroke-opacity=\"0.6\" stroke-width=\"2\"/><path d=\"M346 346C350 322 338 292 308 246C334 254 354 270 368 290C378 280 390 268 402 258C414 268 426 280 434 292L446 286L452 290L460 281L467 286L476 280C464 306 452 326 455 346C430 360 370 360 346 346Z\" fill=\"url(#n0_cr)\" stroke=\"#1d0b13\" stroke-width=\"5\"/><path d=\"M434 292L446 286L452 290L460 281L467 286L476 280L470 293L461 293L453 300L445 296L436 302Z\" fill=\"#f0dba6\" stroke=\"#3a1d12\" stroke-width=\"2\"/><path d=\"M448 299L444 312L449 322\" fill=\"none\" stroke=\"#1d0b13\" stroke-opacity=\"0.8\" stroke-width=\"2\"/><path d=\"M368 292C372 308 372 322 370 340M434 304C430 318 429 328 430 342\" fill=\"none\" stroke=\"#3a1d12\" stroke-opacity=\"0.6\" stroke-width=\"3\"/><path d=\"M320 256C342 282 354 306 356 334\" fill=\"none\" stroke=\"#fff3d0\" stroke-opacity=\"0.75\" stroke-width=\"4\"/><path d=\"M400 268C390 280 384 294 383 314\" fill=\"none\" stroke=\"#fff0c4\" stroke-opacity=\"0.6\" stroke-width=\"3\"/><path d=\"M404 272C416 290 420 314 416 344L446 342C444 322 450 308 458 296L436 302Z\" fill=\"#3a1d12\" fill-opacity=\"0.25\"/><path d=\"M468 298C458 314 452 328 452 340\" fill=\"none\" stroke=\"#a9c3d2\" stroke-opacity=\"0.65\" stroke-width=\"2\"/><path d=\"M392 306L404 298M340 290L348 286M398 324L408 328\" fill=\"none\" stroke=\"#4a2a17\" stroke-opacity=\"0.5\" stroke-width=\"2\"/><path d=\"M338 344C350 334 372 342 400 342C428 342 450 334 462 344C466 354 460 360 450 362C420 370 380 370 350 362C340 360 334 354 338 344Z\" fill=\"url(#n0_cr)\" stroke=\"#1d0b13\" stroke-width=\"3\"/><path d=\"M348 348C364 352 384 353 404 353\" fill=\"none\" stroke=\"#fff3d0\" stroke-opacity=\"0.8\" stroke-width=\"3\"/><path d=\"M352 361C384 368 420 368 450 360\" fill=\"none\" stroke=\"#3a1d12\" stroke-opacity=\"0.5\" stroke-width=\"3\"/></g></g></g></g><circle id=\"el_avuc_sukran_sag\" cx=\"360\" cy=\"728\" r=\"98\" fill=\"none\"/><circle id=\"el_cimdik_nermin_sol\" cx=\"360\" cy=\"554\" r=\"90\" fill=\"none\"/></svg>"
+    },
+    "cizim:vgzp27": {
+      "ad": "Şükran kapıyı açıyor",
+      "tarif": "Şükran eski ahşap kapıyı aralıyor, eli pirinç kolda, eşikten şaşkın yüzüyle karşıya bakıyor; arkasında taşınma kolileri",
+      "yer": "olay",
+      "isik": "loş merdivene kapı aralığından vuran sıcak sarı ışık",
+      "kim": [
+        "Şükran"
+      ],
+      "duygu": "saskin",
+      "hareket": "durur",
+      "mekan": "merdiven",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 1280\" width=\"864\" height=\"1536\"><defs><linearGradient id=\"wl\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#a08a62\"/><stop offset=\".35\" stop-color=\"#7b7560\"/><stop offset=\".7\" stop-color=\"#565a54\"/><stop offset=\"1\" stop-color=\"#383c40\"/></linearGradient><radialGradient id=\"lm\"><stop offset=\"0\" stop-color=\"#ffe9a6\" stop-opacity=\".95\"/><stop offset=\".3\" stop-color=\"#f8c864\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#e0a040\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"gl\" cx=\".4\" cy=\".35\"><stop offset=\"0\" stop-color=\"#fffbe0\"/><stop offset=\".6\" stop-color=\"#ffdf8c\"/><stop offset=\"1\" stop-color=\"#d99a3c\"/></radialGradient><radialGradient id=\"ic\" cx=\".34\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#fff0bd\"/><stop offset=\".3\" stop-color=\"#f6d288\"/><stop offset=\".65\" stop-color=\"#cf9a55\"/><stop offset=\"1\" stop-color=\"#7a5234\"/></radialGradient><linearGradient id=\"fr\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#75604a\"/><stop offset=\".5\" stop-color=\"#94795a\"/><stop offset=\"1\" stop-color=\"#5a4a40\"/></linearGradient><linearGradient id=\"bk\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#d9af76\"/><stop offset=\".5\" stop-color=\"#c0925c\"/><stop offset=\"1\" stop-color=\"#966a42\"/></linearGradient><linearGradient id=\"bt\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#eccb92\"/><stop offset=\"1\" stop-color=\"#cda06a\"/></linearGradient><linearGradient id=\"fl\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#b5aa90\"/><stop offset=\"1\" stop-color=\"#6c675e\"/></linearGradient><linearGradient id=\"sp\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffd880\" stop-opacity=\".65\"/><stop offset=\"1\" stop-color=\"#f0a848\" stop-opacity=\"0\"/></linearGradient><linearGradient id=\"dk\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"930\" x2=\"0\" y2=\"1130\"><stop offset=\"0\" stop-color=\"#170b12\" stop-opacity=\"0\"/><stop offset=\".6\" stop-color=\"#170b12\" stop-opacity=\".5\"/><stop offset=\"1\" stop-color=\"#170b12\" stop-opacity=\".76\"/></linearGradient><linearGradient id=\"dr\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#efc27e\"/><stop offset=\".25\" stop-color=\"#d39d58\"/><stop offset=\".6\" stop-color=\"#b47c40\"/><stop offset=\".88\" stop-color=\"#85552c\"/><stop offset=\"1\" stop-color=\"#5c3822\"/></linearGradient><linearGradient id=\"ed\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#fff0b8\"/><stop offset=\".4\" stop-color=\"#f7cc7c\"/><stop offset=\".75\" stop-color=\"#cf9148\"/><stop offset=\"1\" stop-color=\"#8a5629\"/></linearGradient><linearGradient id=\"pn\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8f5e30\"/><stop offset=\".3\" stop-color=\"#bd8547\"/><stop offset=\".65\" stop-color=\"#a87039\"/><stop offset=\"1\" stop-color=\"#6b4224\"/></linearGradient><linearGradient id=\"gs\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff4cc\"/><stop offset=\".35\" stop-color=\"#f0d79c\"/><stop offset=\".7\" stop-color=\"#bfb692\"/><stop offset=\"1\" stop-color=\"#7d8c88\"/></linearGradient><linearGradient id=\"br\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff0a8\"/><stop offset=\".3\" stop-color=\"#e6b445\"/><stop offset=\".65\" stop-color=\"#a87422\"/><stop offset=\"1\" stop-color=\"#5b3812\"/></linearGradient><linearGradient id=\"bp\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f7d778\"/><stop offset=\".35\" stop-color=\"#cf9b38\"/><stop offset=\".7\" stop-color=\"#96661f\"/><stop offset=\"1\" stop-color=\"#5e3c16\"/></linearGradient><linearGradient id=\"k1\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#e2b176\"/><stop offset=\".35\" stop-color=\"#c88f54\"/><stop offset=\".7\" stop-color=\"#a26c3b\"/><stop offset=\"1\" stop-color=\"#6b4127\"/></linearGradient><linearGradient id=\"k2\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#f3cd92\"/><stop offset=\".4\" stop-color=\"#ffe2a6\"/><stop offset=\".75\" stop-color=\"#dba869\"/><stop offset=\"1\" stop-color=\"#a87443\"/></linearGradient><linearGradient id=\"tp\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f6e2b0\"/><stop offset=\".4\" stop-color=\"#dcb878\"/><stop offset=\".75\" stop-color=\"#b98d50\"/><stop offset=\"1\" stop-color=\"#8a6235\"/></linearGradient></defs><g id=\"arka\"><rect width=\"720\" height=\"1280\" fill=\"url(#wl)\"/><path d=\"M0 560H720V1010H0z\" fill=\"#3e4a48\" opacity=\".45\"/><path d=\"M0 520L30 520V590L70 590V1010H0z\" fill=\"#8d8268\" opacity=\".6\"/><path d=\"M-10 350Q40 380 72 440\" fill=\"none\" stroke=\"#25232a\" stroke-width=\"13\"/><path d=\"M8 360V1000M32 378V1000M56 410V1000\" fill=\"none\" stroke=\"#2d2b32\" stroke-width=\"6\"/><path d=\"M8 640Q32 600 32 640T56 640\" fill=\"none\" stroke=\"#2d2b32\" stroke-width=\"5\"/><path d=\"M70 66H704V1010H70z\" fill=\"url(#fr)\"/><path d=\"M96 96H676V1010H96z\" fill=\"url(#ic)\"/><path d=\"M96 820H676V1010H96z\" fill=\"#8a5a36\" opacity=\".6\"/><path d=\"M96 520L262 510V860H96z\" fill=\"url(#bk)\"/><path d=\"M96 498L240 490L262 510L96 520z\" fill=\"url(#bt)\"/><path d=\"M96 330L226 322V496L96 502z\" fill=\"url(#bk)\"/><path d=\"M96 310L208 304L226 322L96 330z\" fill=\"url(#bt)\"/><path d=\"M96 196L190 190V308L96 314z\" fill=\"url(#bk)\"/><path d=\"M96 182L176 177L190 190L96 196z\" fill=\"url(#bt)\"/><path d=\"M138 194L154 193V310H138zM150 328L170 327V498H150z\" fill=\"#f0d8a0\" opacity=\".6\"/><path d=\"M330 390H560V860H330z\" fill=\"url(#bk)\"/><path d=\"M350 210L540 216V392H350z\" fill=\"url(#bk)\"/><path d=\"M362 194L530 198L540 216L350 210z\" fill=\"url(#bt)\"/><path d=\"M392 211L412 212V390H392z\" fill=\"#f0d8a0\" opacity=\".6\"/><rect y=\"1000\" width=\"720\" height=\"280\" fill=\"url(#fl)\"/><path d=\"M-60 1000H10L-60 1050H-144zM80 1000H150L108 1050H24zM220 1000H290L276 1050H192zM360 1000H430L444 1050H360zM500 1000H570L612 1050H528zM640 1000H710L780 1050H696zM-60 1050H24L-68 1130H-175zM108 1050H192L146 1130H39zM276 1050H360V1130H253zM444 1050H528L574 1130H467zM612 1050H696L788 1130H681zM-68 1130H39L-90 1280H-240zM146 1130H253L210 1280H60zM360 1130H467L510 1280H360zM574 1130H681L810 1280H660z\" fill=\"#2a282d\"/><path d=\"M96 1000H440L400 1280H-60z\" fill=\"url(#sp)\"/><circle cx=\"42\" cy=\"170\" r=\"230\" fill=\"url(#lm)\"/><path d=\"M36 92H48V140H36zM20 134H64L58 148H26z\" fill=\"#3a2f2c\"/><circle cx=\"42\" cy=\"172\" r=\"30\" fill=\"url(#gl)\"/><rect y=\"900\" width=\"720\" height=\"380\" fill=\"url(#dk)\"/></g><g id=\"on\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M96 950L474 940V1480H78z\" fill=\"url(#k1)\" stroke=\"#1d0b13\" stroke-width=\"6\"/><path d=\"M99 984L470 972V1010L98 1012z\" fill=\"#4c2a1c\" opacity=\".4\"/><path d=\"M236 960L290 958L288 1480H230z\" fill=\"url(#tp)\" stroke=\"#1d0b13\" stroke-width=\"2\" opacity=\".85\"/><path d=\"M122 1040L126 1180M150 1100L198 1094\" fill=\"none\" stroke=\"#6b4127\" stroke-width=\"3\" opacity=\".6\"/><path d=\"M12 702L62 662L444 644L458 678z\" fill=\"url(#k2)\" stroke=\"#1d0b13\" stroke-width=\"6\"/><path d=\"M12 702L458 678L464 954L36 982z\" fill=\"url(#k1)\" stroke=\"#1d0b13\" stroke-width=\"6\"/><path d=\"M16 706L456 682\" fill=\"none\" stroke=\"#ffe7b4\" stroke-width=\"4\" opacity=\".85\"/><path d=\"M36 667L434 654\" fill=\"none\" stroke=\"#8a5a33\" stroke-width=\"2\" opacity=\".6\"/><path d=\"M190 656L246 653L256 689L194 692z\" fill=\"url(#tp)\" stroke=\"#1d0b13\" stroke-width=\"2\"/><path d=\"M194 692L256 689L259 776L246 768L234 780L220 771L198 781z\" fill=\"url(#tp)\" stroke=\"#1d0b13\" stroke-width=\"3\"/><path d=\"M202 698L205 762M214 697L215 735\" fill=\"none\" stroke=\"#fff6d6\" stroke-width=\"3\" opacity=\".8\"/><path d=\"M18 716L36 976L70 974L48 712z\" fill=\"#ffdc9c\" opacity=\".35\"/><path d=\"M388 684L458 680L464 952L404 956z\" fill=\"#3a1c18\" opacity=\".35\"/><path d=\"M38 950L464 922V954L36 982z\" fill=\"#3a1c18\" opacity=\".3\"/><path d=\"M22 850Q230 850 462 826\" fill=\"none\" stroke=\"#1d0b13\" stroke-width=\"11\"/><path d=\"M22 850Q230 850 462 826\" fill=\"none\" stroke=\"#c9a873\" stroke-width=\"6\"/><path d=\"M24 848Q230 848 460 824\" fill=\"none\" stroke=\"#fbe8bc\" stroke-width=\"2\" stroke-dasharray=\"6 7\"/><path d=\"M112 872Q134 890 128 926M300 884L352 878M318 742Q340 752 366 744\" fill=\"none\" stroke=\"#68402a\" stroke-width=\"3\" opacity=\".65\"/><path d=\"M64 736L98 734M66 750L84 749\" fill=\"none\" stroke=\"#ffeec4\" stroke-width=\"3\" opacity=\".6\"/><path d=\"M446 28L672 86L678 1410L410 1490z\" fill=\"url(#dr)\" stroke=\"#1d0b13\" stroke-width=\"7\"/><path d=\"M424 34L446 28L432 700L410 1490L384 1480L408 700z\" fill=\"url(#ed)\" stroke=\"#1d0b13\" stroke-width=\"5\"/><path d=\"M430 44L415 660M412 760L402 1010\" fill=\"none\" stroke=\"#fffbe0\" stroke-width=\"4\" opacity=\".85\"/><path d=\"M414 650L431 650L428 790L410 790z\" fill=\"url(#bp)\" stroke=\"#1d0b13\" stroke-width=\"2\"/><path d=\"M412 700L426 700L425 734L411 734z\" fill=\"#4b2e14\" stroke=\"#1d0b13\" stroke-width=\"2\"/><path d=\"M484 106L642 142L644 462L474 470z\" fill=\"url(#pn)\" stroke=\"#1d0b13\" stroke-width=\"4\"/><path d=\"M500 128L626 156L628 444L491 451z\" fill=\"url(#gs)\" stroke=\"#1d0b13\" stroke-width=\"3\"/><path d=\"M558 141L570 144L568 447L554 448zM496 286L627 291V303L496 299z\" fill=\"url(#dr)\" stroke=\"#1d0b13\" stroke-width=\"2\"/><path d=\"M508 146L546 154L508 262zM508 316L540 317L504 420z\" fill=\"#fffbe6\" opacity=\".5\"/><path d=\"M582 330L616 331L614 432L590 434z\" fill=\"#54707a\" opacity=\".25\"/><path d=\"M478 474L644 466\" fill=\"none\" stroke=\"#ffe0a0\" stroke-width=\"3\" opacity=\".7\"/><path d=\"M470 910L644 890L648 1310L456 1360z\" fill=\"url(#pn)\" stroke=\"#1d0b13\" stroke-width=\"4\"/><path d=\"M494 938L622 922L625 1284L482 1324z\" fill=\"url(#dr)\" stroke=\"#1d0b13\" stroke-width=\"3\"/><path d=\"M498 944L618 929\" fill=\"none\" stroke=\"#ffdf9e\" stroke-width=\"3\" opacity=\".7\"/><path d=\"M464 60Q452 300 456 600M654 120Q664 400 656 860M520 500Q580 520 636 498M530 540Q590 556 640 536M560 640Q610 620 650 640M540 850Q600 836 650 852\" fill=\"none\" stroke=\"#6d4020\" stroke-width=\"2\" opacity=\".55\"/><path d=\"M600 580Q618 566 632 580Q618 594 600 580z\" fill=\"#7a4a24\" stroke=\"#5a3218\" stroke-width=\"2\" opacity=\".7\"/><path d=\"M448 560L456 590M446 830L452 868M636 760L628 792\" fill=\"none\" stroke=\"#ffe6b0\" stroke-width=\"3\" opacity=\".6\"/><path d=\"M667 92L672 1000\" fill=\"none\" stroke=\"#9cc4dc\" stroke-width=\"3\" opacity=\".7\"/><path d=\"M462 664Q484 640 508 662L506 846Q482 868 458 848z\" fill=\"#2a1210\" opacity=\".35\"/><path d=\"M456 658Q478 634 502 656L499 838Q476 860 452 842z\" fill=\"url(#bp)\" stroke=\"#1d0b13\" stroke-width=\"4\"/><path d=\"M462 664L458 832\" fill=\"none\" stroke=\"#fff3b8\" stroke-width=\"3\"/><circle cx=\"478\" cy=\"662\" r=\"5\" fill=\"#8a5c1e\" stroke=\"#1d0b13\" stroke-width=\"2\"/><path d=\"M475 786A9 9 0 1 1 477 786L482 814H469z\" fill=\"#1d0b13\"/><path d=\"M478 750Q560 756 612 744Q632 742 630 728\" fill=\"none\" stroke=\"#2a1210\" stroke-width=\"12\" opacity=\".35\"/><path d=\"M466 704Q520 700 570 708Q600 712 622 700Q640 702 636 722Q610 742 566 736Q520 732 468 738Q454 720 466 704z\" fill=\"url(#br)\" stroke=\"#1d0b13\" stroke-width=\"5\"/><path d=\"M474 711Q530 706 574 715Q602 719 624 707\" fill=\"none\" stroke=\"#fffce0\" stroke-width=\"4\"/><circle cx=\"627\" cy=\"712\" r=\"3\" fill=\"#fff\"/><path d=\"M570 731Q606 736 630 720\" fill=\"none\" stroke=\"#a9cbd8\" stroke-width=\"2\" opacity=\".8\"/><path d=\"M410 118Q370 104 318 112M412 150Q384 142 352 146M398 800Q350 812 288 804M396 880Q330 896 250 886M390 1000Q340 1012 280 1004\" fill=\"none\" stroke=\"#fff0c0\" stroke-width=\"4\" opacity=\".28\"/><g fill=\"#ffe9ae\"><circle cx=\"396\" cy=\"628\" r=\"4\" opacity=\".6\"/><circle cx=\"384\" cy=\"176\" r=\"3\" opacity=\".6\"/><circle cx=\"340\" cy=\"134\" r=\"2\" opacity=\".5\"/><circle cx=\"374\" cy=\"846\" r=\"4\" opacity=\".45\"/><circle cx=\"318\" cy=\"862\" r=\"2\" opacity=\".4\"/></g><path d=\"M96 950L403 930L678 930V1410L410 1490H78z\" fill=\"url(#dk)\"/></g><rect id=\"yuz\" x=\"199\" y=\"315\" width=\"172\" height=\"230\" fill=\"none\"/><circle id=\"el_tut_1_sol\" cx=\"500\" cy=\"720\" r=\"20\" fill=\"none\"/></svg>"
+    },
+    "cizim:uosmfz": {
+      "ad": "Turgut araya giriyor",
+      "tarif": "Turgut telaşla kapının önüne atılıyor, kolunu açıp yolu kesiyor, ağzı konuşmaya hazır, alnı terli",
+      "yer": "olay",
+      "isik": "sert merdiven lambası, yüzde belirgin gölgeler",
+      "kim": [
+        "Turgut"
+      ],
+      "duygu": "sinsi",
+      "hareket": "yaklasir",
+      "mekan": "merdiven",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 1280\" width=\"864\" height=\"1536\"><defs><linearGradient id=\"duvar\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#d9c08a\"/><stop offset=\".4\" stop-color=\"#b5a37f\"/><stop offset=\".75\" stop-color=\"#8a8274\"/><stop offset=\"1\" stop-color=\"#5f5c5c\"/></linearGradient><linearGradient id=\"ic\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#6b5a4c\"/><stop offset=\".5\" stop-color=\"#8d7860\"/><stop offset=\"1\" stop-color=\"#4a3f3c\"/></linearGradient><linearGradient id=\"yer\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#a39c8c\"/><stop offset=\".5\" stop-color=\"#66605c\"/><stop offset=\"1\" stop-color=\"#2c282b\"/></linearGradient><linearGradient id=\"kara\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#5b5552\"/><stop offset=\"1\" stop-color=\"#1c191d\"/></linearGradient><linearGradient id=\"pervaz\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#a08a6c\"/><stop offset=\".5\" stop-color=\"#8c7860\"/><stop offset=\"1\" stop-color=\"#61564c\"/></linearGradient><radialGradient id=\"isik\"><stop offset=\"0\" stop-color=\"#fff0b0\" stop-opacity=\".95\"/><stop offset=\".3\" stop-color=\"#ffd877\" stop-opacity=\".5\"/><stop offset=\"1\" stop-color=\"#ffd070\" stop-opacity=\"0\"/></radialGradient><linearGradient id=\"kapi\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\".25\"><stop offset=\"0\" stop-color=\"#4a1c14\"/><stop offset=\".45\" stop-color=\"#8a3f22\"/><stop offset=\".75\" stop-color=\"#a8552c\"/><stop offset=\"1\" stop-color=\"#6a2c1a\"/></linearGradient><linearGradient id=\"kenar\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#e0a066\"/><stop offset=\".4\" stop-color=\"#b06c3c\"/><stop offset=\".8\" stop-color=\"#693222\"/><stop offset=\"1\" stop-color=\"#7f8fa6\"/></linearGradient><linearGradient id=\"pano\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#5a2417\"/><stop offset=\".35\" stop-color=\"#93472a\"/><stop offset=\".7\" stop-color=\"#b4643a\"/><stop offset=\"1\" stop-color=\"#5c2618\"/></linearGradient><linearGradient id=\"pirinc\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff0b4\"/><stop offset=\".3\" stop-color=\"#dcae4c\"/><stop offset=\".7\" stop-color=\"#94651f\"/><stop offset=\"1\" stop-color=\"#4b2d12\"/></linearGradient><linearGradient id=\"koli\" x1=\".1\" y1=\"0\" x2=\".5\" y2=\"1\"><stop offset=\"0\" stop-color=\"#d79a58\"/><stop offset=\".25\" stop-color=\"#b87a42\"/><stop offset=\".5\" stop-color=\"#74452a\"/><stop offset=\".75\" stop-color=\"#3a2119\"/><stop offset=\"1\" stop-color=\"#241413\"/></linearGradient><linearGradient id=\"kanat\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\".6\"><stop offset=\"0\" stop-color=\"#f6cb8a\"/><stop offset=\".4\" stop-color=\"#dda263\"/><stop offset=\".8\" stop-color=\"#b47540\"/><stop offset=\"1\" stop-color=\"#865030\"/></linearGradient><linearGradient id=\"koyu\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8b5932\"/><stop offset=\".4\" stop-color=\"#633a24\"/><stop offset=\".7\" stop-color=\"#3c211a\"/><stop offset=\"1\" stop-color=\"#231313\"/></linearGradient><linearGradient id=\"kagit\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff8e6\"/><stop offset=\".4\" stop-color=\"#e6d8bd\"/><stop offset=\".75\" stop-color=\"#b7a48d\"/><stop offset=\"1\" stop-color=\"#7f7375\"/></linearGradient><linearGradient id=\"bant\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f1d49a\" stop-opacity=\".9\"/><stop offset=\".3\" stop-color=\"#c08d4e\" stop-opacity=\".8\"/><stop offset=\".65\" stop-color=\"#62402a\" stop-opacity=\".8\"/><stop offset=\"1\" stop-color=\"#2c1a17\" stop-opacity=\".7\"/></linearGradient><radialGradient id=\"ter\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".4\" stop-color=\"#dcecf2\" stop-opacity=\".8\"/><stop offset=\".8\" stop-color=\"#93b2c2\" stop-opacity=\".7\"/><stop offset=\"1\" stop-color=\"#5b7688\"/></radialGradient><radialGradient id=\"toz\"><stop offset=\"0\" stop-color=\"#f3dcb4\" stop-opacity=\".5\"/><stop offset=\".6\" stop-color=\"#d9b98c\" stop-opacity=\".2\"/><stop offset=\"1\" stop-color=\"#d9b98c\" stop-opacity=\"0\"/></radialGradient></defs><g id=\"arka\"><rect width=\"720\" height=\"1280\" fill=\"url(#duvar)\"/><rect y=\"560\" width=\"720\" height=\"350\" fill=\"#6f7a6c\" opacity=\".45\"/><rect x=\"150\" y=\"185\" width=\"440\" height=\"730\" fill=\"url(#pervaz)\"/><rect x=\"186\" y=\"222\" width=\"368\" height=\"690\" fill=\"url(#ic)\"/><path d=\"M186 222H554V300L186 420Z\" fill=\"#40343a\" opacity=\".35\"/><path d=\"M590 185L650 260V900H590Z\" fill=\"#473f44\" opacity=\".3\"/><path d=\"M590 900V820H630V750H670V680H720V900Z\" fill=\"#8f887c\"/><path d=\"M590 820H630V832H590ZM630 750H670V762H630ZM670 680H720V692H670Z\" fill=\"#d0c5ac\"/><path d=\"M612 800V590M650 740V530M690 670V470\" stroke=\"#3b3a42\" stroke-width=\"9\" opacity=\".7\"/><path d=\"M596 612L730 412\" stroke=\"#4e3a34\" stroke-width=\"20\" opacity=\".8\"/><rect y=\"890\" width=\"720\" height=\"390\" fill=\"url(#yer)\"/><path d=\"M0 890H90L40 960H-60ZM190 890H290L265 960H150ZM390 890H490L520 960H410ZM590 890H690L760 960H640Z\" fill=\"url(#kara)\" opacity=\".7\"/><path d=\"M40 960H150L95 1070H-50ZM265 960H410L425 1070H250ZM520 960H640L720 1070H575Z\" fill=\"url(#kara)\" opacity=\".75\"/><path d=\"M-50 1070H95L20 1280H-60ZM250 1070H425L450 1280H220ZM575 1070H720V1280H660Z\" fill=\"#1c191d\" opacity=\".5\"/><path d=\"M95 1070H250L220 1280H20ZM425 1070H575L660 1280H450Z\" fill=\"#3b3538\" opacity=\".7\"/><circle cx=\"275\" cy=\"100\" r=\"330\" fill=\"url(#isik)\"/><ellipse cx=\"275\" cy=\"66\" rx=\"36\" ry=\"14\" fill=\"#5b4a3a\"/><ellipse cx=\"275\" cy=\"102\" rx=\"52\" ry=\"40\" fill=\"#ffe9a6\"/><ellipse cx=\"266\" cy=\"96\" rx=\"28\" ry=\"20\" fill=\"#fffbe2\"/></g><g id=\"on\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M-200 -200H140L240 1480H-200Z\" fill=\"url(#kapi)\" stroke=\"#1d0b13\" stroke-width=\"6\"/><path d=\"M140 -200H164L266 1480H240Z\" fill=\"url(#kenar)\" stroke=\"#1d0b13\" stroke-width=\"5\"/><path d=\"M-200 -120H86L112 350H-200Z\" fill=\"url(#pano)\" stroke=\"#1d0b13\" stroke-width=\"3\"/><path d=\"M-200 -80H60L84 314H-200Z\" fill=\"url(#kapi)\" stroke=\"#3a140f\" stroke-width=\"2\"/><path d=\"M88 -110L114 348H0\" fill=\"none\" stroke=\"#efaa6c\" stroke-width=\"3\" opacity=\".7\"/><path d=\"M-200 700H132L172 1420H-200Z\" fill=\"url(#pano)\" stroke=\"#1d0b13\" stroke-width=\"3\"/><path d=\"M12 -60Q26 120 18 300M42 -70Q50 90 60 306M20 370Q60 500 34 690M146 20Q160 200 158 380\" fill=\"none\" stroke=\"#3f160f\" stroke-width=\"2\" opacity=\".5\"/><path d=\"M143 -100L176 470\" stroke=\"#ffd59a\" stroke-width=\"3\" opacity=\".8\"/><path d=\"M170 180l9 14l-8 12M178 390l8 8l-6 16\" fill=\"none\" stroke=\"#f0c391\" stroke-width=\"3\" opacity=\".8\"/><path d=\"M96 424Q116 410 138 422L150 624Q130 638 108 626Z\" fill=\"url(#pirinc)\" stroke=\"#1d0b13\" stroke-width=\"4\"/><path d=\"M105 432L116 612\" stroke=\"#fff6cf\" stroke-width=\"3\" opacity=\".8\"/><path d=\"M124 584q-7-10 2-14q10 2 6 14l3 20h-10z\" fill=\"#1d0b13\"/><path d=\"M130 474Q138 496 118 504Q66 508 26 526Q6 530 6 514Q12 496 48 486Q92 476 110 468Q124 462 130 474Z\" fill=\"url(#pirinc)\" stroke=\"#1d0b13\" stroke-width=\"5\"/><path d=\"M24 510Q62 490 108 482\" fill=\"none\" stroke=\"#fffbe0\" stroke-width=\"5\"/><circle cx=\"118\" cy=\"484\" r=\"5\" fill=\"#fff\"/><path d=\"M588 790L920 730V1480H610Z\" fill=\"url(#koyu)\" stroke=\"#1d0b13\" stroke-width=\"6\"/><path d=\"M588 790L640 736L920 690V730Z\" fill=\"url(#kanat)\" stroke=\"#1d0b13\" stroke-width=\"4\"/><path d=\"M690 772L730 764L742 1480H704Z\" fill=\"url(#bant)\" stroke=\"#2c1713\" stroke-width=\"2\"/><path d=\"M84 742L148 664L610 610L664 664L400 760Z\" fill=\"url(#koyu)\" stroke=\"#1d0b13\" stroke-width=\"5\"/><path d=\"M148 720L176 672L222 690L262 650L318 668L366 636L412 662L470 630L512 652L566 624L618 690L400 780L160 790Z\" fill=\"url(#kagit)\" stroke=\"#1d0b13\" stroke-width=\"4\"/><path d=\"M222 690L250 742M262 650L286 716L330 740M366 636L350 700L388 740M412 662L440 716M470 630L486 690L540 710M566 624L556 684\" fill=\"none\" stroke=\"#6d5b5b\" stroke-width=\"2\"/><path d=\"M262 652L286 714L318 670ZM470 632L487 688L512 654Z\" fill=\"#fffdf2\" opacity=\".7\"/><path d=\"M366 638L352 698L410 664ZM222 692L250 740L282 714L262 654Z\" fill=\"#8f7c78\" opacity=\".4\"/><path d=\"M76 750L668 662L790 1480H150Z\" fill=\"url(#koli)\" stroke=\"#1d0b13\" stroke-width=\"7\"/><path d=\"M668 662L790 1480\" stroke=\"#93a9c4\" stroke-width=\"4\" opacity=\".6\"/><path d=\"M340 714L412 702L500 1480H414Z\" fill=\"url(#bant)\" stroke=\"#3a1f18\" stroke-width=\"2\"/><path d=\"M76 750L352 709L362 846L330 838L306 854L58 886Z\" fill=\"url(#kanat)\" stroke=\"#1d0b13\" stroke-width=\"5\"/><path d=\"M400 702L668 662L716 776L470 832L446 818L416 832Z\" fill=\"url(#kanat)\" stroke=\"#1d0b13\" stroke-width=\"5\"/><path d=\"M84 758L346 719M410 709L660 672\" stroke=\"#fff0c6\" stroke-width=\"4\" opacity=\".85\"/><path d=\"M66 878L304 846M474 824L706 770\" stroke=\"#6b3d25\" stroke-width=\"3\" opacity=\".7\"/><path d=\"M668 664L714 774\" stroke=\"#b7c9dc\" stroke-width=\"3\" opacity=\".8\"/><path d=\"M66 892L306 860L332 846L362 852L364 878L98 920ZM418 838L470 838L714 782L722 814L424 872Z\" fill=\"#2c1512\" opacity=\".45\"/><path d=\"M130 780L118 860M196 770L188 850M262 760L258 842M480 710L502 806M548 700L576 790M612 690L644 776\" stroke=\"#8d5a34\" stroke-width=\"2\" opacity=\".5\"/><path d=\"M306 710L352 703L359 790L342 778L330 794L314 780Z\" fill=\"#f4dcaa\" opacity=\".6\" stroke=\"#4e2c1c\" stroke-width=\"2\"/><path d=\"M352 744Q392 722 408 676Q424 646 452 664Q440 706 404 744L386 738L374 756Z\" fill=\"url(#pirinc)\" opacity=\".88\" stroke=\"#1d0b13\" stroke-width=\"3\"/><path d=\"M376 734Q408 712 424 676\" fill=\"none\" stroke=\"#fffbe2\" stroke-width=\"4\"/><path d=\"M190 940q40-10 70-4M200 958l44-6M560 900l58 24M574 890l30 14M250 1010l20 34\" fill=\"none\" stroke=\"#e6b478\" stroke-width=\"2\" opacity=\".45\"/><path d=\"M144 930L180 1200M610 850L650 1100\" stroke=\"#241211\" stroke-width=\"3\" opacity=\".35\"/><ellipse cx=\"640\" cy=\"700\" rx=\"110\" ry=\"60\" fill=\"url(#toz)\"/><ellipse cx=\"90\" cy=\"760\" rx=\"90\" ry=\"50\" fill=\"url(#toz)\"/><path d=\"M618 566L664 534L694 562L676 604L636 600Z\" fill=\"url(#kagit)\" stroke=\"#1d0b13\" stroke-width=\"5\"/><path d=\"M618 566L660 574L694 562M660 574L636 600\" fill=\"none\" stroke=\"#6d5b5b\" stroke-width=\"2\"/><path d=\"M604 474L634 456L646 484L620 498Z\" fill=\"url(#kanat)\" stroke=\"#1d0b13\" stroke-width=\"4\"/><path d=\"M660 424L682 414L688 434L668 440Z\" fill=\"url(#kagit)\" stroke=\"#1d0b13\" stroke-width=\"3\"/><path d=\"M622 384L636 376L642 390L628 396Z\" fill=\"url(#kanat)\" stroke=\"#1d0b13\" stroke-width=\"2\"/><path d=\"M676 340L686 334L690 344L680 348Z\" fill=\"url(#kagit)\" stroke=\"#1d0b13\" stroke-width=\"2\"/><path d=\"M494 292Q520 282 522 296Q518 310 506 306Q498 302 494 292Z\" fill=\"url(#ter)\" stroke=\"#1d0b13\" stroke-width=\"2\"/><path d=\"M506 344Q528 340 528 352Q522 362 513 357Z\" fill=\"url(#ter)\" stroke=\"#1d0b13\" stroke-width=\"2\"/><path d=\"M484 252Q500 238 505 248Q505 259 495 259Z\" fill=\"url(#ter)\" stroke=\"#1d0b13\" stroke-width=\"2\"/><path d=\"M226 610Q210 520 222 440M242 590Q230 520 238 470M500 580Q560 560 604 584M530 540Q580 524 612 540M560 510Q590 490 600 420\" fill=\"none\" stroke=\"#fff1cf\" stroke-width=\"3\" opacity=\".35\"/><circle cx=\"590\" cy=\"600\" r=\"4\" fill=\"#f3d9a8\"/><circle cx=\"650\" cy=\"640\" r=\"5\" fill=\"#f3d9a8\"/><circle cx=\"700\" cy=\"500\" r=\"3\" fill=\"#f3d9a8\"/></g><rect id=\"yuz\" x=\"266\" y=\"275\" width=\"188\" height=\"250\" fill=\"none\"/><circle id=\"el_dayan_1_sol\" cx=\"176\" cy=\"662\" r=\"20\" fill=\"none\"/><circle id=\"el_dayan_1_sag\" cx=\"566\" cy=\"650\" r=\"20\" fill=\"none\"/></svg>"
+    }
+  },
+  "foto": {
+    "yuz": "Nermin",
+    "yuz2": "Şükran",
+    "eski": true
+  }
+}
