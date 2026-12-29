@@ -1,10 +1,11 @@
 // Görüntü motoru: kar/bahar geçişi, ışık haritası, kalabalık (GPU kemik) çizimi, son işlem
 import * as THREE from '../vendor/three.min.js';
+import { GOR } from './diyar.js';
 export { THREE };
 
 export const U = {
   uTime: { value: 0 }, uWarm: { value: new THREE.Vector3(0, 0, -6) }, uWarm2: { value: new THREE.Vector3(0, 0, -99) }, uSnow: { value: 1 }, uNight: { value: 0 },
-  uLight: { value: null }, uLightArea: { value: new THREE.Vector4(0, 0, 1 / 64, 1.6) }, uGlow: { value: new THREE.Color(.25, 2.6, 2.4) }, uWin: { value: 0 },
+  uLight: { value: null }, uLightArea: { value: new THREE.Vector4(0, 0, 1 / 64, 1.6) }, uGlow: { value: new THREE.Color(...GOR.glow) }, uWin: { value: 0 },
 };
 const COMMON = /* glsl */`
 uniform float uTime, uSnow, uNight, uWin; uniform vec3 uWarm, uWarm2, uGlow; uniform sampler2D uLight; uniform vec4 uLightArea;
@@ -40,7 +41,7 @@ export function patch(mat, o = {}) {
       .replace('#include <color_fragment>', '#include <color_fragment>\n' + `
         if (uFade < 1.) { vec2 fc = mod(gl_FragCoord.xy, 4.); float by = fract((fc.x + fc.y * 2.) * .3125 + floor(fc.y * .5) * .125 + .03); if (by > uFade) discard; }
         ` + (o.fColor || '') + (o.snow === false ? '' : `
-        { float sk = snowAt(vWP.xz) * smoothstep(${(o.snowLo ?? .3).toFixed(2)}, ${(o.snowHi ?? .62).toFixed(2)}, vUp + (vn(vWP.xz * 4.) - .5) * .35); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.80, .88, .97), sk * .96); }`))
+        { float sk = snowAt(vWP.xz) * smoothstep(${(o.snowLo ?? .3).toFixed(2)}, ${(o.snowHi ?? .62).toFixed(2)}, vUp + (vn(vWP.xz * 4.) - .5) * .35); ${o.kurut ? `{ float kq = snowAt(vWP.xz), kl = dot(diffuseColor.rgb, vec3(.3, .55, .15)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(${o.kurut.slice(0, 3).join(',')}) * (.35 + kl * 1.6), kq * ${o.kurut[3]}); }` : ''} diffuseColor.rgb = mix(diffuseColor.rgb, vec3(${GOR.nesne.join(',')}), sk * .96); }`))
       .replace('#include <opaque_fragment>', `outgoingLight *= 1. - .2 * smoothstep(.45, .72, vn(vWP.xz * .055 + vec2(uTime * .035, uTime * .012))) * (1. - uNight); outgoingLight += diffuseColor.rgb * lightAt(vWP);\n` + (o.fLight || '') + '\n#include <opaque_fragment>');
   };
   mat.customProgramCacheKey = () => (o.key || '') + [o.sway, o.grow, o.snow, o.snowLo].join();
@@ -69,7 +70,7 @@ export class Crowd {
     const head = SKIN_HEAD(upper), body = 'vec4 tp = vec4(transformed, 1.); transformed = vec3(dot(ra, tp), dot(rb, tp), dot(rc, tp));';
     const mat = patch(new THREE.MeshStandardMaterial({ map, roughness: .62, metalness: 0, side: THREE.DoubleSide }), {
       key: 'crowd' + upper + glow + kenar, uniforms: uB, snow: false, vHead: head + 'attribute vec4 aTint; attribute float aGlow; varying vec4 vTint; varying float vGlow;', vBody: body + 'vTint = aTint; vGlow = aGlow;', fHead: 'varying vec4 vTint; varying float vGlow;',
-      fLight: 'outgoingLight = mix(outgoingLight, vTint.rgb, vTint.a); outgoingLight += vGlow * ' + glow + '; { float rim = pow(1. - max(0., dot(normal, normalize(vViewPosition))), 3.); outgoingLight += rim * mix(vec3(.10,.09,.07), vec3(.05,.16,.22), uNight) * ' + kenar.toFixed(1) + ' * (.4 + diffuseColor.rgb); }',
+      fLight: '{ float tl = dot(outgoingLight, vec3(.35, .5, .15)); outgoingLight = vTint.a < 0. ? mix(outgoingLight, (tl * 1.15 + .025) * vTint.rgb * 1.75, -vTint.a) : mix(outgoingLight, vTint.rgb, vTint.a); } outgoingLight += vGlow * ' + glow + '; { float rim = pow(1. - max(0., dot(normal, normalize(vViewPosition))), 3.); outgoingLight += rim * mix(vec3(.10,.09,.07), vec3(.05,.16,.22), uNight) * ' + kenar.toFixed(1) + ' * (.4 + diffuseColor.rgb); }',
     });
     const obc = mat.onBeforeCompile;
     mat.onBeforeCompile = (s) => { obc(s); s.vertexShader = s.vertexShader.replace('#include <beginnormal_vertex>', 'vec4 ra, rb, rc; boneRows(ra, rb, rc);\n#include <beginnormal_vertex>\nobjectNormal = vec3(dot(ra.xyz, objectNormal), dot(rb.xyz, objectNormal), dot(rc.xyz, objectNormal));'); };
@@ -90,12 +91,15 @@ export class Crowd {
 }
 const E3 = new THREE.Euler(0, 0, 0, 'YXZ');
 
+// İki iskelet takımının ortak olmayan klipleri: yoksa en yakını oynar
+const BENZER = { Idle_Combat: 'Idle', Walking_D_Skeletons: 'Walking_A', Skeletons_Awaken_Floor: 'Lie_StandUp', Death_C_Skeletons: 'Death_A', Sit_Floor_Down: 'PickUp', Spawn_Ground_Skeletons: 'Lie_StandUp', Spellcast_Summon: 'Spellcast_Raise', Block: '1H_Melee_Attack_Slice_Diagonal', '2H_Melee_Attack_Slice': '2H_Melee_Attack_Chop', Taunt: 'Cheer', Taunt_Longer: 'Cheer', Cheer: 'Taunt', Interact: '1H_Melee_Attack_Chop' };
 // Animasyon oynatıcı (alt ve üst gövde ayrı klip çalabilir)
 export class Anim {
   constructor(set) { this.set = set; this.clip = null; this.t = 0; this.sp = 1; this.over = null; this.ot = 0; this.osp = 1; this.full = false; this.lo = this.up = this.pv = 0; this.bl = 0; }
-  play(name, sp = 1, force) { if (this.clip === name && !force) { this.sp = sp; return; } this.cut(); this.clip = name; this.t = this.set.clips[name][2] ? Math.random() * .3 : 0; this.sp = sp; }
+  klip(n) { return this.set.clips[n] ? n : BENZER[n] && this.set.clips[BENZER[n]] ? BENZER[n] : 'Idle'; }
+  play(name, sp = 1, force) { name = this.klip(name); if (this.clip === name && !force) { this.sp = sp; return; } this.cut(); this.clip = name; this.t = this.set.clips[name][2] ? Math.random() * .3 : 0; this.sp = sp; }
   // tek seferlik eylem; full=false iken yalnızca üst gövde
-  once(name, sp = 1, full = false) { this.cut(); this.over = name; this.ot = 0; this.osp = sp; this.full = full; }
+  once(name, sp = 1, full = false) { name = this.klip(name); this.cut(); this.over = name; this.ot = 0; this.osp = sp; this.full = full; }
   stop() { if (this.over) { this.cut(); this.over = null; } }
   cut() { this.pv = this.up; this.bl = 1; }
   get done() { return !this.over; }
@@ -123,7 +127,7 @@ export class Pack {
   // Dünya malzemesi: gece pencereler ışıldar (atlasın koyu hücresi)
   makeMat(o = {}) {
     return patch(new THREE.MeshStandardMaterial({ map: this.worldTex, roughness: .78, metalness: 0 }), {
-      key: 'world' + (o.key || ''), ...o, fLight: 'if (uWin > 0. && vMapUv.x < .0625 && vMapUv.y < .125) { float fl = .8 + .2 * sin(uTime * 3. + vWP.x * 5. + vWP.z * 3.); outgoingLight += vec3(1.9, .85, .22) * uWin * fl; }',
+      key: 'world' + (o.key || ''), ...o, fLight: 'if (uWin > 0. && vMapUv.x < .0625 && vMapUv.y < .125) { float fl = .8 + .2 * sin(uTime * 3. + vWP.x * 5. + vWP.z * 3.); outgoingLight += vec3(1.9, .85, .22) * uWin * fl; }' + (o.isi || ''),
     });
   }
   raw(d) {
@@ -227,7 +231,7 @@ export class Engine {
     this.r.toneMapping = q.post ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
   }
   aim(dt) {
-    const t = this.target, d = this.base * this.zoom, c = this.cam, sh = this.shake; const fz = Math.max(1, this.zoom / 1.12); this.scene.fog.near = 42 * fz; this.scene.fog.far = 92 * fz; this.shake = Math.max(0, sh - dt * 2.2 * (1 + sh));
+    const t = this.target, d = this.base * this.zoom, c = this.cam, sh = this.shake; const fz = Math.max(1, this.zoom / 1.12), si = this.sisS = (this.sisS || 1) + ((this.sis || 1) - (this.sisS || 1)) * Math.min(1, dt); this.scene.fog.near = 42 * fz * (si < 1 ? si * si : 1); this.scene.fog.far = 92 * fz * si; this.shake = Math.max(0, sh - dt * 2.2 * (1 + sh));
     const ox = (Math.random() - .5) * sh * .7, oz = (Math.random() - .5) * sh * .7;
     c.position.set(t.x + ox + (this.yaw || 0) * d, t.y + Math.sin(this.pitch) * d, t.z + oz + Math.cos(this.pitch) * d); c.lookAt(t.x + ox, t.y, t.z + oz);
     const s = this.sun, k = this.sunDir || V.set(-.5, .8, .35), st = 1.0; const ex = Math.max(17, this.base * this.zoom * .5 * Math.max(.75, c.aspect)), sx = Math.round(t.x / st) * st, sz = Math.round((t.z - 3) / st) * st;

@@ -6,6 +6,8 @@ import { Game, NEWGAME, POSTS } from './oyun.js';
 import { Ses } from './ses.js';
 import { UI } from './arayuz.js';
 import { Senaryo } from './senaryo.js';
+import { NO, W } from './diyar.js';
+import { dunyaBoya, karakterBoya } from './boya.js';
 
 const KAYIT = 'sontac_v1', AYAR = 'sontac_ayar';
 const oku = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, yaz = (k, v) => { try { localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); } catch { /* depolama kapalıysa oyun yine çalışır */ } };
@@ -15,9 +17,9 @@ async function basla() {
   const ses = new Ses(), TOP = 48; let n = 0; const adim = (k = 1) => { n += k; $('yukle').style.transform = `scaleX(${Math.min(1, n / TOP)})`; };
   const img = (src) => new Promise((r, x) => { const i = new Image(); i.onload = () => { adim(); r(i); }; i.onerror = x; i.src = src; }), tl = new THREE.TextureLoader();
   const [bin, json, dunya, kar, iO, iT, iA] = await Promise.all([fetch('assets/modeller-veri.json').then(r => r.json()).then(o => { const t = atob(o.b64), u = new Uint8Array(t.length); for (let i = 0; i < u.length; i++) u[i] = t.charCodeAt(i); adim(4); return u.buffer; }), fetch('assets/modeller.json').then(r => r.json()), tl.loadAsync('assets/dunya.png').then(t => (adim(), t)), tl.loadAsync('assets/karakter.png').then(t => (adim(), t)), ...['odun', 'tas', 'altin'].map(k => img(`img/i/${k}.webp`)), ses.load(adim), ...['900 54px "Alegreya Sans"', '900 54px "Kor Rakam"', '800 38px "Kor Rakam"', '800 38px "Alegreya Sans"', '500 20px "Alegreya Sans"', '800 60px "Grenze Gotisch"'].map(f => document.fonts.load(f, 'Aağşıİ0').catch(() => { }))]);
-  $('yukleyazi').textContent = 'Kar yağıyor…'; await new Promise(r => setTimeout(r, 30));
+  $('yukleyazi').textContent = NO === 1 ? 'Kar yağıyor…' : `${W.ad} kuruluyor…`; await new Promise(r => setTimeout(r, 30));
   const ayar = Object.assign({ muzik: .7, efekt: .9, kalite: 'oto', oto: 'yuksek', kendi: true, gece: 'oto', mola: true }, oku(AYAR)); ses.ayar({ muzik: ayar.muzik, efekt: ayar.efekt });
-  const eng = new Engine($('sahne')), pack = new Pack(bin, json, dunya, kar), world = new World(eng, pack), fx = new FX(eng, pack), g = new Game(eng, pack, world, fx, ses); g.icons = { odun: iO, tas: iT, altin: iA };
+  const eng = new Engine($('sahne')), pack = new Pack(bin, json, dunyaBoya(dunya), karakterBoya(kar)), world = new World(eng, pack), fx = new FX(eng, pack), g = new Game(eng, pack, world, fx, ses); g.icons = { odun: iO, tas: iT, altin: iA };
   const ui = new UI(g, ses), hik = new Senaryo(g, ui, ses); ui.ayarV = ayar; g.kendi = ayar.kendi !== false; g.geceAyar = ayar.gece;
   // köy fenerleri ocak büyüyünce dikilir
   const fener = POSTS.map(([x, z]) => { const m = pack.mesh('post_lantern', .95); m.position.set(x, 0, z); m.rotation.y = x > 0 ? Math.PI : 0; m.visible = false; eng.scene.add(m); return m; });

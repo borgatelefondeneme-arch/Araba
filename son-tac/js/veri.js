@@ -1,5 +1,8 @@
 // Oyun verisi: binalar, düşmanlar, geceler, kartlar, geliştirmeler
 import { BOLGE } from './bolge.js';
+import { NO, W, GOR, TUR_NO } from './diyar.js';
+import { YENI, PATRON, KARTLAR, etki, diyarGece, yapilar } from './diyarveri.js';
+export { YADIGAR, ANIT_GUC, kuralNe, kalipAdi } from './diyarveri.js';
 export const RES = { w: 'odun', s: 'tas', g: 'altin' }, RESN = { w: 'Odun', s: 'Taş', g: 'Altın' };
 export const WARM = [0, 10.5, 17.5, 26, 35, 48], HEARTH_HP = [0, 260, 420, 640, 900, 1300];
 
@@ -33,12 +36,13 @@ export const BUILD = {
   b_buz: { ad: 'Kristal Madeni', bolge: 'buz', r: 2.1, uret: [{ g: 12, s: 12 }, { g: 20, s: 20 }, { g: 32, s: 32 }], c: [[140, 110, 130], [230, 200, 260], [360, 320, 420]], req: [[12, 4], [13, 4], [15, 5]] },
   b_guney: { ad: 'Bağ Evi', bolge: 'guney', r: 1.8, uret: [{ g: 18, w: 14 }, { g: 30, w: 24 }, { g: 46, w: 38 }], c: [[170, 130, 170], [270, 220, 310], [420, 360, 500]], req: [[14, 4], [15, 5], [16, 5]] },
 };
-for (const id in BUILD) { const b = BUILD[id], B = BOLGE[b.bolge]; if (B) { b.x = B.x + 2; b.z = B.z - 7; } } // yeri: bölgenin kuzeyi
 export const DESC = {
   ocak: 'Krallığın kalbi. Sönerse gece kaybedilir. Büyüdükçe karı eritir ve yeni yapılar açar.', kule1: 'Yaklaşan düşmana ok atar.', kule2: 'Yaklaşan düşmana ok atar.', kuleE: 'Doğudan gelenlere ok atar.', kuleW: 'Batıdan gelenlere ok atar.', surN: 'Düşmanı kuzey kapısında tutar.', surE: 'Düşmanı doğu kapısında tutar.', surW: 'Düşmanı batı kapısında tutar.', ev1: 'Altın kazandırır, her sabah bir kese bırakır.', ev2: 'Altın kazandırır, her sabah bir kese bırakır.', ev3: 'Zengin aileler bol vergi verir.', degirmen: 'Unu satılır, altın getirir.', pazar: 'Altınla odun ve taş alırsın, fazlasını satarsın.',
   demirci: 'Silahını, zırhını ve kulelerini güçlendirir.', kisla: 'Kendiliğinden asker yetiştirir. Onları birliklere ayırıp yerleştirirsin.', oduncu: 'Sen çalışmasan da odun getirir.', maden: 'Sen çalışmasan da taş getirir.', asevi: 'Kral, kahramanlar ve askerler savaşta da iyileşir.', mancinik: 'Uzaktaki kalabalığa ağır taş fırlatır.', kale: 'Kral ve ordu çok güçlenir.',
   b_altin: 'Vadinin altınını senin için çıkarır.', b_koru: 'Ulu ağaçları keser, odun yollar.', b_tas: 'Boğazdan kesme taş yollar.', b_eski: 'Eski kralların madeni: altın ve taş.', b_buz: 'Kristal çıkarır: taş ve altın.', b_guney: 'Bağdan altın, budanan dallardan odun gelir.',
 };
+if (NO > 1) yapilar(BUILD, DESC);
+for (const id in BUILD) { const b = BUILD[id], B = BOLGE[b.bolge]; if (B) { b.x = B.x + 2; b.z = B.z - 7; } } // yeri: bölgenin kuzeyi
 export const TOWER = [null, { dmg: 9, rate: 1.1, range: 12.5, n: 1, h: 4.1 }, { dmg: 15, rate: 1.35, range: 13.5, n: 1, h: 5.6 }, { dmg: 22, rate: 1.5, range: 15, n: 2, h: 6.4 }, { dmg: 31, rate: 1.6, range: 16, n: 2, h: 6.9 }, { dmg: 40, rate: 1.7, range: 17, n: 3, h: 7.3 }];
 export const CATA = [null, { dmg: 45, rate: .27, range: 27, sp: 3 }, { dmg: 85, rate: .34, range: 30, sp: 3.6 }, { dmg: 140, rate: .4, range: 33, sp: 4 }];
 export const WALL_HP = [0, 200, 480, 950, 1600, 2500], KALE = [1, 1.35, 1.55, 1.8];
@@ -57,7 +61,7 @@ const SURE = [0, 10, 24, 45, 70, 100], SUREO = { kule1: [0, 8], ev1: [0, 8], oca
 export const insaSn = (id, lv) => SUREO[id]?.[lv] ?? Math.round(SURE[lv] * (BUILD[id].wall ? 1.2 : BUILD[id].bolge ? 1.5 : 1));
 
 // ---------- gündüz: bölgeleri gezmeye yetecek kadar uzun, acelesi olan 2× kullanır ----------
-export const GUN_BOY = (d) => d < 2 ? 40 : d === 2 ? 210 : Math.min(330, 230 + d * 9);
+export const GUN_BOY = (d) => NO > 1 ? Math.min(330, 215 + d * 9) : d < 2 ? 40 : d === 2 ? 210 : Math.min(330, 230 + d * 9);
 
 export const ENEMY = {
   er: { ad: 'İskelet Er', m: 'i_er', hp: 21, dmg: 6, sp: 2.5, range: 1.5, rate: .8, g: 1, sc: .95, at: '1H_Melee_Attack_Chop' },
@@ -74,6 +78,8 @@ export const HERO = {
   mira: { ad: 'Mira', unvan: 'Kor Büyücüsü', m: 'mira', hp: 85, dmg: 20, rate: .62, range: 9.5, sp: 6.4, at: 'Spellcast_Shoot', shot: 'kor', yet: 'Kor Yağmuru', cd: 24 },
   kuzgun: { ad: 'Kuzgun', unvan: 'Gölge', m: 'kuzgun', hp: 130, dmg: 17, rate: 1.9, range: 1.9, sp: 7.6, at: 'Dualwield_Melee_Attack_Slice', yet: 'Gölge Dansı', cd: 16 },
 };
+if (NO > 1) { for (const k in YENI) if ([W.dusman.Y, W.dusman.O].flat().includes(k)) ENEMY[k] = YENI[k]; for (const g in W.patron) { const k = W.patron[g]; ENEMY[k] = { ...PATRON[k], boss: 1, gun: +g }; } for (const k in W.adlar) ENEMY[k].ad = W.adlar[k]; if (GOR.shot) ENEMY.buyucu.shot = GOR.shot; }
+export const SONP = NO > 1 ? W.patron[W.son] : 'kemikkral'; // yenilince diz çöken son patron
 // Geceler: [saniye, yön, tür, adet, aralık]
 export const NIGHTS = [null,
   [[0, 'N', 'er', 3, 1.4], [9, 'N', 'er', 5, 1.1]],
@@ -95,22 +101,25 @@ export const NIGHTS = [null,
 // Zorluk eğrisi: ilk iki gece öğretici, sonra kalabalık ve dayanıklılık birlikte artar
 const sert = (n) => Math.max(0, Math.min(1, (n - 3) / 7)); // birlikler, üretim ve yeni bölgeler geldikçe düşman da güçlenir
 const uzun = (n) => Math.max(0, Math.min(1, (n - 2) / 8)); // uzun günlerin getirdiği fazladan kaynağı karşılar
-const orta = (n) => ({ 4: 1.3, 5: 1.25, 6: 1.4, 7: 1.4, 8: 1.3, 9: 1.08 })[n] || 1; // ilk haftanın sonunda kral kapıda beklemekle yetinmesin
+const OR = { 4: 1.3, 5: 1.25, 6: 1.4, 7: 1.4, 8: 1.3, 9: 1.08 }, orta = (n) => { const a = Math.floor(n), k = n - a, p = OR[a] || 1; return k ? p + ((OR[a + 1] || 1) - p) * k : p; }; // ilk haftanın sonunda kral kapıda beklemekle yetinmesin
 const usta = (n) => orta(n) * (1 + .035 * Math.max(0, Math.min(n, 14) - 6)) * (n > 15 ? 1.1 + .06 * Math.min(n - 16, 10) : 1); // yalnız yapılara güvenen köy geç gecelerde zorlanır, kralın savaşması fark yaratır
-export const ZOR = { hp: (n) => (1 + .24 * (n - 1) + .026 * (n - 1) ** 2) * (1 + sert(n)) * (1 + .15 * uzun(n)) * usta(n), dmg: (n) => (1 + .14 * (n - 1) + .006 * (n - 1) ** 2) * (1 + .5 * sert(n)) * (1 + .12 * uzun(n)), adet: (n) => n < 3 ? 1 : 1.14 + .035 * Math.min(n, 15), hiz: (n) => 1 + .012 * Math.min(n, 20), altin: (n) => 1 + .012 * n, boss: 1.9 };
+const ZOR1 = { hp: (n) => (1 + .24 * (n - 1) + .026 * (n - 1) ** 2) * (1 + sert(n)) * (1 + .15 * uzun(n)) * usta(n), dmg: (n) => (1 + .14 * (n - 1) + .006 * (n - 1) ** 2) * (1 + .5 * sert(n)) * (1 + .12 * uzun(n)), adet: (n) => n < 3 ? 1 : 1.14 + .035 * Math.min(n, 15), hiz: (n) => 1 + .012 * Math.min(n, 20), altin: (n) => 1 + .012 * n, boss: 1.9 };
+// yeni diyarlarda aynı eğri, diyarın gecesine göre okunur; yadigârlar biriktikçe düşman da biraz sertleşir
+const DK = [, 1, 1, 1.07, 1.14, 1.21, 1.3][NO] * (1 + .3 * TUR_NO), E = (n) => NO > 1 ? etki(n) : n;
+export const ZOR = { hp: (n) => ZOR1.hp(E(n)) * DK, dmg: (n) => ZOR1.dmg(E(n)) * (1 + (DK - 1) * .6), adet: (n) => ZOR1.adet(E(n)), hiz: (n) => ZOR1.hiz(E(n)), altin: ZOR1.altin, boss: ZOR1.boss * DK };
 export function gece(n) {
-  const w = (n <= LAST ? NIGHTS[n] : endless(n)).map(a => [...a]), k = ZOR.adet(n); let son = 0; for (const a of w) { if (ENEMY[a[2]].boss) continue; a[3] = Math.round(a[3] * k); a[4] /= Math.sqrt(k); son = Math.max(son, a[0] + a[3] * a[4]); }
+  const w = (NO > 1 ? diyarGece(n) : n <= LAST ? NIGHTS[n] : endless(n)).map(a => [...a]), k = ZOR.adet(n); let son = 0; for (const a of w) { if (ENEMY[a[2].replace('!', '')].boss) continue; a[3] = Math.round(a[3] * k); a[4] /= Math.sqrt(k); son = Math.max(son, a[0] + a[3] * a[4]); }
   if (n > 2) { const L = [...new Set(w.map(a => a[1]))]; L.forEach((l, i) => w.push([son + 5 + i * 2, l, n % 3 === 0 ? 'okcu' : 'er', Math.round((n % 3 === 0 ? 3 : 6) + n * .5), .5])); if (n > 6) w.push([son + 10, L[n % L.length], n % 2 ? 'zirh' : 'buyucu', 2 + (n / 5 | 0), 1.1]); } // son dalga
   return w;
 }
-export const SONSUZ = { kemikkral: { ad: 'Kemik Başbuğ', alt: 'Başsız kalan sürünün başı', sc: 2.15, renk: [.42, .13, .07, .5] }, cadi: { ad: 'Buz Hortlağı', alt: 'Unutulmuş bir çırak', sc: 1.65, renk: [.5, .85, 1, .5] } }; // vedalaştıklarımız geri gelmez, yerlerini başkaları alır
+export const SONSUZ = NO > 1 ? Object.fromEntries(Object.values(W.patron).map(k => [k, { ad: `${ENEMY[k].ad} (yankı)`, alt: 'Geriye kalan yankısı', sc: ENEMY[k].sc * .84, renk: [.5, .5, .6, .5] }])) : { kemikkral: { ad: 'Kemik Başbuğ', alt: 'Başsız kalan sürünün başı', sc: 2.15, renk: [.42, .13, .07, .5] }, cadi: { ad: 'Buz Hortlağı', alt: 'Unutulmuş bir çırak', sc: 1.65, renk: [.5, .85, 1, .5] } }; // vedalaştıklarımız geri gelmez, yerlerini başkaları alır
 export const belirt = (ad) => { const o = { Demirci: 'yi', Kışla: 'yı' }[ad]; if (/[ıiuü]k$/.test(ad) || /[oa]nak$/.test(ad)) { const h = [...ad].reverse().find(c => 'aıoueiöü'.includes(c)); return `${ad.slice(0, -1)}ğ${{ a: 'ı', ı: 'ı', o: 'u', u: 'u', e: 'i', i: 'i', ö: 'ü', ü: 'ü' }[h]}`; } if (o) return `${ad}’${o}`; const u = [...ad.toLocaleLowerCase('tr')].filter(c => 'aeıioöuü'.includes(c)).pop(), e = { a: 'ı', ı: 'ı', e: 'i', i: 'i', o: 'u', u: 'u', ö: 'ü', ü: 'ü' }[u]; return `${ad}’${'aeıioöuü'.includes(ad.at(-1)) ? 'n' : ''}${e}`; }; // Okçu Kulesi’ni
-export const LAST = 15, YON = { N: 'Kuzey', E: 'Doğu', W: 'Batı' };
+export const LAST = W.son, YON = { N: 'Kuzey', E: 'Doğu', W: 'Batı' };
 export function endless(n) { // Sonsuz Nöbet
   const k = n - LAST, L = ['N', 'E', 'W'], o = []; let t = 0; for (let i = 0; i < 5 + Math.min(4, k / 3 | 0); i++) { const ty = ['er', 'okcu', 'zirh', 'buyucu'][(i * 7 + n) % 4], base = { er: 16, okcu: 8, zirh: 6, buyucu: 4 }[ty]; o.push([t, L[(i + n) % 3], ty, Math.min(32, Math.round(base * (1.32 + k * .044))), { er: .35, okcu: .6, zirh: .9, buyucu: 1.2 }[ty]]); t += 6.5; }
   if (n % 3 === 0) o.push([14, L[n % 3], n % 2 ? 'yuzbasi' : 'cadi', 1, 1]); if (n % 10 === 0) o.push([20, 'N', 'kemikkral', 1, 1]); return o;
 }
-export const BOLUM = (d) => d > LAST ? 'Sonsuz Nöbet' : d > 10 ? 'Kemik Kral' : d > 5 ? 'Buzun Fısıltısı' : 'Son Kor';
+export const BOLUM = (d) => W.bolum.filter(b => d >= b[0]).pop()[1];
 
 export const CARDS = {
   keskin: { ad: 'Keskin Uç', ac: 'Oklarının hasarı %25 artar', max: 6, ik: 'ok' },
@@ -129,6 +138,7 @@ export const CARDS = {
   hazine: { ad: 'Hazine Burnu', ac: 'Düşmanlardan %40 fazla altın', max: 3, ik: 'altin' },
   patlama: { ad: 'Taşan Kor', ac: 'Düşen iskeletler Kor Patlaması’nı %30 daha çok doldurur', max: 3, ik: 'patlama', need: 'skill' },
 };
+for (const k in KARTLAR) if (KARTLAR[k].d <= NO) CARDS[k] = KARTLAR[k];
 export const FORGE = {
   dmg: { ad: 'Arbalet', ne: 'Hasar', c: 20, k: 1.42, max: 15, ik: 'ok' }, hp: { ad: 'Zırh', ne: 'Can', c: 18, k: 1.4, max: 12, ik: 'kalkan' }, rate: { ad: 'Kurma Kolu', ne: 'Saniyede atış', c: 25, k: 1.5, max: 8, ik: 'hiz' },
   hero: { ad: 'Yoldaşlar', ne: 'Güç', c: 30, k: 1.45, max: 12, ik: 'kilic' }, tower: { ad: 'Kule Okları', ne: 'Kule hasarı', c: 30, k: 1.45, max: 12, ik: 'kule' }, axe: { ad: 'Balta ve Kazma', ne: 'Toplama hızı', c: 20, k: 1.6, max: 5, ik: 'balta' },

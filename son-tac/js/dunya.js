@@ -1,10 +1,12 @@
 // Dünya: zemin, nehir, orman, kaynaklar, süsler, bölgeler, hava durumu
 import { THREE, U, patch } from './motor.js';
-import { HALF, BOLGE, BID, TUR, DAGIT, KOR_W, VADI_R, riverZ, inRiver, groundY, disari, bolgede, gecit, roads, roadDist } from './bolge.js';
-export { HALF, GATES, riverZ, inRiver, groundY } from './bolge.js';
+import { HALF, BOLGE, BID, TUR, DAGIT, KOR_W, VADI_R, POI, TEPE, riverZ, inRiver, groundY, disari, bolgede, gecit, roads, roadDist } from './bolge.js';
+import { GOR, NO, W } from './diyar.js';
+import { BITKI, ISIK } from './bitki.js';
+import { ORTU, HAVA, SUS, YER } from './gorunus.js';
+export { HALF, GATES, POI, riverZ, inRiver, groundY } from './bolge.js';
 
 export const SPAWN = { N: [0, -43], E: [43, -5], W: [-43, -5] };
-export const POI = { boran: [21, -27], mira: [-27, -23], kuzgun: [2, 35] };
 
 let seed = 7; export const srand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
 const lin = (hex) => { const c = new THREE.Color(hex); return `vec3(${c.r.toFixed(4)},${c.g.toFixed(4)},${c.b.toFixed(4)})`; };
@@ -58,28 +60,28 @@ export class World {
     // ---- zemin: karolar hâlinde, yalnız görünen karo çizilir ----
     const uniforms = { uMask: { value: maskTexture() }, uCob: { value: cobbleTexture() } };
     const gm = patch(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .95 }), {
-      key: 'ground', uniforms, snow: false, fHead: 'uniform sampler2D uMask, uCob;', fColor: `
+      key: 'ground', uniforms, snow: false, fHead: 'uniform sampler2D uMask, uCob; vec3 gIsi = vec3(0.);', fLight: 'outgoingLight += gIsi;', fColor: `
       { vec2 p = vWP.xz; vec3 mk = texture2D(uMask, (p + ${MASK}.) / ${MASK * 2}.).rgb; float n1 = vn(p * .35), n2 = vn(p * 1.9), n3 = vn(p * 7.);
-        vec3 gr = mix(${lin('#6a9a3c')}, ${lin('#93b950')}, n1); gr = mix(gr, ${lin('#4c8238')}, smoothstep(.55, .9, n2) * .5); gr *= .92 + .16 * n3;
-        vec3 dirt = mix(${lin('#b98a56')}, ${lin('#d3a873')}, n2) * (.9 + .2 * n3); float bank = smoothstep(-.05, -.5, vWP.y); 
+        vec3 gr = mix(${lin(GOR.zemin[0])}, ${lin(GOR.zemin[1])}, n1); gr = mix(gr, ${lin(GOR.zemin[2])}, smoothstep(.55, .9, n2) * .5); gr *= .92 + .16 * n3;
+        vec3 dirt = mix(${lin(GOR.yol[0])}, ${lin(GOR.yol[1])}, n2) * (.9 + .2 * n3); float bank = smoothstep(-.05, -.5, vWP.y); 
         float road = smoothstep(.25, .75, mk.r + (n2 - .5) * .5); gr = mix(gr, dirt, max(road, bank));
         vec3 cob = texture2D(uCob, p * .3).rgb * vec3(.95, .9, .84); float pl = smoothstep(.3, .7, mk.g + (n2 - .5) * .35); gr = mix(gr, cob, pl);
-        if (mk.b > .01) { vec3 ky = mix(${lin('#8b8078')}, ${lin('#b3a898')}, n2) * (.88 + .24 * n3); ${BID.map(k => { const b = BOLGE[k]; return `ky = mix(ky, ${lin(b.renk)} * (.75 + .35 * n2), .5 * smoothstep(${(b.r + 5).toFixed(1)}, ${(b.r - 5).toFixed(1)}, distance(p, vec2(${b.x.toFixed(1)}, ${b.z.toFixed(1)}))));`; }).join(' ')} gr = mix(gr, ky, mk.b * max(smoothstep(.3, .6, vn(p * .3 + 5.)), smoothstep(.4, .52, vn(p * .27 + 9.))) * (1. - road)); }
-        float sk = snowAt(p); sk *= 1. - mk.b * smoothstep(.44, .62, vn(p * .27 + 9.)) * .9; float edge = sk * (1. - sk) * 4.; gr = mix(gr, ${lin('#5d4a33')}, edge * .55);
-        vec3 sn = mix(${lin('#d3e0f2')}, ${lin('#f4f8ff')}, vn(p * .8 + 3.)); sn = mix(sn, ${lin('#b9cbe4')}, road * .55 + pl * .3); sn += step(.965, h21(floor(p * 14.))) * .35 * step(.5, fract(h21(floor(p * 14.) + 3.) + uTime * .25));
-        diffuseColor.rgb = mix(gr, sn, smoothstep(.35, .75, sk)); }`,
+        if (mk.b > .01) { vec3 ky = mix(${lin(GOR.maden[0])}, ${lin(GOR.maden[1])}, n2) * (.88 + .24 * n3); ${BID.map(k => { const b = BOLGE[k]; return `ky = mix(ky, ${lin(b.renk)} * (.75 + .35 * n2), .5 * smoothstep(${(b.r + 5).toFixed(1)}, ${(b.r - 5).toFixed(1)}, distance(p, vec2(${b.x.toFixed(1)}, ${b.z.toFixed(1)}))));`; }).join(' ')} gr = mix(gr, ky, mk.b * max(smoothstep(.3, .6, vn(p * .3 + 5.)), smoothstep(.4, .52, vn(p * .27 + 9.))) * (1. - road)); }
+        float sk = snowAt(p); sk *= 1. - mk.b * smoothstep(.44, .62, vn(p * .27 + 9.)) * .9; float edge = sk * (1. - sk) * 4.; gr = mix(gr, ${lin(GOR.kenar)}, edge * .55);
+        vec3 sn = mix(${lin(GOR.ortu[0])}, ${lin(GOR.ortu[1])}, vn(p * .8 + 3.)); sn = mix(sn, ${lin(GOR.ortu[2])}, road * .55 + pl * .3); float ok = smoothstep(.35, .75, sk); ${ORTU[GOR.ortuTip]}
+        diffuseColor.rgb = mix(gr, sn, ok); }`,
     });
     this.ground = new THREE.Group(); sc.add(this.ground); const KB = 28, YE = 112; for (let gx = -YE; gx < YE; gx += KB) for (let gz = -YE; gz < YE; gz += KB) {
       const g = new THREE.PlaneGeometry(KB, KB, KB, KB); g.rotateX(-Math.PI / 2); g.translate(gx + KB / 2, 0, gz + KB / 2); const a = g.attributes.position, nr = g.attributes.normal; for (let i = 0; i < a.count; i++) { const x = a.getX(i), z = a.getZ(i), y = groundY(x, z), nx = groundY(x - .5, z) - groundY(x + .5, z), nz = groundY(x, z - .5) - groundY(x, z + .5), l = hyp(nx, 1, nz); a.setY(i, y); nr.setXYZ(i, nx / l, 1 / l, nz / l); } g.computeBoundingSphere(); const m = new THREE.Mesh(g, gm); m.receiveShadow = true; this.ground.add(m); }
     // ---- nehir ----
     const wg = new THREE.PlaneGeometry(210, 9, 210, 1); wg.rotateX(-Math.PI / 2); const w = wg.attributes.position; for (let i = 0; i < w.count; i++) w.setZ(i, w.getZ(i) + riverZ(w.getX(i))); wg.computeVertexNormals();
-    const wm = patch(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .25 }), { key: 'water', snow: false, fColor: `
+    const wm = patch(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .25 }), { key: 'water', snow: false, fHead: 'vec3 gIsi = vec3(0.);', fLight: 'outgoingLight += gIsi;', fColor: `
       { vec2 p = vWP.xz; float ice = smoothstep(.3, .7, snowAt(p)); vec2 f = vec2(p.x * .5 - uTime * .55, p.y * 1.5 + sin(p.x * .5) * .6); float a = vn(f), b = vn(f * 2.3 + 7. - uTime * .2); float foam = smoothstep(.62, .7, a * .6 + b * .4);
-        vec3 wc = mix(${lin('#1f7fb0')}, ${lin('#49b9cf')}, a); wc = mix(wc, vec3(.85, .97, 1.), foam * .55); float ed = vn(p * 1.1); float cr = smoothstep(.03, .0, abs(vn(p * .9) - .5)) * .6;
-        vec3 ic = mix(${lin('#a9d3ea')}, ${lin('#dff2fb')}, ed) + cr * .25; diffuseColor.rgb = mix(wc, ic, ice); }` });
+        vec3 wc = mix(${lin(GOR.su[0])}, ${lin(GOR.su[1])}, a); wc = mix(wc, ${GOR.lav === 1 ? 'vec3(1., .75, .3)' : 'vec3(.85, .97, 1.)'}, foam * .55); float ed = vn(p * 1.1); float cr = smoothstep(.03, .0, abs(vn(p * .9) - .5)) * .6;
+        vec3 ic = mix(${lin(GOR.donuk[0])}, ${lin(GOR.donuk[1])}, ed) + cr * .25; diffuseColor.rgb = mix(wc, ic, ${NO === 1 || NO === 2 ? 'ice' : 'ice * .75'}); ${GOR.lav === 1 ? `float kb = smoothstep(.5, .75, vn(vec2(p.x * .7 - uTime * .22, p.y * 1.1))); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.06, .03, .035), kb * .8); gIsi = diffuseColor.rgb * (1. - kb) * 1.5;` : GOR.lav ? 'float yl = step(.985, h21(floor(p * 5.))); gIsi = (diffuseColor.rgb * .35 + vec3(1.6, 1.3, 1.9) * yl * (.5 + .5 * sin(uTime * 2. + p.x * 9.))) * (.4 + .6 * uNight);' : ''} }` });
     this.water = new THREE.Mesh(wg, wm); this.water.position.y = -.55; this.water.receiveShadow = true; sc.add(this.water);
     const br = pack.mesh('building_bridge_A', 1, pack.mat); br.scale.set(2.5, 2, 4.2); br.position.set(0, -.12, riverZ(0)); br.castShadow = false; sc.add(br);
-    this.kaynaklar(); this.edges(); this.graves(); this.bolgeSusu(); this.cimen(); this.engeller(); for (const n in this.sus) { const L = this.sus[n], h = this.havuz(n, pack.geo(n), pack.mat, L.length, { golge: !n.startsWith('waterplant'), pay: n.startsWith('mountain') ? 11 : n.startsWith('hill') ? 6 : 3 }); L.forEach((m, i) => h.yaz(i, m)); } this.sus = null; this.sky();
+    this.kaynaklar(); this.edges(); this.graves(); this.bolgeSusu(); this.cimen(); this.engeller(); for (const n in this.sus) { const L = this.sus[n], h = this.havuz(n, n[0] === '*' ? BITKI[n.slice(1)]() : pack.geo(n), n[0] === '*' ? this.kh[n]?.m.material || pack.treeMat : pack.mat, L.length, { golge: !n.startsWith('waterplant'), pay: n.startsWith('mountain') ? 11 : n.startsWith('hill') ? 6 : 3 }); L.forEach((m, i) => h.yaz(i, m)); } this.sus = null; this.sky();
   }
   havuz(ad, geo, mat, n, o) { const h = new Havuz(this.e.scene, geo, mat, n, o); h.ad = ad; this.hav.push(h); return h; }
   koy(n, m) { (this.sus[n] ||= []).push(m); }
@@ -88,17 +90,17 @@ export class World {
   // ---------- kaynaklar: tükenen, başka yerde yeniden çıkar ----------
   kaynaklar() {
     const p = this.p; this.dugum = []; this.trees = []; this.rocks = []; this.altinlar = []; this.izg = new Map(); this.hareket = new Set(); this.bekler = new Set(); seed = 11; this.usler = BID.map(k => [BOLGE[k].x + 2, BOLGE[k].z - 7]);
-    this.solid.push([24.6, 6.2, 2.3], [24.6, 14.4, 2.4], [-25.6, 13, 2.4], [-25.4, 3.6, 2.1], [33, 9, 3], [-33, 6, 3], [12, -33, 3], [-12, -31, 3.2], [33, -20, 3.2], [-36, -14, 3]);
-    const L = [], ek = (tur, bolge, o) => { const T = TUR[tur], t = { tur, T, bolge, s: T.boy[0] + srand() * (T.boy[1] - T.boy[0]), ry: srand() * 6.3, hp: T.hp || 1, alive: true, sh: 0, gs: 1, tree: T.k === 'w' && tur !== 'kutuk', md: T.m || (srand() < .5 ? 'tree_single_A' : 'tree_single_B'), ...o }; if (!o) { const y = this.yerBul(t, srand); if (!y) return; t.x = y[0]; t.z = y[1]; } L.push(t); this.dugum.push(t); (T.k === 'w' ? this.trees : T.k === 's' ? this.rocks : this.altinlar).push(t); this.izgEkle(t); };
+    this.solid.push(...TEPE.map(t => [t[0], t[1], t[2]]));
+    const L = [], ek = (tur, bolge, o) => { const T = TUR[tur], t = { tur, T, bolge, s: T.boy[0] + srand() * (T.boy[1] - T.boy[0]), ry: srand() * 6.3, hp: T.hp || 1, alive: true, sh: 0, gs: 1, tree: T.k === 'w' && tur !== 'kutuk', md: T.m || (NO === 1 ? srand() < .5 ? 'tree_single_A' : 'tree_single_B' : GOR.agac[srand() * GOR.agac.length | 0]), ...o }; if (!o) { const y = this.yerBul(t, srand); if (!y) return; t.x = y[0]; t.z = y[1]; } L.push(t); this.dugum.push(t); (T.k === 'w' ? this.trees : T.k === 's' ? this.rocks : this.altinlar).push(t); this.izgEkle(t); };
     // öğretici için köy içindeki ilk ağaçlar
     for (const [x, z] of [[-5.2, 8.8], [-7.6, 9.8], [-6.2, 11.6], [-9, 12], [-10.6, 9.6], [5.4, 9], [7.8, 10.2], [6.4, 12], [9.8, 11.4], [-11.4, 5.4], [11.2, 5.6], [-10.6, -8.6], [10.4, -9.4], [11.6, -7]]) ek('agac', 'vadi', { x, z, s: 3.4 + srand() * .8, ilk: [x, z] });
     for (const [x, z] of [[18.4, 7.4], [20.6, 6.6], [21.4, 11], [-18.6, 7.2], [-20.8, 6.8], [-21, 11.4]]) ek('kaya', 'vadi', { x, z });
     for (const b in DAGIT) for (const t of ['dev', 'ulu', 'damar', 'kristal', 'araba', 'kutuk', 'yigin', 'kaya', 'cam', 'kuru', 'agac']) for (let i = 0; i < (DAGIT[b][t] || 0); i++) ek(t, b);
     ek('gok', 'vadi', { x: 1e5, z: 1e5, alive: false, gone: true }); this.gok = L[L.length - 1];
     // kıyıdaki sık orman (kesilmez)
-    const deco = []; let n = 0; const yk = new Map(), key = (x, z) => (x / 2 | 0) * 1000 + (z / 2 | 0); while (deco.length < 430 && n++ < 14000) { const x = (srand() - .5) * 190, z = (srand() - .5) * 190, d = disari(x, z); if (d < .7 || d > 13 || Math.abs(z - riverZ(x)) < 4 || yk.has(key(x, z))) continue; yk.set(key(x, z), 1); deco.push({ x, z, s: 3.8 + srand() * 2.4, ry: srand() * 6.3, md: srand() < .5 ? 'tree_single_A' : 'tree_single_B' }); }
-    const tm = p.treeMat ||= p.makeMat({ key: 'tree', sway: .012, snowLo: -.1, snowHi: .45 }), kr = patch(new THREE.MeshStandardMaterial({ color: '#a5e4ff', emissive: '#3b6fe0', emissiveIntensity: .5, roughness: .18, flatShading: true }), { key: 'kristal', snow: false }), gk = p.makeMat({ key: 'gok', snow: false }); gk.color.set('#8d7480');
-    const say = {}; for (const t of [...L, ...deco]) t.i = (say[t.md] = (say[t.md] ?? -1) + 1); const GE = { '*damar': () => [gomulu(p, [3, 1], 17, .038, 5), p.damarMat ||= p.makeMat({ key: 'damar', snow: false })], '*gok': () => [gomulu(p, [3, 1], 9, .034, 9), gk], '*kristal': () => [kristalGeo(), kr] };
+    const deco = []; let n = 0; const yk = new Map(), key = (x, z) => (x / 2 | 0) * 1000 + (z / 2 | 0); while (deco.length < 430 && n++ < 14000) { const x = (srand() - .5) * 190, z = (srand() - .5) * 190, d = disari(x, z); if (d < .7 || d > 13 || Math.abs(z - riverZ(x)) < 4 || yk.has(key(x, z))) continue; yk.set(key(x, z), 1); deco.push({ x, z, s: 3.8 + srand() * 2.4, ry: srand() * 6.3, md: NO === 1 ? srand() < .5 ? 'tree_single_A' : 'tree_single_B' : GOR.kiyi[srand() * GOR.kiyi.length | 0] }); }
+    const TO = { key: 'tree', sway: .012, snowLo: NO === 1 ? -.1 : .3, snowHi: NO === 1 ? .45 : 1.05, kurut: GOR.kurut }, tm = p.treeMat ||= p.makeMat(TO), [kr1, kr2] = GOR.kristal || ['#a5e4ff', '#3b6fe0'], kr = patch(new THREE.MeshStandardMaterial({ color: kr1, emissive: kr2, emissiveIntensity: .5, roughness: .18, flatShading: true }), { key: 'kristal', snow: false }), gk = p.makeMat({ key: 'gok', snow: false }); gk.color.set('#8d7480');
+    const say = {}; for (const t of [...L, ...deco]) t.i = (say[t.md] = (say[t.md] ?? -1) + 1); const GE = { '*damar': () => [gomulu(p, [3, 1], 17, .038, 5), p.damarMat ||= p.makeMat({ key: 'damar', snow: false })], '*gok': () => [gomulu(p, [3, 1], 9, .034, 9), gk], '*kristal': () => [kristalGeo(), kr] }; for (const b in BITKI) GE['*' + b] = () => [BITKI[b](), ISIK[b] ? p.makeMat({ ...TO, key: 'tree' + b, isi: ISIK[b] }) : tm];
     this.kh = {}; for (const m in say) { const [g, mt] = GE[m]?.() || [p.geo(m), /^tree/.test(m) ? tm : p.mat]; this.kh[m] = this.havuz(m, g, mt, say[m] + 1, { pay: 4 }); }
     for (const t of deco) this.kh[t.md].yaz(t.i, mat4(t.x, groundY(t.x, t.z), t.z, t.ry, t.s)); let si = 0; for (const t of L) { if (t.tree) t.si = si++; this.ciz(t); } this.kutukler = this.havuz('kutuk', p.geo('tree_single_A_cut'), p.mat, si, { pay: 1 });
   }
@@ -135,7 +137,7 @@ export class World {
   cimen() {
     const sc = this.e.scene; let n = 0; seed = 41;
     // çim ve çiçek: yalnızca bahar halkasında büyür
-    const blades = [], cols = [], bc = new THREE.Color('#5c8f38'), tc = new THREE.Color('#b5d565'); for (let i = 0; i < 6; i++) { const an = i * 1.05 + .3, x = Math.sin(an) * .13, z = Math.cos(an) * .13, h = .3 + (i % 3) * .1, w = .055, dx = Math.cos(an) * w, dz = -Math.sin(an) * w; blades.push(x - dx, 0, z - dz, x + dx, 0, z + dz, x * 2.1, h, z * 2.1); cols.push(bc.r, bc.g, bc.b, bc.r, bc.g, bc.b, tc.r, tc.g, tc.b); }
+    const blades = [], cols = [], bc = new THREE.Color(GOR.cim[0]), tc = new THREE.Color(GOR.cim[1]); for (let i = 0; i < 6; i++) { const an = i * 1.05 + .3, x = Math.sin(an) * .13, z = Math.cos(an) * .13, h = .3 + (i % 3) * .1, w = .055, dx = Math.cos(an) * w, dz = -Math.sin(an) * w; blades.push(x - dx, 0, z - dz, x + dx, 0, z + dz, x * 2.1, h, z * 2.1); cols.push(bc.r, bc.g, bc.b, bc.r, bc.g, bc.b, tc.r, tc.g, tc.b); }
     const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(blades, 3)); gg.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3)); gg.setAttribute('normal', new THREE.Float32BufferAttribute(blades.map((_, i) => i % 3 === 1 ? 1 : 0), 3));
     const gm = patch(new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 1 }), { key: 'grass', upN: true, sway: .3, grow: true, snow: false }); const mats = []; n = 0;
     while (mats.length < 3600 && n++ < 30000) { const a = srand() * 6.283, B = mats.length > 2600 ? BOLGE[BID[mats.length % 6]] : null, r = B ? Math.sqrt(srand()) * B.r : 5.8 + Math.sqrt(srand()) * 38, x = (B?.x || 0) + Math.sin(a) * r, z = (B?.z || 0) + Math.cos(a) * r; if (!this.free(x, z, -.5) || (vnoise(x, z) < .1 && srand() < .8)) continue; mats.push(mat4(x, 0, z, srand() * 6, .8 + srand() * .9)); }
@@ -143,30 +145,23 @@ export class World {
     const fp = [], fc = [], add3 = (a, b, c, col) => { fp.push(...a, ...b, ...c); for (let i = 0; i < 3; i++) fc.push(...col); }; for (let i = 0; i < 5; i++) { const a = i / 5 * 6.283, b = a + .95; add3([0, .34, 0], [Math.sin(a) * .15, .39, Math.cos(a) * .15], [Math.sin(b) * .15, .39, Math.cos(b) * .15], [1, 1, 1]); } add3([-.05, .4, .04], [.05, .4, .04], [0, .4, -.06], [1.6, 1.0, .1]); add3([-.02, 0, 0], [.02, 0, 0], [0, .36, 0], [.15, .4, .1]);
     const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.Float32BufferAttribute(fp, 3)); fg.setAttribute('color', new THREE.Float32BufferAttribute(fc, 3)); fg.setAttribute('normal', new THREE.Float32BufferAttribute(fp.map((_, i) => i % 3 === 1 ? 1 : 0), 3));
     const fm = patch(new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 1 }), { key: 'flower', upN: true, sway: .25, grow: true, snow: false }), fl = []; n = 0; while (fl.length < 620 && n++ < 9000) { const a = srand() * 6.283, B = fl.length > 420 ? BOLGE[BID[(fl.length >> 2) % 6]] : null, r = B ? Math.sqrt(srand()) * B.r : 6 + Math.sqrt(srand()) * 37, x = (B?.x || 0) + Math.sin(a) * r, z = (B?.z || 0) + Math.cos(a) * r; if (!this.free(x, z)) continue; for (let i = 0; i < 4; i++) fl.push([x + (srand() - .5) * 1.6, z + (srand() - .5) * 1.6]); }
-    const fi = this.havuz('cicek', fg, fm, fl.length, { golge: false }), pal = ['#ffffff', '#ff7a9c', '#ffd34d', '#b48cff', '#ff9a4d'].map(c => new THREE.Color(c)); fl.forEach(([x, z], i) => { fi.renk(i, pal[(i >> 2) % 5]); fi.yaz(i, mat4(x, 0, z, srand() * 6, .8 + srand() * .6)); }); this.cic = { fi, fl };
+    const fi = this.havuz('cicek', fg, fm, fl.length, { golge: false }), pal = GOR.cicek.map(c => new THREE.Color(c)); fl.forEach(([x, z], i) => { fi.renk(i, pal[(i >> 2) % 5]); fi.yaz(i, mat4(x, 0, z, srand() * 6, .8 + srand() * .6)); }); this.cic = { fi, fl };
   }
   edges() {
     seed = 23; const put = (n, x, z, s, sy) => this.koy(n, mat4(x, groundY(x, z) - .4, z, srand() * 6.3, s, sy)); let i = 0;
     for (let gx = -110; gx <= 110; gx += 9.5) for (let gz = -110; gz <= 110; gz += 9.5) { const x = gx + srand() * 4, z = gz + srand() * 4, d = disari(x, z); if (d < 16 || d > 25 || Math.abs(z - riverZ(x)) < 9) continue; put(['mountain_A', 'mountain_B', 'mountain_C', 'mountain_A_grass_trees', 'mountain_C_grass_trees'][i++ % 5], x, z, 8 + srand() * 4); }
-    put('mountain_C', 24.6, 6.2, 2.5); put('mountain_A', 24.6, 14.4, 2.6); put('mountain_B', -25.6, 13, 2.6); put('mountain_C', -25.4, 3.6, 2.2); put('hills_A_trees', 33, 9, 4); put('hills_B_trees', -33, 6, 4); put('hills_A_trees', 12, -33, 4); put('hills_B_trees', -12, -31, 4.4); put('hills_A_trees', 33, -20, 4.4); put('hills_B_trees', -36, -14, 4);
+    for (const [x, z, , m, s] of TEPE) put(m, x, z, s);
     for (i = 0; i < 110; i++) { const a = srand() * 6.283, B = i > 59 ? BOLGE[BID[i % 6]] : null, r = B ? Math.sqrt(srand()) * B.r : 16 + srand() * 27, x = (B?.x || 0) + Math.sin(a) * r, z = (B?.z || 0) + Math.cos(a) * r; if (Math.abs(x) < HALF + 2 && Math.abs(z) < HALF + 2) continue; if (this.free(x, z)) put(['rock_single_A', 'rock_single_C', 'rock_single_D'][i % 3], x, z, 3.5 + srand() * 2.5); }
     for (i = 0; i < 44; i++) { const x = (i / 44 - .5) * 84 + srand(), z = riverZ(x) + (srand() < .5 ? -3.2 : 3.1); if (Math.abs(x) > 2.4) put(i % 2 ? 'waterplant_C' : 'waterplant_A', x, z, 4); }
   }
   // bölgelerin kendi süsleri: [model, dx, dz, yön, boy, çarpışma yarıçapı]
   bolgeSusu() {
-    const S = {
-      altin: [['building_scaffolding', -8.5, -9, .4, 2.1, 2], ['tent', -9.5, 7, .6, 6, 1.6], ['tent', -6.6, 9.4, -.3, 5, 1.3], ['crate_A_big', -11.6, 5, .3, 4], ['crate_B_big', -11, 4.2, 1, 4], ['coin_stack_medium', -8.2, 9.8, .4, .5], ['weaponrack', -4.2, 10.4, .2, 5], ['barrel', 9.6, -8.6, 0, 4], ['flag_red', -5, -11.4, 0, 9]],
-      koru: [['tree_dead_large', 10.6, -6, 1, 1.2, .6], ['tree_dead_large', -10, 8, 2, 1.3, .6], ['pumpkin_orange', 8.6, 8.2, .3, 1], ['pumpkin_orange', 7.4, 9.4, 2, .8], ['pumpkin_orange_small', 8.8, 9.8, 1, 1], ['bench', 5.6, 10, .4, .9], ['trees_A_cut', -8, -9, 0, 3.6], ['trees_A_cut', 8, -10, 1.2, 3.2], ['lantern_standing', 4, 10.4, 0, 1]],
-      tas: [['arch', -5.6, 9.6, .5, 1.1, 1], ['pillar', 8.6, 7.4, 0, .95, .9], ['pillar_decorated', 11, 2.4, 0, .95, .9], ['column', -10.8, 3.6, 0, 1, .8], ['rubble_large', 7.4, 9.6, 1, .8, 1.2], ['rubble_half', -9.4, -6.4, 2, .9, 1], ['skull', 5.4, 8.4, 1, 1]],
-      eski: [['building_destroyed', 9.4, 4.6, .8, 3.6, 2.3], ['building_scaffolding', -9.2, -6.6, 1.8, 2.1, 2], ['crate_long_A', 6.6, 8.4, .5, 4], ['crate_B_big', 5.2, 9.4, .2, 4], ['rubble_large', -7.6, 8, .4, .8, 1.2], ['box_stacked', -10.6, 1.6, .4, .55, 1.1], ['lantern_standing', -4.2, 9.8, 0, 1]],
-      buz: [['shrine', -8.8, 4.8, .8, 1.5, 1.3], ['pillar_decorated', 9.4, 5, 0, .95, .9], ['pillar_decorated', 6.6, 9.2, 0, .95, .9], ['tree_dead_medium', -5, 10.6, 1, 1.2, .5], ['ribcage', 8, -9, 1, 1.6]],
-      guney: [['building_grain', -8, -4, 0, 3.4], ['building_grain', -9.4, 2.4, 0, 3.4], ['fence', -5.4, 7.4, 0, 1.1], ['fence', -2.8, 8.6, .5, 1.1], ['pumpkin_orange', 6.6, -9, .3, 1.2], ['pumpkin_orange', 8.4, -7.6, 1.3, 1.5], ['pumpkin_orange_small', 7, -7.4, 2, 1.2], ['pumpkin_orange', 9.8, -9, 2, 1], ['bench', 4.6, 9.6, 3, .9], ['tree_pine_yellow_large', 11, 5.6, 0, .85, .6], ['tree_pine_orange_large', -11.4, -8, 1, .85, .6], ['tree_pine_yellow_large', -12, 7, 2, .9, .6], ['keg', 5.8, 10.4, 1, .6]],
-    };
-    for (const k in S) { const b = BOLGE[k]; for (const [m, dx, dz, ry, s, r] of S[k]) { this.koy(m, mat4(b.x + dx, 0, b.z + dz, ry, s)); if (r) { this.solid.push([b.x + dx, b.z + dz, r]); this.clearFor(b.x + dx, b.z + dz, r + .6); } } const ux = b.x - b.g[0], uz = b.z - b.g[1], l = hyp(ux, uz); for (const s of [-1, 1]) this.koy('post_lantern', mat4(b.g[0] + ux / l * 5 - uz / l * 3.6 * s, 0, b.g[1] + uz / l * 5 + ux / l * 3.6 * s, Math.atan2(ux, uz) + (s > 0 ? 0 : Math.PI), 1.05)); }
+    const S = W.sus ? Object.fromEntries(BID.map(k => [k, SUS[W.sus[k]] || SUS[k]])) : SUS;
+    for (const k of BID) { const b = BOLGE[k]; for (const [m, dx, dz, ry, s, r] of S[k]) { this.koy(m, mat4(b.x + dx, 0, b.z + dz, ry, s)); if (r) { this.solid.push([b.x + dx, b.z + dz, r]); this.clearFor(b.x + dx, b.z + dz, r + .6); } } const ux = b.x - b.g[0], uz = b.z - b.g[1], l = hyp(ux, uz); for (const s of [-1, 1]) this.koy('post_lantern', mat4(b.g[0] + ux / l * 5 - uz / l * 3.6 * s, 0, b.g[1] + uz / l * 5 + ux / l * 3.6 * s, Math.atan2(ux, uz) + (s > 0 ? 0 : Math.PI), 1.05)); }
   }
   // ---------- kapalı bölgelerin önündeki buz ve bulut ----------
   engeller() {
-    this.engel = {}; const buz = patch(new THREE.MeshStandardMaterial({ color: '#c9ecfb', emissive: '#3f8fc0', emissiveIntensity: .35, roughness: .15, flatShading: true }), { key: 'buzduvar', snow: false }), g5 = new THREE.CylinderGeometry(.04, .62, 1, 5).translate(0, .5, 0); g5.computeVertexNormals(); seed = 91; const bul = new THREE.MeshStandardMaterial({ color: '#eaf3fb', roughness: 1, emissive: '#7f93a8', emissiveIntensity: .35 });
+    this.engel = {}; const buz = patch(new THREE.MeshStandardMaterial({ color: GOR.duvar[0], emissive: GOR.duvar[1], emissiveIntensity: .35, roughness: NO === 1 ? .15 : .6, flatShading: true }), { key: 'buzduvar', snow: false }), g5 = NO === 2 ? new THREE.IcosahedronGeometry(.62, 1).scale(1.25, .8, 1.25).translate(0, .2, 0) : NO === 3 ? new THREE.CylinderGeometry(.3, .62, 1, 7).translate(0, .5, 0) : new THREE.CylinderGeometry(.04, .62, 1, 5).translate(0, .5, 0); g5.computeVertexNormals(); seed = 91; const bul = new THREE.MeshStandardMaterial({ color: GOR.bulut[0], roughness: 1, emissive: GOR.bulut[1], emissiveIntensity: .35 });
     for (const k of BID) { const b = BOLGE[k], G = new THREE.Group(), ux = b.x - b.g[0], uz = b.z - b.g[1], l = hyp(ux, uz), dx = ux / l, dz = uz / l, cx = b.g[0] + dx * 7, cz = b.g[1] + dz * 7; G.p = []; for (let i = 0; i < 15; i++) { const s = (i / 14 - .5) * 13, h = 3 + srand() * 3.4 - Math.abs(s) * .12, m = new THREE.Mesh(g5, buz), o = (i % 2) * 1.5 + srand() * .6; m.position.set(cx - dz * s + dx * o, groundY(cx - dz * s, cz + dx * s) - .2, cz + dx * s + dz * o); m.scale.set(1.5 + srand() * .9, h, 1.5 + srand() * .9); m.rotation.set((srand() - .5) * .5, srand() * 6, (srand() - .5) * .5); m.castShadow = true; m.receiveShadow = true; G.add(m); G.p.push([m, m.position.y, srand() * .5, 0]); }
       for (let i = 0; i < 7; i++) { const t = 11 + i * 3.4, s = (i % 2 ? 1 : -1) * (1.5 + srand() * 4), m = new THREE.Mesh(this.p.geo('cloud_big'), bul); m.position.set(b.g[0] + dx * t - dz * s, 2.6 + srand() * 1.5, b.g[1] + dz * t + dx * s); m.scale.setScalar(2.4 + srand() * 1.1); m.rotation.y = srand() * 6; G.add(m); G.p.push([m, m.position.y, srand() * .8, 1]); } this.e.scene.add(G); G.c = [cx, cz]; this.engel[k] = G; }
   }
@@ -180,30 +175,34 @@ export class World {
   }
   // tükenen kaynakların yeniden çıkışı; oyun duruyorsa çağrılmaz
   adim(dt, king) { for (const t of this.bekler) { t.don -= dt; if (t.don <= 0) this.dogur(t, king); } }
+  // üç özel yerin süsleri ve yol kenarındaki izler
   graves() {
-    const put = (n, x, z, ry, s) => this.koy(n, mat4(x, 0, z, ry, s)); seed = 31; const [gx, gz] = POI.kuzgun;
-    for (let i = 0; i < 16; i++) { const x = gx - 8 + (i % 4) * 5 + (srand() - .5), z = gz - 5 + (i >> 2) * 3.4; if (Math.abs(x - gx) < 1.8) continue; put(['gravestone', 'grave_A', 'gravemarker_A', 'grave_B'][i % 4], x, z, (srand() - .5) * .5, 1.15); }
-    for (let i = 0; i < 9; i++) { const a = i / 9 * 6.28, x = gx + Math.sin(a) * 12, z = gz + 1 + Math.cos(a) * 8.5; if (z < gz - 7.5) continue; put(['tree_dead_large', 'tree_dead_medium', 'tree_dead_small'][i % 3], x, z, a, 1.1); }
-    put('crypt', gx - 6.4, gz - 3.6, .5, 1.1); put('arch', gx - .6, gz - 7.2, 0, 1.15); // türbe Kuzgun’un arkasında durur, konuşurken önünü kapatmaz put('post_skull', gx - 3.4, gz - 7, .3, 1.2); put('post_skull', gx + 2.8, gz - 7, -.3, 1.2);
-    // yıkık kule (Boran) ve tapınak (Mira)
-    const [bx, bz] = POI.boran, [mx, mz] = POI.mira; put('building_destroyed', bx + 1, bz - 4.4, .4, 4); put('rubble_large', bx - 4.6, bz - 1, .8, .9); put('rubble_half', bx + 4.6, bz + .6, 2, .9); put('fence_broken', bx - 3.4, bz + 3.2, .3, 1.1); put('skull', bx + 2.4, bz + 3, .5, .85); put('ribcage', bx - 1.8, bz + 3.6, 2, 1.3);
-    put('shrine_candles', mx, mz - 3.6, 0, 1.4); for (const s of [-1, 1]) { put('pillar_decorated', mx + s * 3.6, mz - 2.4, 0, .9); put('pillar', mx + s * 4.4, mz + 1.6, 0, .9); } put('rubble_half', mx + 4.4, mz + 3.6, 1, .8);
-    const sol = [[bx + 1, bz - 4.4, 2.6], [mx, mz - 3.8, 1.4], [mx - 3.6, mz - 2.4, .8], [mx + 3.6, mz - 2.4, .8], [mx - 4.4, mz + 1.6, .8], [mx + 4.4, mz + 1.6, .8], [gx - 6.4, gz - 3.6, 2.6], [bx - 4.6, bz - 1, 1.4]]; this.solid.push(...sol);
+    const put = (n, x, z, ry, s) => this.koy(n, mat4(x, 0, z, ry, s)); seed = 31; const [gx, gz] = POI.kuzgun, m = W.ayna ? -1 : 1;
+    if (W.yerler) for (const h in W.yerler) for (const [n, dx, dz, ry, s, r] of YER[W.yerler[h]]) { const x = POI[h][0] + dx * m, z = POI[h][1] + dz; put(n, x, z, ry * m, s); if (r) this.solid.push([x, z, r]); }
+    else {
+      for (let i = 0; i < 16; i++) { const x = gx - 8 + (i % 4) * 5 + (srand() - .5), z = gz - 5 + (i >> 2) * 3.4; if (Math.abs(x - gx) < 1.8) continue; put(['gravestone', 'grave_A', 'gravemarker_A', 'grave_B'][i % 4], x, z, (srand() - .5) * .5, 1.15); }
+      for (let i = 0; i < 9; i++) { const a = i / 9 * 6.28, x = gx + Math.sin(a) * 12, z = gz + 1 + Math.cos(a) * 8.5; if (z < gz - 7.5) continue; put(['tree_dead_large', 'tree_dead_medium', 'tree_dead_small'][i % 3], x, z, a, 1.1); }
+      put('crypt', gx - 6.4, gz - 3.6, .5, 1.1); put('arch', gx - .6, gz - 7.2, 0, 1.15); // türbe Kuzgun’un arkasında durur, konuşurken önünü kapatmaz
+      // yıkık kule (Boran) ve tapınak (Mira)
+      const [bx, bz] = POI.boran, [mx, mz] = POI.mira; put('building_destroyed', bx + 1, bz - 4.4, .4, 4); put('rubble_large', bx - 4.6, bz - 1, .8, .9); put('rubble_half', bx + 4.6, bz + .6, 2, .9); put('fence_broken', bx - 3.4, bz + 3.2, .3, 1.1); put('skull', bx + 2.4, bz + 3, .5, .85); put('ribcage', bx - 1.8, bz + 3.6, 2, 1.3);
+      put('shrine_candles', mx, mz - 3.6, 0, 1.4); for (const s of [-1, 1]) { put('pillar_decorated', mx + s * 3.6, mz - 2.4, 0, .9); put('pillar', mx + s * 4.4, mz + 1.6, 0, .9); } put('rubble_half', mx + 4.4, mz + 3.6, 1, .8);
+      const sol = [[bx + 1, bz - 4.4, 2.6], [mx, mz - 3.8, 1.4], [mx - 3.6, mz - 2.4, .8], [mx + 3.6, mz - 2.4, .8], [mx - 4.4, mz + 1.6, .8], [mx + 4.4, mz + 1.6, .8], [gx - 6.4, gz - 3.6, 2.6], [bx - 4.6, bz - 1, 1.4]]; this.solid.push(...sol);
+    }
     // yol kenarında savaş izleri
-    for (const [n, x, z, r, s] of [['skull', 3.2, -21, 1, .8], ['ribcage', -3.4, -27, 2, 1.2], ['bone_A', 2.8, -30, 1, 1.4], ['bone_B', 26, -1, 2, 1.4], ['ribcage', 30, -9, 0, 1.2], ['skull', -28, -1.2, 3, .8], ['post_skull', 3.4, -36, 0, 1.3], ['post_skull', -3.4, -36, .4, 1.3], ['post_skull', 36, -8.5, 0, 1.3], ['post_skull', -36, -7.5, 0, 1.3]]) put(n, x, z, r, s);
+    for (const [n, x, z, r, s] of [['skull', 3.2, -21, 1, .8], ['ribcage', -3.4, -27, 2, 1.2], ['bone_A', 2.8, -30, 1, 1.4], ['bone_B', 26, -1, 2, 1.4], ['ribcage', 30, -9, 0, 1.2], ['skull', -28, -1.2, 3, .8], ['post_skull', 3.4, -36, 0, 1.3], ['post_skull', -3.4, -36, .4, 1.3], ['post_skull', 36, -8.5, 0, 1.3], ['post_skull', -36, -7.5, 0, 1.3]]) put(n, x * m, z, r, s);
   }
   sky() {
     // kar taneleri (soğukta), polen/ateş böceği (bahar halkasında)
     const N = 620, a = new Float32Array(N * 3), b = new Float32Array(N); for (let i = 0; i < N; i++) { a[i * 3] = Math.random() * 34; a[i * 3 + 1] = Math.random() * 14; a[i * 3 + 2] = Math.random() * 40; b[i] = Math.random(); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(a, 3)); g.setAttribute('r', new THREE.BufferAttribute(b, 1));
     this.snowU = { c: { value: new THREE.Vector3() }, k: { value: 1 }, ps: { value: 1 }, storm: { value: 0 } };
-    const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, uniforms: { ...this.snowU, uTime: U.uTime, uWarm: U.uWarm, uWarm2: U.uWarm2, uSnow: U.uSnow, uNight: U.uNight },
-      vertexShader: `attribute float r; uniform vec3 c, uWarm, uWarm2; uniform float uTime, k, ps, uSnow, uNight, storm; varying vec4 vc; void main(){ vec3 p = position; float cold = uSnow * smoothstep(uWarm.z - 2., uWarm.z + 2.5, 0.);
-        p.y = mod(p.y - uTime * (1.4 + r * 1.6 + storm * 3.), 14.); p.x += sin(uTime * (.5 + r) + r * 40.) * .8 - uTime * storm * 5.; p.z += cos(uTime * .4 + r * 30.) * .5; vec3 o = c - vec3(17., 0., 25.); p.xz = mod(p.xz - o.xz, vec2(34., 40.)) + o.xz;
+    const HV = HAVA[GOR.hava], m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, uniforms: { ...this.snowU, uTime: U.uTime, uWarm: U.uWarm, uWarm2: U.uWarm2, uSnow: U.uSnow, uNight: U.uNight },
+      vertexShader: `attribute float r; uniform vec3 c, uWarm, uWarm2; uniform float uTime, k, ps, uSnow, uNight, storm; varying vec4 vc; varying float vs; void main(){ vec3 p = position; vs = 0.;
+        ${HV.hareket} vec3 o = c - vec3(17., 0., 25.); p.xz = mod(p.xz - o.xz, vec2(34., 40.)) + o.xz;
         float s = uSnow * smoothstep(-2., 2.5, min(distance(p.xz, uWarm.xy) - uWarm.z, distance(p.xz, uWarm2.xy) - uWarm2.z)); float on = step(r, k); vec4 mv;
-        if (s < .5) { p.y = .6 + r * 2.6 + sin(uTime * (.6 + r) + r * 60.) * .5; float bl = .5 + .5 * sin(uTime * (1.5 + r * 2.) + r * 90.); float sel = step(fract(r * 7.13), .3); vc = mix(vec4(1., .95, .7, .5) * .5, vec4(1.8, 1.9, .5, 0.) * bl * 1.4, uNight) * (1. - s * 2.) * on * sel; mv = viewMatrix * vec4(p, 1.); gl_PointSize = ps * mix(2.2, 4.5, uNight) * 30. / -mv.z; }
-        else { vc = vec4(.95, .98, 1., 1.) * (.5 + .4 * r) * (s * 2. - 1.) * on * mix(1., .6, uNight); mv = viewMatrix * vec4(p, 1.); gl_PointSize = ps * (3. + r * 4.) * 30. / -mv.z; } gl_Position = projectionMatrix * mv; }`,
-      fragmentShader: 'varying vec4 vc; void main(){ float d = length(gl_PointCoord - .5) * 2.; float a = smoothstep(1., .3, d); if (a * max(vc.a, vc.r) < .01) discard; gl_FragColor = vc * a; }' });
+        if (s < .5) { p.y = .6 + r * 2.6 + sin(uTime * (.6 + r) + r * 60.) * .5; float bl = .5 + .5 * sin(uTime * (1.5 + r * 2.) + r * 90.); float sel = step(fract(r * 7.13), .3); vc = mix(vec4(1., .95, .7, .5) * .5, vec4(${(GOR.bocek || [1.8, 1.9, .5]).map(v => v.toFixed(2)).join(', ')}, 0.) * bl * 1.4, uNight) * (1. - s * 2.) * on * sel; mv = viewMatrix * vec4(p, 1.); gl_PointSize = ps * mix(2.2, 4.5, uNight) * 30. / -mv.z; }
+        else { vs = 1.; ${HV.renk} vc *= (s * 2. - 1.) * on; mv = viewMatrix * vec4(p, 1.); gl_PointSize = ps * (${HV.boy}) * 30. / -mv.z; } gl_Position = projectionMatrix * mv; }`,
+      fragmentShader: 'varying vec4 vc; varying float vs; void main(){ vec2 q = gl_PointCoord - .5; float d = length(q) * 2.; float a = smoothstep(1., .3, d); ' + (HV.bicim || '') + ' if (a * max(vc.a, max(vc.r, vc.b)) < .01) discard; gl_FragColor = vc * a; }' });
     this.snow = new THREE.Points(g, m); this.snow.frustumCulled = false; this.snow.renderOrder = 5; this.e.scene.add(this.snow);
   }
 }

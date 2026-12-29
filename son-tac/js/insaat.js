@@ -13,7 +13,7 @@ export const Insaat = {
   insada(id) { return this.S.insa.find(q => q.id === id); },
   insaDurum(id) { const L = this.S.insa, i = L.findIndex(q => q.id === id); if (i < 0) return null; const q = L[i], kalan = Math.max(0, q.T - q.t); return { kalan, k: Math.min(1, q.t / q.T), sira: Math.max(0, i - this.ekip() + 1), altin: Math.max(3, Math.ceil(kalan * .6)) }; },
   insaBasla(id) {
-    const S = this.S, lv = S.b[id] || 0, b = D.BUILD[id]; if (this.insada(id) || lv >= b.c.length) return false; delete S.pay[id]; this.dropPad(id); const q = { id, t: 0, T: D.insaSn(id, lv + 1) }; S.insa.push(q); if (!lv) this.w.clearFor(b.x, b.z, (b.r || 1) + 1.4);
+    const S = this.S, lv = S.b[id] || 0, b = D.BUILD[id]; if (this.insada(id) || lv >= b.c.length) return false; delete S.pay[id]; this.dropPad(id); const q = { id, t: 0, T: Math.round(D.insaSn(id, lv + 1) * (S.yad?.alet ? .7 : 1)) }; S.insa.push(q); if (!lv) this.w.clearFor(b.x, b.z, (b.r || 1) + 1.4);
     const s = this.sahaKur(q); this.fx.dust(s.x, s.z, 12); this.fx.ring(s.x, s.z, .6, 3.4, .5, [2, 1.3, .5]); this.ses.play('insa', .7); this.ustalar(); this.refreshPads(); this.emit('insaat', id, lv + 1, S.insa.length > this.ekip()); this.emit('res'); return true;
   },
   insaBit(id) { this.S.insa = this.S.insa.filter(q => q.id !== id); this.sahaSok(id); this.build(id); this.ustalar(); },
