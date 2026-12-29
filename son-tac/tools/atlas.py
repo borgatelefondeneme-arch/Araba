@@ -42,7 +42,7 @@ def ice(h, l, s):
 skb = shift(L(skel), ice, [(x, y) for x in range(8) for y in (0, 1, 2)])
 for i, t in enumerate([king, soldier, L(mage), L(barb), L(rogue), kuz, sk, skb]): C.paste(t, (i % 4 * S, i // 4 * S))
 # boş dördüncü sıra: oyunda sonradan giydirilen renkler (js/kiyafet.js bu sırayla okur)
-EK = ['5b3a26 2e1b12', 'c9a86a 86643a', '3a3230 1b1717', 'd9c29a a3845a', 'a27a4e 6b4a2c', '8f4a34 562a1f', 'b9462a 5e1c12', '96623a 553319',
+EK = ['5b3a26 2e1b12', 'c9a86a 86643a', '3a3230 1b1717', '7f8ea0 525f70', 'a27a4e 6b4a2c', '8f4a34 562a1f', 'b9462a 5e1c12', '96623a 553319',
       'f4ecd8 c9b48e', 'a9c0ba 4f7476', 'd2f6ff 4aa9cf', '3f7485 1a3547', '4f9be8 1f4f9a', '7d4fb0 3a2262', 'e9b64a a8701f', '6f5a48 41332a']
 def rgb(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 for i, e in enumerate(EK):

@@ -13,7 +13,7 @@ export const Ekonomi = {
     if (this.phase !== 'gunduz' || this.saatDur?.()) return; const S = this.S, B = this.gunBoy(), once = S.saat || 0; S.saat = once + dt; const k = S.saat / B, gec = (s) => B - once > s && B - S.saat <= s;
     if (k > .66 && this.envTo === 'gunduz') this.setEnv('ikindi', .07); if (gec(45)) this.emit('aksamYakin', 45); if (gec(24)) this.setEnv('aksam', .11); if (gec(12)) { this.emit('aksamYakin', 12); this.ses.play('can', .6); } if (S.saat >= B) { S.saat = B; this.emit('gunBitti'); return; }
     // günde bir kez gökten taş düşebilir
-    if (S.day > 2 && this.gokGun !== S.day && k > this.gokAn) { this.gokGun = S.day; if (Math.random() < .75) this.gokTasi(); }
+    if (S.day > 2 && S.gk !== S.day && k > this.gokAn) { S.gk = S.day; if (Math.random() < .75) this.gokTasi(); }
   },
   gokTasi() {
     const k = this.king, t = { tur: 'gok', bolge: 'vadi' }; let y = null; for (let i = 0; i < 12 && !y; i++) { const q = this.w.yerBul(t, Math.random, k); if (q && hyp(q[0] - k.x, q[1] - k.z) < 34 && q[1] < 15) y = q; } if (!y) return; const [x, z] = y;
@@ -62,8 +62,9 @@ export const Ekonomi = {
   toplamGuc() { let g = 0; for (const id in this.S.b) g += this.guc(id); const s = this.stat(); return Math.round(g + s.dmg * s.rate * s.multi * 3 + s.hp * .4 + this.units.reduce((a, u) => a + (u.soldier && !u.dead ? 22 * (u.guc || 1) : u.hero && !u.dead ? 90 : 0), 0)); },
   onarFiyat(k) { const m = this.wallMax(k), h = this.S.wall[k] || 0; return h >= m * .995 ? 0 : Math.max(1, Math.ceil((m - h) / 30)); },
   // sabah ustalar surları kaldırır; ilk hafta bedava, sonra taşı kasadan düşer
-  sabahOnar() { const S = this.S, o = { n: 0, tas: 0, yarim: 0 }; for (const k of 'NEW') { const f = S.b['sur' + k] ? this.onarFiyat(k) : 0; if (!f) continue; o.n++; const v = S.day < 7 ? f : Math.min(f, Math.floor(S.res.s)); if (S.day >= 7) { S.res.s -= v; o.tas += v; } const m = this.wallMax(k), h = S.wall[k] || 0; S.wall[k] = v >= f ? m : Math.max(m * .5, h + (m - h) * v / f); if (v < f) o.yarim = k; this.surGorun(k); } return o; },
-  onar(k) { const f = this.onarFiyat(k); if (!f || this.S.res.s < f) return false; this.S.res.s -= f; this.fixWall(k); this.ses.play('insa'); const b = D.BUILD['sur' + k]; this.fx.dust(b.pad[0], b.pad[1], 14); return true; },
+  sabahOnar() { const S = this.S, o = { n: 0, tas: 0, yarim: 0 }; for (const k of 'NEW') { const f = S.b['sur' + k] ? this.onarFiyat(k) : 0; if (!f) continue; o.n++; const v = S.day < 7 ? f : Math.min(f, Math.floor(S.res.s)); if (S.day >= 7) { S.res.s -= v; o.tas += v; } const m = this.wallMax(k), h = S.wall[k] || 0; S.wall[k] = v >= f ? m : Math.max(m * .5, h + (m - h) * v / f); if (v < f) { o.yarim = k; o.ys = (o.ys || 0) + 1; } this.surGorun(k); } return o; },
+  surVuruluyor(k) { return this.phase === 'gece' && U.uTime.value - (this.vs?.[k] ?? -99) < 3; },
+  onar(k) { const f = this.onarFiyat(k); if (!f || this.S.res.s < f || this.surVuruluyor(k)) return false; this.S.res.s -= f; this.fixWall(k); this.ses.play('insa'); const b = D.BUILD['sur' + k]; this.fx.dust(b.pad[0], b.pad[1], 14); return true; },
 
   // ---------- zamanla açılan bölgeler ----------
   acik(id) { return !!this.S?.flags['b_' + id]; },

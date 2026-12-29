@@ -12,7 +12,7 @@ export const BOLGE = {
   tas: { ad: 'Taş Boğazı', gun: 8, x: 0, z: -67, r: 14, g: [0, -40], renk: '#8c8a92', kaynak: 'Dev kayalar, bol taş', ac: ['boran', 'Kuzey geçidi açıldı! Kaya istiyordun, al sana kaya.'] },
   eski: { ad: 'Eski Maden', gun: 10, x: 47, z: -48, r: 14, g: [29, -31], renk: '#b07a3a', kaynak: 'Altın ve taş', ac: ['mira', 'Kuzeydoğuda eski kralların madeni var. Buz artık onu tutamıyor.'] },
   buz: { ad: 'Kristal Yayla', gun: 12, x: -47, z: -48, r: 14, g: [-30.5, -29], renk: '#6fb7d8', kaynak: 'Kristal: hem taş hem altın', ac: ['mira', 'Kristallerin şarkısını duyuyorum. Kuzeybatı yolu açıldı.'] },
-  guney: { ad: 'Kızıl Bağlar', gun: 14, x: 6, z: 66, r: 14, g: [9.5, 40.5], renk: '#d0702c', kaynak: 'Bol altın, kristal ve odun', ac: ['kuzgun', 'Mezarlığın arkasında bir bağ var. Yolunu buz kapamış, içine kış girmemiş.'] },
+  guney: { ad: 'Kızıl Bağlar', gun: 14, x: 6, z: 66, r: 14, g: [9.5, 40.5], renk: '#d0702c', kaynak: 'Bol altın, kristal ve odun', ac: ['kuzgun', 'Mezarlığın arkasında bir bağ var. Yolunu buz kapamış. Yaprakları karın altında bile kızıl.'] },
 };
 export const BID = Object.keys(BOLGE);
 const seg = (x, z, ax, az, bx, bz) => { const dx = bx - ax, dz = bz - az, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz))); return hyp(x - ax - dx * t, z - az - dz * t); };
