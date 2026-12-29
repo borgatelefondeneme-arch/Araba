@@ -98,7 +98,7 @@ export class World {
     // kıyıdaki sık orman (kesilmez)
     const deco = []; let n = 0; const yk = new Map(), key = (x, z) => (x / 2 | 0) * 1000 + (z / 2 | 0); while (deco.length < 430 && n++ < 14000) { const x = (srand() - .5) * 190, z = (srand() - .5) * 190, d = disari(x, z); if (d < .7 || d > 13 || Math.abs(z - riverZ(x)) < 4 || yk.has(key(x, z))) continue; yk.set(key(x, z), 1); deco.push({ x, z, s: 3.8 + srand() * 2.4, ry: srand() * 6.3, md: srand() < .5 ? 'tree_single_A' : 'tree_single_B' }); }
     const tm = p.treeMat ||= p.makeMat({ key: 'tree', sway: .012, snowLo: -.1, snowHi: .45 }), kr = patch(new THREE.MeshStandardMaterial({ color: '#a5e4ff', emissive: '#3b6fe0', emissiveIntensity: .5, roughness: .18, flatShading: true }), { key: 'kristal', snow: false }), gk = p.makeMat({ key: 'gok', snow: false }); gk.color.set('#8d7480');
-    const say = {}; for (const t of [...L, ...deco]) t.i = (say[t.md] = (say[t.md] ?? -1) + 1); const GE = { '*damar': () => [gomulu(p, [3, 1], 17, .038, 5), p.mat], '*gok': () => [gomulu(p, [3, 1], 9, .034, 9), gk], '*kristal': () => [kristalGeo(), kr] };
+    const say = {}; for (const t of [...L, ...deco]) t.i = (say[t.md] = (say[t.md] ?? -1) + 1); const GE = { '*damar': () => [gomulu(p, [3, 1], 17, .038, 5), p.damarMat ||= p.makeMat({ key: 'damar', snow: false })], '*gok': () => [gomulu(p, [3, 1], 9, .034, 9), gk], '*kristal': () => [kristalGeo(), kr] };
     this.kh = {}; for (const m in say) { const [g, mt] = GE[m]?.() || [p.geo(m), /^tree/.test(m) ? tm : p.mat]; this.kh[m] = this.havuz(m, g, mt, say[m] + 1, { pay: 4 }); }
     for (const t of deco) this.kh[t.md].yaz(t.i, mat4(t.x, groundY(t.x, t.z), t.z, t.ry, t.s)); let si = 0; for (const t of L) { if (t.tree) t.si = si++; this.ciz(t); } this.kutukler = this.havuz('kutuk', p.geo('tree_single_A_cut'), p.mat, si, { pay: 1 });
   }
@@ -126,6 +126,9 @@ export class World {
   clearFor(x, z, r) { for (const t of this.dugum) if (t.alive && hyp(t.x - x, t.z - z) < r + t.T.r * .5) { t.alive = false; this.ciz(t); this.kutukCiz(t, false); if (t.T.don) { t.don = rnd(2, 6); this.bekler.add(t); } } else if (t.si !== undefined && !t.alive && hyp(t.x - x, t.z - z) < r) this.kutukCiz(t, false); }
   // sabah: biten kaynaklar yeni yerlerde, yığınlar ve damarlar da yer değiştirir
   regrow(king, sifir) { for (const t of this.dugum) { if (t === this.gok) { t.alive = false; t.gone = true; this.ciz(t); continue; } if (sifir && t.ilk) { this.izgSil(t); [t.x, t.z] = t.ilk; t.alive = true; t.gone = false; t.hp = t.T.hp; t.gs = 1; this.bekler.delete(t); this.izgEkle(t); this.ciz(t); this.kutukCiz(t, false); continue; } if (!t.alive || (!t.tree && t.bolge === 'vadi' && t.tur !== 'kaya' && Math.random() < .6)) { this.kutukCiz(t, false); t.alive = false; this.dogur(t, king, true) || this.bekler.add(t); } } }
+  // kayıt için: eksilen kaynaklar (sıra: kalan vuruş, 0 bitmiş)
+  yipranma() { const o = {}; this.dugum.forEach((t, i) => { if (t === this.gok) return; if (!t.alive) o[i] = 0; else if (t.T.hp && t.hp < t.T.hp) o[i] = t.hp; }); return o; }
+  yipranmis(m) { for (const i in m) { const t = this.dugum[i]; if (!t?.alive) continue; if (m[i]) { t.hp = m[i]; this.ciz(t); } else this.tuket(t); } }
   gokDus(x, z) { const t = this.gok; this.izgSil(t); t.x = x; t.z = z; t.hp = t.T.hp; t.alive = true; t.gone = false; t.gs = 1; this.izgEkle(t); this.salla(t); this.ciz(t); }
 
   cimen() {
@@ -180,11 +183,11 @@ export class World {
     const put = (n, x, z, ry, s) => this.koy(n, mat4(x, 0, z, ry, s)); seed = 31; const [gx, gz] = POI.kuzgun;
     for (let i = 0; i < 16; i++) { const x = gx - 8 + (i % 4) * 5 + (srand() - .5), z = gz - 5 + (i >> 2) * 3.4; if (Math.abs(x - gx) < 1.8) continue; put(['gravestone', 'grave_A', 'gravemarker_A', 'grave_B'][i % 4], x, z, (srand() - .5) * .5, 1.15); }
     for (let i = 0; i < 9; i++) { const a = i / 9 * 6.28, x = gx + Math.sin(a) * 12, z = gz + 1 + Math.cos(a) * 8.5; if (z < gz - 7.5) continue; put(['tree_dead_large', 'tree_dead_medium', 'tree_dead_small'][i % 3], x, z, a, 1.1); }
-    put('crypt', gx, gz + 6.4, 0, 1.1); put('arch', gx - .6, gz - 7.2, 0, 1.15); put('post_skull', gx - 3.4, gz - 7, .3, 1.2); put('post_skull', gx + 2.8, gz - 7, -.3, 1.2);
+    put('crypt', gx - 6.4, gz - 3.6, .5, 1.1); put('arch', gx - .6, gz - 7.2, 0, 1.15); // türbe Kuzgun’un arkasında durur, konuşurken önünü kapatmaz put('post_skull', gx - 3.4, gz - 7, .3, 1.2); put('post_skull', gx + 2.8, gz - 7, -.3, 1.2);
     // yıkık kule (Boran) ve tapınak (Mira)
     const [bx, bz] = POI.boran, [mx, mz] = POI.mira; put('building_destroyed', bx + 1, bz - 4.4, .4, 4); put('rubble_large', bx - 4.6, bz - 1, .8, .9); put('rubble_half', bx + 4.6, bz + .6, 2, .9); put('fence_broken', bx - 3.4, bz + 3.2, .3, 1.1); put('skull', bx + 2.4, bz + 3, .5, .85); put('ribcage', bx - 1.8, bz + 3.6, 2, 1.3);
     put('shrine_candles', mx, mz - 3.6, 0, 1.4); for (const s of [-1, 1]) { put('pillar_decorated', mx + s * 3.6, mz - 2.4, 0, .9); put('pillar', mx + s * 4.4, mz + 1.6, 0, .9); } put('rubble_half', mx + 4.4, mz + 3.6, 1, .8);
-    const sol = [[bx + 1, bz - 4.4, 2.6], [mx, mz - 3.8, 1.4], [mx - 3.6, mz - 2.4, .8], [mx + 3.6, mz - 2.4, .8], [mx - 4.4, mz + 1.6, .8], [mx + 4.4, mz + 1.6, .8], [gx, gz + 6.4, 2.6], [bx - 4.6, bz - 1, 1.4]]; this.solid.push(...sol);
+    const sol = [[bx + 1, bz - 4.4, 2.6], [mx, mz - 3.8, 1.4], [mx - 3.6, mz - 2.4, .8], [mx + 3.6, mz - 2.4, .8], [mx - 4.4, mz + 1.6, .8], [mx + 4.4, mz + 1.6, .8], [gx - 6.4, gz - 3.6, 2.6], [bx - 4.6, bz - 1, 1.4]]; this.solid.push(...sol);
     // yol kenarında savaş izleri
     for (const [n, x, z, r, s] of [['skull', 3.2, -21, 1, .8], ['ribcage', -3.4, -27, 2, 1.2], ['bone_A', 2.8, -30, 1, 1.4], ['bone_B', 26, -1, 2, 1.4], ['ribcage', 30, -9, 0, 1.2], ['skull', -28, -1.2, 3, .8], ['post_skull', 3.4, -36, 0, 1.3], ['post_skull', -3.4, -36, .4, 1.3], ['post_skull', 36, -8.5, 0, 1.3], ['post_skull', -36, -7.5, 0, 1.3]]) put(n, x, z, r, s);
   }

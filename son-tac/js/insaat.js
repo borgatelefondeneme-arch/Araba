@@ -26,7 +26,7 @@ export const Insaat = {
   stepInsa(dt) {
     const L = this.S.insa; this.yar = null; if (!L.length || this.phase === 'yenilgi' || this.phase === 'final') return; const n = this.ekip(); let biten = null;
     L.forEach((q, i) => {
-      const s = this.saha[q.id]; s.aktif = i < n; s.dur = s.aktif && this._E.some(u => !u.asleep && !u.yield && this.yaninda(s, u, 5)); s.hiz = 1; if (!s.aktif || s.dur) return;
+      const s = this.saha[q.id]; s.aktif = i < n; s.dur = s.aktif && this._E.some(u => !u.asleep && !u.yield && this.yaninda(s, u, 5)); s.hiz = 1; if (!s.aktif || s.dur || !dt) return;
       if (!this.kingDown && this.yaninda(s, this.king, 3.2)) { s.hiz = 2; this.yar = s; } q.t += dt * s.hiz; if (q.t >= q.T) (biten ||= []).push(q.id); else this.sahaAsama(s);
     }); if (biten) for (const id of biten) this.insaBit(id);
   },
@@ -51,11 +51,11 @@ export const Insaat = {
     const n = k < .34 ? 0 : k < .68 ? 1 : 2; if (n === s.as) { if (s.zp > 0) { s.zp = Math.max(0, s.zp - .05); s.m.scale.y = s.m.scale.x * (1 - s.zp * s.zp * .55); } return; } s.as = n; if (s.m) s.g.remove(s.m); s.m = this.p.mesh(ASAMA[n], s.b.r * 1.9); s.g.add(s.m); if (n === 2) { const m = this.p.mesh('building_scaffolding', s.b.r * 1.4); s.g.add(m); } if (!sessiz) { s.zp = 1; this.fx.dust(s.x, s.z, 12); this.ses.play('koy', .5, .7); }
   },
   etiket(s) { // yapının üstündeki süre levhası
-    const q = s.q, k = Math.min(1, q.t / q.T), y = !s.aktif ? 'Sırada' : s.dur ? 'Durdu' : sureYaz(q.T - q.t), im = y + (k * 60 | 0) + s.hiz; if (s.im === im) return; s.im = im; const g = s.c.getContext('2d'); g.clearRect(0, 0, 288, 96); g.fillStyle = 'rgba(20,16,24,.88)'; g.beginPath(); g.roundRect(3, 3, 282, 90, 24); g.fill(); g.lineWidth = 5; g.strokeStyle = s.hiz > 1 ? '#ffcf4a' : 'rgba(255,226,173,.55)'; g.stroke();
+    const q = s.q, k = Math.min(1, q.t / q.T), y = !s.aktif ? 'Sırada' : s.dur ? 'Düşman var' : sureYaz(q.T - q.t), im = y + (k * 60 | 0) + s.hiz; if (s.im === im) return; s.im = im; const g = s.c.getContext('2d'); g.clearRect(0, 0, 288, 96); g.fillStyle = 'rgba(20,16,24,.88)'; g.beginPath(); g.roundRect(3, 3, 282, 90, 24); g.fill(); g.lineWidth = 5; g.strokeStyle = s.hiz > 1 ? '#ffcf4a' : 'rgba(255,226,173,.55)'; g.stroke();
     g.save(); g.translate(17, 19); g.scale(2.4, 2.4); g.fillStyle = s.aktif ? s.dur ? '#ff8a7a' : '#ffcf4a' : '#a99c8c'; g.fill(this._cek ||= iz('cekic')); g.restore(); const x = 88, w = 182; g.fillStyle = 'rgba(255,255,255,.17)'; g.beginPath(); g.roundRect(x, 22, w, 52, 13); g.fill(); g.save(); g.clip(); g.fillStyle = s.dur ? '#a8322c' : s.aktif ? '#e8861d' : '#6d6258'; g.fillRect(x, 22, w * k, 52); g.restore();
-    g.font = '900 41px "Alegreya Sans", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 7; g.lineJoin = 'round'; g.strokeStyle = 'rgba(20,14,18,.85)'; const t = s.hiz > 1 && s.aktif && !s.dur ? y + ' ×2' : y; g.strokeText(t, x + w / 2, 50); g.fillStyle = '#fff'; g.fillText(t, x + w / 2, 50); s.tx.needsUpdate = true;
+    g.font = `900 ${s.dur && s.aktif ? 33 : 41}px "Kor Rakam", "Alegreya Sans", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 7; g.lineJoin = 'round'; g.strokeStyle = 'rgba(20,14,18,.85)'; const t = s.hiz > 1 && s.aktif && !s.dur ? y + ' ×2' : y; g.strokeText(t, x + w / 2, 50); g.fillStyle = '#fff'; g.fillText(t, x + w / 2, 50); s.tx.needsUpdate = true;
   },
-  drawInsa(real) { const t = this.e.target; for (const id in this.saha) { const s = this.saha[id], v = Math.abs(s.x - t.x) < 20 && Math.abs(s.z - t.z) < 26; s.et.visible = v; if (!v) continue; this.etiket(s); if (s.aktif && !s.dur && !this.paused && Math.random() < real * 1.6) { const y = s.yer[Math.random() * s.yer.length | 0]; this.fx.dust(y[0], y[1], 1); } } },
+  drawInsa(real) { const t = this.e.target; for (const id in this.saha) { const s = this.saha[id], v = Math.abs(s.x - t.x) < 20 && Math.abs(s.z - t.z) < 26; s.et.visible = v && !this.fx.sade; if (!v) continue; this.etiket(s); if (s.aktif && !s.dur && !this.paused && Math.random() < real * 1.6) { const y = s.yer[Math.random() * s.yer.length | 0]; this.fx.dust(y[0], y[1], 1); } } },
 
   // ---------- ustalar ----------
   ustalar(yerinde) {

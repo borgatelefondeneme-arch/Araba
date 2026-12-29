@@ -44,6 +44,6 @@ Parmağını sürükle ya da WASD ile yürü. Bilgisayarda M haritayı, O orduyu
 
 - 3B modeller ve animasyonlar: [KayKit](https://kaylousberg.itch.io/), Kay Lousberg, CC0
 - Çizim kitaplığı: [three.js](https://threejs.org/), MIT
-- Yazı tipleri: Grenze Gotisch ve Alegreya Sans, SIL Open Font License
+- Yazı tipleri: Grenze Gotisch ve Alegreya Sans, SIL Open Font License. `kor-rakam` Alegreya Sans’ın eş boylu rakamlarıdır (`tools/rakam.py`), aynı lisansla
 - Kapak, hikâye ve kahraman resimleri yapay zekâ ile üretildi
 - Müzik ve sesler `tools/sesler.py` ile kodda sentezlendi

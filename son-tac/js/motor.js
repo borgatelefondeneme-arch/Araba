@@ -59,7 +59,7 @@ void boneRows(out vec4 ra, out vec4 rb, out vec4 rc){
 `;
 const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), S = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
 export class Crowd {
-  constructor(geo, map, bones, upper, max, scene, glow = 'uGlow') {
+  constructor(geo, map, bones, upper, max, scene, glow = 'uGlow', kenar = 1) {
     this.max = max; this.n = 0;
     const g = new THREE.InstancedBufferGeometry(); g.index = geo.index; for (const k in geo.attributes) g.setAttribute(k, geo.attributes[k]);
     this.anim = new THREE.InstancedBufferAttribute(new Float32Array(max * 4), 4).setUsage(THREE.DynamicDrawUsage);
@@ -68,8 +68,8 @@ export class Crowd {
     const uB = { uBones: { value: bones } };
     const head = SKIN_HEAD(upper), body = 'vec4 tp = vec4(transformed, 1.); transformed = vec3(dot(ra, tp), dot(rb, tp), dot(rc, tp));';
     const mat = patch(new THREE.MeshStandardMaterial({ map, roughness: .62, metalness: 0, side: THREE.DoubleSide }), {
-      key: 'crowd' + upper + glow, uniforms: uB, snow: false, vHead: head + 'attribute vec4 aTint; attribute float aGlow; varying vec4 vTint; varying float vGlow;', vBody: body + 'vTint = aTint; vGlow = aGlow;', fHead: 'varying vec4 vTint; varying float vGlow;',
-      fLight: 'outgoingLight = mix(outgoingLight, vTint.rgb, vTint.a); outgoingLight += vGlow * ' + glow + '; { float rim = pow(1. - max(0., dot(normal, normalize(vViewPosition))), 3.); outgoingLight += rim * mix(vec3(.10,.09,.07), vec3(.05,.16,.22), uNight) * (.4 + diffuseColor.rgb); }',
+      key: 'crowd' + upper + glow + kenar, uniforms: uB, snow: false, vHead: head + 'attribute vec4 aTint; attribute float aGlow; varying vec4 vTint; varying float vGlow;', vBody: body + 'vTint = aTint; vGlow = aGlow;', fHead: 'varying vec4 vTint; varying float vGlow;',
+      fLight: 'outgoingLight = mix(outgoingLight, vTint.rgb, vTint.a); outgoingLight += vGlow * ' + glow + '; { float rim = pow(1. - max(0., dot(normal, normalize(vViewPosition))), 3.); outgoingLight += rim * mix(vec3(.10,.09,.07), vec3(.05,.16,.22), uNight) * ' + kenar.toFixed(1) + ' * (.4 + diffuseColor.rgb); }',
     });
     const obc = mat.onBeforeCompile;
     mat.onBeforeCompile = (s) => { obc(s); s.vertexShader = s.vertexShader.replace('#include <beginnormal_vertex>', 'vec4 ra, rb, rc; boneRows(ra, rb, rc);\n#include <beginnormal_vertex>\nobjectNormal = vec3(dot(ra.xyz, objectNormal), dot(rb.xyz, objectNormal), dot(rc.xyz, objectNormal));'); };
@@ -145,7 +145,7 @@ export class Pack {
     const parts = this.j.s[name].parts; if (parts) { m.parts = []; for (const p of parts) { const q = new THREE.Mesh(this.cache[name + p.name] ||= this.raw(p), mat); q.position.fromArray(p.at); q.quaternion.fromArray(p.q); q.castShadow = true; q.name = p.name; m.add(q); m.parts.push(q); } }
     return m;
   }
-  crowd(id, max, scene, glow) { const d = this.j.c[id], a = this.anims[d.rig]; const c = new Crowd(this.raw(d), this.charTex, a.tex, this.j.upper, max, scene, glow); c.set = a; return c; }
+  crowd(id, max, scene, glow, { giysi, kenar } = {}) { const d = this.j.c[id], a = this.anims[d.rig], g = this.raw(d); giysi?.(g, this.j.bones); const c = new Crowd(g, this.charTex, a.tex, this.j.upper, max, scene, glow, kenar); c.set = a; return c; }
   inst(name, mats, mat = this.mat, center, shadow = true) { const m = new THREE.InstancedMesh(this.geo(name, center), mat, mats.length); mats.forEach((x, i) => m.setMatrixAt(i, x)); m.castShadow = shadow; m.receiveShadow = true; m.frustumCulled = false; return m; }
 }
 

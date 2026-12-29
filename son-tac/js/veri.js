@@ -15,7 +15,7 @@ export const BUILD = {
   demirci: { ad: 'Demirci', x: 7.4, z: -5.4, r: 1.9, c: [[25, 0, 20]], req: [[2, 1]] },
   kisla: { ad: 'Kışla', x: -7.4, z: -5.6, r: 2.1, c: [[35, 10, 30], [60, 45, 80], [120, 100, 170], [200, 170, 280], [320, 280, 440]], req: [[3, 2], [5, 2], [8, 3], [10, 4], [13, 5]] },
   oduncu: { ad: 'Marangoz', x: -11, z: 5.6, r: 1.9, uret: [{ w: 9 }, { w: 15 }, { w: 23 }, { w: 33 }, { w: 46 }], c: [[25, 0, 20], [50, 30, 60], [100, 80, 130], [170, 140, 220], [270, 230, 340]], req: [[2, 2], [5, 2], [8, 3], [10, 4], [13, 5]] },
-  maden: { ad: 'Maden Ocağı', x: 11, z: 5.6, r: 2.1, uret: [{ s: 7 }, { s: 12 }, { s: 19 }, { s: 28 }, { s: 40 }], c: [[30, 10, 25], [60, 40, 65], [110, 90, 140], [180, 150, 230], [290, 240, 360]], req: [[3, 2], [6, 3], [9, 3], [11, 4], [13, 5]] },
+  maden: { ad: 'Taş Madeni', x: 11, z: 5.6, r: 2.1, uret: [{ s: 7 }, { s: 12 }, { s: 19 }, { s: 28 }, { s: 40 }], c: [[30, 10, 25], [60, 40, 65], [110, 90, 140], [180, 150, 230], [290, 240, 360]], req: [[3, 2], [6, 3], [9, 3], [11, 4], [13, 5]] },
   surE: { ad: 'Doğu Suru', x: 11.2, z: -4, wall: 'E', pad: [10.9, -3.4], c: [[25, 0, 10], [45, 50, 25], [100, 130, 90], [180, 240, 170], [280, 380, 280]], req: [[4, 2], [5, 2], [9, 3], [11, 4], [13, 5]] },
   kuleE: { ad: 'Doğu Kulesi', x: 11.4, z: .6, r: 1.5, tower: 1, c: [[30, 10, 20], [45, 35, 50], [100, 80, 110], [170, 140, 200], [280, 240, 340]], req: [[4, 2], [6, 3], [9, 3], [11, 4], [13, 5]] },
   surW: { ad: 'Batı Suru', x: -11.2, z: -4, wall: 'W', pad: [-10.9, -3.4], c: [[25, 10, 10], [50, 55, 30], [100, 130, 90], [180, 240, 170], [280, 380, 280]], req: [[6, 2], [7, 3], [10, 3], [11, 4], [13, 5]] },
@@ -28,9 +28,9 @@ export const BUILD = {
   // bölgelerdeki tesisler: kurulunca çevresi bahara döner, bekçiler bir daha gelmez
   b_altin: { ad: 'Altın Madeni', bolge: 'altin', r: 2.1, uret: [{ g: 9 }, { g: 16 }, { g: 25 }], c: [[45, 20, 20], [90, 70, 80], [170, 150, 180]], req: [[4, 2], [7, 3], [11, 4]] },
   b_koru: { ad: 'Kereste Kampı', bolge: 'koru', r: 1.9, uret: [{ w: 20 }, { w: 34 }, { w: 52 }], c: [[60, 30, 40], [110, 80, 100], [190, 150, 210]], req: [[6, 2], [9, 3], [12, 4]] },
-  b_tas: { ad: 'Derin Taş Ocağı', bolge: 'tas', r: 2.1, uret: [{ s: 17 }, { s: 29 }, { s: 45 }], c: [[80, 40, 60], [140, 90, 130], [220, 170, 240]], req: [[8, 3], [11, 4], [13, 4]] },
+  b_tas: { ad: 'Derin Taş Madeni', bolge: 'tas', r: 2.1, uret: [{ s: 17 }, { s: 29 }, { s: 45 }], c: [[80, 40, 60], [140, 90, 130], [220, 170, 240]], req: [[8, 3], [11, 4], [13, 4]] },
   b_eski: { ad: 'Kral Madeni', bolge: 'eski', r: 2.1, uret: [{ g: 10, s: 8 }, { g: 17, s: 14 }, { g: 27, s: 22 }], c: [[110, 80, 90], [190, 150, 190], [300, 250, 330]], req: [[10, 3], [12, 4], [14, 5]] },
-  b_buz: { ad: 'Kristal Ocağı', bolge: 'buz', r: 2.1, uret: [{ g: 12, s: 12 }, { g: 20, s: 20 }, { g: 32, s: 32 }], c: [[140, 110, 130], [230, 200, 260], [360, 320, 420]], req: [[12, 4], [13, 4], [15, 5]] },
+  b_buz: { ad: 'Kristal Madeni', bolge: 'buz', r: 2.1, uret: [{ g: 12, s: 12 }, { g: 20, s: 20 }, { g: 32, s: 32 }], c: [[140, 110, 130], [230, 200, 260], [360, 320, 420]], req: [[12, 4], [13, 4], [15, 5]] },
   b_guney: { ad: 'Bağ Evi', bolge: 'guney', r: 1.8, uret: [{ g: 18, w: 14 }, { g: 30, w: 24 }, { g: 46, w: 38 }], c: [[170, 130, 170], [270, 220, 310], [420, 360, 500]], req: [[14, 4], [15, 5], [16, 5]] },
 };
 for (const id in BUILD) { const b = BUILD[id], B = BOLGE[b.bolge]; if (B) { b.x = B.x + 2; b.z = B.z - 7; } } // yeri: bölgenin kuzeyi
@@ -46,8 +46,8 @@ export const WALL_HP = [0, 200, 480, 950, 1600, 2500], KALE = [1, 1.35, 1.55, 1.
 // ---------- ordu ----------
 export const ORDU = { kap: [0, 5, 9, 13, 17, 22], sure: [0, 26, 22, 18, 15, 12], birlik: [0, 2, 3, 4, 4, 4], egitAltin: [0, 12, 15, 19, 24, 30] };
 export const ASKER = { k: { ad: 'Kılıçlı', m: 'asker', hp: 74, dmg: 9, rate: .95, range: 1.7, sp: 5.4, at: '1H_Melee_Attack_Slice_Diagonal', sc: .92 }, o: { ad: 'Okçu', m: 'okcu', hp: 44, dmg: 8.5, rate: .75, range: 8.6, sp: 5.4, at: '2H_Ranged_Shoot', shot: 'ok', sc: .92 } };
-export const BIRLIK = [{ ad: 'Mavi birlik', renk: '#4f9be8', bay: 'flag_blue' }, { ad: 'Kızıl birlik', renk: '#e0545c', bay: 'flag_red' }, { ad: 'Sarı birlik', renk: '#f0b93a', bay: 'flag_yellow' }, { ad: 'Yeşil birlik', renk: '#5cb85a', bay: 'flag_green' }];
-export const KOMUTAN = { ece: 'Okçular %50 sert vurur', boran: 'Birliğin canı %50 artar', mira: 'Birlik düşmanı tutuşturur', kuzgun: 'Birlik %40 hızlı vurur' };
+export const BIRLIK = [{ ad: 'Mavi birlik', renk: '#4f9be8', bay: 'flag_blue' }, { ad: 'Mor birlik', renk: '#cf5fc4', bay: 'flag_red', mor: 1 }, { ad: 'Sarı birlik', renk: '#f0b93a', bay: 'flag_yellow' }, { ad: 'Yeşil birlik', renk: '#5cb85a', bay: 'flag_green' }];
+export const KOMUTAN = { ece: 'Okçular %50 daha sert vurur', boran: 'Birliğin canı %50 artar', mira: 'Birlik düşmanı tutuşturur', kuzgun: 'Birlik %40 daha hızlı vurur' };
 
 // ---------- pazar: 1 altının karşılığı / 1 birimin altın değeri ----------
 export const PAZAR = { al: [null, { w: 1.2, s: .9 }, { w: 1.5, s: 1.15 }, { w: 1.9, s: 1.45 }], sat: [null, { w: .32, s: .45 }, { w: .42, s: .55 }, { w: .52, s: .68 }] };
@@ -65,7 +65,7 @@ export const ENEMY = {
   zirh: { ad: 'Zırhlı İskelet', m: 'i_zirh', hp: 78, dmg: 13, sp: 1.8, range: 1.8, rate: .6, g: 4, sc: 1.12, at: '1H_Melee_Attack_Slice_Diagonal' },
   buyucu: { ad: 'Buz Büyücüsü', m: 'i_buyucu', hp: 42, dmg: 13, sp: 2, range: 9.5, rate: .33, g: 5, sc: 1.05, at: 'Spellcast_Shoot', shot: 'buz' },
   yuzbasi: { ad: 'Kemik Yüzbaşı', m: 'i_zirh', hp: 850, dmg: 26, sp: 1.7, range: 3, rate: .5, g: 60, sc: 2.1, at: '2H_Melee_Attack_Chop', boss: 1 },
-  cadi: { ad: 'Buz Cadısı', m: 'i_buyucu', hp: 1450, dmg: 22, sp: 1.6, range: 11, rate: .4, g: 110, sc: 2, at: 'Spellcast_Shoot', shot: 'buz', boss: 1 },
+  cadi: { ad: 'Buz Cadısı', m: 'cadi', hp: 1300, dmg: 22, sp: 1.6, range: 11, rate: .4, g: 110, sc: 2, at: 'Spellcast_Shoot', shot: 'buz', boss: 1 },
   kemikkral: { ad: 'Kemik Kral', m: 'i_kral', hp: 5000, dmg: 38, sp: 1.8, range: 3.6, rate: .5, g: 0, sc: 2.6, at: '2H_Melee_Attack_Chop', boss: 1 },
 };
 export const HERO = {
@@ -82,31 +82,34 @@ export const NIGHTS = [null,
   [[0, 'N', 'er', 8, .9], [7, 'E', 'er', 7, 1], [19, 'N', 'okcu', 4, 1], [22, 'E', 'er', 8, .8]],
   [[0, 'N', 'er', 8, .8], [8, 'E', 'okcu', 4, 1], [16, 'N', 'yuzbasi', 1, 1], [20, 'N', 'er', 9, 1.2]],
   [[0, 'W', 'er', 9, .8], [6, 'N', 'er', 8, .8], [16, 'W', 'okcu', 5, .9], [22, 'N', 'zirh', 2, 2.5], [24, 'E', 'er', 8, .7]],
-  [[0, 'N', 'er', 12, .6], [9, 'E', 'zirh', 2, 2], [14, 'W', 'er', 10, .6], [23, 'N', 'okcu', 6, .7], [27, 'N', 'zirh', 3, 2]],
-  [[0, 'E', 'er', 12, .6], [2, 'W', 'er', 12, .6], [14, 'N', 'buyucu', 2, 2.5], [20, 'N', 'zirh', 4, 1.6], [26, 'E', 'okcu', 6, .7]],
+  [[0, 'N', 'er', 10, .7], [9, 'E', 'zirh', 2, 2], [14, 'W', 'er', 9, .7], [23, 'N', 'okcu', 5, .8], [27, 'N', 'zirh', 2, 2]],
+  [[0, 'E', 'er', 11, .6], [2, 'W', 'er', 11, .6], [14, 'N', 'buyucu', 2, 2.5], [20, 'N', 'zirh', 4, 1.6], [26, 'E', 'okcu', 6, .7]],
   [[0, 'N', 'er', 20, .35], [12, 'N', 'zirh', 4, 1.3], [16, 'E', 'buyucu', 2, 2], [22, 'W', 'okcu', 8, .6], [28, 'N', 'er', 16, .4]],
-  [[0, 'N', 'er', 12, .5], [8, 'W', 'zirh', 4, 1.2], [15, 'N', 'cadi', 1, 1], [18, 'E', 'er', 14, .6], [30, 'N', 'okcu', 6, .7]],
-  [[0, 'E', 'zirh', 5, 1.1], [4, 'W', 'er', 16, .45], [14, 'N', 'buyucu', 4, 1.4], [22, 'N', 'er', 20, .35], [30, 'E', 'okcu', 8, .6]],
+  [[0, 'N', 'er', 11, .6], [8, 'W', 'zirh', 3, 1.4], [16, 'N', 'cadi', 1, 1], [21, 'E', 'er', 11, .7], [33, 'N', 'okcu', 5, .8]],
+  [[0, 'E', 'zirh', 4, 1.3], [4, 'W', 'er', 14, .55], [15, 'N', 'buyucu', 3, 1.6], [23, 'N', 'er', 17, .45], [32, 'E', 'okcu', 6, .7]],
   [[0, 'N', 'zirh', 7, .9], [6, 'E', 'er', 18, .4], [12, 'W', 'er', 18, .4], [22, 'N', 'buyucu', 4, 1.2], [28, 'W', 'okcu', 9, .5]],
   [[0, 'N', 'er', 28, .28], [10, 'E', 'buyucu', 3, 1.4], [10, 'W', 'buyucu', 3, 1.4], [20, 'N', 'zirh', 8, .8], [30, 'E', 'er', 18, .35]],
   [[0, 'N', 'yuzbasi', 1, 1], [3, 'E', 'er', 20, .4], [8, 'W', 'er', 20, .4], [20, 'E', 'yuzbasi', 1, 1], [24, 'N', 'buyucu', 5, 1], [32, 'W', 'zirh', 8, .7]],
   [[0, 'N', 'er', 20, .35], [6, 'E', 'zirh', 5, .9], [8, 'W', 'zirh', 5, .9], [18, 'N', 'kemikkral', 1, 1], [26, 'E', 'er', 16, .5], [30, 'W', 'er', 16, .5], [42, 'N', 'buyucu', 4, 1.4]],
 ];
 // Zorluk eğrisi: ilk iki gece öğretici, sonra kalabalık ve dayanıklılık birlikte artar
-const sert = (n) => Math.max(0, Math.min(1, (n - 2) / 6)); // birlikler, üretim ve yeni bölgeler geldikçe düşman da güçlenir
+const sert = (n) => Math.max(0, Math.min(1, (n - 3) / 7)); // birlikler, üretim ve yeni bölgeler geldikçe düşman da güçlenir
 const uzun = (n) => Math.max(0, Math.min(1, (n - 2) / 8)); // uzun günlerin getirdiği fazladan kaynağı karşılar
-export const ZOR = { hp: (n) => (1 + .24 * (n - 1) + .026 * (n - 1) ** 2) * (1 + sert(n)) * (1 + .15 * uzun(n)), dmg: (n) => (1 + .14 * (n - 1) + .006 * (n - 1) ** 2) * (1 + .5 * sert(n)) * (1 + .12 * uzun(n)), adet: (n) => n < 3 ? 1 : 1.14 + .035 * Math.min(n, 15), hiz: (n) => 1 + .012 * Math.min(n, 20), altin: (n) => 1 + .012 * n, boss: 1.9 };
+const usta = (n) => 1 + .035 * Math.max(0, Math.min(n, 14) - 6); // yalnız yapılara güvenen köy geç gecelerde zorlanır, kralın savaşması fark yaratır
+export const ZOR = { hp: (n) => (1 + .24 * (n - 1) + .026 * (n - 1) ** 2) * (1 + sert(n)) * (1 + .15 * uzun(n)) * usta(n), dmg: (n) => (1 + .14 * (n - 1) + .006 * (n - 1) ** 2) * (1 + .5 * sert(n)) * (1 + .12 * uzun(n)), adet: (n) => n < 3 ? 1 : 1.14 + .035 * Math.min(n, 15), hiz: (n) => 1 + .012 * Math.min(n, 20), altin: (n) => 1 + .012 * n, boss: 1.9 };
 export function gece(n) {
   const w = (n <= LAST ? NIGHTS[n] : endless(n)).map(a => [...a]), k = ZOR.adet(n); let son = 0; for (const a of w) { if (ENEMY[a[2]].boss) continue; a[3] = Math.round(a[3] * k); a[4] /= Math.sqrt(k); son = Math.max(son, a[0] + a[3] * a[4]); }
   if (n > 2) { const L = [...new Set(w.map(a => a[1]))]; L.forEach((l, i) => w.push([son + 5 + i * 2, l, n % 3 === 0 ? 'okcu' : 'er', Math.round((n % 3 === 0 ? 3 : 6) + n * .5), .5])); if (n > 6) w.push([son + 10, L[n % L.length], n % 2 ? 'zirh' : 'buyucu', 2 + (n / 5 | 0), 1.1]); } // son dalga
   return w;
 }
+export const SONSUZ = { kemikkral: { ad: 'Kemik Başbuğ', alt: 'Başsız kalan sürünün başı', sc: 2.15, renk: [.42, .13, .07, .5] }, cadi: { ad: 'Buz Hortlağı', alt: 'Unutulmuş bir çırak', sc: 1.65, renk: [.5, .85, 1, .5] } }; // vedalaştıklarımız geri gelmez, yerlerini başkaları alır
+export const belirt = (ad) => { const o = { Demirci: 'yi', Kışla: 'yı' }[ad]; if (o) return `${ad}’${o}`; const u = [...ad.toLocaleLowerCase('tr')].filter(c => 'aeıioöuü'.includes(c)).pop(), e = { a: 'ı', ı: 'ı', e: 'i', i: 'i', o: 'u', u: 'u', ö: 'ü', ü: 'ü' }[u]; return `${ad}’${'aeıioöuü'.includes(ad.at(-1)) ? 'n' : ''}${e}`; }; // Okçu Kulesi’ni
 export const LAST = 15, YON = { N: 'Kuzey', E: 'Doğu', W: 'Batı' };
-export function endless(n) { // Sonsuz Kış
+export function endless(n) { // Sonsuz Nöbet
   const k = n - LAST, L = ['N', 'E', 'W'], o = []; let t = 0; for (let i = 0; i < 5 + Math.min(4, k / 3 | 0); i++) { const ty = ['er', 'okcu', 'zirh', 'buyucu'][(i * 7 + n) % 4], base = { er: 16, okcu: 8, zirh: 6, buyucu: 4 }[ty]; o.push([t, L[(i + n) % 3], ty, Math.min(30, Math.round(base * (1 + k * .06))), { er: .35, okcu: .6, zirh: .9, buyucu: 1.2 }[ty]]); t += 6.5; }
   if (n % 3 === 0) o.push([14, L[n % 3], n % 2 ? 'yuzbasi' : 'cadi', 1, 1]); if (n % 10 === 0) o.push([20, 'N', 'kemikkral', 1, 1]); return o;
 }
-export const BOLUM = (d) => d > LAST ? 'Sonsuz Kış' : d > 10 ? 'Kemik Kral' : d > 5 ? 'Buzun Fısıltısı' : 'Son Kor';
+export const BOLUM = (d) => d > LAST ? 'Sonsuz Nöbet' : d > 10 ? 'Kemik Kral' : d > 5 ? 'Buzun Fısıltısı' : 'Son Kor';
 
 export const CARDS = {
   keskin: { ad: 'Keskin Uç', ac: 'Oklarının hasarı %25 artar', max: 6, ik: 'ok' },
@@ -114,18 +117,18 @@ export const CARDS = {
   cift: { ad: 'Çatal Ok', ac: 'Her atışta bir ok daha', max: 3, ik: 'cokok' },
   sekme: { ad: 'Seken Ok', ac: 'Oklar bir düşmana daha seker', max: 3, ik: 'sek' },
   alev: { ad: 'Kor Uçlar', ac: 'Oklar düşmanı tutuşturur', max: 3, ik: 'alev' },
-  can: { ad: 'Demir Yürek', ac: 'Canın %30 artar ve yenilenir', max: 5, ik: 'kalp' },
+  can: { ad: 'Demir Yürek', ac: 'Canın %30 artar, daha hızlı iyileşirsin', max: 5, ik: 'kalp' },
   adim: { ad: 'Rüzgâr Adımı', ac: '%12 daha hızlı koşarsın', max: 3, ik: 'cizme' },
   kan: { ad: 'Zafer Nefesi', ac: 'Her öldürüşte 2 can kazanırsın', max: 3, ik: 'nefes' },
   kule: { ad: 'Usta Nişancılar', ac: 'Kuleler %30 daha güçlü vurur', max: 4, ik: 'kule' },
   ordu: { ad: 'Çelik Disiplin', ac: 'Asker ve kahramanlar %25 güçlenir', max: 5, ik: 'kilic' },
-  sur: { ad: 'Taş Ustası', ac: 'Surlar ve ocak %30 dayanıklı', max: 3, ik: 'sur' },
-  kritik: { ad: 'Kral Gözü', ac: 'Kritik vuruş şansı %12 artar', max: 4, ik: 'goz' },
-  bereket: { ad: 'Bereket', ac: 'Her vuruşta 1 fazla kaynak', max: 3, ik: 'odun' },
+  sur: { ad: 'Taş Ustası', ac: 'Surlar ve ocak %30 daha dayanıklı', max: 3, ik: 'sur' },
+  kritik: { ad: 'Kral Gözü', ac: 'Kritik vuruş şansı %12 artar (2 kat hasar)', max: 4, ik: 'goz' },
+  bereket: { ad: 'Bereket', ac: 'Her vuruşta 1 kaynak fazla toplarsın', max: 3, ik: 'odun' },
   hazine: { ad: 'Hazine Burnu', ac: 'Düşmanlardan %40 fazla altın', max: 3, ik: 'altin' },
   patlama: { ad: 'Taşan Kor', ac: 'Kor Patlaması daha çabuk dolar', max: 3, ik: 'patlama', need: 'skill' },
 };
 export const FORGE = {
-  dmg: { ad: 'Arbalet', ac: 'Hasar +3', c: 20, k: 1.42, max: 15, ik: 'ok' }, hp: { ad: 'Zırh', ac: 'Can +25', c: 18, k: 1.4, max: 12, ik: 'kalkan' }, rate: { ad: 'Kurma Kolu', ac: 'Atış hızı +%7', c: 25, k: 1.5, max: 8, ik: 'hiz' },
-  hero: { ad: 'Yoldaşlar', ac: 'Kahraman gücü +%15', c: 30, k: 1.45, max: 12, ik: 'kilic' }, tower: { ad: 'Kule Okları', ac: 'Kule hasarı +%15', c: 30, k: 1.45, max: 12, ik: 'kule' }, axe: { ad: 'Balta ve Kazma', ac: '%20 daha hızlı topla', c: 20, k: 1.6, max: 5, ik: 'balta' },
+  dmg: { ad: 'Arbalet', ne: 'Hasar', c: 20, k: 1.42, max: 15, ik: 'ok' }, hp: { ad: 'Zırh', ne: 'Can', c: 18, k: 1.4, max: 12, ik: 'kalkan' }, rate: { ad: 'Kurma Kolu', ne: 'Saniyede atış', c: 25, k: 1.5, max: 8, ik: 'hiz' },
+  hero: { ad: 'Yoldaşlar', ne: 'Güç', c: 30, k: 1.45, max: 12, ik: 'kilic' }, tower: { ad: 'Kule Okları', ne: 'Kule hasarı', c: 30, k: 1.45, max: 12, ik: 'kule' }, axe: { ad: 'Balta ve Kazma', ne: 'Toplama hızı', c: 20, k: 1.6, max: 5, ik: 'balta' },
 };

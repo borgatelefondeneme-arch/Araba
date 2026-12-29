@@ -8,11 +8,11 @@ export const inRiver = (x, z) => Math.abs(z - riverZ(x)) < 2.9 && Math.abs(x) > 
 // Her bölge bir disk ve onu vadiye bağlayan düz bir geçittir. gun: açıldığı gün
 export const BOLGE = {
   altin: { ad: 'Altın Vadi', gun: 4, x: 66, z: -7, r: 15, g: [40, -5.2], renk: '#d8a63c', kaynak: 'Altın damarları', ac: ['ece', 'Doğudaki buz çöktü! Arkasında kayaların arası altın dolu.'] },
-  koru: { ad: 'Sisli Koru', gun: 6, x: -66, z: -6, r: 15, g: [-40, -4.8], renk: '#4f8a4a', kaynak: 'Ulu ağaçlar, bol odun', ac: ['boran', 'Batıdaki sis dağıldı. Öyle ağaçlar var ki birine üç kişi sarılır!'] },
+  koru: { ad: 'Sisli Orman', gun: 6, x: -66, z: -6, r: 15, g: [-40, -4.8], renk: '#4f8a4a', kaynak: 'Ulu ağaçlar, bol odun', ac: ['boran', 'Batıdaki sis dağıldı. Öyle ağaçlar var ki birine üç kişi sarılır!'] },
   tas: { ad: 'Taş Boğazı', gun: 8, x: 0, z: -67, r: 14, g: [0, -40], renk: '#8c8a92', kaynak: 'Dev kayalar, bol taş', ac: ['boran', 'Kuzey geçidi açıldı! Kaya istiyordun, al sana kaya.'] },
   eski: { ad: 'Eski Maden', gun: 10, x: 47, z: -48, r: 14, g: [29, -31], renk: '#b07a3a', kaynak: 'Altın ve taş', ac: ['mira', 'Kuzeydoğuda eski kralların madeni var. Buz artık onu tutamıyor.'] },
   buz: { ad: 'Kristal Yayla', gun: 12, x: -47, z: -48, r: 14, g: [-30.5, -29], renk: '#6fb7d8', kaynak: 'Kristal: hem taş hem altın', ac: ['mira', 'Kristallerin şarkısını duyuyorum. Kuzeybatı yolu açıldı.'] },
-  guney: { ad: 'Kızıl Bağlar', gun: 14, x: 6, z: 66, r: 14, g: [9.5, 40.5], renk: '#d0702c', kaynak: 'Her şeyin en iyisi', ac: ['kuzgun', 'Mezarlığın arkasında bir bağ var. Kış oraya hiç uğramamış.'] },
+  guney: { ad: 'Kızıl Bağlar', gun: 14, x: 6, z: 66, r: 14, g: [9.5, 40.5], renk: '#d0702c', kaynak: 'Bol altın, kristal ve odun', ac: ['kuzgun', 'Mezarlığın arkasında bir bağ var. Yolunu buz kapamış, içine kış girmemiş.'] },
 };
 export const BID = Object.keys(BOLGE);
 const seg = (x, z, ax, az, bx, bz) => { const dx = bx - ax, dz = bz - az, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz))); return hyp(x - ax - dx * t, z - az - dz * t); };
@@ -69,7 +69,7 @@ export const DAGIT = {
 export function rota(k, x, z, sur) {
   const a = bolgede(k.x, k.z), b = bolgede(x, z), R = (p, tx, tz) => { // vadi içi: önce nehir, sonra surlar
     const kz = riverZ(k.x), tzr = riverZ(tx), s0 = Math.sign(k.z - kz), s1 = Math.sign(tz - tzr); if (s0 !== s1) { const y = riverZ(0) + s0 * 3.7; if (Math.abs(k.x) > 1.1 || Math.abs(k.z - riverZ(0)) > 4.4) { tx = 0; tz = y; } else return [0, riverZ(0) + s1 * 4.4]; }
-    for (const w of 'NEW') { if (!sur(w)) continue; const G = GATES[w], hor = w === 'N', a0 = hor ? k.z - G.z : k.x - G.x, a1 = hor ? tz - G.z : tx - G.x; if (a0 * a1 >= 0) continue; const t = a0 / (a0 - a1), c = hor ? k.x + (tx - k.x) * t : k.z + (tz - k.z) * t, g = hor ? G.x : G.z; if (Math.abs(c) > HALF + .6 || Math.abs(c - g) < 1) continue; const s = Math.sign(a1) * (Math.abs((hor ? k.x : k.z) - g) < 1 ? 2.4 : -1.1); return hor ? [G.x, G.z + s] : [G.x + s, G.z]; }
+    for (const w of 'NEW') { if (!sur(w)) continue; const G = GATES[w], hor = w === 'N', a0 = hor ? k.z - G.z : k.x - G.x, a1 = hor ? tz - G.z : tx - G.x; if (a0 * a1 >= 0) continue; const t = a0 / (a0 - a1), c = hor ? k.x + (tx - k.x) * t : k.z + (tz - k.z) * t, g = hor ? G.x : G.z; if ((hor ? Math.abs(c) : -c) > HALF + .6 || Math.abs(c - g) < 1) continue; const s = Math.sign(a1) * (Math.abs((hor ? k.x : k.z) - g) < 1 ? 2.4 : -1.1); return hor ? [G.x, G.z + s] : [G.x + s, G.z]; }
     return [tx, tz];
   };
   if (a === b) return a ? [x, z] : R(k, x, z);
