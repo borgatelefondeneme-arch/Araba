@@ -56,11 +56,11 @@
     cizim = requestAnimationFrame(kare); const donus = () => { tekrar = true; }; addEventListener('resize', donus);
     return {
       sahne, dinle: f => { D.add(f); return () => D.delete(f); }, planSure,
-      yukle(d, y, b) { dizi = d; yol = y; bolum = b; muzikSon = null; i = -1; }, oynat,
+      yukle(d, y, b) { dizi = d; yol = y; bolum = b; muzikSon = null; i = -1; }, degistir(b) { bolum = b; }, oynat,
       async goster(p, simdi, gece, j) { gosterilen = p; await sahne.plan(p, { bul, sure: 6, gece, simdi: simdi ?? saat(), tam: true, ...(j != null && yonu(j)) }); },
       ileri() { atla = 'ileri'; }, geri() { atla = 'geri'; }, git(k) { sahne.dondur(false); return oynat(k); },
       duraklat(b) { if (b === durak) return; if (b) { durT = performance.now() / 1000; durak = true; } else { donuk += performance.now() / 1000 - durT; durak = false; } if (!sessizOku) { K.ses.duraklat(b); K.konusma.duraklat(b); } yay('durak', b); }, get durak() { return durak; }, get plan() { return i; }, get yol() { return yol; }, get dizi() { return dizi; }, get bolum() { return bolum; }, saat, bekle,
-      sus() { nesil++; durdurSes(); if (!sessizOku) { K.ses.muzik('sus', { gecis: .4 }); K.ses.ortam(null); } isimAd = null; sahne.isim(null); sahne.ustYazi(null); sahne.jenerik(null); sahne.soruKarti(null); sahne.secimSeridi(null); muzikSon = null; if (durak) this.duraklat(false); }, sessizMod(b, adsizMi) { sessizOku = b; adsiz = !!adsizMi; }, gorunur(b) { gorunur = b; },
+      sus() { nesil++; durdurSes(); if (!sessizOku) { K.ses.muzik('sus', { gecis: .4 }); K.ses.ortam(null); } isimAd = null; sahne.isim(null); sahne.ustYazi(null); sahne.jenerik(null); sahne.soruKarti(null); muzikSon = null; if (durak) this.duraklat(false); }, sessizMod(b, adsizMi) { sessizOku = b; adsiz = !!adsizMi; }, gorunur(b) { gorunur = b; },
       birak() { removeEventListener('resize', donus); nesil++; durdurSes(); cancelAnimationFrame(cizim); D.clear(); sahne.birak(); }
     };
   }
