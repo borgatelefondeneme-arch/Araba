@@ -8,9 +8,9 @@
   "gizli": "Uğur o sınavdan geçmişti: 17 + 22 + 15 = 54 eder. Kâğıdı toplarken eldeyi unutan Müzeyyen'di; Uğur bunu yıllardır biliyor, kimseye söylemiyor, hocasının yanlışını kendi bulmasını bekliyor.",
   "ipucu": "Planın arkasındaki sınav kâğıdında puanlar 17+22+15=44 diye toplanmıştır. Kimse yeniden toplamaz; doğrusu 54'tür.",
   "sesli": {
-    "1": [0, 1],
-    "1a": [],
-    "1b": []
+    "1": [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13],
+    "1a": [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 13],
+    "1b": [0, 2, 3, 4, 6, 7, 8, 9, 10, 11, 13]
   },
   "kadro": [
     {
@@ -25,7 +25,7 @@
     },
     {
       "ad": "Leman",
-      "oyuncu": "k_safir",
+      "oyuncu": "k_yakut",
       "rol": "Mahallenin kuyumcusu. Herkesin altını ona emanettir; borcu olduğunu kimse bilmez.",
       "istek": "Emanetleri isteyen kapıya dayanmadan soyulmak ve sigortanın parasıyla adını temiz tutmak.",
       "sir": "Emanet altınları aylardır azar azar sattı; emanet defterini baştan sona Uğur'a yazdırdı, kendi adını hiç geçirmedi.",
@@ -148,7 +148,7 @@
           "soz": "Seksen beş eder. Eldeyi unutmuş.",
           "mekan": "mutfak",
           "kagit": "kareli",
-          "kz": [0.07, 0.55, 0.77, 1.34, 1.72]
+          "kz": [0.07, 1.07, 1.47, 2.41, 2.87]
         },
         {
           "t": "soz",
@@ -158,7 +158,8 @@
           "cekim": "genis",
           "karsi": "Müzeyyen",
           "karsiDuygu": "sakin",
-          "mekan": "mutfak"
+          "mekan": "mutfak",
+          "kz": [0.07, 0.67, 1.23, 2.02, 2.32, 2.84]
         },
         {
           "t": "soz",
@@ -167,7 +168,8 @@
           "soz": "Kareli defterden koparmış. Kenarını bile kesmemiş.",
           "cekim": "gogus",
           "karsi": "Leman",
-          "mekan": "mutfak"
+          "mekan": "mutfak",
+          "kz": [0.06, 0.47, 1.15, 2.04, 2.58, 2.84]
         },
         {
           "t": "soz",
@@ -176,7 +178,8 @@
           "soz": "Bu mahallede okutmadığınız kalmadı. Kimin yazısı bu?",
           "cekim": "yakin",
           "karsi": "Müzeyyen",
-          "mekan": "mutfak"
+          "mekan": "mutfak",
+          "kz": [0.07, 0.19, 0.79, 1.61, 2.35, 2.65, 3.07]
         },
         {
           "t": "ic",
@@ -186,7 +189,8 @@
           "cekim": "cokyakin",
           "mekan": "mutfak",
           "efekt": "kalp",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kz": [0.06, 0.53, 0.85, 1.08]
         },
         {
           "t": "soz",
@@ -196,7 +200,8 @@
           "cekim": "ikili",
           "karsi": "Leman",
           "karsiDuygu": "sinsi",
-          "mekan": "mutfak"
+          "mekan": "mutfak",
+          "kz": [0.06]
         },
         {
           "t": "esya",
@@ -204,7 +209,8 @@
           "kim": "Leman",
           "soz": "İyi. Kapıyı çekeyim o zaman.",
           "mekan": "mutfak",
-          "muzik": "gerilim"
+          "muzik": "gerilim",
+          "kz": [0.06, 0.6, 0.96, 1.35, 1.41]
         },
         {
           "t": "soz",
@@ -226,7 +232,8 @@
           "cekim": "gogus",
           "karsi": "Leman",
           "mekan": "mutfak",
-          "muzik": "gizem"
+          "muzik": "gizem",
+          "kz": [0.06, 0.45, 1.19, 1.47]
         },
         {
           "t": "soz",
@@ -235,7 +242,8 @@
           "soz": "Sordum. Alarm kapalıysa sigorta ödemiyor.",
           "cekim": "yakin",
           "karsi": "Müzeyyen",
-          "mekan": "mutfak"
+          "mekan": "mutfak",
+          "kz": [0.08, 1.23, 1.57, 2.59, 3.25]
         },
         {
           "t": "soz",
@@ -245,7 +253,8 @@
           "cekim": "ikili",
           "karsi": "Leman",
           "karsiDuygu": "sakin",
-          "mekan": "mutfak"
+          "mekan": "mutfak",
+          "kz": [0.06, 0.59, 0.94, 1.4]
         },
         {
           "t": "esya",
@@ -257,7 +266,8 @@
           "efekt": "kalp",
           "muzik": "sus",
           "kagit": "kareli",
-          "kalem": "kirmizi"
+          "kalem": "kirmizi",
+          "kz": [0.07, 0.81, 1.93, 2.29, 2.61, 3.27, 3.77]
         },
         {
           "t": "soz",
@@ -268,7 +278,8 @@
           "karsi": "Müzeyyen",
           "karsiDuygu": "uzgun",
           "mekan": "mutfak",
-          "efekt": "karart"
+          "efekt": "karart",
+          "kz": [0.04, 0.23, 0.71, 1.92, 2.14, 2.67]
         }
       ],
       "son": {
@@ -294,14 +305,16 @@
           "soz": "Verin kalemi. Çıkış süresini kim ölçtü?",
           "cekim": "cokyakin",
           "mekan": "mutfak",
-          "muzik": "gizem"
+          "muzik": "gizem",
+          "kz": [0.07, 0.39, 1.56, 1.84, 2.34, 2.62]
         },
         {
           "t": "esya",
           "esya": "saat",
           "kim": "Leman",
           "soz": "Uğur koştu, saati ben tuttum.",
-          "mekan": "mutfak"
+          "mekan": "mutfak",
+          "kz": [0.07, 0.29, 0.84, 1.16, 1.38]
         },
         {
           "t": "soz",
@@ -310,7 +323,8 @@
           "soz": "Çanta dolu muydu?",
           "cekim": "yakin",
           "karsi": "Leman",
-          "mekan": "mutfak"
+          "mekan": "mutfak",
+          "kz": [0.01, 0.43, 0.71]
         },
         {
           "t": "soz",
@@ -319,7 +333,8 @@
           "soz": "Boştu. Ne fark eder?",
           "cekim": "gogus",
           "karsi": "Müzeyyen",
-          "mekan": "mutfak"
+          "mekan": "mutfak",
+          "kz": [0.07, 0.76, 0.88, 1.18]
         },
         {
           "t": "soz",
@@ -329,7 +344,8 @@
           "cekim": "genis",
           "karsi": "Leman",
           "karsiDuygu": "saskin",
-          "mekan": "mutfak"
+          "mekan": "mutfak",
+          "kz": [0.07, 0.49, 1.57, 2.17, 2.55]
         },
         {
           "t": "bakis",
@@ -349,7 +365,8 @@
           "soz": "Kasa boş.",
           "cekim": "cokyakin",
           "mekan": "mutfak",
-          "efekt": "carpma"
+          "efekt": "carpma",
+          "kz": [0.06, 0.34]
         },
         {
           "t": "soz",
@@ -359,7 +376,8 @@
           "cekim": "yakin",
           "karsi": "Müzeyyen",
           "mekan": "mutfak",
-          "muzik": "gerilim"
+          "muzik": "gerilim",
+          "kz": [0.07, 0.77, 0.97, 1.31, 2.27, 2.85, 3.35, 3.83]
         },
         {
           "t": "soz",
@@ -368,7 +386,8 @@
           "soz": "Benim on bir bilezik kimin düğününe gitti?",
           "cekim": "gogus",
           "karsi": "Leman",
-          "mekan": "mutfak"
+          "mekan": "mutfak",
+          "kz": [0.07, 0.37, 0.49, 0.67, 1.09, 1.39, 1.81]
         },
         {
           "t": "soz",
@@ -377,7 +396,8 @@
           "soz": "Soyulursam sigorta öder. Soyulmazsam siz soyulmuş olursunuz.",
           "cekim": "cokyakin",
           "karsi": "Müzeyyen",
-          "mekan": "mutfak"
+          "mekan": "mutfak",
+          "kz": [0.07, 1.23, 2.09, 3.44, 4.74, 5.16, 5.92]
         },
         {
           "t": "esya",
@@ -387,7 +407,8 @@
           "soz": "Kapıyı kapatmasın, sekiz saniye kazanır. Bu sefer geçer.",
           "mekan": "mutfak",
           "kagit": "kareli",
-          "kalem": "kirmizi"
+          "kalem": "kirmizi",
+          "kz": [0.12, 0.63, 1.36, 1.72, 2.16, 2.7, 2.85, 3.23]
         },
         {
           "t": "esya",
@@ -396,7 +417,8 @@
           "kim": "Müzeyyen",
           "soz": "Bileziklerin kutusu duruyor bari.",
           "mekan": "yatakodasi",
-          "muzik": "huzun"
+          "muzik": "huzun",
+          "kz": [0.07, 0.8, 1.22, 1.58]
         },
         {
           "t": "esya",
@@ -415,7 +437,8 @@
           "cekim": "cokyakin",
           "mekan": "yatakodasi",
           "efekt": "karart",
-          "hareket": "irkilir"
+          "hareket": "irkilir",
+          "kz": [0.17, 0.68, 1.18, 1.3, 1.75]
         }
       ],
       "son": {
@@ -441,7 +464,8 @@
           "soz": "Üç yüz on iki!",
           "mekan": "kapi",
           "muzik": "gizem",
-          "yuz": "Müzeyyen"
+          "yuz": "Müzeyyen",
+          "kz": [0.08, 0.38, 0.68, 0.82]
         },
         {
           "t": "soz",
@@ -461,7 +485,8 @@
           "cekim": "genis",
           "karsi": "Uğur",
           "karsiDuygu": "saskin",
-          "mekan": "kapi"
+          "mekan": "kapi",
+          "kz": [0.06, 0.45, 1.82, 2.08, 2.56, 2.82, 3.23]
         },
         {
           "t": "soz",
@@ -470,7 +495,8 @@
           "soz": "Seksen beş.",
           "cekim": "gogus",
           "karsi": "Müzeyyen",
-          "mekan": "kapi"
+          "mekan": "kapi",
+          "kz": [0.07, 0.7]
         },
         {
           "t": "soz",
@@ -479,7 +505,8 @@
           "soz": "Kâğıda yetmiş beş yazmışsın.",
           "cekim": "yakin",
           "karsi": "Uğur",
-          "mekan": "kapi"
+          "mekan": "kapi",
+          "kz": [0.06, 0.73, 1.16, 1.42]
         },
         {
           "t": "soz",
@@ -499,7 +526,8 @@
           "yazi": "Uğur'un evi",
           "kim": "Müzeyyen",
           "soz": "Leman soyulmak istiyor, sen yakalanmak. Çalan kim?",
-          "muzik": "gizem"
+          "muzik": "gizem",
+          "kz": [0.06, 0.39, 0.91, 1.3, 1.48, 2.8, 3.16]
         },
         {
           "t": "soz",
@@ -508,7 +536,8 @@
           "soz": "Yine Leman Hanım. Emanetleri satmış, kasa boş.",
           "cekim": "yakin",
           "karsi": "Müzeyyen",
-          "mekan": "oturma"
+          "mekan": "oturma",
+          "kz": [0.06, 0.29, 0.59, 1.45, 2.15, 3.03, 3.35]
         },
         {
           "t": "esya",
@@ -517,7 +546,8 @@
           "kagit": "kareli",
           "kim": "Uğur",
           "soz": "Defter benim yazım, bana inanmazlar. Kasayı polis kendi görsün.",
-          "mekan": "oturma"
+          "mekan": "oturma",
+          "kz": [0.07, 0.57, 0.87, 1.52, 1.82, 3.28, 3.72, 4.07, 4.43]
         },
         {
           "t": "soz",
@@ -526,7 +556,8 @@
           "soz": "Gidiş yolun doğru. Sonuç kaç yıl hapis?",
           "cekim": "gogus",
           "karsi": "Uğur",
-          "mekan": "oturma"
+          "mekan": "oturma",
+          "kz": [0.09, 0.41, 0.69, 1.36, 1.72, 1.98, 2.12]
         },
         {
           "t": "soz",
@@ -536,7 +567,8 @@
           "cekim": "cokyakin",
           "karsi": "Müzeyyen",
           "mekan": "oturma",
-          "muzik": "huzun"
+          "muzik": "huzun",
+          "kz": [0.06, 0.45, 1.24, 1.86, 1.98]
         },
         {
           "t": "soz",
@@ -545,7 +577,8 @@
           "soz": "Üniversiteyi kazanmıştın sen. Bırakmasaydım…",
           "cekim": "yakin",
           "karsi": "Uğur",
-          "mekan": "oturma"
+          "mekan": "oturma",
+          "kz": [0.06, 0.77, 1.6, 2.42]
         },
         {
           "t": "soz",
@@ -565,7 +598,8 @@
           "soz": "Yetmiş beşe mi?",
           "cekim": "cokyakin",
           "mekan": "oturma",
-          "efekt": "karart"
+          "efekt": "karart",
+          "kz": [0.08, 0.41, 0.77]
         }
       ],
       "son": {
