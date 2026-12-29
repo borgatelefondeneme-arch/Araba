@@ -1,0 +1,55 @@
+// Eşik: bütün armağanları toplayan kralın kendi gölgesiyle karşılaşması
+export default {
+  kisi: { bekci: ['Eşik Bekçisi', ''], mevsim: ['Dört Mevsim', ''], golgearas: ['Aras’ın Gölgesi', ''], zumrut: ['Zümrüt', 'Kuyu Bekçisi'], marti: ['Dede Martı', 'Kayıkçı'], demir: ['Demir Usta', 'Demirci'], findik: ['Fındık', 'Orman Çocuğu'] }, soguk: ['bekci', 'mevsim', 'golgearas'],
+  giris: [
+    ['d6', 'Ateş, su, hatıra, emek, uyku. Beş armağanın beşi de Aras’ın tacına birer taş olmuştu.'],
+    ['d6', 'Yol burada bitiyordu. Yıldızların altında açık bir kapı duruyordu. İçeriden biri Aras’a bakıyordu.'],
+  ],
+  varis: {
+    once: [['boran', 'Aşağıya baktım. Aşağısı yok.'], ['mira', 'Burası bütün yolların bittiği yer. İlk Ata beş armağanı burada bölüştürmüş.'], ['ece', 'Peki şu kapıdaki kim? Sana çok benziyor.'], ['aras', 'Gördüm. Önce ocağı yakalım.']],
+    sonra: [['mira', 'Eşik gezdiğimiz her yeri hatırlıyor. Kumu, suyu, külü, uykusuzluğu.'], ['kuzgun', 'Düşmanlarını da.'], ['aras', 'Biz de hatırlıyoruz. Nasıl durdurduğumuzu da.']],
+  },
+  sabah: {
+    2: [['ece', 'Bu gece fırtına mı çıkar, su mu basar, dağ mı kusar?'], ['kuzgun', 'Hepsi sırayla. Kuzeydoğudaki kapıda biri var. Bekliyor, tanıdık bir ses.'], ['boran', 'Yaşlı mı? Beni Orhan diye çağırdı.']],
+    3: [['marti', 'Kayıkla geldim. Yukarı doğru çektim küreği, oldu.'], ['ece', 'Kayıkla gökyüzüne mi çıktın?'], ['marti', 'Su suyu bulur, kızım. Ece.']],
+    4: [['aras', 'Kapıdaki bugün el salladı. Ben sallamadım.'], ['mira', 'Gölgeler sahibinin yapmadığını yapmaz, Aras.'], ['aras', 'Belki de yapmak istediğimdir.']],
+    6: [['kuzgun', 'Kapının bir bekçisi var. Bin yıldır “geçen oldu mu” diye yazmış. Hep “olmadı.”'], ['boran', 'Bu gece “oldu” yazar.']],
+    7: [['findik', 'Ben de geldim! Uyuyunca geldim. Burası rüya mı?'], ['kuzgun', 'Değil. Doğudaki heykelin orada ne arıyordun?'], ['findik', 'Zümrüt’le Demir Usta orada mahsur kaldı. Haber vermeye koştum!']],
+    9: [['zumrut', 'Tacındaki taşların kaç altın ettiğini biliyor musun?'], ['aras', 'Kaç?'], ['zumrut', 'Bilmiyorum. Sayı bitti.'], ['demir', 'Taç ağırlaşmış. Boynun eğriliyor, kral.']],
+    11: [['boran', 'Dün gece seni konuşurken duydum, Aras. Kapıyla.'], ['aras', 'Bana sordu: “Hepsi sende. Neden geri veresin?”'], ['boran', 'Sen ne dedin?'], ['aras', 'Cevap bulamadım. O yüzden uyuyamadım.']],
+    12: [['mira', 'Güneydeki son kapıda İlk Ata’dan bir yazı varmış.'], ['aras', 'Gidelim. Bir cevaba ihtiyacım var.']],
+    13: [['mira', 'Gök dört renge bölündü. Bu gece dört diyarın havası birden inecek.'], ['demir', 'Kum gelirse eğil, su gelirse çık, ateş gelirse kaç.'], ['findik', 'Karanlık gelirse?'], ['demir', 'Elimi tut.']],
+    14: [['ece', 'Beş diyarın insanları aşağıda çadır kurmuş. Aynı kazandan yiyorlar.'], ['boran', 'Kazan benim. Kepçe Demir Usta’nın, su Zümrüt’ün.'], ['marti', 'Herkesin adını ben yazdım.'], ['findik', 'Ben de uyuttum!']],
+    16: [['aras', 'Bir şey fark ettim. Taç parlıyor ama köy kararıyor.'], ['mira', 'Armağanlar tacında durdukça diyarlara geri akmıyor.'], ['aras', 'Ben… saklıyorum. Farkında olmadan.']],
+    17: [['ece', 'Alaz da kötü biri değildi. Yalnızca “bir gece daha” dedi.'], ['aras', 'Dün gece ben de dedim, Ece. “Bir gece daha bende kalsın.”'], ['ece', 'O zaman bu gece bizimle otur. Yalnızken söyleme o sözü.']],
+    18: [['kuzgun', 'Kapıdakinin tacı kapkara. Taşları sönmüş.'], ['zumrut', 'Sana benziyor ama gülmüyor.'], ['aras', 'O benim. Tacı hiç bölüşmeyen ben.']],
+    19: [['boran', 'Altı diyar gezdik. En çok neyi özledim biliyor musunuz?'], ['ece', 'Çorbayı.'], ['boran', 'Hayır. İlk ateşi. Beş kişiydik, bir kazan bile yoktu. Yine de sıcaktı.'], ['aras', 'Yarından sonra eve dönüyoruz.']],
+    20: [['aras', 'Bu gece karşımda ben varım. Ne düşündüğünü biliyorum.'], ['ece', 'Biz de seni biliyoruz. O bunu bilmiyor.'], ['boran', 'Onun Boran’ı yok. Üzüldüm adama.']],
+    21: [['ece', 'Kapı açık kaldı. Artık isteyen gelip geçiyor.'], ['marti', 'Bekçi yeni deftere yazıyor: “Bugün üç yüz kişi geçti.”'], ['aras', 'Yolunu şaşıranlar hâlâ geliyor. Nöbet sürsün.']],
+  },
+  sohbet: [
+    [['zumrut', 'Bir dükkân açtım. Her şey bedava.'], ['boran', 'Batarsın.'], ['zumrut', 'Batmadım. Herkes bir şey bırakıp gidiyor.']],
+    [['findik', 'Yıldızları saydım. Bin yedi.'], ['kuzgun', 'Bir tane daha var. Arkanda.'], ['findik', 'Bin sekiz!']],
+    [['demir', 'Tacın yerini düzelttim. Ocağın üstünde yamuk duruyordu.'], ['aras', 'Yamuk kalsın, usta.'], ['demir', '… Peki. Yamuk kalsın.']],
+  ],
+  gorev: [
+    { yer: 'boran', gun: 2, m: 'koylu', sc: .92, kim: 'marti', bekci: ['yengec', 'er', 'kazici', 'okcu', 'er'], ik: 'kilic', yazi: 'Kuzeydoğu kapısındaki sese git', konus: [['marti', 'Aras! Bak, adını bildim.'], ['aras', 'Dede! Buraya nasıl geldin?'], ['marti', 'Yunus, “Git çocuğa bak, taç ağır gelir” dedi. Haklıydı. Omuzların düşmüş.'], ['marti', 'Yalnız değilim, ötekiler de yolda. Eşik herkesi ayrı yere bırakıyor.']], katil: ['Kürek çekerek gökyüzüne çıktı. Nasıl yaptığını sormayın.', 'Herkesin adını doğru söyler artık'] },
+    { yer: 'mira', gun: 7, bekci: ['akrep', 'zirh', 'er', 'golge', 'er', 'kozbocek', 'orumcek'], ik: 'kalkan', yazi: 'Demir Usta ile Zümrüt’ü kurtar', kim: 'demir', kim2: ['zumrut', 'koylu2', .74], kim3: ['findik', 'koylu', .66], m: 'koylu', sc: .98, konus: [['demir', 'Kapı eğriydi, düzelttim. Üstümüze kapandı.'], ['zumrut', 'Üç gündür kurtarma ücretini hesaplıyorum. Bedava geldiniz, hesabım bozuldu.'], ['aras', 'Sizi görmek ne güzel.'], ['demir', 'Tacın yine yamuk, kral. Bu sefer ağırlıktan.']], katil: ['Fındık’ın haberiyle bulundular. Artık herkes burada.', 'Beş diyarın dostları aynı ocakta'] },
+    { yer: 'kuzgun', gun: 12, bekci: ['zirh', 'topcu', 'er', 'buyucu', 'sifaci', 'zirh', 'akrep', 'yengec', 'er'], ik: 'kitap', yazi: 'Son kapıdaki yazıyı oku', konus: [['mira', '“Çocuklarıma beş armağan verdim. Altıncısını kimseye vermedim, çünkü verilmez.”'], ['ece', 'Neymiş altıncısı?'], ['mira', '“Bırakmak.” Tek kelime. Bırakmak.'], ['aras', 'Beşi de bunu öğrenemediği için dondu.']] },
+  ],
+  patron: { bekci: [['bekci', 'Dur. Bu kapıdan bin yıldır kimse geçmedi.'], ['aras', 'Kimse mi gelmedi, sen mi bırakmadın?']], mevsim: [['mevsim', 'Kum, su, köz, gece. Hangisinden korkuyorsun?'], ['boran', 'Dördünün içinden de geçtik. Çorban varsa otur, yoksa vur.']], golgearas: [['golgearas', 'Hepsi bizim. Bizi ısıtıyor. Neden vazgeçelim?'], ['aras', 'Çünkü sen üşüyorsun. Bakıyorum da, titriyorsun.']] },
+  veda: { bekci: { h: 'kuzgun', L: [['bekci', 'Bin yıldır “kimse geçmedi” yazdım. Kapıyı hiç açmadığımı yazmadım.'], ['kuzgun', 'Şimdi ne yazacaksın?'], ['bekci', '“Beş kişi geçti. Biri çorba bıraktı.”']] }, mevsim: { h: 'mira', L: [['mevsim', 'Dört diyarın öfkesiydim. Dördü de barışınca bana iş kalmadı.'], ['mira', 'O hâlde mevsim ol. Biraz yağ, biraz es, biraz ısıt.'], ['mevsim', 'Sırayla mı? Hiç denemedim.']] } },
+  final: {
+    soz: 'Kendine bile saklama.', yoruldu: 'Gölgen yoruldu! Yanına git, tacını göster.', ik: 'tac', gorev: 'Gölgene tacı uzat', renk: [2.4, 2, .8],
+    once: [['golgearas', 'Vur. Ben gidersem tacın hepsi senin olur.'], ['aras', 'Sen gidersen ben de sana dönüşürüm. Alaz gibi. Pınar gibi.'], ['golgearas', 'Ne istiyorsun o zaman?'], ['aras', 'Altıncı armağanı denemek istiyorum.']],
+    sonra: [['golgearas', 'Tacı… bana mı veriyorsun?'], ['aras', 'Sana, onlara, herkese. Ateş senin, su Zümrüt’ün, adlar Martı’nın, çekiç Demir’in, uyku Fındık’ın.'], ['golgearas', 'Sana ne kalıyor?'], ['aras', 'Onlar.'], ['golgearas', 'Isındım. Garip. Elimde hiçbir şey yok, yine de ısındım.'], ['aras', 'Gel, yerine geç. Bir gölge sahibinin yanında durur.']],
+  },
+  son: [
+    ['d6s', 'Taç altı parçaya ayrıldı. Her parça bir diyara, bir eve, bir ele gitti.'],
+    ['d6s', 'Geriye kalan altın halkayı Ulu Ocak’ın üstüne astılar. Altından geçen herkes bir an için kral oldu.'],
+    ['hikaye1', 'Son taç, hiç kimsenin başında durmayan taçtı.'],
+  ],
+  ipucu: { 1: ['kuzgun', 'Eşik’te her diyarın düşmanı var. Hangisi gelirse eskisi gibi dövüş.'], 2: ['mira', 'Her gece bir diyarın kuralı iniyor. Saate dokununca hangisi olduğunu görürsün.'], 6: ['boran', 'Bekçi kalkanını kaldırınca bekle, indirince vur!'], 13: ['mira', 'Dört diyarın havası sırayla inecek. Yerdeki işaretleri kolla.'], 20: ['ece', 'Senin gibi dövüşüyor. Ama yalnız. Bizi bırakma, Aras!'] },
+  kuruldu: { mancinik: ['mira', 'Yıldız Mancınığı. Gökten bir tane ödünç alıyoruz, sonra geri koyuyoruz.'], anit: ['ece', 'Eşik Kapısı kuruldu. Diyarların yükü biraz hafifledi.'], b_altin: ['zumrut', 'Yıldız tozu topluyorlar. Bunu satmaya kıyamam.'], b_koru: ['ece', 'Kış Kampı. Kar kokusu, çam kokusu… Eve benziyor.'], b_tas: ['boran', 'Çöl taşı geldi! Hurma da gelmiş, onu ben aldım.'], b_eski: ['marti', 'Çarşı yeniden kuruldu. Borcumu ödedim, rahatladım.'], b_buz: ['demir', 'Sönmeyen Ocak. İki örs, dört çekiç. Tamam.'], b_guney: ['kuzgun', 'Son Han. Beş diyarın yolcusu aynı masada. Köşedeki masa benim.'] },
+  armagan: { 14: { o: { w: 80, s: 80, g: 120 }, soz: ['boran', 'Beş diyardan armağan geldi: 80 odun, 80 taş, 120 altın! Çorbanın hatırına.'] } },
+};

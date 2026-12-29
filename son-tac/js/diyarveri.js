@@ -26,7 +26,7 @@ export const PATRON = {
   orskral: { ad: 'Örs Kral', alt: 'Çekici bir an bile susmadı', m: 'g_boran', hp: 5400, dmg: 39, sp: 1.8, range: 3.8, rate: .5, g: 0, sc: 2.7, at: '2H_Melee_Attack_Chop', rig: 'A', renk: [1, .36, .12, .6], yet: ['yer', 'lav', 'er', 'don'] },
   agana: { ad: 'Ağ Ana', alt: 'Ormanın bütün iplerini o tutar', m: 'orumcek', hp: 1050, dmg: 24, sp: 2.5, range: 3.4, rate: .6, g: 105, sc: 3.3, tirman: 1, yet: ['ag', 'yavru', 'atil'] },
   adsiz: { ad: 'Adsız Gölge', alt: 'Yüzünü hiç göstermedi', m: 'golge', hp: 1550, dmg: 24, sp: 3.2, range: 3, rate: .9, g: 155, sc: 1.95, at: 'Dualwield_Melee_Attack_Slice', rig: 'A', renk: [.3, .18, .62, .85], yet: ['kayb', 'klon', 'atil'] },
-  uykusuz: { ad: 'Uykusuz Kral', alt: 'Yüz yıldır gözünü kırpmadı', m: 'i_kral', hp: 5500, dmg: 38, sp: 1.85, range: 3.6, rate: .5, g: 0, sc: 2.6, at: '2H_Melee_Attack_Chop', renk: [.7, .45, 1.2, .7], yet: ['kabus', 'yer', 'er', 'kayb'] },
+  uykusuz: { ad: 'Uykusuz Kral', alt: 'Yirmi yıldır gözünü kırpmadı', m: 'i_kral', hp: 5500, dmg: 38, sp: 1.85, range: 3.6, rate: .5, g: 0, sc: 2.6, at: '2H_Melee_Attack_Chop', renk: [.7, .45, 1.2, .7], yet: ['kabus', 'yer', 'er', 'kayb'] },
   bekci: { ad: 'Eşik Bekçisi', alt: 'Kimsenin geçtiğini görmedi', m: 'i_zirh', hp: 1150, dmg: 28, sp: 1.8, range: 3.1, rate: .5, g: 110, sc: 2.3, at: '2H_Melee_Attack_Chop', renk: [1.1, .95, .6, .65], yet: ['yer', 'kabuk', 'don'] },
   mevsim: { ad: 'Dört Mevsim', alt: 'Bütün diyarların havası', m: 'i_buyucu', hp: 1700, dmg: 23, sp: 1.8, range: 11, rate: .45, g: 170, sc: 2.1, at: 'Spellcast_Shoot', shot: 'buz', renk: [.8, .7, 1.2, .6], yet: ['kum', 'yagmur', 'lav', 'kabus'] },
   golgearas: { ad: 'Aras’ın Gölgesi', alt: 'Tacı hiç bölüşmeyen kral', m: 'g_kral', hp: 5800, dmg: 38, sp: 2.4, range: 3.2, rate: .7, g: 0, sc: 1.9, at: '1H_Melee_Attack_Chop', rig: 'A', renk: [.24, .18, .5, .85], yet: ['atil', 'yildiz', 'klon', 'don', 'kayb'] },
@@ -94,7 +94,7 @@ export const KARTLAR = {
 };
 // ---------- yadigârlar: her göçte üçünden biri seçilir, sonsuza dek kalır ----------
 export const YADIGAR = {
-  kor: { ad: 'Kor Kavanozu', ac: 'Yeni diyarda Ulu Ocak 2. seviyeden başlar', ik: 'ates' },
+  kor: { ad: 'Kor Kavanozu', ac: 'Yeni diyarda Ulu Ocak 2. seviyeden başlar', ik: 'alev' },
   alet: { ad: 'Usta Alet Çantası', ac: 'Bütün inşaatlar %30 daha kısa sürer', ik: 'cekic' },
   kese: { ad: 'Gezgin Kesesi', ac: 'İki kat kaynakla başlarsın, vergiler %25 artar', ik: 'altin' },
   sancak: { ad: 'Eski Sancak', ac: 'Askerler ve yoldaşlar %15 güçlenir', ik: 'kilic' },

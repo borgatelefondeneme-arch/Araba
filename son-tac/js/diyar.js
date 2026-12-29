@@ -1,6 +1,9 @@
 // Diyarlar: altı dünyanın görünüşü, haritası, düşmanı ve kuralı. Hangi diyarda olunduğu kayıttan okunur;
 // diyar değişince sayfa yeniden açılır, bütün dünya yeni tanıma göre kurulur.
-const oku = () => { try { return JSON.parse(localStorage.getItem('sontac_v1')); } catch { return null; } };
+// GEC: diyar değişirken bir önceki sayfadan gelen not ('1' yeni diyara varış, 'yeni' ilk diyarda yeni oyun); depolama kapalıysa kayıt da pencere adıyla taşınır
+const AD = (() => { const s = window.name || ''; if (!s.startsWith('sontac|')) return null; window.name = ''; const i = s.indexOf('|', 7); try { return { im: s.slice(7, i), S: JSON.parse(s.slice(i + 1) || 'null') }; } catch { return null; } })();
+export const GEC = (() => { try { const k = sessionStorage.getItem('sontac_gec'); sessionStorage.removeItem('sontac_gec'); return k || AD?.im || ''; } catch { return AD?.im || ''; } })();
+const oku = () => { if (AD?.S) return AD.S; try { return JSON.parse(localStorage.getItem('sontac_v1')); } catch { return null; } };
 export const SONNO = 6, KAYITLI = oku(), NO = Math.max(1, Math.min(SONNO, KAYITLI?.v === 1 && KAYITLI.dunya || 1)), TUR_NO = KAYITLI?.tur || 0;
 
 /* gor: zemin [çim koyu, açık, benek], yol, maden toprağı, ortu [koyu, açık, yolda] (ateşin ulaşmadığı yer), ortuTip, nesne: örtünün nesnelerdeki rengi,
@@ -17,7 +20,7 @@ export const DIYAR = [null,
 
   // ---------------------------------------------------------------- 2: çöl
   {
-    no: 2, ad: 'Kavruk Çöl', alt: 'Suyun saklandığı diyar', son: 20, ozet: 'Kum fırtınaları, akrepler ve bir damla suyu bile paylaşmayan Susuz Sultan.', bolum: [[1, 'Kuru Kuyular'], [6, 'Kızıl İğne'], [13, 'Serap'], [18, 'Susuz Sultan'], [21, 'Sonsuz Nöbet']],
+    no: 2, rehber: [['zumrut', .74, 'boran']], ad: 'Kavruk Çöl', alt: 'Suyun saklandığı diyar', son: 20, ozet: 'Kum fırtınaları, akrepler ve bir damla suyu bile paylaşmayan Susuz Sultan.', bolum: [[1, 'Kuru Kuyular'], [6, 'Kızıl İğne'], [13, 'Serap'], [18, 'Susuz Sultan'], [21, 'Sonsuz Nöbet']],
     gor: ek(G1, {
       zemin: ['#7ba23e', '#a9c257', '#5e8f3c'], yol: ['#c08a4c', '#dcae6e'], maden: ['#b07a4c', '#d6a56c'], kenar: '#8a5f34', ortu: ['#dcb475', '#f1d59c', '#c99a5c'], ortuTip: 'kum', nesne: [.86, .66, .40], su: ['#1c8f9e', '#63d2c4'], donuk: ['#9a7c4e', '#c2a064'],
       cim: ['#6f9a38', '#cfdc6e'], cicek: ['#ffffff', '#ff5f7a', '#ffb02e', '#ff8ad1', '#fff07a'], duvar: ['#d79a58', '#7a3f12'], bulut: ['#f0d6a4', '#a87a44'], boya: { '0,3': '#1fa3a0', '1,2': '#5f9e3a', '0,2': '#c8a052', '2,1': '#d9b468', '2,2': '#c98a55', '2,0': '#d8b98c' }, kemik: '#e8cf9a', kumas: '#8a3b22', glow: [2.8, 1.0, .15], hava: 'kum', kurut: [.82, .62, .36, .55], kristal: ['#9ff0dc', '#1f9e88'], bocek: [2, 1.5, .5],
@@ -44,7 +47,7 @@ export const DIYAR = [null,
 
   // ---------------------------------------------------------------- 3: göl
   {
-    no: 3, ad: 'Batık Göl', alt: 'Adların unutulduğu diyar', son: 20, ayna: 1, ozet: 'Geceleri yükselen sular, yengeçler ve kimseyi unutmasın diye kentini suya gömen Dipteki Kral.', bolum: [[1, 'Suskun Kıyı'], [6, 'Kabuk Dede'], [13, 'Sis Gelini'], [18, 'Dipteki Kral'], [21, 'Sonsuz Nöbet']],
+    no: 3, rehber: [['marti', .92, 'boran']], ad: 'Batık Göl', alt: 'Adların unutulduğu diyar', son: 20, ayna: 1, ozet: 'Geceleri yükselen sular, yengeçler ve kimseyi unutmasın diye kentini suya gömen Dipteki Kral.', bolum: [[1, 'Suskun Kıyı'], [6, 'Kabuk Dede'], [13, 'Sis Gelini'], [18, 'Dipteki Kral'], [21, 'Sonsuz Nöbet']],
     gor: ek(G1, {
       zemin: ['#4f9a58', '#7dbb6a', '#35804f'], yol: ['#8f8a5c', '#b5ad7c'], maden: ['#6d7c78', '#93a69c'], kenar: '#2f4a40', ortu: ['#2f7f8a', '#7fc9c4', '#5a8f88'], ortuTip: 'su', nesne: [.30, .52, .50], su: ['#125a78', '#3aa5ad'], donuk: ['#123f58', '#2a7f8c'],
       cim: ['#3f8a52', '#a5d98a'], cicek: ['#ffffff', '#9fe8ff', '#ffc0dc', '#c8a2ff', '#fff3a0'], duvar: ['#4fb8a8', '#0f5a58'], bulut: ['#d5ece8', '#5f8a8a'], boya: { '0,3': '#2f8f74', '1,2': '#3d8f6c', '0,2': '#4f9a70', '2,1': '#5aa67a', '2,2': '#6f8a8c', '2,0': '#a9bdb6' }, kemik: '#b9dccb', kumas: '#1f5560', glow: [.4, 2.6, 1.3], hava: 'yagmur', kurut: [.42, .62, .58, .5], kristal: ['#7fe8ff', '#1478c8'], bocek: [.8, 2.2, 1.4],
@@ -71,7 +74,7 @@ export const DIYAR = [null,
 
   // ---------------------------------------------------------------- 4: yanardağ
   {
-    no: 4, ad: 'Köz Dağı', alt: 'Çekicin susmadığı diyar', son: 20, ozet: 'Gökten yağan lav topları, patlayan köz böcekleri ve elinden çekici bırakamayan Örs Kral.', bolum: [[1, 'Kül Sabahı'], [6, 'Köz Ana'], [13, 'Cüruf Komutan'], [18, 'Örs Kral'], [21, 'Sonsuz Nöbet']],
+    no: 4, rehber: [['demir', .98, 'boran']], ad: 'Köz Dağı', alt: 'Çekicin susmadığı diyar', son: 20, ozet: 'Gökten yağan lav topları, patlayan köz böcekleri ve elinden çekici bırakamayan Örs Kral.', bolum: [[1, 'Kül Sabahı'], [6, 'Köz Ana'], [13, 'Cüruf Komutan'], [18, 'Örs Kral'], [21, 'Sonsuz Nöbet']],
     gor: ek(G1, {
       zemin: ['#5f8a34', '#8fae48', '#46702e'], yol: ['#6e5a50', '#8f7a6a'], maden: ['#5a4a48', '#7c6660'], kenar: '#2a1c1a', ortu: ['#3a3238', '#5a4e54', '#4a4046'], ortuTip: 'kul', nesne: [.20, .17, .19], su: ['#c8300a', '#ff9a1e'], donuk: ['#8a1c08', '#f0660f'], lav: 1,
       cim: ['#4f7f2c', '#b8cf58'], cicek: ['#ffd23a', '#ff6a2a', '#ff3d2e', '#ffe9a0', '#ff9a4d'], duvar: ['#4a3a40', '#c23a08'], bulut: ['#7d7078', '#3a2c30'], boya: { '0,3': '#b8321c', '1,2': '#c8622a', '0,2': '#5c5450', '2,1': '#6a5c54', '2,2': '#4c4248', '2,0': '#8a7c80', '6,0': '#6b4632' }, kemik: '#c9b0a0', kumas: '#3a1d1c', glow: [3, .75, .08], hava: 'kul', kurut: [.24, .17, .17, .72], kristal: ['#ffb070', '#e03408'], bocek: [2.4, 1.3, .3],
@@ -98,7 +101,7 @@ export const DIYAR = [null,
 
   // ---------------------------------------------------------------- 5: orman
   {
-    no: 5, ad: 'Gölge Ormanı', alt: 'Kimsenin uyuyamadığı diyar', son: 20, ayna: 1, ozet: 'Bir kez daha kalkan ölüler, sura tırmanan örümcekler ve yüz yıldır uyumayan Uykusuz Kral.', bolum: [[1, 'Uykusuzlar'], [6, 'Ağ Ana'], [13, 'Adsız Gölge'], [18, 'Uykusuz Kral'], [21, 'Sonsuz Nöbet']],
+    no: 5, rehber: [['findik', .66, 'boran']], ad: 'Gölge Ormanı', alt: 'Kimsenin uyuyamadığı diyar', son: 20, ayna: 1, ozet: 'Bir kez daha kalkan ölüler, sura tırmanan örümcekler ve yirmi yıldır uyumayan Uykusuz Kral.', bolum: [[1, 'Uykusuzlar'], [6, 'Ağ Ana'], [13, 'Adsız Gölge'], [18, 'Uykusuz Kral'], [21, 'Sonsuz Nöbet']],
     gor: ek(G1, {
       zemin: ['#3f8a5a', '#6fb06a', '#2f6e50'], yol: ['#6c5a6e', '#8d7a8c'], maden: ['#5a5068', '#7f728c'], kenar: '#241a34', ortu: ['#3a2c56', '#5a4680', '#4c3e64'], ortuTip: 'yosun', nesne: [.26, .20, .40], su: ['#2a2f7a', '#6a6ad8'], donuk: ['#1f1c52', '#5a4aa8'],
       cim: ['#2f7f58', '#8fe0a8'], cicek: ['#bdf5ff', '#d59cff', '#ff9ce0', '#9dffd0', '#fff6b8'], duvar: ['#6a4a9c', '#5a1fb0'], bulut: ['#8d7fb0', '#3a2a5c'], boya: { '0,3': '#7a4ab8', '1,2': '#3a6a7c', '0,2': '#4a4470', '2,1': '#544c80', '2,2': '#5c5278', '2,0': '#9a92b0', '6,0': '#5a4050' }, kemik: '#cfc6e8', kumas: '#2c1f48', glow: [1.7, .6, 3], hava: 'spor', kurut: [.34, .28, .52, .6], kristal: ['#d8e4ff', '#5a6ae8'], bocek: [.7, 2.1, 2],
@@ -125,7 +128,7 @@ export const DIYAR = [null,
 
   // ---------------------------------------------------------------- 6: eşik
   {
-    no: 6, ad: 'Eşik', alt: 'Bütün yolların bittiği yer', son: 20, ozet: 'Gezdiğin bütün diyarların kuralı ve düşmanı burada. Sonunda ise kendi gölgen bekliyor.', bolum: [[1, 'Yıldızların Altı'], [6, 'İlk Yankı'], [13, 'Dört Mevsim'], [18, 'Gölge Taç'], [21, 'Sonsuz Nöbet']],
+    no: 6, rehber: [['marti', .92, 'boran'], ['demir', .98, 'mira'], ['zumrut', .74, 'mira'], ['findik', .66, 'mira']], ad: 'Eşik', alt: 'Bütün yolların bittiği yer', son: 20, ozet: 'Gezdiğin bütün diyarların kuralı ve düşmanı burada. Sonunda ise kendi gölgen bekliyor.', bolum: [[1, 'Yıldızların Altı'], [6, 'İlk Yankı'], [13, 'Dört Mevsim'], [18, 'Gölge Taç'], [21, 'Sonsuz Nöbet']],
     gor: ek(G1, {
       zemin: ['#5a9a6a', '#9acb7a', '#3f8064'], yol: ['#b0a4c8', '#d6cbe6'], maden: ['#7a70a0', '#a89cc8'], kenar: '#2a2450', ortu: ['#1f1f4c', '#38387c', '#4a4688'], ortuTip: 'yildiz', nesne: [.34, .34, .66], su: ['#2a3aa0', '#c8b0ff'], donuk: ['#1c2470', '#a08cf0'], lav: .5,
       cim: ['#4f9a70', '#d8f0a0'], cicek: ['#ffffff', '#ffe08a', '#9fd8ff', '#ffb0e0', '#c8a8ff'], duvar: ['#c8b8ff', '#5a48d0'], bulut: ['#dcd4ff', '#6a5ca8'], boya: { '0,3': '#d8a83a', '1,2': '#6ab8a0', '0,2': '#4a4a90', '2,1': '#5858a0', '2,2': '#5a5890', '2,0': '#c8c4e4' }, kemik: '#f2ecff', kumas: '#3a3470', glow: [2.6, 1.9, .7], hava: 'yildiz', kurut: [.42, .44, .82, .55], kristal: ['#fff0c0', '#c89a30'], bocek: [2, 1.8, 1.2],
@@ -154,5 +157,5 @@ export const W = DIYAR[NO], GOR = W.gor;
 // Yeni diyara taşınanlar: yoldaşlar, ustalıkları, yadigârlar. Köy sıfırdan kurulur
 export function diyarBasi(S, no, tur = S?.tur || 0) {
   const f = {}; for (const k in S?.flags || {}) if (/^(o_|y_|p_)/.test(k) || ['skill', 'takas', 'dus'].includes(k)) f[k] = S.flags[k]; Object.assign(f, { ilk: 1, guney: 1, skill: 1, o_sira: 1, o_insa: 1, g_tas: 1, g_demirci: 1 }); for (const h of ['ece', 'boran', 'mira', 'kuzgun']) f['y_' + h] = 1; delete f.o_altin;
-  const yad = S?.yad || {}, kat = yad.kese ? 2 : 1; return { v: 1, dunya: no, tur, varis: 1, day: 1, res: { w: 60 * kat, s: 35 * kat, g: 60 * kat }, b: { ocak: 1 }, pay: {}, up: {}, cards: {}, heroes: { ece: 1, boran: 1, mira: 1, kuzgun: 1 }, flags: f, kills: S?.kills || 0, wall: {}, hearth: 1, charge: 0, saat: 0, insa: [], yad: { ...yad }, usta: { ...(S?.usta || {}) }, gecmis: [...(S?.gecmis || [])] };
+  const yad = S?.yad || {}, kat = yad.kese ? 2 : 1; return { v: 1, dunya: no, tur, varis: 1, day: 1, res: { w: 60 * kat, s: 35 * kat, g: 60 * kat }, b: {}, pay: {}, up: {}, cards: {}, heroes: { ece: 1, boran: 1, mira: 1, kuzgun: 1 }, flags: f, kills: S?.kills || 0, wall: {}, hearth: 1, charge: 0, saat: 0, insa: [], yad: { ...yad }, usta: { ...(S?.usta || {}) }, usta0: { ...(S?.usta || {}) }, gecmis: [...(S?.gecmis || [])] };
 }

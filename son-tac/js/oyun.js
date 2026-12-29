@@ -29,8 +29,8 @@ export const NEWGAME = () => ({ v: 1, day: 1, res: { w: 0, s: 0, g: 0 }, b: {}, 
 export class Game {
   constructor(eng, pack, world, fx, ses) {
     Object.assign(this, { e: eng, p: pack, w: world, fx, ses }); this.units = []; this.shots = []; this.pick = []; this.zones = []; this.time = 0; this.speed = 1; this.paused = true; this.phase = 'gunduz'; this.builds = {}; this.saha = {}; this.pads = {}; this.joy = { x: 0, y: 0, on: false }; this.ev = {}; this.guide = null; this.T3 = THREE; this.cs = null; this.lampOn = true;
-    this.crowds = {}; const mx = { kral: 1, asker: 26, ece: 1, boran: 1, mira: 1, kuzgun: 1, okcu: 26, koylu: 26, koylu2: 14, i_er: 120, i_okcu: 44, i_zirh: 36, i_buyucu: 26, i_kral: 1, cadi: 3 }, YAKIN = { kral: 1, ece: 1, boran: 1, mira: 1, kuzgun: 1 }, KIM = { cadi: 'i_buyucu', golge: 'kuzgun', g_mira: 'mira', g_boran: 'boran', g_kral: 'kral' };
-    if (NO > 1) { delete mx.cadi; delete mx.i_kral; for (const t in D.ENEMY) { const m = D.ENEMY[t].m; mx[m] ||= YARATIK.includes(m) ? 56 : m === 'golge' ? 24 : 6; } }
+    this.crowds = {}; const mx = { kral: 1, asker: 26, ece: 1, boran: 1, mira: 1, kuzgun: 1, okcu: 26, koylu: 26, koylu2: 14, i_er: 120, i_okcu: 44, i_zirh: 36, i_buyucu: 26, i_kral: 1, cadi: 3 }, YAKIN = { kral: 1, ece: 1, boran: 1, mira: 1, kuzgun: 1 }, KIM = { cadi: 'i_buyucu', golge: 'kuzgun', g_mira: 'mira', g_boran: 'boran', g_kral: 'kral', zumrut: 'koylu2', marti: 'koylu', demir: 'koylu2', findik: 'koylu2' };
+    for (const r of W.rehber || []) mx[r[0]] = 2; if (NO > 1) { delete mx.cadi; delete mx.i_kral; for (const t in D.ENEMY) { const m = D.ENEMY[t].m; mx[m] ||= YARATIK.includes(m) ? 56 : m === 'golge' ? 24 : 6; } }
     for (const k in mx) this.crowds[k] = YARATIK.includes(k) ? new Yaratik(k, mx[k], eng.scene) : pack.crowd(KIM[k] || k, mx[k], eng.scene, k === 'kral' ? 'vec3(2.6,.9,.12)' : undefined, { giysi: (g, b) => giydir(g, k, b), kenar: YAKIN[k] ? 2.6 : 1 });
     this.env = {}; const g = ENV.ayaz; for (const k in g) this.env[k] = g[k].clone ? g[k].clone() : Array.isArray(g[k]) ? [...g[k]] : g[k]; this.envTo = 'ayaz'; this.envSp = 1;
     this.group = new THREE.Group(); eng.scene.add(this.group); this.ringT = 0; this.gate = {}; this.beacon();
@@ -82,6 +82,7 @@ export class Game {
   villagers() {
     for (const u of this.units) if (u.vil && !u.ust) u.gone = true; this.units = this.units.filter(u => !u.gone); const S = this.S, o = { vil: true, sp: 2.2, run: 'Walking_A', idle: 'Unarmed_Idle', hp: 9999, max: 9999, hide: this.phase === 'gece' }, n = Math.min(10, ['ev1', 'ev2', 'ev3', 'degirmen', 'asevi', 'pazar'].reduce((a, k) => a + (S.b[k] ? 2 : 0), 0));
     for (let i = 0; i < n; i++) { const a = rnd(0, 6.28), u = this.spawnUnit(i % 2 ? 'koylu2' : 'koylu', 'A', Math.sin(a) * 7, Math.cos(a) * 7, { ...o, sc: i % 5 === 4 ? .68 : .9, wt: rnd(0, 4) }); u.tx = u.x; u.tz = u.z; }
+    for (const [m, sc, q] of W.rehber || []) if (S.flags['q_' + q]) { const a = rnd(0, 6.28), u = this.spawnUnit(m, 'A', Math.sin(a) * 6, Math.cos(a) * 6, { ...o, sc, kisi: m, wt: rnd(0, 4) }); u.tx = u.x; u.tz = u.z; } // diyarın rehberi köyde dolaşır
     // üreten yapıların işçileri: bir uçta çalışır, öbür uca yük taşır
     let i = 0; for (const id in this.builds) { const b = D.BUILD[id]; if (!b.uret || b.tax) continue; for (let j = 0; j < (S.b[id] > 2 ? 2 : 1); j++) { const y = [[b.x + (j ? 1 : -1) * (b.r + .75), b.z + .7], [b.x + (j ? -.8 : 1.1), b.z + b.r + 1.1]], u = this.spawnUnit(i++ % 2 ? 'koylu' : 'koylu2', 'A', ...y[0], { ...o, sc: .9, is: y, isB: [b.x, b.z], yr: 0, wt: rnd(1, 4), vt: rnd(0, 1), ses: b.uret[0].w ? 'balta' : 'kazma' }); u.tx = u.x; u.tz = u.z; } }
   }
