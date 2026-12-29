@@ -132,7 +132,7 @@ svg.s { width: 1em; height: 1em; display: block; fill: currentColor; flex: none;
 .beceri .oto { position: absolute; z-index: 2; right: -5px; bottom: -5px; width: 22px; height: 22px; display: grid; place-items: center; font-size: 15px; border-radius: 50%; color: #17121b; background: #ffd36b; box-shadow: 0 0 0 2px #17121b; } .beceri .oto .s { animation: don 5s linear infinite; }
 @keyframes don { to { transform: rotate(1turn); } }
 .beceri .yol .t { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; font-size: 21px; font-weight: 900; text-shadow: 0 1px 3px #000, 0 0 5px #000; }
-.beceri .isaret::before, .parlat::before { content: ""; position: absolute; inset: -8px; border-radius: inherit; border: 4px solid var(--altin); animation: dalga 1.1s infinite; }
+.beceri .isaret::before, .parlat::before { content: ""; position: absolute; inset: -5px; border-radius: inherit; border: 4px solid var(--altin); animation: dalga 1.1s infinite; }
 .hizli { position: absolute; right: calc(110px + var(--sag)); top: calc(54px + var(--ust)); width: 52px; height: 32px; padding: 0; border-radius: 9px; font-size: 19px; font-weight: 900; background: rgba(23, 18, 27, .8); color: var(--kagit); box-shadow: inset 0 0 0 2px rgba(255, 226, 173, .3); }
 #hud.gece .hizli { right: calc(8px + var(--sag)); }
 .hizli.on { background: var(--kor2); box-shadow: inset 0 0 0 2px var(--altin); }

@@ -95,7 +95,7 @@ export const NIGHTS = [null,
 // Zorluk eğrisi: ilk iki gece öğretici, sonra kalabalık ve dayanıklılık birlikte artar
 const sert = (n) => Math.max(0, Math.min(1, (n - 3) / 7)); // birlikler, üretim ve yeni bölgeler geldikçe düşman da güçlenir
 const uzun = (n) => Math.max(0, Math.min(1, (n - 2) / 8)); // uzun günlerin getirdiği fazladan kaynağı karşılar
-const usta = (n) => 1 + .035 * Math.max(0, Math.min(n, 14) - 6); // yalnız yapılara güvenen köy geç gecelerde zorlanır, kralın savaşması fark yaratır
+const usta = (n) => (1 + .035 * Math.max(0, Math.min(n, 14) - 6)) * (n > 15 ? 1.3 + .1 * Math.min(n - 16, 8) : 1); // yalnız yapılara güvenen köy geç gecelerde zorlanır, kralın savaşması fark yaratır
 export const ZOR = { hp: (n) => (1 + .24 * (n - 1) + .026 * (n - 1) ** 2) * (1 + sert(n)) * (1 + .15 * uzun(n)) * usta(n), dmg: (n) => (1 + .14 * (n - 1) + .006 * (n - 1) ** 2) * (1 + .5 * sert(n)) * (1 + .12 * uzun(n)), adet: (n) => n < 3 ? 1 : 1.14 + .035 * Math.min(n, 15), hiz: (n) => 1 + .012 * Math.min(n, 20), altin: (n) => 1 + .012 * n, boss: 1.9 };
 export function gece(n) {
   const w = (n <= LAST ? NIGHTS[n] : endless(n)).map(a => [...a]), k = ZOR.adet(n); let son = 0; for (const a of w) { if (ENEMY[a[2]].boss) continue; a[3] = Math.round(a[3] * k); a[4] /= Math.sqrt(k); son = Math.max(son, a[0] + a[3] * a[4]); }

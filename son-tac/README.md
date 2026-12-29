@@ -37,6 +37,7 @@ Parmağını sürükle ya da WASD ile yürü. Bilgisayarda M haritayı, O orduyu
 | `js/bolge.js` | Harita bölgeleri, yol bulma, kaynak türleri |
 | `js/arayuz.js`, `js/panel.js`, `css/` | Arayüz; yapı, pazar, ordu ve harita ekranları |
 | `js/motor.js`, `js/dunya.js`, `js/efekt.js` | Çizim motoru, dünya, efektler |
+| `js/kiyafet.js` | Karakterlerin renkleri, saçları ve eklentileri |
 | `js/ses.js`, `sfx/` | Ses |
 | `tools/` | Modelleri paketleyen, ikonları çizen ve sesleri üreten betikler |
 
