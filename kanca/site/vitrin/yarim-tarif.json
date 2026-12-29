@@ -123,7 +123,18 @@
     "1": {
       "baslik": "Üçüncü Sabah",
       "planlar": [
-        {"t": "soz", "kim": "Yusuf", "duygu": "sakin", "soz": "Üç sabahtır giriyorsun. Bu sefer çay koydum.", "cekim": "yakin", "mekan": "lokanta", "muzik": "ask", "kz": [0.08, 0.29, 0.85, 1.87, 1.97, 2.43, 2.65], "nesne": "cay", "nesneYer": "on"},
+        {
+          "t": "soz",
+          "kim": "Yusuf",
+          "duygu": "sakin",
+          "soz": "Üç sabahtır giriyorsun. Bu sefer çay koydum.",
+          "cekim": "yakin",
+          "mekan": "lokanta",
+          "muzik": "ask",
+          "nesne": "cay",
+          "nesneYer": "on",
+          "kz": [0.08, 0.29, 0.85, 1.87, 1.97, 2.43, 2.65]
+        },
         {
           "t": "soz",
           "kim": "Cemre",

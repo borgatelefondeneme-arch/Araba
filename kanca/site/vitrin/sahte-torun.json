@@ -167,7 +167,18 @@
           "mekan": "yali",
           "kz": [0.07, 0.73, 1.2, 2.1, 2.45, 2.79]
         },
-        {"t": "soz", "kim": "Mert", "duygu": "mutlu", "soz": "Dibini sıyırırım babaannem.", "cekim": "yakin", "karsi": "Mualla", "mekan": "yali", "kz": [0.09, 0.49, 0.95], "nesne": "kase", "nesneYer": "on"},
+        {
+          "t": "soz",
+          "kim": "Mert",
+          "duygu": "mutlu",
+          "soz": "Dibini sıyırırım babaannem.",
+          "cekim": "yakin",
+          "karsi": "Mualla",
+          "mekan": "yali",
+          "nesne": "kase",
+          "nesneYer": "on",
+          "kz": [0.09, 0.49, 0.95]
+        },
         {
           "t": "esya",
           "esya": "corba",
@@ -321,7 +332,7 @@
           "cekim": "gogus",
           "karsi": "Mualla",
           "mekan": "yali",
-          "kz": [0.07, 0.4]
+          "kz": [0.06, 0.33]
         },
         {
           "t": "soz",
@@ -528,7 +539,18 @@
           "mekan": "yatakodasi",
           "kz": [0.06, 0.37, 0.97, 1.51, 1.63, 2.01]
         },
-        {"t": "soz", "kim": "Handan", "duygu": "sinsi", "soz": "Bu akşamkini kattım. Tepsiyi siz götürdünüz ya.", "cekim": "yakin", "mekan": "yatakodasi", "efekt": "carpma", "kz": [0.07, 0.29, 0.87, 2.09, 2.53, 2.73, 3.41], "nesne": "ilac", "nesneYer": "on"},
+        {
+          "t": "soz",
+          "kim": "Handan",
+          "duygu": "sinsi",
+          "soz": "Bu akşamkini kattım. Tepsiyi siz götürdünüz ya.",
+          "cekim": "yakin",
+          "mekan": "yatakodasi",
+          "efekt": "carpma",
+          "nesne": "ilac",
+          "nesneYer": "on",
+          "kz": [0.07, 0.29, 0.87, 2.09, 2.53, 2.73, 3.41]
+        },
         {
           "t": "soz",
           "kim": "Mualla",
@@ -563,7 +585,20 @@
           "efekt": "kalp",
           "muzik": "sus"
         },
-        {"t": "soz", "kim": "Mualla", "duygu": "sakin", "soz": "Torunum ne derse o olur. İçeyim mi?", "cekim": "yakin", "karsi": "Mert", "karsiDuygu": "saskin", "mekan": "yali", "efekt": "karart", "kz": [0.06, 0.51, 0.65, 1.17, 1.31, 2.18, 2.64], "nesne": "kase", "nesneYer": "on"}
+        {
+          "t": "soz",
+          "kim": "Mualla",
+          "duygu": "sakin",
+          "soz": "Torunum ne derse o olur. İçeyim mi?",
+          "cekim": "yakin",
+          "karsi": "Mert",
+          "karsiDuygu": "saskin",
+          "mekan": "yali",
+          "efekt": "karart",
+          "nesne": "kase",
+          "nesneYer": "on",
+          "kz": [0.06, 0.51, 0.65, 1.17, 1.31, 2.18, 2.64]
+        }
       ],
       "son": {
         "soru": "Kaşık havada, Handan kapıda. \"İçme\" derse Mert'in foyası da ortaya çıkar. Mert ne yapsın?",

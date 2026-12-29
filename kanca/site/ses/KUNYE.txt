@@ -5,18 +5,26 @@ Sesler yalnız yazılı tariflerden tasarlandı; her karakterin sabit referans k
 
 Model:   VoxCPM2 (openbmb/VoxCPM2, OpenBMB), 2B parametre, 48 kHz
 Lisans:  Apache-2.0  https://huggingface.co/openbmb/VoxCPM2
-Üretim:  28.12.2026, internete çıkmadan, işlemci üzerinde
+Üretim:  28-29.12.2026, internete çıkmadan, işlemci üzerinde
 
 Sesler ve tasarım tarifleri (İngilizce istem):
 - Defne: A Turkish woman in her late twenties with a low, slightly husky alto voice. Dry, guarded, understated, as if hiding a wound. Natural film acting, close microphone, quiet room.
 - Nalan: A Turkish lady in her late fifties, well-off and elegant, composed mature voice of medium-high pitch, warm on the surface, measured pace, polished diction, realistic drama acting, quiet room
 - Deniz: Adult woman, low-pitched dark smoky voice, soft-spoken, unhurried, steady and grave, speaks at low volume with quiet certainty
-- Nermin ve Mualla: Old grandmother, seventy-five, low-pitched weathered grainy voice, slow and self-assured, wise, wry, matriarch who never raises her voice
+- Nermin: Old grandmother, seventy-five, low-pitched weathered grainy voice, slow and self-assured, wise, wry, matriarch who never raises her voice
 - Mert: A Turkish man, 28, light quick baritone voice, charming con man, lively, playful, a smile in the voice, fast talker, natural comedy acting, quiet room
 - Handan: Woman in her mid forties, elegant cold executive, low clean voice, courteous but chilling, controlled and exact
 - Cemre: Young woman in her mid twenties, spirited, playful, clear high voice with a bit of attitude, talks like someone raised on the street, friendly and bold
 - Yusuf: A Turkish man, 32, deep low bass-baritone voice, soft-spoken, gentle, restrained, says little and holds the rest back, intimate close microphone, romantic drama acting
 - Halil: Old grandfather, seventy-five, rough raspy weathered voice, grumpy and proud with a soft heart, speaks in short firm phrases
+- Tolga: A Turkish man, 31, warm medium-pitched tenor voice, naive, earnest, soft-hearted, a little awkward, open and honest, natural romantic comedy acting, quiet room
+- İpek: A Turkish woman, 27, bright cheerful voice of medium-high pitch, outspoken, witty, quick, a laugh in the voice, natural romantic comedy acting, quiet room
+- Cevdet: A Turkish man, 58, very deep heavy bass voice, dry, slow, quiet authority, never raises his voice, menacing calm, realistic drama acting, quiet room
+- Hikmet: An elderly Turkish man, 72, warm tired gentle voice, slightly hoarse with age, slow, humble, kind-hearted grandfather, realistic drama acting, quiet room
+- Mualla: Elegant wealthy woman in her mid sixties, low smooth mature voice, composed and chilly, dry wit, exact, self-made, speaks quietly and finally
+- Müzeyyen: Woman in her early sixties, crisp authoritative teacher's voice, exact, brisk, a warm heart under the sternness, slightly aged
+- Leman: Woman in her mid fifties, low-pitched cool velvety voice, steel under perfect manners, short calm sentences, speaks quietly, unhurried and unblinking
+- Uğur: A Turkish man, 40, soft mellow light baritone voice, bashful, respectful, hesitant, speaks like a shy pupil to his teacher, gentle, realistic drama acting, quiet room
 
 Denetim (yalnız ölçüm, yayına girmez):
 Whisper large-v3-turbo (MIT), wav2vec2-xls-r-300m-cv8-turkish (Apache-2.0), WeSpeaker ResNet34-LM (CC-BY-4.0), UTMOS22 (MIT), DNSMOS (Microsoft DNS-Challenge)
