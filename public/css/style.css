@@ -305,7 +305,7 @@ body.adgoster #giris-yazi { opacity: 1; transform: none; bottom: calc(92px + var
   @keyframes poptsol { 0% { opacity: 0; transform: translate(-50%, 0) scale(.8); } 12% { opacity: 1; transform: translate(-50%, 0); } 78% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 0); } }
   #hud.nogas::after { bottom: calc(14px + var(--safe-b)); }
 }
-@media (orientation: landscape) and (max-height: 560px) { .banner { top: 13%; font-size: 1.6rem; } #pop { top: 22%; font-size: 1.3rem; } #pop.altin, #pop.buz { font-size: 1.45rem; } #pop.alta { top: calc(134px + var(--safe-t)); } }
+@media (orientation: landscape) and (max-height: 560px) { .banner { top: 18%; font-size: 1.6rem; } #pop { top: 21%; font-size: 1.3rem; } #pop.altin, #pop.buz { font-size: 1.45rem; } #pop.alta { top: calc(134px + var(--safe-t)); } }
 .hud-rank.soz { font-size: 1.5rem; right: calc(16px + env(safe-area-inset-right, 0px)); }
 @media (orientation: portrait) { #pop.yan { top: 22%; } } /* uçan arabanın üstüne binmez */
 /* sakin kamerada bölge adı görünürken alttaki düğmeler çekilir, üst üste binmez */
