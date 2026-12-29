@@ -7,7 +7,7 @@ import { Net } from './net.js';
 import { CARS, UPGRADES, MAX_UPG, upgradeCost, carStats, LEVELS, PAINTS, FINISHES, RIMS, SPOILERS, NEONS, DECALS, TINTS, defaultCustom } from './data.js';
 import { FOCUS } from './mods.js';
 import { save, persist, resetSave } from './save.js';
-import { initAudio, setSound, sfx, playMusic, setMusic } from './audio.js';
+import { sesBekle, engineStop, initAudio, setSound, sfx, playMusic, setMusic } from './audio.js';
 import { preloadModels, raceModel } from './cars.js';
 import { trafficSet } from './track.js';
 import { preloadWorld } from './world.js';
@@ -94,7 +94,7 @@ function renderGarage(highlight) {
   act.appendChild(b);
   // sekmeler
   const tabs = $('g-tabs'); tabs.innerHTML = '';
-  for (const [id, label] of TABS) { const t = document.createElement('button'); t.className = 'tab' + (gtab === id ? ' on' : ''); t.textContent = label; t.onclick = () => { gtab = id; preview = {}; sfx.click(); showroom.focus(FOCUS[id === 'up' ? 'paint' : id]); renderGarage(); }; tabs.appendChild(t); }
+  for (const [id, label] of TABS) { const t = document.createElement('button'); t.className = 'tab' + (gtab === id ? ' on' : ''); t.textContent = label; t.onclick = () => { gtab = id; preview = {}; sfx.click(); showroom.focus(FOCUS[id === 'up' ? 'paint' : id]); renderGarage(); }; tabs.appendChild(t); if (gtab === id) requestAnimationFrame(() => { tabs.scrollLeft = t.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - t.offsetWidth) / 2; }); }
   const body = $('g-body'); body.innerHTML = '';
   const fixed = car.colors.length === 1 && car.colors[0] === 'orig';
   if (gtab === 'up') {
@@ -159,6 +159,7 @@ function showTry(car, field, it, owned) {
   if (!owned) { buy.textContent = 'Önce arabayı satın al'; buy.disabled = true; }
   else if (has) { buy.textContent = 'Uygula'; }
   else { buy.innerHTML = `Satın al ★ ${it.price}${eksik({ stars: it.price })}`; buy.disabled = save.stars < it.price; }
+  if (owned) { const s = document.createElement('small'); s.className = 'secili'; s.textContent = it.name; buy.prepend(s); }
   buy.onclick = () => {
     if (!has) { if (save.stars < it.price) return; pay({ stars: it.price }); save.items[field + ':' + it.id] = true; }
     (save.custom[car.id] ||= {})[field] = it.id; persist(); preview = {}; sfx.buy(); toast(`${it.name} takıldı! ✨`); renderGarage(field);
@@ -209,7 +210,7 @@ async function startRace(level, o) {
   $('loading').classList.remove('hidden');
   for (const s of ['home', 'map', 'garage', 'mp', 'settings']) $(s).classList.add('hidden');
   $('wallet').classList.add('hidden'); document.body.classList.remove('menu-bg');
-  odakBirak(); screen = 'race'; raceMode = o; currentLevel = level; paused = false; document.body.classList.remove('durdu');
+  odakBirak(); screen = 'race'; raceMode = o; currentLevel = level; paused = false; sesBekle(false); document.body.classList.remove('durdu');
   const car = carById(save.car);
   const players = (o.players || []).map(p => ({ ...p, model: raceModel(carById(p.car).type) }));
   const rivals = o.mp ? [] : level.mode === 'police' ? [] : rivalsFor(level);
@@ -231,6 +232,7 @@ async function startRace(level, o) {
   if (o.waitGo) { if (mpGo) race.go((mpGo.countdown || 3500) / 1000); else net.send({ t: 'ready' }); }
 }
 function raceEnded(r) {
+  engineStop(); sfx.sirenStop(); // sonuç kartında motor ve siren susar
   if (raceMode.mp) { showMpResults(r, mpBitti); return; }
   const l = currentLevel, firstTime = r.success && !save.levels[l.n];
   let bonusStars = 0, bonusDia = 0;
@@ -254,13 +256,13 @@ function raceEnded(r) {
 // ödül sayarak artar
 function say() { for (const e of document.querySelectorAll('#r-body [data-say]')) { const n = +e.dataset.say, t0 = performance.now(), f = () => { const k = Math.min(1, (performance.now() - t0) / 800); e.textContent = '+' + Math.round(n * (1 - (1 - k) ** 3)); if (k < 1 && e.isConnected) requestAnimationFrame(f); }; f(); } }
 function exitRace(to) {
-  if (race) { race.dispose(); race = null; } paused = false; document.body.classList.remove('durdu');
+  if (race) { race.dispose(); race = null; } paused = false; sesBekle(false); document.body.classList.remove('durdu');
   for (const id of ['result', 'pause']) $(id).classList.add('hidden');
   show(to);
 }
 function togglePause(on) {
   if (!race || (on && !['run', 'countdown', 'wait'].includes(race.state))) return;
-  const mp = raceMode.mp; paused = on && !mp; race.paused = on; kameraYaz(); $('p-title').textContent = mp ? 'Yarış sürüyor!' : 'Durduruldu'; $('p-retry').classList.toggle('hidden', mp); $('p-map').textContent = mp ? 'Yarıştan Çık' : 'Haritaya Dön'; sesYaz(); $('pause').classList.toggle('hidden', !on); document.body.classList.toggle('durdu', paused); if (on) odakVer('pause'); else odakBirak();
+  const mp = raceMode.mp; paused = on && !mp; race.paused = on; sesBekle(paused); kameraYaz(); $('p-title').textContent = mp ? 'Yarış sürüyor!' : 'Durduruldu'; $('p-retry').classList.toggle('hidden', mp); $('p-map').textContent = mp ? 'Yarıştan Çık' : 'Haritaya Dön'; sesYaz(); $('pause').classList.toggle('hidden', !on); document.body.classList.toggle('durdu', paused); if (on) odakVer('pause'); else odakBirak();
 }
 $('hud-pause').onclick = () => togglePause(true);
 function sesYaz() { $('p-ses').textContent = save.sound ? '🔊 Ses: Açık' : '🔇 Ses: Kapalı'; }
@@ -348,7 +350,7 @@ function renderMpRoom() {
   sel.innerHTML = LEVELS.filter(l => l.n <= maxL).map(l => `<option value="${l.n}">Bölüm ${l.n} – ${l.regionName}</option>`).join('');
   sel.value = mpRoom.level; sel.disabled = !host;
   const need = Math.max(1, mpRoom.need || 1), n = mpRoom.players.length, full = n >= need;
-  $('mp-invite').classList.toggle('hidden', !host);
+  $('mp-invite').classList.toggle('hidden', !host || full);
   $('mp-count').innerHTML = `Oyuncular: <b>${n} / ${need}</b>`;
   $('mp-start').classList.toggle('hidden', !host);
   $('mp-start').disabled = !full; $('mp-start').style.opacity = full ? 1 : 0.45;

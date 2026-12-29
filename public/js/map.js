@@ -44,10 +44,10 @@ export function renderMap(wrap, save, onPick) {
   path(); ctx.setLineDash([10, 12]); ctx.strokeStyle = '#ffd54f'; ctx.lineWidth = 2.5; ctx.stroke(); ctx.setLineDash([]);
   // bölge başlıkları
   REGIONS.forEach((reg, ri) => {
-    const [, y1] = regionY(ri); const y = y1 + 34;
+    const [, y1] = regionY(ri), y = y1 + 34, sagda = pts[Math.min(pts.length, (ri + 1) * LEVELS_PER_REGION) - 1].x > W / 2; // düğmenin karşı tarafına
     ctx.font = 'bold 20px system-ui, sans-serif'; const tw = ctx.measureText(reg.name).width + 36;
-    ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.roundRect(W - tw - 14, y - 18, tw, 36, 18); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(reg.name, W - tw / 2 - 14, y + 1);
+    ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.beginPath(); const x0 = sagda ? 14 : W - tw - 14; ctx.roundRect(x0, y - 18, tw, 36, 18); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(reg.name, x0 + tw / 2, y + 1);
   });
   // bölüm düğmeleri
   let current = null;
@@ -63,7 +63,7 @@ export function renderMap(wrap, save, onPick) {
   if (current) {
     const car = document.createElement('div'); car.className = 'map-car'; car.textContent = '🚗';
     car.style.left = current.x + 'px'; car.style.top = (current.y - 52) + 'px'; inner.appendChild(car);
-    requestAnimationFrame(() => { wrap.scrollTop = current.y - wrap.clientHeight * 0.6; });
+    requestAnimationFrame(() => { const h = wrap.clientHeight; wrap.scrollTop = current.y - Math.max(92, Math.min(h * 0.6, h - STEP - 62)); /* az önce bitirilen bölüm ve yıldızları da görünür */ });
   }
 }
 

@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { assetURL } from './assets.js';
+import { makeBlobShadow } from './textures.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 // Grab3D modelleri: CC0 (grab3d.com). CarConcept: Khronos glTF Sample Assets, CC-BY 4.0 (Darmstadt Graphics Group / Eric Chadwick).
@@ -141,10 +142,18 @@ function prepare(key, scene) {
   };
   // boya rengi tespiti (Grab3D: doku atlasındaki baskın renk)
   if (!meta.concept && !meta.fixed) outer.userData.paint = detectPaint(scene);
+  if (key === 'fire-truck') koyuKirmizi(scene);
   ready.set(key, outer);
   return outer;
 }
 
+// itfaiye altın saat ışığında somona dönmesin: dokudaki kırmızılar koyulaşır ve doygunlaşır
+function koyuKirmizi(scene) {
+  const gor = new Map(); scene.traverse(o => { const m = o.isMesh && o.material, im = m?.map?.image; if (!im) return; if (gor.has(m.map)) { m.map = gor.get(m.map); return; }
+    try { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); const D = x.getImageData(0, 0, c.width, c.height), d = D.data;
+      for (let i = 0; i < d.length; i += 4) { const r = d[i], k = r > 60 ? Math.min(1, Math.max(0, ((r - Math.max(d[i + 1], d[i + 2])) / r - 0.35) / 0.25)) : 0; if (k) { d[i] = r * (1 - 0.2 * k); d[i + 1] *= 1 - 0.7 * k; d[i + 2] *= 1 - 0.6 * k; } }
+      x.putImageData(D, 0, 0); const t = m.map.clone(); t.image = c; t.source = new THREE.Source(c); t.needsUpdate = true; gor.set(m.map, t); m.map = t; } catch (e) { console.warn('itfaiye', e); } });
+}
 function bodyMaterial(scene) { let b = null; scene.traverse(o => { if (o.isMesh && (o.material.name || '').toLowerCase().includes('body_pbr')) b = o.material; }); return b; }
 function rgb2hsv(r, g, b) { const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; let h = 0; if (d) { h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360; } return [h, mx ? d / mx : 0, mx]; }
 function imgToCanvas(img, size) { const c = document.createElement('canvas'); c.width = c.height = size; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, size, size); return c; }
@@ -308,7 +317,7 @@ export function spinWheels(car, dist) {
 // trafik araçları için ucuz yumuşak gölge
 let blobTex = null;
 function shadowBlob(ud) {
-  if (!blobTex) { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const g = x.createRadialGradient(32, 32, 4, 32, 32, 32); g.addColorStop(0, 'rgba(0,0,0,0.7)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); blobTex = new THREE.CanvasTexture(c); }
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(ud.halfW * 2.5, ud.halfL * 2.3), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false }));
+  if (!blobTex) blobTex = makeBlobShadow();
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(ud.halfW * 2.6, ud.halfL * 2.4), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false }));
   m.rotation.x = -Math.PI / 2; m.position.y = 0.03; return m;
 }

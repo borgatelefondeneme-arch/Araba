@@ -255,6 +255,13 @@ export function patch(m, kind, theme, q) {
       .replace('#include <normal_fragment_maps>', `vec3 nF = normal;\n#include <normal_fragment_maps>\n normal = normalize( mix( normal, nF, clamp( tFlat + tWet * ${kind === 'lake' ? '0.' : '.6'} + tCov * .55, 0., 1. ) ) + ( viewMatrix * vec4( - tG.x, 0., tG.y, 0. ) ).xyz );${q.lite ? '' : `\n if ( nr > .01 ) normal = tkBump( normal, tH, nr );`}`)
       .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n' + (q.lite ? '' : LIGHTS) + (q.fx && (kind === 'lake' || theme === 'city' && kind === 'road') ? REFL('tWet', kind === 'lake' ? (theme === 'snow' ? '1.2' : '.4') : 'mix( 3.2, .5, tFlat )') : ''))
       .replace('#include <opaque_fragment>', (theme === 'snow' && kind === 'ground' ? '#if NUM_DIR_LIGHTS > 0\n outgoingLight += directionalLights[ 0 ].color * tGl * 1.6 * saturate( dot( reflectedLight.directDiffuse, vec3( 1.2 ) ) );\n#endif\n' : '') + '#include <opaque_fragment>');
+    if (theme === 'snow' && lv) f = f.replace('#include <fog_fragment>', `#include <fog_fragment>
+ { float uz = smoothstep( 80., 240., length( vWP - cameraPosition ) ) * smoothstep( 5., 30., vWP.y ); if ( uz > .01 ) { // uzak dağlar: güneşli kar, gölgeli yamaç ve kaya damarı (düz karton gibi durmasın)
+  float n = texture2D( uN, vec2( vWP.x + vWP.z, vWP.y * 1.7 ) * .011 ).b * .62 + texture2D( uN, vec2( vWP.x - vWP.z, vWP.y * 2.2 ) * .037 ).b * .38, l = .3;
+  #if NUM_DIR_LIGHTS > 0
+   l = dot( normal, directionalLights[ 0 ].direction );
+  #endif
+  gl_FragColor.rgb *= mix( vec3( 1. ), mix( vec3( .60, .67, .84 ), vec3( 1.12, 1.07, 1.02 ), smoothstep( -.2, .5, l ) ) * mix( 1., .76, smoothstep( .4, .68, n ) ), uz * .85 ); } }`);
     if (!q.lite && (theme === 'snow' || theme === 'desert')) f = f.replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + SSS);
     s.fragmentShader = f;
   };

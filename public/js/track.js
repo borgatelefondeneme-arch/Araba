@@ -32,6 +32,7 @@ function modelObstacle(kind) {
   g.userData = OBST[kind]; return g;
 }
 
+function haleT() { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 1, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.3, 'rgba(255,255,255,.35)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); }
 // ---------- Paylaşılan malzeme ve geometriler ----------
 let R = null;
 function res() {
@@ -53,7 +54,7 @@ function res() {
   const coneGeo = new THREE.ConeGeometry(0.28, 0.75, 16); coneGeo.translate(0, 0.375, 0);
   const M = (o) => new THREE.MeshStandardMaterial(o);
   R = {
-    stripeMat: M({ map: stripeT, roughness: 0.5 }), metal: M({ color: 0x8a9099, metalness: 0.8, roughness: 0.4 }),
+    stripeMat: M({ map: stripeT, roughness: 0.5 }), stripeGece: M({ map: stripeT, roughness: 0.5, emissive: 0xffffff, emissiveMap: stripeT, emissiveIntensity: 0.55 }), lambaGece: M({ color: 0xffb300, emissive: 0xff9100, emissiveIntensity: 3 }), haleGece: new THREE.SpriteMaterial({ map: haleT(), color: 0xffa726, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }), metal: M({ color: 0x8a9099, metalness: 0.8, roughness: 0.4 }),
     cone: M({ color: 0xff5a00, roughness: 0.55 }), coneBand: M({ color: 0xf2f2f2, roughness: 0.4 }), coneGeo,
     hay: M({ color: 0xd8b45c, roughness: 1 }), wood: M({ color: 0x7a5534, roughness: 0.9 }), woodEnd: M({ color: 0xc9a36b, roughness: 0.9 }),
     rock: M({ color: 0x8c6a4c, roughness: 0.95, flatShading: true }), snow: M({ color: 0xffffff, roughness: 0.55 }), coal: M({ color: 0x111111 }), carrot: M({ color: 0xff7a00 }),
@@ -135,6 +136,20 @@ function addPoliceLights(car) {
   if (!copGlow) { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const g = x.createRadialGradient(32, 32, 2, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.35, 'rgba(255,255,255,.45)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); copGlow = new THREE.CanvasTexture(c); }
   const mk = (col, xo) => { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.14, 0.25), new THREE.MeshBasicMaterial({ color: col })); const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: copGlow, color: col, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); s.scale.setScalar(3); g.add(b, s); g.position.set(xo, car.userData.height - 0.05, 0); car.add(g); return g; };
   car.userData.cop = [mk(0xff2020, -0.25), mk(0x3070ff, 0.25)];
+}
+// Polis barikatı: yola çapraz park etmiş polis arabası, önünde dubalar ve yanıp sönen lambalı bariyer (kovalayan polisle karışmaz)
+function makeBarikat(T) {
+  const S = res(), g = new THREE.Group(), c = buildCar('police-car', 'orig', { lite: true }); T.gece?.(c); addPoliceLights(c); g.add(c);
+  for (const x of [-1.5, 1.5]) { const k = (propReady('traffic-cone') && propObject('traffic-cone', { h: 0.75 })) || mesh(S.coneGeo, S.cone); k.position.set(x, 0, 3.5); g.add(k); }
+  const p = mesh(new THREE.BoxGeometry(1.9, 0.36, 0.1), T.level?.theme === 'city' ? S.stripeGece : S.stripeMat, 0, 0.72, 3.1); g.add(p); for (const x of [-0.75, 0.75]) g.add(mesh(new THREE.BoxGeometry(0.07, 0.9, 0.07), S.metal, x, 0.45, 3.1), mesh(new THREE.BoxGeometry(0.07, 0.05, 0.6), S.metal, x, 0.03, 3.1));
+  const l = mesh(new THREE.SphereGeometry(0.11, 10, 8), new THREE.MeshStandardMaterial({ color: 0xffb300, emissive: 0xff8f00, emissiveIntensity: 3 }), 0, 1.0, 3.1, false); g.add(l);
+  const u = c.userData; g.userData = { halfW: u.halfW, halfL: u.halfL, height: u.height, cop: u.cop, lamba: l, capraz: c }; return g;
+}
+// Gece yol engelleri: farla parlayan kırmızı-beyaz şerit ve sarı ikaz lambası (karanlıkta uzaktan seçilir)
+function geceIsaret(g, d) {
+  const S = res(), w = d.hw * 2 - 0.25, y = Math.min(d.h * 0.62, 0.72), z = d.hl + 0.03;
+  g.add(mesh(new THREE.BoxGeometry(w, 0.24, 0.05), S.stripeGece, 0, y, z, false));
+  for (const x of [-w / 2 + 0.1, w / 2 - 0.1]) { const m = mesh(new THREE.SphereGeometry(0.1, 10, 8), S.lambaGece, x, d.h + 0.06, 0, false); g.add(m); const s = new THREE.Sprite(S.haleGece); s.scale.setScalar(1.5); s.position.copy(m.position); g.add(s); }
 }
 // Hız şeridi: yerde parlayan ok desenli şerit
 let boostTex = null;
@@ -234,7 +249,7 @@ export function generateLevel(level, seed) {
   addStars(1, L - 70, L - 10);
   ents.push({ kind: 'finish', lane: 1, z: L });
   ents.sort((a, b) => a.z - b.z);
-  for (const e of ents) e.x = LANES[e.lane];
+  for (const e of ents) e.x = LANES[e.lane] + (e.block ? (e.lane - 1) * 0.55 : 0);
   return { ents, totalStars };
 }
 
@@ -255,8 +270,9 @@ export class TrackView {
   spawn(e) {
     let key, obj;
     switch (e.kind) {
-      case 'obst': key = 'o:' + e.type; obj = this.acquire(key, () => makeObstacle(e.type, this.r)); { const { hw, hl, h } = obj.userData; Object.assign(e, { hw, hl, h }); } if (e.type === 'snowman') kardanKoy(obj); break;
-      case 'traffic': key = 't:' + e.ttype + e.color; obj = this.acquire(key, () => { const c = buildCar(e.ttype, e.color, { lite: true }); this.gece?.(c); if (e.ttype === 'police-car') addPoliceLights(c); return c; });
+      case 'obst': key = 'o:' + e.type; obj = this.acquire(key, () => { const o = makeObstacle(e.type, this.r); if (this.level.theme === 'city' && ['jersey', 'cbarrier', 'barrier', 'barrels'].includes(e.type)) geceIsaret(o, OBST[e.type]); return o; }); { const { hw, hl, h } = obj.userData; Object.assign(e, { hw, hl, h }); } if (e.type === 'snowman') kardanKoy(obj); break;
+      case 'traffic': if (e.block) { key = 'barikat'; obj = this.acquire(key, () => makeBarikat(this)); e.hw = 1.8; e.hl = 1.9; e.h = obj.userData.height + 0.15; break; }
+        key = 't:' + e.ttype + e.color; obj = this.acquire(key, () => { const c = buildCar(e.ttype, e.color, { lite: true }); this.gece?.(c); if (e.ttype === 'police-car') addPoliceLights(c); return c; });
         e.hw = obj.userData.halfW; e.hl = obj.userData.halfL; e.h = obj.userData.height + 0.15; break;
       case 'ramp': key = 'ramp'; obj = this.acquire(key, makeRamp); break;
       case 'boost': key = 'boost'; obj = this.acquire(key, makeBoost); break;
@@ -266,7 +282,7 @@ export class TrackView {
       default: key = e.kind; obj = this.acquire(key, () => makeCollectible(e.kind));
     }
     obj.rotation.set(0, 0, 0); obj.scale.setScalar(1);
-    obj.position.set(e.x, e.y || 0, -e.z);
+    obj.position.set(e.x, e.y || 0, -e.z); if (e.block) obj.userData.capraz.rotation.y = Math.floor(e.z) % 2 ? 0.72 : -0.72;
     if (!obj.parent) this.scene.add(obj);
     e.obj = obj; e.key = key; e.alive = true; e.active = false; e.fly = null; e.collectT = 0;
     this.active.push(e);
@@ -275,7 +291,7 @@ export class TrackView {
   warmObjects() {
     const seen = new Set(), out = [];
     for (const e of this.ents) {
-      const key = e.kind === 'obst' ? 'o:' + e.type : e.kind === 'traffic' ? 't:' + e.ttype + e.color : e.kind;
+      const key = e.kind === 'obst' ? 'o:' + e.type : e.kind === 'traffic' ? (e.block ? 'barikat' : 't:' + e.ttype + e.color) : e.kind;
       if (seen.has(key)) continue; seen.add(key);
       const tmp = { ...e }; this.spawn(tmp); this.active.pop();
       tmp.obj.position.set(0, -50, 30 - this.active.length); out.push(tmp);
@@ -303,12 +319,12 @@ export class TrackView {
       } else {
         o.position.z = -e.z;
         if (e.magnet) { o.position.x += (e.magnet.x - o.position.x) * Math.min(1, dt * 12); o.position.y += (e.magnet.y + 1 - o.position.y) * Math.min(1, dt * 12); }
-        if (o.userData.cop) { const b = Math.floor(time * 6 + e.z) % 2 === 0; o.userData.cop[0].visible = b; o.userData.cop[1].visible = !b; }
+        if (o.userData.cop) { const b = Math.floor(time * (this.sakin ? 2 : 6) + e.z) % 2 === 0; if (o.userData.lamba) o.userData.lamba.material.emissiveIntensity = Math.sin(time * 7 + e.z) > 0 ? 4 : 0.5; o.userData.cop[0].visible = b; o.userData.cop[1].visible = !b; }
         if (e.kind === 'boost') o.userData.boost.material.map.offset.y = -time * 1.5;
         if (e.kind === 'star') o.rotation.y = Math.sin(time * 2.5 + e.z * 0.3) * 0.7; // hep kameraya dönük salınır (yandan çubuk gibi görünmesin)
         else if (e.kind === 'diamond') { o.rotation.y = time * 2; if (!e.magnet) o.position.y = e.y + Math.sin(time * 3 + e.z) * 0.15; }
         else if (['magnet', 'nitro', 'shield'].includes(e.kind)) { o.rotation.y = time * 2; o.position.y = e.y + Math.sin(time * 3) * 0.15; }
-        if (e.kind === 'traffic') { spinWheels(o, e.z); }
+        if (e.kind === 'traffic' && !e.block) { spinWheels(o, e.z); }
       }
       if (e.z < dist - (e.kind === 'finish' ? 160 : 25) || (e.fly && e.fly.t !== undefined && (e.fly.t += dt) > 2.5)) { this.despawn(e); this.active.splice(i, 1); }
     }

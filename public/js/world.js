@@ -62,7 +62,7 @@ function roadTextures(L, theme) {
   for (const lx of [-3.4, 0, 3.4]) { const g = x.createLinearGradient(toX(lx - 1.1), 0, toX(lx + 1.1), 0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.3, 'rgba(0,0,0,0.16)'); g.addColorStop(0.5, 'rgba(0,0,0,0.02)'); g.addColorStop(0.7, 'rgba(0,0,0,0.16)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(toX(lx - 1.1), 0, 2.2 * px, H); }
   const mark = (x0, x1, y0, y1, col = '#f1f1ee') => { x.fillStyle = col; x.globalAlpha = 0.93; x.fillRect(toX(x0), y0, (x1 - x0) * px, y1 - y0); x.globalAlpha = 1; };
   for (const e of [-5.2, 5.05]) mark(e, e + 0.15, 0, H);
-  for (const d of [-1.7, 1.7]) { mark(d - 0.07, d + 0.07, 0, H * 0.25); mark(d - 0.07, d + 0.07, H * 0.5, H * 0.75); }
+  const cz = theme === 'city' ? 0.1 : 0.07; for (const d of [-1.7, 1.7]) { mark(d - cz, d + cz, 0, H * 0.25); mark(d - cz, d + cz, H * 0.5, H * 0.75); }
   // kenar: toprak / kar / kaldırım
   const sh = { desert: '#b08c5c', snow: '#e9eef5', city: '#6b6e74', forest: '#5a4a35', village: '#6f6247' }[theme];
   x.fillStyle = sh; x.fillRect(0, 0, toX(-5.75), H); x.fillRect(toX(5.75), 0, W - toX(5.75), H);
@@ -121,7 +121,7 @@ export class World {
     const rt = roadTextures(L, theme), RL = 600;
     for (const t of [rt.map, rt.normal, rt.rough]) if (t) t.repeat.set(1, RL / ROAD.texLen);
     const road = this.road = new THREE.Mesh(new THREE.PlaneGeometry(ROAD.halfWidth * 2, RL), new THREE.MeshStandardMaterial({
-      map: rt.map, normalMap: q.lite ? null : rt.normal, roughnessMap: q.fx ? rt.rough : null, normalScale: new THREE.Vector2(0.9, 0.9), roughness: theme === 'city' ? 0.55 : 1, metalness: 0 })); patch(road.material, 'road', theme, q); if (!q.fx) { rt.map.anisotropy = q.lite ? 2 : 4; if (rt.normal) rt.normal.anisotropy = 2; }
+      map: rt.map, normalMap: q.lite ? null : rt.normal, roughnessMap: q.fx ? rt.rough : null, normalScale: new THREE.Vector2(0.9, 0.9), roughness: theme === 'city' ? 0.55 : 1, metalness: 0 })); if (q.lite && theme === 'city') { road.material.emissive.set(0xffffff); road.material.emissiveMap = rt.map; road.material.emissiveIntensity = 0.13; } /* düşük kalitede gece yolu ve çizgiler seçilsin */ patch(road.material, 'road', theme, q); if (!q.fx) { rt.map.anisotropy = q.lite ? 2 : 4; if (rt.normal) rt.normal.anisotropy = 2; }
     road.rotation.x = -Math.PI / 2; road.position.y = 0.01; road.receiveShadow = true; scene.add(road); this.roadLen = RL;
     // kaldırım taşı (bordür)
     const curbMat = new THREE.MeshStandardMaterial({ color: theme === 'snow' ? 0xcfdcee : theme === 'city' ? 0x7d7f86 : 0xa9a498, roughness: 0.8 });
@@ -224,6 +224,7 @@ export class World {
     } else if (th === 'desert') {
       scatter(['cactus', 'barrel-cactus', 'cactus', 'small-rock-set'], Math.round(9 * q), 9, 70);
       scatter(['rocky-outcrop', 'boulder-rock-set'], Math.round(3 * q), 18, 110);
+      for (let i = 0, n = Math.round(5 + 4 * q); i < n; i++) { const s = side(), nm = pick(['small-rock-set', 'barrel-cactus', 'boulder-rock-set', 'cactus', 'small-rock-set', 'barrel-cactus']); P(nm, s * (8.6 + r() * 5), z0 - (i + r()) / n * CL, { 'small-rock-set': 0.7, 'barrel-cactus': 1.1, 'boulder-rock-set': 1.3, cactus: 2.4 }[nm] * (0.8 + r() * 0.5)); } // korkuluğun hemen arkası: yakından geçen kaya ve kaktüsler hızı hissettirir
       if (r() < 0.12) { const s = side(), x0 = s * (20 + r() * 25), zc = z0 - r() * CL; for (let i = 0; i < 4; i++) P('palm-tree', x0 + (r() - 0.5) * 9, zc + (r() - 0.5) * 9, H('palm-tree')); }
       if (r() < 0.15) house(['adobe-house'], 18, 36, 6.5);
       if (k % 2 === 0) P('power-pole', -9.6, z0 - 12, 9.5, 0);

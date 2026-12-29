@@ -1,13 +1,13 @@
 // Ses: ElevenLabs ile üretilmiş gerçekçi kayıtlar (public/sfx) + yedek sentez sesler
 import { assetURL } from './assets.js';
-let ctx = null, master, comp, enabled = true;
+let ctx = null, master, dunya, comp, enabled = true, bekle = false;
 const buf = {};
 const FILES = ['eng_idle.wav', 'eng_low.wav', 'eng_mid.wav', 'eng_high.wav', 'road.wav', 'shift.wav', 'nitro2.wav', 'crash2.wav', 'coin2.wav', 'bump', 'diamond', 'powerup', 'jump', 'land', 'horn', 'countdown', 'go', 'win', 'lose', 'tires'];
 
 export function initAudio() {
   if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
   try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch { return; }
-  master = ctx.createGain(); master.gain.value = enabled ? 0.8 : 0; master.connect(ctx.destination);
+  master = ctx.createGain(); master.gain.value = enabled ? 0.8 : 0; master.connect(ctx.destination); dunya = ctx.createGain(); dunya.gain.value = bekle ? 0 : 1; dunya.connect(master); // dunya: motor, yol, siren ve çarpma; duraklatınca susar
   setTimeout(() => { if (musicWanted) playMusic(musicWanted); }, 50);
   for (const f of FILES) { const file = f.includes('.') ? f : f + '.mp3', key = f.replace(/\.\w+$/, '');
     fetch(assetURL(`sfx/${file}`)).then(r => r.arrayBuffer()).then(a => new Promise((ok, no) => ctx.decodeAudioData(a, ok, no))).then(b => { buf[key] = b; }).catch(() => {}); }
@@ -37,13 +37,21 @@ export async function playMusic(name) {
 export function stopMusic() { if (!music) return; const m = music; music = null; try { m.g.gain.setTargetAtTime(0, ctx.currentTime, 0.25); m.s.stop(ctx.currentTime + 1.2); } catch {} }
 export function setMusic(on) { musicOn = on; if (!on) stopMusic(); else if (musicWanted) playMusic(musicWanted); }
 
+// duraklatma: yarış sesleri susar, müzik kısılır; düğme tıklamaları duyulur
+export function sesBekle(on) {
+  bekle = on; if (!ctx) return; const t = ctx.currentTime; dunya.gain.cancelScheduledValues(t); dunya.gain.setTargetAtTime(on ? 0 : 1, t, on ? 0.04 : 0.12);
+  if (music) { music.g.gain.cancelScheduledValues(t); music.g.gain.setTargetAtTime(on ? 0.1 : 0.32, t, 0.15); }
+}
+// uygulama arka plana geçince hiçbir ses çalmaz
+document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) ctx.suspend?.().catch(() => {}); else ctx.resume?.().catch(() => {}); });
+
 export function setSound(on) { enabled = on; if (master) master.gain.value = on ? 0.8 : 0; }
 
 function play(name, vol = 1, rate = 1) {
   if (!ctx || !buf[name]) return false;
   const s = ctx.createBufferSource(), g = ctx.createGain();
   s.buffer = buf[name]; s.playbackRate.value = rate; g.gain.value = vol;
-  s.connect(g); g.connect(master); s.start(); return true;
+  s.connect(g); g.connect(dunya); s.start(); return true;
 }
 function tone(freq, dur, type = 'sine', vol = 0.3, slide = 0, delay = 0) {
   if (!ctx) return; const t = ctx.currentTime + delay;
@@ -71,7 +79,7 @@ export const sfx = {
   tires: () => play('tires', 0.25, 0.9 + Math.random() * 0.2),
   nearMiss: () => { play('tires', 0.18, 1.3); tone(900, 0.18, 'triangle', 0.12, 1.8); },
   shock: () => { play('crash2', 0.6, 0.6); tone(60, 0.7, 'sine', 0.5, 0.5); tone(220, 0.5, 'sawtooth', 0.12, 0.3); return true; },
-  sirenStart: () => { if (!ctx || siren) return; const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'square'; o.frequency.value = 700; g.gain.value = 0; const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1800; o.connect(f); f.connect(g); g.connect(master); o.start(); siren = { o, g, t0: ctx.currentTime }; },
+  sirenStart: () => { if (!ctx || siren) return; const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'square'; o.frequency.value = 700; g.gain.value = 0; const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1800; o.connect(f); f.connect(g); g.connect(dunya); o.start(); siren = { o, g, t0: ctx.currentTime }; },
   sirenSet: (v) => { if (!siren) return; const t = ctx.currentTime, ph = Math.floor((t - siren.t0) / 0.45) % 2; siren.o.frequency.setTargetAtTime(ph ? 960 : 680, t, 0.04); siren.g.gain.setTargetAtTime(0.06 * v, t, 0.1); },
   sirenStop: () => { if (!siren) return; try { siren.g.gain.setTargetAtTime(0, ctx.currentTime, 0.05); siren.o.stop(ctx.currentTime + 0.3); } catch {} siren = null; },
 };
@@ -92,7 +100,7 @@ export function engineStart() {
   if (!LAYERS.every(([n]) => buf[n])) { setTimeout(() => { if (!eng && engineWanted) engineStart(); }, 400); return; }
   eng = { bus: ctx.createGain(), lp: ctx.createBiquadFilter(), gear: 0, rpm: 900, lastV: 0, lastT: ctx.currentTime, dip: 0 };
   eng.lp.type = 'lowpass'; eng.lp.frequency.value = 5200; eng.bus.gain.value = 0.9;
-  eng.bus.connect(eng.lp); eng.lp.connect(master);
+  eng.bus.connect(eng.lp); eng.lp.connect(dunya);
   eng.layers = LAYERS.map(([n, rpm]) => ({ ...loopSrc(n), rpm }));
   eng.road = buf.road ? loopSrc('road') : null;
 }

@@ -129,17 +129,19 @@ export function makeFacadeTexture(seed) {
   for (let y = 6; y < H - 6; y += 16) for (let x = 6; x < W - 6; x += 14) { ctx.fillStyle = '#0c1018'; ctx.fillRect(x, y, 9, 10); }
   return tex(c);
 }
+// temas gölgesi: gövdenin altı koyu, kenarı yumuşak dikdörtgen (araba yolda durur, havada asılı görünmez)
 export function makeBlobShadow() {
-  const c = canvas(128, 128), ctx = c.getContext('2d');
-  const g = ctx.createRadialGradient(64, 64, 10, 64, 64, 64); g.addColorStop(0, 'rgba(0,0,0,0.75)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, 128, 128); return tex(c, false, false);
+  const N = 96, c = canvas(N, N), ctx = c.getContext('2d'), im = ctx.createImageData(N, N);
+  for (let y = 0; y < N; y++) for (let q = 0; q < N; q++) { const a = Math.abs(q / (N - 1) - 0.5) * 2, b = Math.abs(y / (N - 1) - 0.5) * 2, u = Math.max(0, a - 0.5) / 0.5, v = Math.max(0, b - 0.6) / 0.4, r = Math.min(1, Math.hypot(u, v)), k = 1 - r; im.data[(y * N + q) * 4 + 3] = 215 * k * k * (3 - 2 * k); }
+  ctx.putImageData(im, 0, 0); return tex(c, false, false);
 }
+// isim etiketi: beyaz yazı, koyu dış çizgi, altında rengini söyleyen küçük ok
 export function makeLabel(text, color = '#fff') {
   const c = canvas(256, 64), ctx = c.getContext('2d');
-  ctx.font = 'bold 34px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillStyle = 'rgba(0,0,0,0.55)'; const w = Math.min(250, ctx.measureText(text).width + 30);
-  ctx.beginPath(); ctx.roundRect(128 - w / 2, 6, w, 52, 26); ctx.fill();
-  ctx.fillStyle = color; ctx.fillText(text, 128, 33);
+  ctx.font = '900 38px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  const k = Math.min(1, 236 / ctx.measureText(text).width); ctx.save(); ctx.translate(128, 24); ctx.scale(k, 1);
+  ctx.strokeStyle = 'rgba(10,16,32,.95)'; ctx.lineWidth = 9; ctx.strokeText(text, 0, 0); ctx.fillStyle = '#fff'; ctx.fillText(text, 0, 0); ctx.restore();
+  ctx.beginPath(); ctx.moveTo(116, 48); ctx.lineTo(140, 48); ctx.lineTo(128, 61); ctx.closePath(); ctx.strokeStyle = 'rgba(10,16,32,.95)'; ctx.lineWidth = 5; ctx.stroke(); ctx.fillStyle = color; ctx.fill();
   return tex(c, true, false);
 }
 export function makeCheckerTexture() {
