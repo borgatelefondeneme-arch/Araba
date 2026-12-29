@@ -23,9 +23,12 @@
   }
   /* Çökme koruması: ses motoru bellek yer. Sayfa, motor açıkken ve ekrandayken ölürse işaret geride kalır; sonraki açılışlarda iki hafta tarayıcının sesi kullanılır. */
   const iz = { oku: a => { try { return localStorage.getItem('kanca.' + a); } catch { return null; } }, yaz: (a, d) => { try { d == null ? localStorage.removeItem('kanca.' + a) : localStorage.setItem('kanca.' + a, d); } catch { } } };
-  if (iz.oku('ttsAcik')) { iz.yaz('ttsAcik', null); iz.yaz('ttsCoktu', Date.now()); }
+  /* İşareti bırakan, hâlâ açık duran başka bir pencere de olabilir: ona sorulur, yanıt gelirse çökme sayılmaz. */
+  let kanal; try { kanal = new BroadcastChannel('kanca.ses'); } catch { }
+  const sormaya = !!iz.oku('ttsAcik'), eskiCoktu = iz.oku('ttsCoktu'); if (sormaya) { iz.yaz('ttsAcik', null); iz.yaz('ttsCoktu', Date.now()); }
   let ttsKapali = Date.now() - (+iz.oku('ttsCoktu') || 0) < 12096e5, ttsSoz = null, ttsAcik = false; const dinleyen = new Set();
-  const isaretle = () => iz.yaz('ttsAcik', ttsAcik && !document.hidden ? 1 : null); document.addEventListener('visibilitychange', isaretle); addEventListener('pagehide', () => iz.yaz('ttsAcik', null)); addEventListener('pageshow', isaretle);
+  const isaretle = () => { if (ttsAcik || !document.hidden) iz.yaz('ttsAcik', ttsAcik && !document.hidden ? 1 : null); }; document.addEventListener('visibilitychange', isaretle); addEventListener('pagehide', () => { if (ttsAcik) iz.yaz('ttsAcik', null); }); addEventListener('pageshow', isaretle);
+  if (kanal) { kanal.onmessage = o => { if (o.data === 'var mı' && ttsAcik) { kanal.postMessage('var'); isaretle(); } else if (o.data === 'var' && sormaya && ttsKapali) { iz.yaz('ttsCoktu', eskiCoktu); ttsKapali = Date.now() - (+eskiCoktu || 0) < 12096e5; } }; if (sormaya) kanal.postMessage('var mı'); }
   /* yalnız gereken modeli açar: önce başrolün cinsiyetindeki ses, öteki ihtiyaç olunca */
   const ttsYukle = dizi => ttsSoz || (ttsAcik = true, isaretle(), ttsSoz = K.tts.yukle(o => dinleyen.forEach(f => f(o)), dizi && dizi.kadro ? { oyuncular: dizi.kadro.map(k => k.oyuncu) } : undefined).catch(e => { ttsKapali = true; ttsSoz = null; ttsAcik = false; isaretle(); throw e; }));
   const zaman = ms => new Promise(r => setTimeout(r, ms));

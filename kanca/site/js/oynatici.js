@@ -2,9 +2,9 @@
    Bölüm yazılırken de oynayabilir (bolum.yaziliyor = true iken yeni çekim bekler). */
 {
   const EK = { yer: 2.1, bakis: 2.1, gozler: 3.1, esya: 2.6 };
-  const ORTAM = { sahil: 'deniz', yali: 'deniz', arasokak: 'yagmur', araba: 'araba', hastane: 'hastane', metro: 'metro', mahalle: 'kus', avlu: 'kus', kapi: 'gece', teras: 'sehir', depo: 'gece', holding: 'sehir', mutfak: null, yatakodasi: 'gece', lokanta: 'kus', oturma: null, cadde: 'sehir', merdiven: 'gece', asansor: 'hastane', buro: 'sehir', okul: null, hastaoda: 'hastane', sorgu: null, otogar: 'sehir', mezarlik: 'gece' };
+  const ORTAM = { kuafor: null, terzi: null, asmutfak: null, vapur: 'deniz', havalimani: null, cami: 'kus', kafe: 'yagmur', daire: null, cati: 'kus', otobus: null, banka: null, tamirhane: null, kutuphane: null, studyo: null, spor: 'gece', tarla: 'kus', kantin: null, sinif: null, bakkal: null, kahvehane: 'yagmur', berber: null, halisaha: 'gece', otel: null, koy: 'kus', bodrum: 'gece', belediye: null, sahil: 'deniz', yali: 'deniz', arasokak: 'yagmur', araba: 'araba', hastane: 'hastane', metro: 'metro', mahalle: 'kus', avlu: 'kus', kapi: 'gece', teras: 'sehir', depo: 'gece', holding: 'sehir', mutfak: null, yatakodasi: 'gece', lokanta: 'kus', oturma: null, cadde: 'sehir', merdiven: 'gece', asansor: 'hastane', buro: 'sehir', okul: null, hastaoda: 'hastane', sorgu: null, otogar: 'sehir', mezarlik: 'gece' };
   /* eylem çekimlerinin kendi ortam sesi ve vuruş anı */
-  const EYLEM_ORTAM = { gidenkadin: 'yagmur', direksiyon: 'araba', gidenadam: 'gece', pencere: 'gece', golge: 'gece' };
+  const EYLEM_ORTAM = { kapicarp: 'gece', topuklu: 'gece', ustakos: 'gece', gidenkadin: 'yagmur', direksiyon: 'araba', gidenadam: 'gece', pencere: 'gece', golge: 'gece' };
   const planSure = p => { const k = K.konusma.sureTahmin; if (p.t === 'yer') { const o = p.yazi ? 2.6 : EK.yer; return p.soz ? Math.max(o, k(p.soz) + .7) : o; } if (p.t === 'bakis') return p.cekim === 'gozler' ? EK.gozler : EK.bakis; if (p.t === 'esya') { const o = p.esya === 'telefon' ? (/arama|aranan/.test(K.sahne.telTur(p)) ? 2.9 : 1.1 + Math.max(1.6, (p.yazi || '').length * .062)) : p.esya === 'mektup' ? .6 + Math.max(2.2, (p.yazi || '').length * .085) : EK.esya; return p.soz ? Math.max(o, k(p.soz) + .6) : o; } return .28 + k(p.soz, p.duygu) + .34; };
 
   function olustur(tuval, { sahneAyar } = {}) {
