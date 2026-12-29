@@ -5,6 +5,11 @@
   "ozet": "Nermin, otuz yıldır tek kelime etmediği karşı komşusu Şükran'ın 4 gün sonra taşınacağını merdivene dizilen kolilerden öğreniyor. Sevinmesi gerekirken gözü kapıda, çünkü bir zamanlar kardeş bildiği bu kadına soramadığı tek bir soru var.",
   "tur": "aile",
   "tema": "gizem",
+  "sesli": {
+    "1": [0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12],
+    "1a": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13],
+    "1b": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+  },
   "gizli": "Cemile altınları Turgut'un aldığını söylerken doğruyu söylüyor, ama Nermin'in küpesini boş kutuya iki dostu ayırmak için kendi eliyle koyduğunu bilerek saklıyor.",
   "ipucu": "Eski fotoğrafın kesik kenarında, Nermin'in omzuna konmuş, parmağında yüksük olan üçüncü bir el",
   "kadro": [
@@ -139,7 +144,8 @@
           "soz": "Turgut, sor şuna, nereye taşınıyormuş?",
           "karsi": "Şükran",
           "karsiDuygu": "sakin",
-          "muzik": "gerilim"
+          "muzik": "gerilim",
+          "kz": [0.06, 0.55, 0.91, 1.38, 1.76]
         },
         {
           "t": "soz",
@@ -148,7 +154,8 @@
           "duygu": "sakin",
           "cekim": "yakin",
           "soz": "Söyle ona, dört gün daha dayanamaz mıymış?",
-          "hareket": "cikar"
+          "hareket": "cikar",
+          "kz": [0.06, 0.71, 1.78, 2.14, 2.34, 2.6, 3.26]
         },
         {
           "t": "soz",
@@ -158,7 +165,8 @@
           "cekim": "omuz",
           "soz": "Kırk üç altını yedi, hâlâ konuşuyor. Bırak gitsin.",
           "karsi": "Nermin",
-          "karsiDuygu": "kirgin"
+          "karsiDuygu": "kirgin",
+          "kz": [0.06, 0.79, 1.01, 1.36, 2.38, 2.82, 3.53, 3.87]
         },
         {
           "t": "soz",
@@ -167,7 +175,8 @@
           "duygu": "kirgin",
           "cekim": "yakin",
           "soz": "Dükkân açacaktık onunla. Kardeşim derdim ben.",
-          "muzik": "huzun"
+          "muzik": "huzun",
+          "kz": [0.06, 0.51, 1.18, 1.6, 2.18, 2.63]
         },
         {
           "t": "yer",
@@ -175,7 +184,8 @@
           "yazi": "Aynı akşam",
           "kim": "Turgut",
           "soz": "Çöpü bırak, Şükran'ın attıklarını elleme!",
-          "muzik": "gizem"
+          "muzik": "gizem",
+          "kz": [0.08, 0.43, 1.18, 1.74, 2.44]
         },
         {
           "t": "esya",
@@ -183,14 +193,16 @@
           "esya": "cizim:7pxvba",
           "kim": "Nermin",
           "soz": "Bu teneke… Altınlar bunun içindeydi!",
-          "efekt": "carpma"
+          "efekt": "carpma",
+          "kz": [0.1, 0.35, 2.02, 2.58, 2.9]
         },
         {
           "t": "esya",
           "mekan": "kapi",
           "esya": "cizim:17hvhwd",
           "kim": "Nermin",
-          "soz": "Küpem bu benim. Kayıp teki."
+          "soz": "Küpem bu benim. Kayıp teki.",
+          "kz": [0.06, 0.53, 0.8, 2.1, 2.45]
         },
         {
           "t": "esya",
@@ -208,7 +220,8 @@
           "kim": "Nermin",
           "soz": "Fotoğrafı böyle yamuk kesen Şükran mı?",
           "efekt": "carpma",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kz": [0.12, 0.73, 1.13, 1.52, 2.18, 2.66]
         },
         {
           "t": "esya",
@@ -218,7 +231,8 @@
           "kim": "Nermin",
           "soz": "Kırk üç altını aldın, küpeni unuttun.",
           "arka": true,
-          "eski": true
+          "eski": true,
+          "kz": [0.07, 0.35, 0.83, 1.33, 2.04, 2.48]
         },
         {
           "t": "soz",
@@ -230,7 +244,8 @@
           "aci": "ustten",
           "nesne": "cizim:17hvhwd",
           "nesneYer": "on",
-          "efekt": "kalp"
+          "efekt": "kalp",
+          "kz": [0.07, 0.33, 0.83, 1.69, 1.87, 2.05]
         },
         {
           "t": "soz",
@@ -241,7 +256,8 @@
           "soz": "Bırak küpeyi… Mutfakta musluk damlatıyor.",
           "karsi": "Nermin",
           "karsiDuygu": "ofkeli",
-          "muzik": "gerilim"
+          "muzik": "gerilim",
+          "kz": [0.07, 0.41, 1.41, 2.07, 2.51]
         },
         {
           "t": "esya",
@@ -249,7 +265,8 @@
           "esya": "cizim:1v3rlsd",
           "kim": "Nermin",
           "soz": "Küpemi o tenekeye kim koydu, Turgut?",
-          "efekt": "yavas"
+          "efekt": "yavas",
+          "kz": [0.06, 0.51, 0.59, 1.11, 1.32, 1.98]
         }
       ],
       "son": {
@@ -346,7 +363,8 @@
           "kim": "Nermin",
           "soz": "Otuz yıldır sökük bu Turgut, yeter!",
           "duygu": "ofkeli",
-          "muzik": "gerilim"
+          "muzik": "gerilim",
+          "kz": [0.06, 0.39, 0.67, 1.03, 1.19, 1.65]
         },
         {
           "t": "esya",
@@ -355,7 +373,8 @@
           "kim": "Şükran",
           "soz": "Otuz yıl sonra zil mi çalıyorsun?",
           "duygu": "saskin",
-          "efekt": "carpma"
+          "efekt": "carpma",
+          "kz": [0.1, 0.59, 0.83, 1.29, 1.53, 1.69]
         },
         {
           "t": "soz",
@@ -366,7 +385,8 @@
           "soz": "Küpem senin tenekende ne arıyor?",
           "karsi": "Şükran",
           "karsiDuygu": "sakin",
-          "hareket": "yaklasir"
+          "hareket": "yaklasir",
+          "kz": [0.06, 0.41, 0.73, 1.43, 1.63]
         },
         {
           "t": "esya",
@@ -375,7 +395,8 @@
           "kim": "Şükran",
           "soz": "Kırk üç altınımız gitmişti, içinde bu kaldı.",
           "duygu": "sakin",
-          "muzik": "gizem"
+          "muzik": "gizem",
+          "kz": [0.06, 0.35, 0.57, 1.11, 1.79, 2.17, 2.33]
         },
         {
           "t": "bakis",
@@ -385,7 +406,8 @@
           "cekim": "cokyakin",
           "dis": "Nermin",
           "soz": "Ben almadım ki! Sen aldın sandım.",
-          "disDuygu": "saskin"
+          "disDuygu": "saskin",
+          "kz": [0.06, 0.31, 0.8, 1.98, 2.24, 2.53]
         },
         {
           "t": "soz",
@@ -395,7 +417,8 @@
           "cekim": "ikili",
           "soz": "Sen almadıysan, o altınları kim…",
           "karsi": "Nermin",
-          "karsiDuygu": "saskin"
+          "karsiDuygu": "saskin",
+          "kz": [0.06, 0.55, 2.78, 2.92, 3.56]
         },
         {
           "t": "esya",
@@ -405,7 +428,8 @@
           "soz": "Düğünde düştü o küpe! Gözümle gördüm!",
           "duygu": "korkmus",
           "efekt": "carpma",
-          "muzik": "gerilim"
+          "muzik": "gerilim",
+          "kz": [0.07, 0.61, 1.1, 1.26, 2.2, 2.76]
         },
         {
           "t": "soz",
@@ -413,7 +437,8 @@
           "kim": "Nermin",
           "duygu": "saskin",
           "cekim": "yakin",
-          "soz": "Hangi düğünde?"
+          "soz": "Hangi düğünde?",
+          "kz": [0.07, 0.49]
         },
         {
           "t": "soz",
@@ -422,7 +447,8 @@
           "duygu": "sinsi",
           "cekim": "gogus",
           "soz": "Halanın kızınınkinde. Şükran yerden aldı, sustu.",
-          "aci": "alttan"
+          "aci": "alttan",
+          "kz": [0.07, 0.41, 1.68, 2.14, 2.56, 3.15]
         },
         {
           "t": "soz",
@@ -432,7 +458,8 @@
           "cekim": "omuz",
           "soz": "Sen de inandın mı buna?",
           "karsi": "Nermin",
-          "karsiDuygu": "saskin"
+          "karsiDuygu": "saskin",
+          "kz": [0.08, 0.6, 0.82, 1.28, 1.4]
         },
         {
           "t": "bakis",
@@ -452,7 +479,8 @@
           "soz": "Kolilerim bekliyor. Hadi evine.",
           "duygu": "kirgin",
           "efekt": "sarsinti",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kz": [0.06, 0.67, 1.79, 2.17]
         },
         {
           "t": "bakis",
@@ -463,7 +491,8 @@
           "dis": "Nermin",
           "soz": "O düğüne sen gelmedin ki.",
           "disDuygu": "sakin",
-          "hareket": "irkilir"
+          "hareket": "irkilir",
+          "kz": [0.06, 0.21, 0.66, 0.92, 1.63]
         },
         {
           "t": "soz",
@@ -473,7 +502,8 @@
           "cekim": "yakin",
           "soz": "Ver şu küpeyi… Yemek soğuyor.",
           "efekt": "kalp",
-          "muzik": "gerilim"
+          "muzik": "gerilim",
+          "kz": [0.07, 0.45, 0.61, 1.4, 1.84]
         }
       ],
       "son": {
@@ -502,14 +532,16 @@
           "karsi": "Turgut",
           "karsiDuygu": "korkmus",
           "hareket": "yaklasir",
-          "muzik": "gerilim"
+          "muzik": "gerilim",
+          "kz": [0.07, 0.39, 0.97, 1.45, 1.69, 2.19]
         },
         {
           "t": "esya",
           "mekan": "merdiven",
           "esya": "cizim:17hvhwd",
           "kim": "Turgut",
-          "soz": "Ne korkması? Kardeşimin düğününde düştü o."
+          "soz": "Ne korkması? Kardeşimin düğününde düştü o.",
+          "kz": [0.09, 0.29, 1.36, 2.0, 2.47, 2.89]
         },
         {
           "t": "soz",
@@ -517,7 +549,8 @@
           "kim": "Nermin",
           "duygu": "ofkeli",
           "cekim": "yakin",
-          "soz": "Düğünde düşen küpe tenekeye nasıl girmiş?"
+          "soz": "Düğünde düşen küpe tenekeye nasıl girmiş?",
+          "kz": [0.04, 0.43, 0.88, 1.16, 1.66, 1.99]
         },
         {
           "t": "esya",
@@ -533,7 +566,8 @@
           "cekim": "cokyakin",
           "dis": "Turgut",
           "soz": "Bak, suçlu olmasa kapıyı kilitler miydi?",
-          "disDuygu": "sinsi"
+          "disDuygu": "sinsi",
+          "kz": [0.06, 1.26, 1.64, 2.0, 2.34, 2.79]
         },
         {
           "t": "soz",
@@ -543,7 +577,8 @@
           "cekim": "omuz",
           "soz": "Teneke boşaldığı gün sen neredeydin?",
           "karsi": "Turgut",
-          "karsiDuygu": "saskin"
+          "karsiDuygu": "saskin",
+          "kz": [0.06, 0.45, 1.11, 1.44, 1.68]
         },
         {
           "t": "soz",
@@ -551,7 +586,8 @@
           "kim": "Turgut",
           "duygu": "sakin",
           "cekim": "yakin",
-          "soz": "Bolu'da, şantiyede. Bir hafta boru döşedim ya!"
+          "soz": "Bolu'da, şantiyede. Bir hafta boru döşedim ya!",
+          "kz": [0.07, 0.67, 1.73, 1.91, 2.27, 2.55, 3.11]
         },
         {
           "t": "soz",
@@ -562,7 +598,8 @@
           "soz": "Yok yok, küpemi oraya sen koydun.",
           "nesne": "cizim:17hvhwd",
           "nesneYer": "on",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kz": [0.08, 0.25, 0.43, 0.85, 1.12, 1.34]
         },
         {
           "t": "soz",
@@ -573,7 +610,8 @@
           "soz": "Koymadım! Baktım, bomboştu, küpe falan yoktu içinde!",
           "karsi": "Nermin",
           "karsiDuygu": "saskin",
-          "efekt": "sarsinti"
+          "efekt": "sarsinti",
+          "kz": [0.06, 0.83, 1.41, 2.17, 2.53, 2.91, 3.29]
         },
         {
           "t": "soz",
@@ -581,7 +619,8 @@
           "kim": "Nermin",
           "duygu": "sakin",
           "cekim": "cokyakin",
-          "soz": "Dikişin attı bak. Hani Bolu'daydın?"
+          "soz": "Dikişin attı bak. Hani Bolu'daydın?",
+          "kz": [0.07, 0.69, 0.95, 2.09, 2.39]
         },
         {
           "t": "bakis",
@@ -594,7 +633,8 @@
           "disDuygu": "sakin",
           "aci": "ustten",
           "hareket": "irkilir",
-          "muzik": "gizem"
+          "muzik": "gizem",
+          "kz": [0.06, 0.63, 0.83, 1.28, 1.8]
         },
         {
           "t": "soz",
@@ -604,7 +644,8 @@
           "cekim": "genis",
           "soz": "Otuz yıl sustu… İlk lafı sana mı etti?",
           "karsi": "Turgut",
-          "karsiDuygu": "korkmus"
+          "karsiDuygu": "korkmus",
+          "kz": [0.07, 0.55, 0.79, 1.76, 1.96, 2.28, 2.58, 2.72]
         },
         {
           "t": "soz",
@@ -616,7 +657,8 @@
           "karsi": "Nermin",
           "karsiDuygu": "saskin",
           "hareket": "yaklasir",
-          "muzik": "gerilim"
+          "muzik": "gerilim",
+          "kz": [0.07, 0.19, 0.51, 1.12, 1.32, 1.5, 1.73]
         },
         {
           "t": "esya",
@@ -624,7 +666,8 @@
           "esya": "cizim:gaphi0",
           "kim": "Şükran",
           "soz": "Küpeyi ver Nermin. Kocan dışarıda kalsın.",
-          "efekt": "yavas"
+          "efekt": "yavas",
+          "kz": [0.06, 0.55, 0.83, 1.96, 2.36, 2.9]
         }
       ],
       "son": {

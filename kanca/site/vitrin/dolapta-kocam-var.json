@@ -5,6 +5,11 @@
   "ozet": "Melike ile Engin gizlice evlendi; karşı dairede oturan yönetici Kadriye, gelinini hâlâ oğlunun komşusu sanıyor. Her akşam aidat için zil çalıyor, Engin dolaba giriyor; bu akşam ise sarı ördekli terlikler kapının önünde kaldı.",
   "tur": "komedi",
   "tema": "komedi",
+  "sesli": {
+    "1": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    "1a": [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13],
+    "1b": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13]
+  },
   "gizli": "Asansör kasasını boşaltan Engin'di; suç Melike'nin üstüne kalsın diye terliklerini o kapıya bile isteye bıraktı ve karısı nasılsa susar diye hiç pişman olmadı.",
   "ipucu": "Kadriye o akşam her zamankinden bir saat erken gelir, ama Engin daha zil çalmadan dolaba girmiştir.",
   "kadro": [
@@ -135,7 +140,8 @@
           "kim": "Engin",
           "soz": "Kapağı ört canım, montlar üşümesin.",
           "efekt": "carpma",
-          "muzik": "komedi"
+          "muzik": "komedi",
+          "kz": [0.08, 0.53, 0.8, 1.42, 1.92]
         },
         {
           "t": "soz",
@@ -143,7 +149,8 @@
           "kim": "Melike",
           "duygu": "ofkeli",
           "cekim": "yakin",
-          "soz": "Kırk yaşında adam annesinden saklanır mı? Zil bile çalmadı."
+          "soz": "Kırk yaşında adam annesinden saklanır mı? Zil bile çalmadı.",
+          "kz": [0.06, 0.29, 0.69, 0.95, 1.49, 2.04, 2.4, 2.64, 2.92]
         },
         {
           "t": "soz",
@@ -154,7 +161,8 @@
           "soz": "Aidat, Melike Hanım. Bu akşam bir saat erken geldim.",
           "karsi": "Melike",
           "karsiDuygu": "saskin",
-          "hareket": "girer"
+          "hareket": "girer",
+          "kz": [0.06, 0.63, 1.02, 1.54, 1.68, 2.08, 2.26, 2.61, 2.97]
         },
         {
           "t": "soz",
@@ -164,7 +172,8 @@
           "cekim": "omuz",
           "soz": "Yarın getiririm ben, tansiyonunuz nasıl Kadriye Teyze?",
           "karsi": "Kadriye",
-          "karsiDuygu": "sakin"
+          "karsiDuygu": "sakin",
+          "kz": [0.07, 0.41, 0.93, 1.15, 1.79, 2.07, 2.51]
         },
         {
           "t": "esya",
@@ -172,7 +181,8 @@
           "esya": "cizim:12fvlhf",
           "kim": "Kadriye",
           "soz": "Kapınızdaki bu ördekli terlikler kimin?",
-          "muzik": "gizem"
+          "muzik": "gizem",
+          "kz": [0.06, 0.81, 1.38, 1.94, 3.2]
         },
         {
           "t": "soz",
@@ -181,7 +191,8 @@
           "duygu": "korkmus",
           "cekim": "cokyakin",
           "soz": "Benim, pazardan aldım, pek rahat.",
-          "hareket": "irkilir"
+          "hareket": "irkilir",
+          "kz": [0.06, 0.49, 1.1, 1.38, 1.59]
         },
         {
           "t": "soz",
@@ -191,7 +202,8 @@
           "cekim": "gogus",
           "soz": "Siyah düğmeli gözü ben diktim. Oğlumun bunlar.",
           "nesne": "cizim:12fvlhf",
-          "nesneYer": "yan"
+          "nesneYer": "yan",
+          "kz": [0.12, 0.53, 1.04, 1.32, 1.6, 2.8, 3.21]
         },
         {
           "t": "ic",
@@ -201,7 +213,8 @@
           "cekim": "cokyakin",
           "soz": "Karısıyım de. Desene kızım.",
           "efekt": "kalp",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kz": [0.07, 0.68, 1.42, 1.83]
         },
         {
           "t": "soz",
@@ -211,7 +224,8 @@
           "cekim": "gogus",
           "soz": "Komşular, çıkın! Oğlumun terliğine “benim” diyor bu hırsız!",
           "aci": "alttan",
-          "efekt": "flas"
+          "efekt": "flas",
+          "kz": [0.06, 0.95, 1.95, 2.37, 3.41, 3.79, 4.23, 4.37]
         },
         {
           "t": "soz",
@@ -224,7 +238,8 @@
           "karsiDuygu": "saskin",
           "hareket": "yaklasir",
           "kalabalik": true,
-          "muzik": "gerilim"
+          "muzik": "gerilim",
+          "kz": [0.06, 0.74, 0.98, 1.28, 2.13]
         },
         {
           "t": "esya",
@@ -235,14 +250,16 @@
           "soz": "Aramayın, uyuyordur o şimdi!",
           "tel": "aranan",
           "yuz": "Engin",
-          "yazi": "aranıyor…"
+          "yazi": "aranıyor…",
+          "kz": [0.07, 0.58, 1.06, 1.2]
         },
         {
           "t": "yer",
           "mekan": "yatakodasi",
           "yazi": "Yatak odası",
           "kim": "Kadriye",
-          "soz": "Yatak odanızda oğlumun telefonu çalıyor, hanımefendi."
+          "soz": "Yatak odanızda oğlumun telefonu çalıyor, hanımefendi.",
+          "kz": [0.06, 0.41, 1.22, 1.58, 2.06, 2.62]
         },
         {
           "t": "esya",
@@ -344,7 +361,8 @@
           "karsiDuygu": "sakin",
           "hareket": "yaklasir",
           "kalabalik": true,
-          "muzik": "gerilim"
+          "muzik": "gerilim",
+          "kz": [0.06, 0.47, 0.65, 0.83, 0.99, 1.39]
         },
         {
           "t": "esya",
@@ -353,7 +371,8 @@
           "kim": "Engin",
           "soz": "Anne… Hoş geldin.",
           "duygu": "korkmus",
-          "efekt": "carpma"
+          "efekt": "carpma",
+          "kz": [0.06, 0.99, 1.23]
         },
         {
           "t": "soz",
@@ -361,7 +380,8 @@
           "kim": "Kadriye",
           "duygu": "sakin",
           "cekim": "yakin",
-          "soz": "Telefonunu niye açmadın oğlum?"
+          "soz": "Telefonunu niye açmadın oğlum?",
+          "kz": [0.07, 0.71, 0.93, 1.49]
         },
         {
           "t": "soz",
@@ -371,7 +391,8 @@
           "cekim": "ikili",
           "soz": "Komşunun dolabında ne arıyorsun?",
           "karsi": "Engin",
-          "karsiDuygu": "korkmus"
+          "karsiDuygu": "korkmus",
+          "kz": [0.06, 0.63, 1.19, 1.35]
         },
         {
           "t": "soz",
@@ -380,7 +401,8 @@
           "duygu": "korkmus",
           "cekim": "gogus",
           "soz": "Terliğimi arıyordum anne, terliğimi…",
-          "muzik": "komedi"
+          "muzik": "komedi",
+          "kz": [0.07, 0.67, 1.16, 2.04]
         },
         {
           "t": "ic",
@@ -389,7 +411,8 @@
           "duygu": "kirgin",
           "cekim": "cokyakin",
           "soz": "Karım desene be adam.",
-          "efekt": "kalp"
+          "efekt": "kalp",
+          "kz": [0.06, 0.43, 0.91, 1.09]
         },
         {
           "t": "esya",
@@ -397,7 +420,8 @@
           "esya": "cizim:12fvlhf",
           "kim": "Kadriye",
           "soz": "Kapıdaydı o terlik.",
-          "duygu": "sinsi"
+          "duygu": "sinsi",
+          "kz": [0.08, 0.74, 0.84]
         },
         {
           "t": "soz",
@@ -408,7 +432,8 @@
           "soz": "Anlatsın, komşular da merak etti.",
           "karsi": "Kadriye",
           "karsiDuygu": "sakin",
-          "muzik": "sus"
+          "muzik": "sus",
+          "kz": [0.06, 0.71, 1.36, 1.5, 1.96]
         },
         {
           "t": "soz",
@@ -418,7 +443,8 @@
           "cekim": "yakin",
           "soz": "Anlatamaz. Oğlumu o dolaba ben koydum.",
           "aci": "alttan",
-          "hareket": "yaklasir"
+          "hareket": "yaklasir",
+          "kz": [0.07, 1.29, 1.74, 1.82, 2.24, 2.5]
         },
         {
           "t": "bakis",
@@ -439,7 +465,8 @@
           "soz": "Annem ne dediyse o.",
           "hareket": "egilir",
           "nesne": "cizim:12fvlhf",
-          "nesneYer": "on"
+          "nesneYer": "on",
+          "kz": [0.12, 0.61, 0.77, 1.43]
         },
         {
           "t": "soz",
@@ -450,7 +477,8 @@
           "soz": "Kapınızda nöbetçi artık. Çaldırın, numaranız kalsın.",
           "karsi": "Melike",
           "karsiDuygu": "ofkeli",
-          "kalabalik": true
+          "kalabalik": true,
+          "kz": [0.06, 0.95, 1.52, 2.06, 2.94, 3.44]
         },
         {
           "t": "soz",
@@ -458,7 +486,8 @@
           "kim": "Melike",
           "duygu": "sinsi",
           "cekim": "yakin",
-          "soz": "Tansiyonunuz çıkmasın, çaldırdım bile."
+          "soz": "Tansiyonunuz çıkmasın, çaldırdım bile.",
+          "kz": [0.06, 0.71, 1.21, 1.75]
         },
         {
           "t": "esya",
@@ -472,7 +501,8 @@
           "yuz": "Melike",
           "yazi": "arıyor…",
           "efekt": "sarsinti",
-          "muzik": "gerilim"
+          "muzik": "gerilim",
+          "kz": [0.06, 0.53, 0.98, 1.12]
         }
       ],
       "son": {
@@ -502,7 +532,8 @@
           "karsiDuygu": "saskin",
           "hareket": "yaklasir",
           "kalabalik": true,
-          "muzik": "gerilim"
+          "muzik": "gerilim",
+          "kz": [0.06, 0.77, 1.61, 2.15, 2.27, 2.55]
         },
         {
           "t": "esya",
@@ -514,14 +545,16 @@
           "tel": "arama",
           "yuz": "Kadriye",
           "yazi": "arıyor…",
-          "efekt": "sarsinti"
+          "efekt": "sarsinti",
+          "kz": [0.06, 0.87, 1.56, 2.22, 2.66, 3.09]
         },
         {
           "t": "esya",
           "mekan": "kapi",
           "esya": "cizim:12fvlhf",
           "kim": "Kadriye",
-          "soz": "Terlik, üstüne telefon. Komşular, kapılarınızı kilitleyin!"
+          "soz": "Terlik, üstüne telefon. Komşular, kapılarınızı kilitleyin!",
+          "kz": [0.06, 0.95, 1.45, 2.55, 3.58, 4.32]
         },
         {
           "t": "soz",
@@ -532,7 +565,8 @@
           "soz": "Tansiyonunuz fırladı sizin! Durun, ben getireyim!",
           "hareket": "cikar",
           "nesne": "cizim:12fvlhf",
-          "nesneYer": "on"
+          "nesneYer": "on",
+          "kz": [0.06, 0.81, 1.21, 2.15, 2.69, 2.89]
         },
         {
           "t": "yer",
@@ -540,7 +574,8 @@
           "yazi": "Yatak odası",
           "kim": "Melike",
           "soz": "Ver şu telefonu, annen kapıda!",
-          "muzik": "komedi"
+          "muzik": "komedi",
+          "kz": [0.06, 0.33, 0.47, 1.35, 1.73]
         },
         {
           "t": "esya",
@@ -549,7 +584,8 @@
           "kim": "Engin",
           "soz": "Beni de çaldın mı bari?",
           "duygu": "mutlu",
-          "efekt": "carpma"
+          "efekt": "carpma",
+          "kz": [0.12, 0.37, 0.59, 1.01, 1.13]
         },
         {
           "t": "soz",
@@ -557,14 +593,16 @@
           "kim": "Melike",
           "duygu": "ofkeli",
           "cekim": "yakin",
-          "soz": "Gülme! Nöbetçi diye kapıma seni dikecek."
+          "soz": "Gülme! Nöbetçi diye kapıma seni dikecek.",
+          "kz": [0.07, 1.61, 2.1, 2.34, 2.74, 2.96]
         },
         {
           "t": "yer",
           "mekan": "kapi",
           "yazi": "Az sonra",
           "kim": "Kadriye",
-          "soz": "Telefon delil, bende kalıyor. Tutanağı yazıp döneceğim, kıpırdama oğlum!"
+          "soz": "Telefon delil, bende kalıyor. Tutanağı yazıp döneceğim, kıpırdama oğlum!",
+          "kz": [0.06, 0.55, 0.95, 1.31, 2.15, 2.65, 2.99, 3.77, 4.37]
         },
         {
           "t": "esya",
@@ -573,7 +611,8 @@
           "kim": "Engin",
           "soz": "Telefon annemde kaldı da… Yemek söylemiştim ben.",
           "duygu": "korkmus",
-          "efekt": "carpma"
+          "efekt": "carpma",
+          "kz": [0.06, 0.75, 1.35, 1.81, 2.55, 2.95, 3.75]
         },
         {
           "t": "soz",
@@ -582,7 +621,8 @@
           "duygu": "saskin",
           "cekim": "gogus",
           "soz": "Kaç kişilik söyledin?",
-          "muzik": "gerilim"
+          "muzik": "gerilim",
+          "kz": [0.06, 0.39, 0.83]
         },
         {
           "t": "esya",
@@ -610,7 +650,8 @@
           "cekim": "gogus",
           "soz": "Hangi yengeymiş bu, oğlum?",
           "aci": "alttan",
-          "hareket": "girer"
+          "hareket": "girer",
+          "kz": [0.04, 0.54, 1.32, 1.67]
         },
         {
           "t": "esya",
@@ -623,7 +664,8 @@
           "yuz": "Ferhat",
           "yazi": "arıyor…",
           "efekt": "sarsinti",
-          "muzik": "gerilim"
+          "muzik": "gerilim",
+          "kz": [0.06, 0.43, 1.13, 1.56, 1.72, 2.24]
         }
       ],
       "son": {
