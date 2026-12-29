@@ -25,14 +25,14 @@
     },
     {
       "ad": "Kadriye",
-      "oyuncu": "k_zincir",
+      "oyuncu": "k_ogretmen",
       "rol": "Engin'in annesi, apartman yöneticisi",
       "istek": "Bozuk asansörü yaptırmak için bu akşam her daireden aidatı eksiksiz toplamak istiyor.",
       "sir": "Evliliği 64 gündür biliyor; oğlu yanından gitmesin diye Melike'yi apartmandan kaçırmaya çalışıyor.",
       "ses": "yasli",
       "konusma": "Toplantı tutanağı okur gibi resmî ve tane tane konuşur, laf sokarken gülümser; yalnız kalma korkusunu asla ağzına almaz.",
       "tanit": "Yöneticiyim; bu apartmanda sinek bile aidat öder.",
-      "kostum": 1
+      "kostum": 3
     },
     {
       "ad": "Engin",
@@ -202,7 +202,7 @@
           "cekim": "gogus",
           "soz": "Siyah düğmeli gözü ben diktim. Oğlumun bunlar.",
           "nesne": "cizim:12fvlhf",
-          "nesneYer": "yan",
+          "nesneYer": "el",
           "kz": [0.12, 0.53, 1.04, 1.32, 1.6, 2.8, 3.21]
         },
         {
@@ -565,7 +565,7 @@
           "soz": "Tansiyonunuz fırladı sizin! Durun, ben getireyim!",
           "hareket": "cikar",
           "nesne": "cizim:12fvlhf",
-          "nesneYer": "on",
+          "nesneYer": "el",
           "kz": [0.06, 0.81, 1.21, 2.15, 2.69, 2.89]
         },
         {

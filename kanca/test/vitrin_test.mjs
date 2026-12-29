@@ -96,7 +96,7 @@ function denetle(dosya) {
         if (['ikili', 'gozler'].includes(x.cekim)) de(y, x.karsi && x.karsiDuygu, `${x.cekim} için karsi ve karsiDuygu gerekli`);
       }
       if (x.t === 'soz' || x.t === 'ic') de(y, dolu(x.soz), 'soz boş');
-      if (x.nesne) { de(y, ODA.ONDE.includes(x.nesne) || (d.yildiz && x.nesne === d.yildiz.kod) || !!(d.cizimler || {})[x.nesne], `nesne ${x.nesne}`); de(y, ['on', 'arka', 'yan'].includes(x.nesneYer), `nesneYer ${x.nesneYer}`); de(y, ['yakin', 'gogus'].includes(x.cekim) && !(x.cekim === 'gogus' && x.karsi), 'nesne yalnız yakin ya da tek kişilik gogus çekimde görünür'); }
+      if (x.nesne) { de(y, ODA.ONDE.includes(x.nesne) || (d.yildiz && x.nesne === d.yildiz.kod) || !!(d.cizimler || {})[x.nesne], `nesne ${x.nesne}`); de(y, ['on', 'arka', 'yan', 'el'].includes(x.nesneYer), `nesneYer ${x.nesneYer}`); de(y, ['yakin', 'gogus'].includes(x.cekim) && !(x.cekim === 'gogus' && x.karsi), 'nesne yalnız yakin ya da tek kişilik gogus çekimde görünür'); }
       if (x.tel) de(y, x.esya === 'telefon' && ['mesaj', 'giden', 'arama', 'aranan', 'ses', 'gorusme'].includes(x.tel), `tel ${x.tel}`);
       if (x.karsi) de(y, adlar.has(x.karsi) && x.karsi !== x.kim, `karsi ${x.karsi}`);
       if (x.karsiDuygu) de(y, x.karsi && DUYGU.has(x.karsiDuygu), `karsiDuygu ${x.karsiDuygu}`);

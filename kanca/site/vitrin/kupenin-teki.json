@@ -243,7 +243,7 @@
           "soz": "Beni hırsız bilmiş… Ben de onu.",
           "aci": "ustten",
           "nesne": "cizim:17hvhwd",
-          "nesneYer": "on",
+          "nesneYer": "el",
           "efekt": "kalp",
           "kz": [0.07, 0.33, 0.83, 1.69, 1.87, 2.05]
         },
@@ -597,7 +597,7 @@
           "cekim": "gogus",
           "soz": "Yok yok, küpemi oraya sen koydun.",
           "nesne": "cizim:17hvhwd",
-          "nesneYer": "on",
+          "nesneYer": "el",
           "muzik": "sus",
           "kz": [0.08, 0.25, 0.43, 0.85, 1.12, 1.34]
         },
