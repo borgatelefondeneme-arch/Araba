@@ -15,7 +15,7 @@ export const YENI = {
   golge: { ad: 'Gölge Suikastçı', m: 'golge', hp: 44, dmg: 11, sp: 4, range: 1.9, rate: 1.2, g: 5, sc: 1, at: 'Dualwield_Melee_Attack_Slice', atil: 1, rig: 'A', renk: [.34, .24, .66, .85], ne: 'Krala sıçrar' },
   yelkus: { ad: 'Yel Kuşu', m: 'yelkus', hp: 27, dmg: 8, sp: 3.3, range: 1.7, rate: 1, g: 2, sc: 1, ucar: 1, ne: 'Surun üstünden uçar' },
   mizrakci: { ad: 'Bora Mızrakçısı', m: 'i_er', hp: 48, dmg: 11, sp: 2.6, range: 2.5, rate: .65, g: 4, sc: 1.08, at: '1H_Melee_Attack_Slice_Diagonal', it: 15, renk: [.45, .8, 1.2, .6], ne: 'Vurunca uzağa savurur' },
-  boga: { ad: 'Yaban Boğası', m: 'boga', hp: 62, dmg: 12, sp: 2.5, range: 2, rate: .65, g: 4, sc: 1, tosla: 1, sur: 1.6, ne: 'Koşup toslar, suru sarsar' },
+  boga: { ad: 'Yaban Boğası', m: 'boga', hp: 56, dmg: 12, sp: 2.5, range: 2, rate: .65, g: 4, sc: 1, tosla: 1, sur: 1.35, ne: 'Koşup toslar, suru sarsar' },
   ari: { ad: 'Öfkeli Arı', m: 'ari', hp: 17, dmg: 5, sp: 3.9, range: 1.5, rate: 1.2, g: 1, sc: .8, ucar: 1, ne: 'Sürüyle uçar, suru aşar' },
   kertenkele: { ad: 'Billur Kertenkele', m: 'kertenkele', hp: 42, dmg: 9, sp: 3, range: 1.8, rate: .8, g: 3, sc: 1, yansit: .35, ne: 'Üç oktan birini geri sektirir' },
   yarasa: { ad: 'Kan Yarasası', m: 'yarasa', hp: 25, dmg: 7, sp: 3.8, range: 1.6, rate: 1.1, g: 2, sc: 1, ucar: 1, emer: 1, ne: 'Uçar, vurdukça iyileşir' },

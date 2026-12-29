@@ -49,7 +49,7 @@ export const ote = (G1, ek) => [
     },
     bina: { b_koru: ['Kavak Hızarı', 'Kavakları biçer, odun yollar.'], b_altin: ['Kurgan Kazısı', 'Tepenin altındaki altını çıkarır.'], b_tas: ['Yontu Ocağı', 'Düşen taşları yontar.'], b_eski: ['Oba Pazarı', 'Çadırlar yeniden doldu: altın ve taş.', null, 'building_market_blue'], b_buz: ['Kehribar Atölyesi', 'Kehribar işler: taş ve altın.'], b_guney: ['Başak Değirmeni', 'Un satar: altın ve odun.', null, 'building_windmill_blue'], mancinik: ['Kement Atar', 'Kalabalığın üstüne ağır kementler atar. Düşenler bir araya çekilir ve yavaşlar.'] },
     top: 'kement', anit: ['Tuğ Direği', 'Sürüleri yolundan çevirir. Sürü daha seyrek geçer ve daha az ezer, askerlerin de güçlenir.', 'Sürüye direnç'],
-    kural: { id: 'suru', ad: 'Koşan sürü', kisa: 'Sürü önüne geleni ezer', ac: 'Bu gece sürü geçecek. Yerde toz çizgisi görünce kenara çekil. Düşmanı da ezer, aklında olsun.', gece: [3, 4, 7, 10, 12, 14, 16, 19] },
+    kural: { id: 'suru', ad: 'Koşan sürü', kisa: 'Sürü önüne geleni ezer', ac: 'Bu gece sürü geçecek. Yerde toz çizgisi görünce kenara çekil. Düşmanı da ezer, aklında olsun.', gece: [3, 4, 7, 10, 12, 15, 17, 19] },
     dusman: { Y: 'boga', O: 'ari' }, adlar: { er: 'Bozkır İskeleti', okcu: 'Atlı Okçu', zirh: 'Demir Süvari', buyucu: 'Kam Büyücü' }, patron: { 6: 'kralicari', 13: 'toynak', 20: 'atsizhan' },
     geceler: 'c1 a b2 g1 d2 h f2 k e j2 l1 i1 q n2 m p1 o2 r s t',
   },
