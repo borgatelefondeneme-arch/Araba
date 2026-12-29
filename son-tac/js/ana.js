@@ -6,11 +6,12 @@ import { Game, NEWGAME, POSTS } from './oyun.js';
 import { Ses } from './ses.js';
 import { UI } from './arayuz.js';
 import { Senaryo } from './senaryo.js';
-import { NO, W, GEC, KAYITLI } from './diyar.js';
+import { NO, TUR_NO, W, GEC, KAYITLI, diyarHazir } from './diyar.js';
+import { bulut, yerel, coz, enYeni, eskisi, bekle } from './bulut.js';
 import { diyarRes } from './goc.js';
 import { dunyaBoya, karakterBoya } from './boya.js';
 
-const KAYIT = 'sontac_v1', AYAR = 'sontac_ayar', HIKAYE = { 2: () => import('./hikaye/d2.js'), 3: () => import('./hikaye/d3.js'), 4: () => import('./hikaye/d4.js'), 5: () => import('./hikaye/d5.js'), 6: () => import('./hikaye/d6.js') };
+const AYAR = 'sontac_ayar', HIKAYE = { 2: () => import('./hikaye/d2.js'), 3: () => import('./hikaye/d3.js'), 4: () => import('./hikaye/d4.js'), 5: () => import('./hikaye/d5.js'), 6: () => import('./hikaye/d6.js') };
 const oku = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, yaz = (k, v) => { try { localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); } catch { /* depolama kapalıysa oyun yine çalışır */ } };
 const $ = (i) => document.getElementById(i), P = new URLSearchParams(location.search);
 
@@ -27,9 +28,9 @@ async function basla() {
   // köy fenerleri ocak büyüyünce dikilir
   const fener = POSTS.map(([x, z]) => { const m = pack.mesh('post_lantern', .95); m.position.set(x, 0, z); m.rotation.y = x > 0 ? Math.PI : 0; m.visible = false; eng.scene.add(m); return m; });
   const kal = () => { const q = ayar.kalite === 'oto' ? ayar.oto : ayar.kalite; if (eng.qname !== q) eng.setQuality(q); fx.k = eng.q.fx; world.snowU.k.value = q === 'dusuk' ? .5 : 1; }; kal(); ui.onAyar = (k) => { if (k === 'kalite') kal(); if (k === 'kendi') { g.kendi = ayar.kendi !== false; ui.kahramanlar(); } if (k === 'gece') { g.geceAyar = ayar.gece; g.tutGun = 0; } yaz(AYAR, ayar); };
-  g.on('save', (s) => { if (g.gocuyor) return; g.sonKayit = s; yaz(KAYIT, s); });
-  // diyar değişince sayfa yeniden açılır; eski diyarın kaydı bir yedekte durur
-  const gec = (S, im) => { g.gocuyor = 1; const s = S ? JSON.stringify(S) : ''; let tamam = false; try { const e = localStorage.getItem(KAYIT); if (e) localStorage.setItem('sontac_yedek', e); S ? localStorage.setItem(KAYIT, s) : localStorage.removeItem(KAYIT); sessionStorage.setItem('sontac_gec', im); tamam = (localStorage.getItem(KAYIT) || '') === s && sessionStorage.getItem('sontac_gec') === im; } catch { /* aşağıdaki yol */ } if (!tamam) window.name = `sontac|${im}|${s}`; setTimeout(() => location.reload(), 60); }; g.on('goc', gec);
+  g.on('save', (s) => { if (g.gocuyor) return; g.sonKayit = s; yerel.yaz(s); bulut.yaz(s); });
+  // diyar değişince sayfa yeniden açılır; kayıt önce hesaba ulaşsın diye kısa bir süre beklenir
+  const gec = async (S, im) => { g.gocuyor = 1; if (S) S.an = Date.now(); const s = S ? JSON.stringify(S) : ''; let tamam = S ? yerel.yaz(s) : yerel.sil(); if (S) await Promise.race([bulut.yaz(s, true), bekle(4000)]); try { sessionStorage.setItem('sontac_gec', im); tamam = tamam && sessionStorage.getItem('sontac_gec') === im; } catch { tamam = false; } if (!tamam) window.name = `sontac|${im}|${s}`; setTimeout(() => location.reload(), 60); }; g.on('goc', gec);
   const boy = () => { const w = innerWidth, h = innerHeight; if (w && h && (w !== eng.w || h !== eng.h)) eng.resize(w, h); }; addEventListener('resize', boy); addEventListener('orientationchange', () => setTimeout(boy, 250));
 
   // ---- döngü ----
@@ -39,14 +40,19 @@ async function basla() {
   let dok = performance.now(); for (const n of ['pointerdown', 'pointermove', 'keydown']) addEventListener(n, () => { dok = performance.now(); }, true);
   // uzun süre dokunulmazsa ve oyuna geri dönülünce mola ekranı açılır; kral elsiz savaşıyorsa da oyuncu bir şey kaçırmaz
   setInterval(() => { if (ayar.mola !== false && !gizli && performance.now() - dok > 60000 && !ui.modal && ui.dokunAcik?.() && !hik.bekler) ui.mola('dokun'); }, 1500);
-  document.addEventListener('visibilitychange', () => { gizli = document.hidden; ses.uyu(gizli); son = performance.now(); if (!gizli) { dok = son; if (son - gitti > 4000) ui.mola('don'); } else gitti = son; if (gizli) { ui.kolSon(); if (g.phase === 'gunduz' && g.S?.flags.ilk && !hik.ilkgun) g.save(); } });
+  document.addEventListener('visibilitychange', () => { gizli = document.hidden; ses.uyu(gizli); son = performance.now(); if (!gizli) { dok = son; if (son - gitti > 4000) ui.mola('don'); } else gitti = son; if (gizli) { ui.kolSon(); if (g.phase === 'gunduz' && g.S?.flags.ilk && !hik.ilkgun) g.save(); if (g.sonKayit && !g.gocuyor) bulut.yaz(g.sonKayit, true); } else bulut.tekrar(); });
 
   // iOS arka planda ekran belleğini boşaltabilir: geri dönünce kaldığı yerden aç
   $('sahne').addEventListener('webglcontextlost', () => { if (g.phase === 'gunduz' && g.S?.flags.ilk && !hik.ilkgun) g.save(); const ac = () => { if (!document.hidden) setTimeout(() => location.reload(), 400); }; ac(); document.addEventListener('visibilitychange', ac); });
 
   // ---- menü ve başlatma ----
   addEventListener('pointerdown', () => ses.ac(), true); // göçten sonra menü açılmaz, ses ilk dokunuşla başlar
-  const menu = async (gec0) => { ui.hudGoster(false); ses.music('menu'); const kay = (gec0 && KAYITLI) || oku(KAYIT) || (g.sonKayit && JSON.parse(g.sonKayit)) || KAYITLI, kyt = kay?.v === 1 && kay.flags?.ilk ? kay : null, s = gec0 === '1' && kyt ? 'devam' : gec0 === 'yeni' ? 'yeni' : await ui.menu(kyt); setTimeout(() => $('acilis')?.remove(), 700); if (s === 'devam') { ui.hudGoster(true); hik.yukle(kyt); } else if (NO > 1) { await ui.yolaCik(1); gec(null, 'yeni'); } else await hik.yeniOyun(true); };
+  const devamlik = (gec0) => { const k = (gec0 && KAYITLI) || enYeni(coz(g.sonKayit), yerel.oku(), bulut.kayit, KAYITLI); return k?.v === 1 && k.flags?.ilk ? k : null; };
+  ui.kayitB = { bulut, son: () => devamlik(), eski: () => eskisi(devamlik()), ac: (S) => gec(S, '1'), diyar: (n) => gec(diyarHazir(n), '1') };
+  const menu = async (gec0) => { ui.hudGoster(false); ses.music('menu'); const s = gec0 === '1' && devamlik(1) ? 'devam' : gec0 === 'yeni' ? 'yeni' : await ui.menu(), k = devamlik(gec0); setTimeout(() => $('acilis')?.remove(), 700);
+    if (s === 'devam') { if ((k.dunya || 1) !== NO || (k.tur || 0) !== TUR_NO) { await ui.yolaCik(k.dunya || 1); return gec(k, '1'); } ui.hudGoster(true); hik.yukle(k); } else if (NO > 1) { await ui.yolaCik(1); gec(null, 'yeni'); } else await hik.yeniOyun(true); };
+  // aynı hesapla başka bir cihazda daha ileri gidilmişse
+  bulut.baska = async (B) => { const ac = await ui.sor('Daha yeni bir kayıt var', `Bu oyunu başka bir yerde ${B.dunya || 1}. diyar, ${B.day}. güne getirmişsin. Hangisi sürsün?`, 'Yeni olanı aç', 'Buradaki kalsın'); if (ac) { bulut.dur = 0; gec(B, '1'); } else bulut.surdur(); };
   ui.onMenu = () => { if (g.phase === 'gunduz' && g.S.flags.ilk) g.save(); hik.dur(); menu(); };
   setInterval(() => { if (g.phase === 'gunduz' && g.S?.flags.ilk && !ui.modal && !hik.ilkgun) g.save(); }, 15000);
   g.load(NEWGAME()); g.setEnv('ayaz', 99); kare(.016); eng.r.compile?.(eng.scene, eng.cam); eng.render(); adim(99);

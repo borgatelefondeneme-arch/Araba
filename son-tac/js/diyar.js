@@ -3,7 +3,8 @@
 // GEC: diyar değişirken bir önceki sayfadan gelen not ('1' yeni diyara varış, 'yeni' ilk diyarda yeni oyun); depolama kapalıysa kayıt da pencere adıyla taşınır
 const AD = (() => { const s = window.name || ''; if (!s.startsWith('sontac|')) return null; window.name = ''; const i = s.indexOf('|', 7); try { return { im: s.slice(7, i), S: JSON.parse(s.slice(i + 1) || 'null') }; } catch { return null; } })();
 export const GEC = (() => { try { const k = sessionStorage.getItem('sontac_gec'); sessionStorage.removeItem('sontac_gec'); return k || AD?.im || ''; } catch { return AD?.im || ''; } })();
-const oku = () => { if (AD?.S) return AD.S; try { return JSON.parse(localStorage.getItem('sontac_v1')); } catch { return null; } };
+// js/basla.js hesaptaki kaydı bulduysa SONTAC_KAYIT olarak bırakır
+const oku = () => { if (AD?.S) return AD.S; if (globalThis.SONTAC_KAYIT) return globalThis.SONTAC_KAYIT; try { return JSON.parse(localStorage.getItem('sontac_v1')); } catch { return null; } };
 export const SONNO = 6, KAYITLI = oku(), NO = Math.max(1, Math.min(SONNO, KAYITLI?.v === 1 && KAYITLI.dunya || 1)), TUR_NO = KAYITLI?.tur || 0;
 
 /* gor: zemin [çim koyu, açık, benek], yol, maden toprağı, ortu [koyu, açık, yolda] (ateşin ulaşmadığı yer), ortuTip, nesne: örtünün nesnelerdeki rengi,
@@ -158,4 +159,9 @@ export const W = DIYAR[NO], GOR = W.gor;
 export function diyarBasi(S, no, tur = S?.tur || 0) {
   const f = {}; for (const k in S?.flags || {}) if (/^(o_|y_|p_)/.test(k) || ['skill', 'takas', 'dus'].includes(k)) f[k] = S.flags[k]; Object.assign(f, { ilk: 1, guney: 1, skill: 1, o_sira: 1, o_insa: 1, g_tas: 1, g_demirci: 1 }); for (const h of ['ece', 'boran', 'mira', 'kuzgun']) f['y_' + h] = 1; delete f.o_altin;
   const yad = S?.yad || {}, kat = yad.kese ? 2 : 1; return { v: 1, dunya: no, tur, varis: 1, day: 1, res: { w: 60 * kat, s: 35 * kat, g: 60 * kat }, b: {}, pay: {}, up: {}, cards: {}, heroes: { ece: 1, boran: 1, mira: 1, kuzgun: 1 }, flags: f, kills: S?.kills || 0, wall: {}, hearth: 1, charge: 0, saat: 0, insa: [], yad: { ...yad }, usta: { ...(S?.usta || {}) }, usta0: { ...(S?.usta || {}) }, gecmis: [...(S?.gecmis || [])] };
+}
+// Kaydını yitiren ya da ileriden başlamak isteyen için hazır kervan: o diyara gelmiş bir oyuncunun ortalama eşyasıyla
+export function diyarHazir(no) {
+  if (no < 2) return null; const usta = {}, H = ['boran', 'mira', 'kuzgun', 'ece'], yad = {}; for (let i = 0; i < (no - 2) * 3; i++) usta[H[i % 4]] = (usta[H[i % 4]] || 0) + 1; for (const k of ['sancak', 'kor', 'tohum', 'kalkan', 'alet', 'fener', 'yay', 'boru', 'kese', 'cizme', 'pusula'].slice(0, no - 1)) yad[k] = 1;
+  return diyarBasi({ v: 1, flags: {}, usta, yad, gecmis: Array.from({ length: no - 1 }, (_, i) => ({ no: i + 1, gun: 0, tur: 0, atla: 1 })) }, no, 0);
 }
