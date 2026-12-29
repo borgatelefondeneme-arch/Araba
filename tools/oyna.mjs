@@ -23,7 +23,8 @@ function inPage(cfg) {
   const G = () => window.__game, $ = (i) => document.getElementById(i);
   T.freeze = () => { if (!T.virt) { T.t = now(); T.virt = true; } };
   T.real = () => { if (T.virt) { T.off = T.t - R.now(); T.virt = false; const q = T.raf; T.raf = []; for (const [, f] of q) R.raf(() => f(now())); for (const [at, f] of T.tm) R.st(f, Math.max(0, at - T.t)); T.tm = []; for (const a of T.anim.keys()) try { a.play(); } catch {} T.anim.clear(); } };
-  const patch = (r) => { const e = r.engine; if (e.__p) return; e.__p = 1; const f = e.render.bind(e); e.render = (...a) => { e.fpsT0 = 0; if (T.draw) f(...a); }; e.onSlow = null; };
+  const patch = (r) => { const e = r.engine; e.onSlow = null; if (e.__p) return; e.__p = 1; const f = e.render.bind(e); e.render = (...a) => { e.fpsT0 = 0; if (T.draw) f(...a); }; };
+  (function izle() { const r = window.__game?.race; if (r) patch(r); R.st(izle, 30); })(); // düğmeyle başlatılan yarışta da yavaş test makinesi kaliteyi düşürmesin
   // giriş: gerçek dokunma/klavye olayları
   const el = () => $('touch'); let fx = innerWidth * 0.35, fy = innerHeight * 0.62, down = false; const te = (type) => { const t = new Touch({ identifier: 1, target: el(), clientX: fx, clientY: fy }); el().dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, touches: type === 'touchend' ? [] : [t], targetTouches: type === 'touchend' ? [] : [t], changedTouches: [t] })); };
   const key = (k, d) => dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { key: k, bubbles: true }));

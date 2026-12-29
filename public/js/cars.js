@@ -137,7 +137,7 @@ function prepare(key, scene) {
   const size = box.getSize(new THREE.Vector3());
   outer.userData = {
     key, wheels, wr: wheels.length ? wheels[0].r : 0.35,
-    halfW: Math.min(size.x / 2, 1.05), halfL: size.z / 2, height: size.y,
+    halfW: Math.min(size.x / 2, 1.05), govW: size.x / 2, halfL: size.z / 2, height: size.y,
   };
   // boya rengi tespiti (Grab3D: doku atlasındaki baskın renk)
   if (!meta.concept && !meta.fixed) outer.userData.paint = detectPaint(scene);
@@ -272,7 +272,7 @@ function buildLite(key, color) {
 const solma = new Map();
 function yakinSol(car) {
   car.traverse(o => { const m = o.material; if (!o.isMesh || !m?.isMeshStandardMaterial) return;
-    if (!solma.has(m)) { const c = m.clone(); c.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n  { float yk = length( vViewPosition ); if ( yk < 4.4 && fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( .06711056, .00583715 ) ) ) ) > smoothstep( 1.9, 4.4, yk ) ) discard; }'); }; c.customProgramCacheKey = () => 'yakin'; solma.set(m, c); }
+    if (!solma.has(m)) { const c = m.clone(); c.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n  { float yk = length( vViewPosition ); if ( yk < 3. && fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( .06711056, .00583715 ) ) ) ) > smoothstep( 1.3, 3., yk ) ) discard; }'); }; c.customProgramCacheKey = () => 'yakin'; solma.set(m, c); }
     o.material = solma.get(m); }); return car;
 }
 export function buildCar(key, color, opts = {}) {

@@ -31,6 +31,12 @@ export const THEME_PROPS = {
 export const OBSTACLE_PROPS = ['traffic-cone', 'road-barrier', 'construction-barrier', 'jersey-barrier', 'traffic-barrel', 'hay-bale', 'tree-stump', 'boulder-rock-set', 'snowman'];
 
 const cache = new Map();
+// kayalardaki yeşil yosun ve çimli taban: çölde kum, karda kar rengine döner
+const YOSUN = { value: new THREE.Vector4(0, 0, 0, 0) }; export const yosunRengi = (tema) => YOSUN.value.set(...({ desert: [0.60, 0.43, 0.25, 1], snow: [0.80, 0.86, 0.95, 1] }[tema] || [0, 0, 0, 0]));
+function kayaMalzeme(m) {
+  m.onBeforeCompile = (s) => { s.uniforms.uYosun = YOSUN; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec4 uYosun;').replace('#include <map_fragment>', '#include <map_fragment>\n { float ye = smoothstep( .015, .07, diffuseColor.g - max( diffuseColor.r, diffuseColor.b ) ) * uYosun.a; diffuseColor.rgb = mix( diffuseColor.rgb, uYosun.rgb * ( .72 + dot( diffuseColor.rgb, vec3( .3, .6, .1 ) ) * .9 ), ye ); }'); };
+  m.customProgramCacheKey = () => 'tk-kaya'; m.needsUpdate = true;
+}
 let Q = { normals: true, propShadows: true };
 export function setPropQuality(q) { Q = q; }
 // Model şablonu: alt parçalar (geometri+malzeme+yerel matris), taban merkezli normalizasyon bilgisi
@@ -44,6 +50,7 @@ export function loadProp(name) {
     // tabanı (0,0,0)'a, merkezi eksene getir
     const base = new THREE.Matrix4().makeTranslation(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2);
     for (const pt of parts) pt.local.premultiply(base);
+    if (/rock|rocky/.test(name)) for (const m of new Set(parts.map(p => p.material))) if (m.isMeshStandardMaterial) kayaMalzeme(m);
     // yaprak ve kar: ışık içinden süzülür (8. madde)
     if (!Q.lite && /tree|bush|grass|sunflower|snow|chalet/.test(name)) for (const m of new Set(parts.map(p => p.material))) if (m.isMeshStandardMaterial && !m.transparent) patch(m, 'leaf', '', Q);
     return { name, parts: bakeSolids(parts, THEME_PROPS.city.includes(name) && PROPS[name].big ? size : null), size, root };

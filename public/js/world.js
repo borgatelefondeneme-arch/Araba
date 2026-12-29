@@ -1,7 +1,7 @@
 // Ortam: gerçek gökyüzü fotoğrafı (HDRI), tepeli arazi, PBR asfalt/zemin dokuları, 3D çevre modelleri (instanced)
 import * as THREE from 'three';
 import { makeFacadeTexture, makeWindowTexture, makeSignTexture, ROAD, rng } from './textures.js';
-import { PropInstancer, preloadProps, THEME_PROPS, OBSTACLE_PROPS, propReady, setPropQuality } from './env.js';
+import { PropInstancer, preloadProps, THEME_PROPS, OBSTACLE_PROPS, propReady, setPropQuality, yosunRengi } from './env.js';
 import { assetURL } from './assets.js';
 import { GU, LAKES, Contacts, Planar, lakeR, lampCones, linearFog, patch, skyDome, skyEnv } from './gfx.js';
 
@@ -12,7 +12,7 @@ export const THEMES = {
   forest: { sky: 'forest', look: 1, u: 0.596, el: 21, az: [-0.72, -0.69], horizon: [0.40, 0.42, 0.40], fogD: 0.0036, sun: 0xffc27a, sunI: 4.4, hemiS: 0xffe2c4, hemiG: 0x2f4020, hemiI: 0.35, env: 1.0, exposure: 1.2, ground: 'forest_floor', groundTint: 0xffffff, hills: { near: 26, far: 140 }, bloom: 0.18, shafts: 0.2, head: 0.25 },
   desert: { sky: 'desert', look: 2, u: 0.600, el: 20, az: [-0.90, -0.44], horizon: [0.62, 0.60, 0.54], fogD: 0.0024, sun: 0xffd9a0, sunI: 4.6, hemiS: 0xfff0d8, hemiG: 0xb88a50, hemiI: 0.3, env: 0.85, exposure: 1.05, ground: 'aerial_sand', groundTint: 0xffe9c4, hills: { near: 10, far: 70, dunes: true }, bloom: 0.15, shafts: 0.1 },
   snow: { sky: 'snow', look: 3, u: 0.639, el: 15, az: [-0.40, -0.92], horizon: [0.34, 0.37, 0.47], fogD: 0.0038, sun: 0xffcfa0, sunI: 4.4, hemiS: 0xb8d0ff, hemiG: 0x8fa4c8, hemiI: 0.35, env: 0.95, exposure: 1.12, ground: 'snow_02', groundTint: 0xffffff, hills: { near: 30, far: 240 }, bloom: 0.17, shafts: 0.14, head: 0.7, lamp: [2.6, 1.5, 0.62], cone: 0.10 },
-  city: { sky: 'city', look: 4, night: true, u: 0.599, el: 17, az: [-0.80, -0.60], horizon: [0.030, 0.042, 0.075], fogD: 0.0046, sun: 0x9fb4ff, sunI: 1.3, hemiS: 0x5468b4, hemiG: 0x3a3034, hemiI: 1.35, env: 1.7, exposure: 1.55, ground: 'grass_path_2', groundTint: 0x7a8a7a, hills: { near: 0, far: 0 }, bloom: 0.5, bloomT: 0.75, shafts: 0, head: 0.6, lamp: [15, 9.4, 4.4], cone: 0.34 },
+  city: { sky: 'city', look: 4, night: true, u: 0.599, el: 17, az: [-0.80, -0.60], horizon: [0.030, 0.042, 0.075], fogD: 0.0046, sun: 0x9fb4ff, sunI: 1.3, hemiS: 0x5468b4, hemiG: 0x3a3034, hemiI: 1.35, env: 1.7, exposure: 1.55, ground: 'grass_path_2', groundTint: 0x4c5260, hills: { near: 0, far: 0 }, bloom: 0.5, bloomT: 0.75, shafts: 0, head: 0.6, lamp: [15, 9.4, 4.4], cone: 0.34 },
 };
 
 // ---------- önden yükleme (gökyüzü, dokular, modeller) ----------
@@ -91,7 +91,7 @@ function buildingGeo(w, h, d) {
 export class World {
   constructor(engine, theme, seed = 1) {
     this.engine = engine; this.theme = theme; this.T = THEMES[theme]; this.seed = seed;
-    const T = this.T, L = loaded[theme] || {}, q = engine.quality;
+    const T = this.T, L = loaded[theme] || {}, q = engine.quality; yosunRengi(theme);
     const scene = this.scene = new THREE.Scene();
     scene.fog = linearFog(T.horizon, T.fogD); this.lakes = LAKES[theme]; this.t = 0;
     (GU.uLk.value).forEach((v, i) => { const l = this.lakes?.[i]; l ? v.set(...l) : v.set(0, 0, 0, 0); });
@@ -177,8 +177,8 @@ export class World {
   }
   buildCityBlocks() {
     this.bVariants = [];
-    for (let i = 0; i < 6; i++) {
-      const w = 12 + (i % 3) * 6, h = 30 + i * 12, d = 14;
+    for (let i = 0; i < 9; i++) {
+      const w = i > 5 ? 15 : 12 + (i % 3) * 6, h = i > 5 ? [13, 17, 21][i - 6] : 30 + i * 12, d = i > 5 ? 9 : 14; // son üçü: yol kenarındaki boşlukları dolduran alçak bloklar
       const mat = new THREE.MeshStandardMaterial({ map: makeFacadeTexture(30 + i), emissiveMap: makeWindowTexture(50 + i, 0.45), emissive: 0xffffff, emissiveIntensity: 1.7, roughness: 0.35, metalness: 0.4 });
       const im = new THREE.InstancedMesh(buildingGeo(w, h, d), mat, 60); im.count = 0; im.frustumCulled = false; this.scene.add(im);
       this.bVariants.push({ w, h, d, im });
@@ -196,7 +196,7 @@ export class World {
   chunkProps(k) {
     const r = rng(this.seed * 31 + k * 977 + 13), th = this.theme, items = [], z0 = -k * this.chunkLen, CL = this.chunkLen, q = this.engine.quality.props;
     const pick = (a) => a[Math.floor(r() * a.length)];
-    const P = (name, x, z, h, ry = r() * 6.28) => { if (Math.abs(x) > 8.5 && lakeR(this.lakes, x, -z) < 1.1) return; items.push({ name, x, z, h, ry, y: this.heightAt(x, z) }); }; // göle dekor koyma
+    const P = (name, x, z, h, ry = r() * 6.28) => { if (Math.abs(x) > 8.5 && lakeR(this.lakes, x, -z) < 1.1) return; items.push({ name, x, z, h, ry, y: this.heightAt(x, z) - (name === 'rocky-outcrop' ? h * 0.085 : name === 'boulder-rock-set' ? h * 0.04 : 0) }); }; // kayanın kalın tabanı toprağa gömülür // göle dekor koyma
     const H = (name) => { const pr = { 'oak-tree': [7, 10], 'apple-tree': [4.5, 6], 'cypress-tree': [9, 13], 'olive-tree': [4, 5.5], 'bush': [1.2, 2], 'pine-tree': [9, 14], 'spruce-tree': [10, 16], 'birch-tree': [9, 12], 'autumn-tree': [7, 9], 'snowy-pine-tree': [9, 14], 'cactus': [3, 5], 'barrel-cactus': [1, 1.4], 'palm-tree': [8, 11], 'rocky-outcrop': [5, 9], 'boulder-rock-set': [1.6, 3], 'small-rock-set': [0.6, 1], 'grass-clump': [0.5, 0.9], 'sunflower': [1.6, 2.1], 'tree-stump': [0.6, 0.8] }[name] || [1, 1]; return pr[0] + r() * (pr[1] - pr[0]); };
     const side = () => (r() < 0.5 ? -1 : 1);
     const far = (a, b) => a + Math.pow(r(), 1.4) * (b - a);
@@ -235,13 +235,14 @@ export class World {
     } else if (th === 'city') {
       for (const s of [-1, 1]) {
         let z = z0 - r() * 4;
-        while (z > z0 - CL) { const nm = pick(['shop-front', 'corner-shop', 'apartment-building', 'shop-front']); const h = nm === 'apartment-building' ? 24 : 11 + r() * 2; P(nm, s * (15 + h * 0.18), z - 7, h, s > 0 ? -Math.PI / 2 : Math.PI / 2); z -= (16 + r() * 4) / Math.min(1, q * 1.5); }
+        while (z > z0 - CL) { const nm = pick(['shop-front', 'corner-shop', 'apartment-building', 'shop-front']); const h = nm === 'apartment-building' ? 24 : 11 + r() * 2; const adim = (16 + r() * 4) / Math.min(1, q * 1.5); P(nm, s * (15 + h * 0.18), z - 7, h, s > 0 ? -Math.PI / 2 : Math.PI / 2); for (let b = 17; b < adim - 6; b += 15.5) items.push({ block: 6 + Math.floor(r() * 3), x: s * (19.5 + r()), z: z - 7 - b, ry: Math.PI / 2 }); z -= adim; }
+        for (let j = 0; j < 2; j++) items.push({ block: 6 + Math.floor(r() * 3), x: s * (33 + r() * 4), z: z0 - 8 - j * 20 - r() * 4, ry: Math.PI / 2 }); // arka sıra: kulelerin dibi boş kalmasın
         if (r() < 0.6 * Math.min(1, q * 1.2)) P(pick(['office-tower', 'high-rise-apartment', 'skyscraper']), s * (40 + r() * 30), z0 - r() * CL, 40 + r() * 30, s > 0 ? -Math.PI / 2 : Math.PI / 2);
       }
       if (r() < 0.5) { const s = side(); P(pick(['bus-stop-shelter', 'park-bench', 'fire-hydrant']), s * 8.4, z0 - r() * CL, 1, s > 0 ? -Math.PI / 2 : Math.PI / 2); }
       if (r() < 0.6) { const s = side(); P('oak-tree', s * (8.8 + r()), z0 - r() * CL, 6 + r() * 2); }
       // uzak ışıklı bloklar
-      for (const s of [-1, 1]) { const v = Math.floor(r() * this.bVariants.length); items.push({ block: v, x: s * (90 + r() * 60), z: z0 - r() * CL, ry: Math.PI / 2 }); }
+      for (const s of [-1, 1]) { const v = Math.floor(r() * 6); items.push({ block: v, x: s * (90 + r() * 60), z: z0 - r() * CL, ry: Math.PI / 2 }); }
     }
     // sokak lambaları
     if (th === 'city' || th === 'village' || th === 'snow') for (const s of [-1, 1]) { const z = z0 - (s > 0 ? 4 : 24); P('street-light', s * 6.75, z, 7.2, -s * Math.PI / 2); items.push({ glow: true, x: s * 6.06, y: 7.02, z }); /* kol yola bakar, ışık tam lamba başının altında */ }

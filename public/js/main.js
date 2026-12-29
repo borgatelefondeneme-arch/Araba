@@ -26,9 +26,12 @@ function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add
 function wallet() { $('w-stars').textContent = save.dev ? '∞' : kisa(save.stars); $('w-dias').textContent = save.dev ? '∞' : kisa(save.diamonds); }
 const kisa = (n) => n >= 10000 ? (Math.floor(n / 100) / 10).toString().replace('.', ',') + ' B' : n; // 19400 -> 19,4 B
 const dokunmatik = matchMedia('(pointer: coarse)').matches;
-if (!dokunmatik) $('lc-hint').innerHTML = '⌨️ ← → direksiyon · Boşluk: zıpla · Shift: nitro 🔥 · Q: şok 💥<br>Havada ← ya da →: takla! 🤸 · Esc: duraklat';
+if (!dokunmatik) $('lc-hint').innerHTML = [['← →', 'Yön tuşu', 'DÖN'], ['␣', 'Boşluk', 'ZIPLA'], ['🔥', 'Shift', 'NİTRO'], ['💥', 'Q', 'ŞOK']].map(([i, a, b]) => `<span><i>${i}</i>${a}<b>${b}</b></span>`).join('');
+const odakBirak = () => { const a = document.activeElement; if (a && a !== document.body) a.blur(); };
 // kart her açılışta en üstten başlar
-function kartAc(id) { $(id).classList.remove('hidden'); $(id).querySelector('.card').scrollTop = 0; }
+function kartAc(id) { $(id).classList.remove('hidden'); $(id).querySelector('.card').scrollTop = 0; odakVer(id); }
+// klavyede Enter kartın ana düğmesine basar
+function odakVer(id) { odakBirak(); if (!dokunmatik) $(id).querySelector('.btn.primary')?.focus({ preventScroll: true }); }
 addEventListener('keydown', (e) => { if (e.key !== 'Enter' || e.repeat || document.activeElement?.matches('input,select,button')) return; const b = [...document.querySelectorAll('.modal:not(.hidden) .btn.primary')].pop(); if (b) { e.preventDefault(); b.click(); } });
 const carById = (id) => CARS.find(c => c.id === id) || CARS[0];
 const customOf = (c) => ({ ...defaultCustom(c), ...(save.custom[c.id] || {}) });
@@ -38,18 +41,19 @@ const upgOf = (c) => { const u = { ...(save.upgrades[c.id] || {}) }; for (const 
 function zoneFor(name) {
   const W = innerWidth, H = innerHeight, land = W > H;
   if (name === 'garage') { const r = $('car-zone').getBoundingClientRect(); if (r.width > 50 && r.height > 50) return { x: r.left, y: r.top, w: r.width, h: r.height }; return { x: 0, y: H * 0.15, w: W, h: H * 0.4 }; }
-  if (name === 'home') return land ? { x: W * 0.02, y: H * (H > 560 ? 0.3 : 0.25), w: W * (H > 560 ? 0.56 : 0.55), h: H * (H > 560 ? 0.6 : 0.7) } : { x: 0, y: H * 0.22, w: W, h: H * 0.34 };
+  if (name === 'home') return land ? { x: W * 0.02, y: H * (H > 560 ? 0.3 : 0.31), w: W * (H > 560 ? 0.56 : 0.55), h: H * (H > 560 ? 0.6 : 0.64) } : { x: 0, y: H * 0.22, w: W, h: H * 0.34 };
   return { x: 0, y: H * 0.2, w: W, h: H * 0.6 };
 }
 const stars = (n) => [1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}">★</i>`).join('');
 const costHtml = (p) => [p.stars ? `★ ${p.stars}` : '', p.diamonds ? `◆ ${p.diamonds}` : ''].filter(Boolean).join(' + ');
 const canPay = (p) => save.stars >= (p.stars || 0) && save.diamonds >= (p.diamonds || 0);
+const eksik = (p) => { const s = (p.stars || 0) - save.stars, d = (p.diamonds || 0) - save.diamonds, t = [s > 0 ? `${s} yıldız` : '', d > 0 ? `${d} elmas` : ''].filter(Boolean); return t.length ? `<span class="az">${t.join(' ve ')} daha lazım</span>` : ''; };
 function pay(p) { save.stars -= p.stars || 0; save.diamonds -= p.diamonds || 0; persist(); wallet(); }
 
 function show(name) {
   screen = name;
   for (const s of ['home', 'map', 'garage', 'mp', 'settings']) $(s).classList.toggle('hidden', s !== name);
-  $('wallet').classList.toggle('hidden', name === 'race');
+  $('wallet').classList.toggle('hidden', name === 'race' || name === 'mp' || name === 'settings');
   document.body.classList.toggle('menu-bg', name !== 'race' && name !== 'map');
   if (name !== 'race') playMusic('menu');
   showroom.active = name === 'garage' || name === 'home';
@@ -84,7 +88,7 @@ function renderGarage(highlight) {
     if (save.car === car.id) { b.textContent = '✓ Bu arabayla yarışıyorsun'; b.disabled = true; }
     else { b.textContent = 'Bu arabayı seç'; b.classList.add('primary'); b.onclick = () => { save.car = car.id; persist(); sfx.buy(); renderGarage(); }; }
   } else {
-    b.innerHTML = `Satın al: ${costHtml(car.price)}`; b.classList.add('primary'); b.disabled = !canPay(car.price);
+    b.innerHTML = `Satın al: ${costHtml(car.price)}${eksik(car.price)}`; b.classList.add('primary'); b.disabled = !canPay(car.price);
     b.onclick = () => { if (!canPay(car.price)) return; pay(car.price); save.owned[car.id] = true; save.car = car.id; persist(); sfx.buy(); toast(`${car.name} senin! 🎉`); renderGarage(); };
   }
   act.appendChild(b);
@@ -154,7 +158,7 @@ function showTry(car, field, it, owned) {
   const has = itemOwned(field, it);
   if (!owned) { buy.textContent = 'Önce arabayı satın al'; buy.disabled = true; }
   else if (has) { buy.textContent = 'Uygula'; }
-  else { buy.textContent = `Satın al ★ ${it.price}`; buy.disabled = save.stars < it.price; }
+  else { buy.innerHTML = `Satın al ★ ${it.price}${eksik({ stars: it.price })}`; buy.disabled = save.stars < it.price; }
   buy.onclick = () => {
     if (!has) { if (save.stars < it.price) return; pay({ stars: it.price }); save.items[field + ':' + it.id] = true; }
     (save.custom[car.id] ||= {})[field] = it.id; persist(); preview = {}; sfx.buy(); toast(`${it.name} takıldı! ✨`); renderGarage(field);
@@ -173,6 +177,7 @@ function openLevelCard(l) {
   $('lc-len').textContent = `${(l.length / 1000).toFixed(1)} km`;
   $('lc-reward').textContent = `★ ${l.reward} + topladıkların`;
   $('lc-mode').innerHTML = l.mode === 'police' ? '🚓 <b>Polis Kovalamacası</b> – Polislere yakalanmadan bitişe ulaş! Şok dalgası polisleri geri iter.' : '🏁 <b>Yarış</b> – 4 rakibi geçip birinci ol! Kıl payı geçişler kombo ve nitro kazandırır.';
+  $('lc-kam').textContent = !save.kamera && kameraModu() === 'film' && l.n <= 4 ? 'Başın dönerse: ❚❚ Duraklat → 🎥 Kamera: Sakin' : dokunmatik ? '💥 ŞOK düğmesi önünü açar · Havada yana kaydır: TAKLA! 🤸' : 'Havada ← ya da →: TAKLA! 🤸 · Esc: duraklat';
   kartAc('level-card');
 }
 $('lc-close').onclick = () => $('level-card').classList.add('hidden');
@@ -184,7 +189,7 @@ function tryFullscreen() { if (matchMedia('(pointer: coarse)').matches && !docum
 function rivalsFor(level) {
   const pool = CARS.filter(c => c.id !== save.car && c.type !== 'concept' && c.id !== 'police' && c.id !== 'fire'), out = [];
   // renk ailesi: herkes ayrı renkte olsun, oyuncunun arabası hemen seçilsin ('orig' her modelde başka, o yüzden kullanılmaz)
-  const aile = (h) => { const v = parseInt(String(h).slice(1), 16); if (!(v >= 0)) return 'kirmizi'; const r = v >> 16, g = (v >> 8) & 255, b = v & 255, M = Math.max(r, g, b), m = Math.min(r, g, b); if (M - m < 40) return M < 90 ? 'siyah' : 'beyaz'; const H = (M === r ? ((g - b) / (M - m) + 6) % 6 : M === g ? (b - r) / (M - m) + 2 : (r - g) / (M - m) + 4) * 60; return H < 18 || H > 345 ? 'kirmizi' : H < 42 ? 'turuncu' : H < 70 ? 'sari' : H < 170 ? 'yesil' : H < 250 ? 'mavi' : 'mor'; };
+  const aile = (h) => { const v = parseInt(String(h).slice(1), 16); if (!(v >= 0)) return 'kirmizi'; const r = v >> 16, g = (v >> 8) & 255, b = v & 255, M = Math.max(r, g, b), m = Math.min(r, g, b); if (M - m < 40) return M < 90 ? 'siyah' : 'beyaz'; const H = (M === r ? ((g - b) / (M - m) + 6) % 6 : M === g ? (b - r) / (M - m) + 2 : (r - g) / (M - m) + 4) * 60; return H < 18 || H > 345 ? 'kirmizi' : H < 35 ? 'turuncu' : H < 70 ? 'sari' : H < 170 ? 'yesil' : H < 250 ? 'mavi' : 'mor'; };
   const me = carById(save.car), var_ = new Set([aile(customOf(me).paint)]), yedek = ['#1e88e5', '#fdd835', '#43a047', '#f5f5f5', '#ff7b1c', '#8e24aa', '#e53935'];
   for (let i = 0; i < 4; i++) {
     const c = pool[(level.n * 3 + i * 5) % pool.length], L = c.colors.filter(k => k !== 'orig'); let col = null;
@@ -204,7 +209,7 @@ async function startRace(level, o) {
   $('loading').classList.remove('hidden');
   for (const s of ['home', 'map', 'garage', 'mp', 'settings']) $(s).classList.add('hidden');
   $('wallet').classList.add('hidden'); document.body.classList.remove('menu-bg');
-  screen = 'race'; raceMode = o; currentLevel = level; paused = false; document.body.classList.remove('durdu');
+  odakBirak(); screen = 'race'; raceMode = o; currentLevel = level; paused = false; document.body.classList.remove('durdu');
   const car = carById(save.car);
   const players = (o.players || []).map(p => ({ ...p, model: raceModel(carById(p.car).type) }));
   const rivals = o.mp ? [] : level.mode === 'police' ? [] : rivalsFor(level);
@@ -214,7 +219,7 @@ async function startRace(level, o) {
   race = new Race(engine, {
     level, carDef: car, color: carColor(car), custom: customOf(car), upg: upgOf(car), stats: carStats(car, save.upgrades[car.id]),
     seed: o.mp ? o.seed : level.seed, mp: o.mp, net, players, myId: net.id, countdown: 3.2, waitGo: !!o.waitGo,
-    rivals, steerMode: save.steer || 'free', kamera: kameraModu(),
+    rivals, steerMode: save.steer || 'free', kamera: kameraModu(), acemi: !o.mp && level.n <= 3 && !save.levels[level.n], gazIpucu: Object.keys(save.levels).length < 3,
     onEnd: (r) => raceEnded(r), onPause: () => togglePause(true), onResume: () => togglePause(false),
     onDegrade: () => { if (save.quality === 'auto' || save.quality === 'medium' || save.quality === 'high') { save.quality = 'low'; persist(); toast('Akıcı oynanış için grafik kalitesi Düşük yapıldı'); } },
   });
@@ -233,10 +238,10 @@ function raceEnded(r) {
   save.stars += r.stars + bonusStars; save.diamonds += r.diamonds + bonusDia;
   if (r.success) { save.levels[l.n] = Math.max(save.levels[l.n] || 0, r.rating); save.unlocked = Math.max(save.unlocked, Math.min(LEVELS.length, l.n + 1)); }
   persist();
-  $('r-title').textContent = !r.success ? (r.caught ? 'Polis Yakaladı! 🚓' : 'Kaza Yaptın! 💥') : r.mode === 'race' ? (r.place === 1 ? 'Birinci Oldun! 🏆' : `${r.place}. Oldun 🏁`) : r.mode === 'police' ? 'Polisten Kaçtın! 🚓💨' : 'Bölüm Tamam! 🏁';
-  $('r-rating').innerHTML = stars(r.rating);
-  $('r-body').innerHTML = `<div class="reward"><span>★ <b data-say="${r.stars + bonusStars}"></b></span><span>◆ <b data-say="${r.diamonds + bonusDia}"></b></span></div>
-    <p class="muted olc"><span>Puan: <b>${r.score}</b></span><span>Kıl payı: <b>${r.nearMisses}</b></span><span>Yıldız: <b>${r.stars}</b></span><span>${r.success ? `Süre: <b>${r.time.toFixed(1)} sn</b>` : `Yol: <b>%${Math.round(r.dist / l.length * 100)}</b>`}</span></p>
+  $('r-title').textContent = !r.success ? (r.caught ? 'Polis Yakaladı! 🚓' : 'Kaza Yaptın! 💥') : r.mode === 'race' ? (r.place === 1 ? 'BİRİNCİ OLDUN! 🏆' : `${r.place}. Oldun 🏁`) : r.mode === 'police' ? 'Polisten Kaçtın! 🚓💨' : 'Bölüm Tamam! 🏁';
+  $('r-title').classList.toggle('altin', r.success && (r.mode === 'police' || r.place === 1)); $('r-rating').innerHTML = stars(r.rating);
+  $('r-body').innerHTML = `<div class="reward"><span><b class="ic star">★</b><b data-say="${r.stars + bonusStars}"></b></span><span><b class="ic dia">◆</b><b data-say="${r.diamonds + bonusDia}"></b></span></div>
+    <p class="muted olc"><span>Puan: <b>${r.score}</b></span><span>Kıl payı: <b>${r.nearMisses}</b></span><span>${r.success ? `Süre: <b>${r.time.toFixed(1)} sn</b>` : `Yol: <b>%${Math.round(r.dist / l.length * 100)}</b>`}</span></p>
     ${r.standings ? `<ul class="results">${r.standings.map(x => `<li class="${x.me ? 'me' : ''}"><span>${x.place}. ${x.name}</span><span>${x.place === 1 ? '🏆' : x.place === 2 ? '🥈' : x.place === 3 ? '🥉' : ''}</span></li>`).join('')}</ul>` : ''}
     ${r.success && r.rating < 3 ? `<p class="hint">${r.mode === 'race' ? '3 yıldız için birinci ol!' : r.mode === 'police' ? '3 yıldız için hiç yakalanma!' : '3 yıldız için yıldızların %70\'ini topla ve hiç çarpma!'}</p>` : ''}${!r.success ? `<p class="hint">${r.dist / l.length > 0.7 ? 'Çok az kalmıştı! Bir daha dene 💪' : r.caught ? 'İpucu: Polis yaklaşınca nitroya bas, sıkışırsan şok dalgası at.' : 'İpucu: Engele varmadan şerit değiştir; şok dalgası önünü açar.'}</p>` : ''}`;
   const btns = $('r-buttons'); btns.innerHTML = '';
@@ -255,9 +260,11 @@ function exitRace(to) {
 }
 function togglePause(on) {
   if (!race || (on && !['run', 'countdown', 'wait'].includes(race.state))) return;
-  const mp = raceMode.mp; paused = on && !mp; race.paused = on; kameraYaz(); $('p-title').textContent = mp ? 'Yarış sürüyor!' : 'Durduruldu'; $('p-retry').classList.toggle('hidden', mp); $('p-map').textContent = mp ? 'Yarıştan Çık' : 'Haritaya Dön'; $('pause').classList.toggle('hidden', !on); document.body.classList.toggle('durdu', paused);
+  const mp = raceMode.mp; paused = on && !mp; race.paused = on; kameraYaz(); $('p-title').textContent = mp ? 'Yarış sürüyor!' : 'Durduruldu'; $('p-retry').classList.toggle('hidden', mp); $('p-map').textContent = mp ? 'Yarıştan Çık' : 'Haritaya Dön'; sesYaz(); $('pause').classList.toggle('hidden', !on); document.body.classList.toggle('durdu', paused); if (on) odakVer('pause'); else odakBirak();
 }
 $('hud-pause').onclick = () => togglePause(true);
+function sesYaz() { $('p-ses').textContent = save.sound ? '🔊 Ses: Açık' : '🔇 Ses: Kapalı'; }
+$('p-ses').onclick = () => { save.sound = !save.sound; persist(); setSound(save.sound); setMusic(save.music !== false); sesYaz(); };
 $('horn-btn').addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); sfx.horn(); });
 $('p-resume').onclick = () => togglePause(false);
 $('p-retry').onclick = () => startRace(currentLevel, { mp: false });
@@ -372,11 +379,11 @@ function renderMpResults(final) {
   const me = mpResults.find(x => x.id === net.id);
   const won = me && me.place === 1;
   if (final && won && !renderMpResults.paid) { save.diamonds += 3; persist(); renderMpResults.paid = true; }
-  $('r-title').textContent = me ? (me.place === 1 ? '1. oldun! 🏆' : `${me.place}. oldun 🏁`) : 'Yarış bitti';
+  $('r-title').classList.toggle('altin', !!won); $('r-title').textContent = me ? (me.place === 1 ? 'BİRİNCİ OLDUN! 🏆' : `${me.place}. oldun 🏁`) : 'Yarış bitti';
   $('r-rating').innerHTML = '';
   const list = mpResults.map(x => `<li class="${x.id === net.id ? 'me' : ''}"><span>${x.place}. ${escapeHtml(x.name)}</span><span>${x.time.toFixed(1)} sn · ★${x.stars}</span></li>`).join('');
   $('r-body').innerHTML = `<ul class="results">${list || ''}</ul>${final ? '' : '<p class="muted">Diğer oyuncular bekleniyor…</p>'}
-    ${mpMine ? `<div class="reward"><span>★ +${mpMine.stars}</span><span>◆ +${mpMine.diamonds + (won && final ? 3 : 0)}</span></div>` : ''}`;
+    ${mpMine ? `<div class="reward"><span><b class="ic star">★</b>+${mpMine.stars}</span><span><b class="ic dia">◆</b>+${mpMine.diamonds + (won && final ? 3 : 0)}</span></div>` : ''}`;
   const btns = $('r-buttons'); btns.innerHTML = '';
   if (final) { const b = document.createElement('button'); b.className = 'btn primary'; b.textContent = 'Lobiye Dön'; b.onclick = () => { renderMpResults.paid = false; mpMine = null; exitRace('mp'); }; btns.appendChild(b); }
   else { const b = document.createElement('button'); b.className = 'btn'; b.textContent = 'Odadan Çık'; b.onclick = mpCik; btns.appendChild(b); }

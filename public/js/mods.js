@@ -156,8 +156,8 @@ export function applyMods(car, custom = {}, upg = {}) {
         const wing = box(span, 0.045, chord, M.carbon); wing.position.set(0, t.p.y + hgt, t.p.z + 0.05); wing.rotation.x = 0.12; P.add(wing);
         if (big) { const w2 = box(span * 0.96, 0.035, chord * 0.55, paintMat); w2.position.set(0, t.p.y + hgt + 0.1, t.p.z + 0.18); w2.rotation.x = 0.35; P.add(w2); }
         for (const sx of [-1, 1]) {
-          const px = sx * span * 0.3, q = S.top(px, t.p.z + 0.05) || S.top(px, t.p.z - 0.12), y0 = Math.min(t.p.y, q ? q.p.y : t.p.y) - 0.03, y1 = t.p.y + hgt; // ayaklar gövdeye değene kadar uzar
-          const post = box(0.05, y1 - y0, 0.12, M.carbon); post.position.set(px, (y0 + y1) / 2, t.p.z + 0.05); P.add(post);
+          const px = sx * span * 0.27, zk = t.p.z - 0.1, q = S.top(px, zk) || S.top(px, zk - 0.12), y0 = (q ? Math.max(q.p.y, t.p.y - 0.25) : t.p.y) - 0.04, y1 = t.p.y + hgt; // ayaklar gövdeye değene kadar uzar
+          const post = box(0.05, y1 - y0, 0.12, M.carbon); post.position.set(px, (y0 + y1) / 2, zk); P.add(post);
           const ep = box(0.03, big ? 0.32 : 0.2, chord + 0.08, paintMat); ep.position.set(sx * span / 2, t.p.y + hgt + 0.04, t.p.z + 0.05); P.add(ep);
         }
       }
@@ -212,8 +212,8 @@ export function applyMods(car, custom = {}, upg = {}) {
     const P = part('nitro'); const r = S.rear(0, ud.wr * 0.9) || S.rear(0, ud.wr * 1.3);
     const z = r ? r.p.z : L, n = ni >= 5 ? 4 : ni >= 3 ? 2 : 1, xs = n === 1 ? [W * 0.45] : n === 2 ? [-W * 0.45, W * 0.45] : [-W * 0.52, -W * 0.36, W * 0.36, W * 0.52];
     for (const x of xs) {
-      const p = tube(0.3, 0.055 + (ni >= 4 ? 0.015 : 0), M.chrome); p.rotation.x = Math.PI / 2; p.position.set(x, ud.wr * 0.62, z + 0.06); P.add(p);
-      if (ni >= 1) { const ring = new THREE.Mesh(new THREE.CircleGeometry(0.045, 16), M.blueGlow); ring.position.set(x, ud.wr * 0.62, z + 0.215); P.add(ring); }
+      const r2 = S.rear(x, ud.wr * 0.62) || S.rear(x, ud.wr * 0.9), ze = r2 ? Math.min(r2.p.z, z) : z; const p = tube(0.3, 0.055 + (ni >= 4 ? 0.015 : 0), M.chrome); p.rotation.x = Math.PI / 2; p.position.set(x, ud.wr * 0.62, ze - 0.05); P.add(p); // uç gövdeden yalnız biraz çıkar
+      if (ni >= 1) { const ring = new THREE.Mesh(new THREE.CircleGeometry(0.045, 16), M.blueGlow); ring.position.set(x, ud.wr * 0.62, ze + 0.105); P.add(ring); }
     }
     if (ni >= 3) { // yanlarda "N2O" yazısı
       const c = document.createElement('canvas'); c.width = 256; c.height = 64; const x = c.getContext('2d');
@@ -238,7 +238,7 @@ export function applyMods(car, custom = {}, upg = {}) {
   const ar = upg.armor || 0;
   if (ar >= 1) {
     const P = part('armor'); const f = S.front(0, ud.wr * 1.1) || S.front(0, ud.wr * 1.5);
-    const hood = S.top(0, -L * 0.8), z = (f ? f.p.z : -L) - 0.14, w = W * 1.5, y0 = ud.wr * 0.55, y1 = Math.min(ud.wr * 0.55 + 0.6 + Math.min(ar, 4) * 0.05, (hood ? hood.p.y : 1) + 0.05), r = 0.035 + ar * 0.004;
+    const hood = S.top(0, -L * 0.8), burun = S.top(0, -L * 0.93), z = (f ? f.p.z : -L) - 0.14, w = W * 1.5, y0 = ud.wr * 0.55, y1 = Math.max(y0 + 0.22, Math.min(ud.wr * 0.55 + 0.6 + Math.min(ar, 4) * 0.05, (burun ? burun.p.y : hood ? hood.p.y : 1) - 0.02)), r = 0.035 + ar * 0.004;
     for (const x of [-w / 2, -w / 6, w / 6, w / 2]) { const t = tube(y1 - y0, r, M.chrome); t.position.set(x, (y0 + y1) / 2, z); P.add(t); }
     for (const y of [y0 + 0.08, y1]) { const t = tube(w, r, M.chrome); t.rotation.z = Math.PI / 2; t.position.set(0, y, z); P.add(t); }
     if (ar >= 3) {

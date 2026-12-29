@@ -77,7 +77,8 @@
       <li>📏 <span id="lc-len"></span></li>
       <li>🏆 Ödül: <span id="lc-reward"></span></li>
     </ul>
-    <p class="hint" id="lc-hint">👆 Basılı tut: gaz · ↔️ Sürükle: direksiyon<br>⬆️ Fiske: zıpla · ⬇️ Fiske: nitro 🔥 · 💥 Şok düğmesi<br>Havada yana fiske: takla! 🤸</p>
+    <div class="nasil" id="lc-hint"><span><i>👆</i>Basılı tut<b>GAZ</b></span><span><i>↔️</i>Kaydır<b>DÖN</b></span><span><i>⬆️</i>Yukarı<b>ZIPLA</b></span><span><i>⬇️</i>Aşağı<b>NİTRO</b></span></div>
+    <p class="hint" id="lc-kam"></p>
     <div class="row"><button class="btn" id="lc-close">Kapat</button><button class="btn primary" id="lc-go">Yarış! 🏁</button></div>
   </div>
 </div>
@@ -162,7 +163,7 @@
 <!-- Yarış HUD -->
 <div id="hud" class="hidden">
   <div class="hud-top">
-    <button class="btn icon small" id="hud-pause">❚❚</button>
+    <button class="btn icon small" id="hud-pause" tabindex="-1">❚❚</button>
     <div class="hud-prog"><div class="lvl" id="hud-level"></div><div class="track"><div id="hud-bar"></div><div id="hud-markers"></div><span class="flag">🏁</span></div></div>
     <div class="hud-col">
       <span class="pill"><b class="ic star">★</b><span id="hud-stars">0</span></span>
@@ -175,9 +176,9 @@
   <div class="hud-score"><span id="hud-score">0</span> <b id="hud-combo"></b></div>
   <div id="hud-power" class="power"></div>
   <div class="speedo"><span id="hud-speed">0</span><small>km/sa</small></div>
-  <button id="nitro-btn" class="nitro"><span>🔥<br>NİTRO</span></button>
-  <button id="horn-btn" class="btn horn">📯</button>
-  <button id="shock-btn" class="shock"><span>💥<br>ŞOK</span></button>
+  <button id="nitro-btn" class="nitro" tabindex="-1"><span>🔥<br>NİTRO</span></button>
+  <button id="horn-btn" class="btn horn" tabindex="-1">📯</button>
+  <button id="shock-btn" class="shock" tabindex="-1"><span>💥<br>ŞOK</span></button>
 </div>
 <div class="sbant ust"></div><div class="sbant alt"></div>
 <div id="giris-yazi"><b id="gy-1"></b><span id="gy-2"></span></div>
@@ -186,6 +187,7 @@
 <div id="flash"></div>
 <div id="police-glow" class="police-glow"></div>
 <div id="banner" class="banner"></div>
+<div id="ipucu"></div>
 
 <!-- Duraklat -->
 <div id="pause" class="modal hidden">
@@ -193,6 +195,7 @@
     <button class="btn big primary" id="p-resume">Devam</button>
     <button class="btn big" id="p-retry">Yeniden Başla</button>
     <button class="btn" id="p-kam">🎥 Kamera: Film gibi</button>
+    <button class="btn" id="p-ses">🔊 Ses: Açık</button>
     <button class="btn big" id="p-map">Haritaya Dön</button>
   </div>
 </div>
