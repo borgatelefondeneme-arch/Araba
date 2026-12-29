@@ -141,6 +141,9 @@
     <label class="field">Direksiyon
       <select id="s-steer"><option value="free">Serbest (parmakla sürükle)</option><option value="lane">3 şerit (kaydır)</option></select>
     </label>
+    <label class="field">Kamera
+      <select id="s-kam"><option value="film">Film gibi (hareketli)</option><option value="sakin">Sakin (sabit)</option></select>
+    </label>
     <label class="field check"><input type="checkbox" id="s-sound"> Ses açık</label>
     <label class="field check"><input type="checkbox" id="s-music"> Müzik açık</label>
     <label class="field check"><input type="checkbox" id="s-fps"> Hız göstergesi (FPS)</label>
@@ -176,6 +179,8 @@
   <button id="horn-btn" class="btn horn">📯</button>
   <button id="shock-btn" class="shock"><span>💥<br>ŞOK</span></button>
 </div>
+<div class="sbant ust"></div><div class="sbant alt"></div>
+<div id="giris-yazi"><b id="gy-1"></b><span id="gy-2"></span></div>
 <div id="countdown"></div>
 <div id="pop"></div>
 <div id="flash"></div>
@@ -187,6 +192,7 @@
   <div class="card"><h2>Durduruldu</h2>
     <button class="btn big primary" id="p-resume">Devam</button>
     <button class="btn big" id="p-retry">Yeniden Başla</button>
+    <button class="btn" id="p-kam">🎥 Kamera: Film gibi</button>
     <button class="btn big" id="p-map">Haritaya Dön</button>
   </div>
 </div>

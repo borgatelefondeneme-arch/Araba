@@ -87,6 +87,17 @@ export const raceModel = (key) => (MODELS[key + '-race'] ? key + '-race' : key);
 export const preloadModels = (keys) => Promise.all([...new Set(keys)].map(loadModel));
 const ready = new Map();
 
+// Modelde direksiyonu kırık çizilmiş ön teker (Konsept X) dönerken yalpalar: gerçek dingil bulunur, teker düz basılır
+function dingilDuzelt(o, axis) {
+  o.updateWorldMatrix(true, true); const inv = o.parent.matrixWorld.clone().invert(), M = new THREE.Matrix4(), pts = [];
+  o.traverse(m => { if (!m.isMesh) return; const a = m.geometry.attributes.position, st = Math.max(1, Math.floor(a.count / 900)); M.multiplyMatrices(inv, m.matrixWorld); for (let i = 0; i < a.count; i += st) pts.push(new THREE.Vector3().fromBufferAttribute(a, i).applyMatrix4(M)); });
+  if (pts.length < 20) return; const c = pts.reduce((s, p) => s.add(p), new THREE.Vector3()).multiplyScalar(1 / pts.length), Y = new THREE.Vector3(0, 1, 0);
+  const en = (d) => { let lo = 1e9, hi = -1e9; for (const p of pts) { const q = p.dot(d); if (q < lo) lo = q; if (q > hi) hi = q; } return hi - lo; }; let n = axis.clone(), best = en(n);
+  for (let step = 0.6; step > 0.004; step *= 0.6) for (let k = 0; k < 24; k++) { const a = k / 12 * Math.PI, t1 = Y.clone().cross(n).normalize(), t2 = n.clone().cross(t1), d = n.clone().addScaledVector(t1, Math.cos(a) * step).addScaledVector(t2, Math.sin(a) * step).normalize(), g = en(d); if (g < best) { best = g; n = d; } }
+  if (n.dot(axis) < 0) n.negate(); const deg = n.angleTo(axis) * 57.3; if (deg < 3 || deg > 50) return;
+  const q = new THREE.Quaternion().setFromUnitVectors(n, axis); o.position.sub(c).applyQuaternion(q).add(c); o.quaternion.premultiply(q); o.updateWorldMatrix(false, true);
+}
+
 function prepare(key, scene) {
   const meta = MODELS[key];
   const outer = new THREE.Group();
@@ -117,6 +128,7 @@ function prepare(key, scene) {
     if (/_wheel_[fr][lr]$/i.test(n) || /^Wheel(Front|Rear)[LR]$/.test(n)) {
       o.parent.getWorldQuaternion(parentQ);
       const axis = new THREE.Vector3(1, 0, 0).applyQuaternion(parentQ.clone().invert()).normalize();
+      if (meta.concept) dingilDuzelt(o, axis);
       const box = new THREE.Box3().setFromObject(o);
       wheels.push({ name: n, axis, base: o.quaternion.clone(), r: (box.max.y - box.min.y) / 2 });
     }
@@ -256,7 +268,15 @@ function buildLite(key, color) {
   return car;
 }
 
+// Kameraya çok yaklaşan araç noktalı noktalı saydamlaşır: yandan geçen kamyon ekranı kapatmaz
+const solma = new Map();
+function yakinSol(car) {
+  car.traverse(o => { const m = o.material; if (!o.isMesh || !m?.isMeshStandardMaterial) return;
+    if (!solma.has(m)) { const c = m.clone(); c.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n  { float yk = length( vViewPosition ); if ( yk < 4.4 && fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( .06711056, .00583715 ) ) ) ) > smoothstep( 1.9, 4.4, yk ) ) discard; }'); }; c.customProgramCacheKey = () => 'yakin'; solma.set(m, c); }
+    o.material = solma.get(m); }); return car;
+}
 export function buildCar(key, color, opts = {}) {
+  if (opts.yakin) { const { yakin, ...q } = opts; return yakinSol(buildCar(key, color, q)); }
   if (opts.lite && !opts.wheels) { try { return buildLite(key, color); } catch (e) { console.warn('lite', e); } }
   if (opts.merge) { try { return buildMerged(key, color, opts); } catch (e) { console.warn('merge', e); } }
   return buildCarFull(key, color, opts);

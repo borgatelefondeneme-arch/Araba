@@ -258,7 +258,7 @@ export class World {
     for (let k = minK; k <= maxK; k++) if (!this.chunks.has(k)) this.chunks.set(k, this.chunkProps(k));
     for (const k of this.chunks.keys()) if (k < minK - 1 || k > maxK + 1) this.chunks.delete(k);
     const m = new THREE.Matrix4(), qt = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), pos = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1);
-    this.props.begin(); const CT = this.contacts, nearK = Math.min(maxK, minK + 5); CT.begin();
+    this.props.begin(); const CT = this.contacts, nearK = Math.min(maxK, minK + (this.geri ? 9 : 5)); CT.begin();
     const signN = this.signInst.map(() => 0); let poleN = 0, postN = 0; const bN = (this.bVariants || []).map(() => 0); const glows = [];
     for (let k = minK; k <= maxK; k++) { if (k === nearK) this.props.mark(); for (const it of this.chunks.get(k) || []) {
       if (it.name) { this.props.add(it.name, it.x, it.y || 0, it.z, it.h, it.ry); if (k <= nearK) this.contact(it); }
@@ -299,12 +299,12 @@ export class World {
     this.t += dt; GU.uTime.value = this.t % 1000;
     for (const m of this.lakeMesh) { m.position.z = -m.userData.c - Math.round((-pz + 60 - m.userData.c) / PERIOD) * PERIOD; m.visible = Math.abs(m.position.z - pz + 90) < 420; }
     this.terrain.position.z = Math.round(pz / PERIOD) * PERIOD;
-    this.road.position.z = Math.round(pz / 12) * 12 - this.roadLen / 2 + 120;
+    this.road.position.z = Math.round(pz / 12) * 12 - this.roadLen / 2 + (this.geri ? 252 : 120);
     for (const c of this.curbs) c.position.z = this.road.position.z;
     for (const c of this.rails) c.position.z = this.road.position.z;
     const s = this.sun; s.target.position.set(0, 0, pz - 22); s.position.copy(s.target.position).addScaledVector(this.sunDir, 120);
     const ck = Math.floor(-pz / this.chunkLen), range = this.engine.quality.range;
-    const minK = ck - 1, maxK = ck + Math.ceil(range / this.chunkLen), key = minK + ':' + maxK;
+    const minK = ck - (this.geri ? 5 : 1), maxK = ck + Math.ceil(range / this.chunkLen), key = minK + ':' + maxK;
     if (key !== this.lastKey) { this.lastKey = key; this.rebuildInstances(minK, maxK); }
   }
 

@@ -6,6 +6,16 @@ import { rng, makeCheckerTexture, ROAD } from './textures.js';
 
 const LANES = ROAD.lanes;
 
+// Kardan adam savrulunca altındaki kar eteği yerde kalır, dibi yuvarlak kapanır
+const etek = new Map();
+function kardanUcur(o) {
+  if (o.userData.dip) { o.userData.dip.visible = true; for (const m of o.userData.tam) m.o.geometry = etek.get(m.g); return; }
+  o.updateWorldMatrix(true, true); const inv = o.matrixWorld.clone().invert(), v = new THREE.Vector3(), ms = []; o.traverse(m => { if (m.isMesh) ms.push(m); }); o.userData.tam = ms.map(m => ({ o: m, g: m.geometry }));
+  for (const m of ms) { const g0 = m.geometry; if (!etek.has(g0)) { const g = g0.clone(), a = g.attributes.position, M = inv.clone().multiply(m.matrixWorld), y = [], r = []; for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i).applyMatrix4(M); y.push(v.y); r.push(Math.hypot(v.x, v.z)); } const ix = g.index ? g.index.array : y.map((_, i) => i), keep = []; for (let i = 0; i < ix.length; i += 3) { const t = [ix[i], ix[i + 1], ix[i + 2]]; if (!(t.some(q => y[q] < 0.12 && r[q] > 0.46) || t.every(q => y[q] < 0.1))) keep.push(...t); } g.setIndex(keep); etek.set(g0, g); } m.geometry = etek.get(g0); }
+  const k = o.userData.dip = new THREE.Mesh(new THREE.SphereGeometry(0.43, 20, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xf1eeea, roughness: 0.85 })); k.scale.y = 0.42; k.position.y = 0.155; o.add(k);
+}
+const kardanKoy = (o) => { if (o.userData.dip) { o.userData.dip.visible = false; for (const m of o.userData.tam) m.o.geometry = m.g; } };
+
 // Engel tipleri: hw yarı genişlik, hl yarı uzunluk, h yükseklik
 const OBST = {
   barrier: { hw: 1.4, hl: 0.3, h: 1.05 }, cones: { hw: 1.3, hl: 0.4, h: 0.8 }, hay: { hw: 1.4, hl: 0.8, h: 1.45 },
@@ -245,7 +255,7 @@ export class TrackView {
   spawn(e) {
     let key, obj;
     switch (e.kind) {
-      case 'obst': key = 'o:' + e.type; obj = this.acquire(key, () => makeObstacle(e.type, this.r)); Object.assign(e, obj.userData); break;
+      case 'obst': key = 'o:' + e.type; obj = this.acquire(key, () => makeObstacle(e.type, this.r)); { const { hw, hl, h } = obj.userData; Object.assign(e, { hw, hl, h }); } if (e.type === 'snowman') kardanKoy(obj); break;
       case 'traffic': key = 't:' + e.ttype + e.color; obj = this.acquire(key, () => { const c = buildCar(e.ttype, e.color, { lite: true }); if (e.ttype === 'police-car') addPoliceLights(c); return c; });
         e.hw = obj.userData.halfW; e.hl = obj.userData.halfL; e.h = obj.userData.height + 0.15; break;
       case 'ramp': key = 'ramp'; obj = this.acquire(key, makeRamp); break;
@@ -284,6 +294,7 @@ export class TrackView {
         if (e.active) e.z += e.speed * dt;
       }
       if (e.fly) { // çarpılınca savrulma
+        if (e.type === 'snowman' && !e.uc) { e.uc = 1; kardanUcur(o); }
         e.fly.vy -= 25 * dt; o.position.x += e.fly.vx * dt; o.position.y = Math.max(0, o.position.y + e.fly.vy * dt); o.position.z -= e.fly.vz * dt;
         o.rotation.x += e.fly.rx * dt; o.rotation.z += e.fly.rz * dt;
       } else if (e.collectT > 0) {
@@ -299,7 +310,7 @@ export class TrackView {
         else if (['magnet', 'nitro', 'shield'].includes(e.kind)) { o.rotation.y = time * 2; o.position.y = e.y + Math.sin(time * 3) * 0.15; }
         if (e.kind === 'traffic') { spinWheels(o, e.z); }
       }
-      if (e.z < dist - 25 || (e.fly && e.fly.t !== undefined && (e.fly.t += dt) > 2.5)) { this.despawn(e); this.active.splice(i, 1); }
+      if (e.z < dist - (e.kind === 'finish' ? 160 : 25) || (e.fly && e.fly.t !== undefined && (e.fly.t += dt) > 2.5)) { this.despawn(e); this.active.splice(i, 1); }
     }
   }
   writeStars() {

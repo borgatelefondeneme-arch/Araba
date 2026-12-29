@@ -156,7 +156,8 @@ export function applyMods(car, custom = {}, upg = {}) {
         const wing = box(span, 0.045, chord, M.carbon); wing.position.set(0, t.p.y + hgt, t.p.z + 0.05); wing.rotation.x = 0.12; P.add(wing);
         if (big) { const w2 = box(span * 0.96, 0.035, chord * 0.55, paintMat); w2.position.set(0, t.p.y + hgt + 0.1, t.p.z + 0.18); w2.rotation.x = 0.35; P.add(w2); }
         for (const sx of [-1, 1]) {
-          const post = box(0.05, hgt, 0.12, M.carbon); post.position.set(sx * span * 0.3, t.p.y + hgt / 2, t.p.z + 0.05); P.add(post);
+          const px = sx * span * 0.3, q = S.top(px, t.p.z + 0.05) || S.top(px, t.p.z - 0.12), y0 = Math.min(t.p.y, q ? q.p.y : t.p.y) - 0.03, y1 = t.p.y + hgt; // ayaklar gövdeye değene kadar uzar
+          const post = box(0.05, y1 - y0, 0.12, M.carbon); post.position.set(px, (y0 + y1) / 2, t.p.z + 0.05); P.add(post);
           const ep = box(0.03, big ? 0.32 : 0.2, chord + 0.08, paintMat); ep.position.set(sx * span / 2, t.p.y + hgt + 0.04, t.p.z + 0.05); P.add(ep);
         }
       }
@@ -182,7 +183,8 @@ export function applyMods(car, custom = {}, upg = {}) {
       const sm = new THREE.MeshStandardMaterial({ color: light ? 0x111111 : 0xffffff, roughness: 0.3, polygonOffset: true, polygonOffsetFactor: -4 });
       for (const cx of [-0.2, 0.2]) P.add(patch(topPatch(S, cx - 0.085, cx + 0.085, -L * 0.98, L * 0.98, 2, 44), sm));
     } else {
-      const tex = decalTex(d, paintHex), mat = decalMat(tex);
+      let tex = decalTex(d, paintHex); if (d === 'number') { tex = tex.clone(); tex.repeat.x = 0.25; tex.offset.x = 0.375; tex.needsUpdate = true; } // "7" dokunun ortasındaki karede: sıkışmadan, tam boy
+      const mat = decalMat(tex); if (d === 'number') mat.side = THREE.DoubleSide;
       const fz = -L * 0.62, rz = L * 0.25, y0 = ud.wr * 0.75, y1 = y0 + (d === 'number' ? 0.5 : 0.36);
       for (const s of [-1, 1]) {
         if (d === 'number') { const zc = -L * 0.05; P.add(patch(sidePatch(S, s, zc - 0.25, zc + 0.25, y0 + 0.05, y0 + 0.55, 12, 10, s < 0), mat)); }

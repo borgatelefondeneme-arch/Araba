@@ -51,7 +51,7 @@ function show(name) {
   if (name === 'map') renderMap($('map-wrap'), save, openLevelCard);
   if (name === 'garage') { garageIdx = CARS.findIndex(c => c.id === save.car); preview = {}; gtab = 'up'; renderGarage(); requestAnimationFrame(() => { showroom.zone = zoneFor('garage'); }); }
   if (name === 'mp') enterMp();
-  if (name === 'settings') { $('s-name').value = save.name; $('s-quality').value = save.quality; $('s-sound').checked = save.sound; $('s-fps').checked = !!save.showFps; $('s-steer').value = save.steer || 'free'; $('s-music').checked = save.music !== false; }
+  if (name === 'settings') { $('s-name').value = save.name; $('s-quality').value = save.quality; $('s-sound').checked = save.sound; $('s-fps').checked = !!save.showFps; $('s-steer').value = save.steer || 'free'; $('s-kam').value = kameraModu(); $('s-music').checked = save.music !== false; }
   wallet();
 }
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { initAudio(); sfx.click(); show(b.dataset.go); }));
@@ -180,6 +180,10 @@ function rivalsFor(level) {
   for (let i = 0; i < 4; i++) { const c = pool[(level.n * 3 + i * 5) % pool.length]; out.push({ model: raceModel(c.type), color: c.colors[(level.n + i) % c.colors.length] }); }
   return out;
 }
+// Kamera: 'film' (hareketli açılar, kısa ağır çekim) ya da 'sakin' (sabit takip)
+const kameraModu = () => save.kamera || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'sakin' : 'film');
+function kameraYaz() { $('p-kam').textContent = kameraModu() === 'film' ? '🎥 Kamera: Film gibi' : '🎥 Kamera: Sakin'; }
+$('p-kam').onclick = () => { save.kamera = kameraModu() === 'film' ? 'sakin' : 'film'; persist(); kameraYaz(); if (race) race.kam.film = save.kamera === 'film'; };
 async function startRace(level, o) {
   initAudio(); tryFullscreen();
   if (race) { race.dispose(); race = null; }
@@ -197,7 +201,7 @@ async function startRace(level, o) {
   race = new Race(engine, {
     level, carDef: car, color: carColor(car), custom: customOf(car), upg: upgOf(car), stats: carStats(car, save.upgrades[car.id]),
     seed: o.mp ? o.seed : level.seed, mp: o.mp, net, players, myId: net.id, countdown: 3.2, waitGo: !!o.waitGo,
-    rivals, steerMode: save.steer || 'free',
+    rivals, steerMode: save.steer || 'free', kamera: kameraModu(),
     onEnd: (r) => raceEnded(r), onPause: () => togglePause(true),
     onDegrade: () => { if (save.quality === 'auto' || save.quality === 'medium' || save.quality === 'high') { save.quality = 'low'; persist(); toast('Akıcı oynanış için grafik kalitesi Düşük yapıldı'); } },
   });
@@ -236,7 +240,7 @@ function exitRace(to) {
 }
 function togglePause(on) {
   if (!race || raceMode.mp) return;
-  paused = on; $('pause').classList.toggle('hidden', !on);
+  paused = on; kameraYaz(); $('pause').classList.toggle('hidden', !on);
 }
 $('hud-pause').onclick = () => togglePause(true);
 $('horn-btn').addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); sfx.horn(); });
@@ -366,6 +370,7 @@ $('s-name').onchange = () => { save.name = $('s-name').value.trim() || 'Oyuncu';
 $('s-quality').onchange = () => { save.quality = $('s-quality').value; persist(); toast('Kalite, oyunu yeniden açınca uygulanır'); };
 $('s-music').onchange = () => { save.music = $('s-music').checked; persist(); setMusic(save.music); };
 $('s-steer').onchange = () => { save.steer = $('s-steer').value; persist(); };
+$('s-kam').onchange = () => { save.kamera = $('s-kam').value; persist(); };
 $('s-fps').onchange = () => { save.showFps = $('s-fps').checked; persist(); };
 $('s-sound').onchange = () => { save.sound = $('s-sound').checked; persist(); setSound(save.sound); setMusic(save.music !== false); };
 $('s-full').onclick = () => document.documentElement.requestFullscreen?.().catch(() => toast('Bu cihaz tam ekranı desteklemiyor'));
@@ -406,7 +411,7 @@ function fpsOverlay(dt) {
 }
 function loop(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  if (race) { if (!paused) race.update(dt); race.render(dt); }
+  if (race) { if (!paused) race.tick(dt); race.render(dt); }
   else if (screen !== 'map') { showroom.update(dt); showroom.render(dt); }
   fpsOverlay(dt);
   requestAnimationFrame(loop);

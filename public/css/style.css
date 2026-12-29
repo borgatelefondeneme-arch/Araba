@@ -203,7 +203,26 @@ select option { background: #1a2233; }
 .police-glow.on { animation: copflash .5s steps(1) infinite; }
 @keyframes copflash { 0% { box-shadow: inset 0 0 90px 34px rgba(255,30,30,.9); } 50% { box-shadow: inset 0 0 90px 34px rgba(40,110,255,.95); } }
 .banner { position: fixed; left: 0; right: 0; top: 38%; z-index: 26; text-align: center; font: 900 italic clamp(1.8rem, 9vw, 3.4rem) system-ui; color: #fff; -webkit-text-stroke: 2px #d50000; text-shadow: 0 4px 10px rgba(0,0,0,.6); opacity: 0; pointer-events: none; }
-.banner.go { animation: popt 1.6s ease-out; }
+.banner.go { animation: bant 1.6s ease-out; }
+@keyframes bant { 0% { opacity: 0; transform: translateY(20px) scale(.6); } 15% { opacity: 1; transform: none; } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-30px); } }
+/* film anları: geri sayım ve bitişte siyah bantlar iner, düğmeler çekilir */
+.sbant { position: fixed; left: 0; right: 0; height: 8vh; background: #000; z-index: 23; pointer-events: none; transition: transform .45s cubic-bezier(.3,.8,.3,1); }
+.sbant.ust { top: 0; transform: translateY(-101%); } .sbant.alt { bottom: 0; transform: translateY(101%); }
+body.sinema .sbant { transform: none; }
+#countdown:not(.waiting) { align-items: flex-start; padding-top: 11vh; font-size: clamp(3.6rem, 15vw, 6.5rem); line-height: 1.1; }
+@media (orientation: portrait) { #countdown:not(.waiting) { padding-top: 21vh; } }
+body.sinema:not(.giris) .banner { left: 0; right: 0; text-align: center; bottom: calc(8vh + 5vh); font-size: clamp(2rem, 9vw, 3.8rem); color: #ffd54f; -webkit-text-stroke: 1px #7a3b00; animation-duration: 2.6s; }
+@media (orientation: landscape) { body.sinema:not(.giris) .banner { bottom: auto; top: calc(8vh + 4px); font-size: clamp(1.9rem, 5.2vw, 3.6rem); } }
+/* büyük yazılar yolun ve arabanın üstüne binmesin */
+.banner { top: 23%; font-size: clamp(1.5rem, 7.4vw, 3rem); padding: 0 10px; } #pop { top: 32%; }
+@media (orientation: landscape) and (max-height: 560px) { .banner { top: 15%; font-size: 1.75rem; -webkit-text-stroke: 1px #d50000; } #pop { top: 27%; font-size: 1.25rem; } #countdown:not(.waiting) { font-size: 5rem; } }
+body.sinema .banner { top: auto; left: auto; right: 18px; bottom: calc(8vh + 16px); text-align: right; font-size: clamp(1.1rem, 3.4vw, 1.9rem); -webkit-text-stroke: 0; }
+@media (orientation: portrait) { body.sinema .banner { left: 0; right: 0; text-align: center; bottom: calc(8vh + 104px); font-size: clamp(1.2rem, 5.4vw, 2rem); } }
+#hud { transition: opacity .35s; } body.sinema #hud { opacity: 0; } body.sinema #hud * { pointer-events: none !important; }
+#giris-yazi { position: fixed; left: max(18px, env(safe-area-inset-left)); bottom: calc(8vh + 14px); z-index: 25; pointer-events: none; display: flex; flex-direction: column; gap: 4px; opacity: 0; transform: translateX(-40px); transition: opacity .35s, transform .45s cubic-bezier(.2,.9,.3,1); }
+body.sinema.giris #giris-yazi { opacity: 1; transform: none; }
+#giris-yazi b { font: 900 italic clamp(1.7rem, 7vw, 3rem) system-ui; line-height: 1; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.35), 0 4px 16px rgba(0,0,0,.55); }
+#giris-yazi span { align-self: flex-start; font: 800 italic 1rem system-ui; color: #fff; background: #ff6d00; padding: 3px 12px; transform: skewX(-10deg); }
 .hud-score { left: 12px !important; transform: none !important; top: calc(104px + var(--safe-t)) !important; font-size: 1.2rem; }
 .hud-score::before { content: '🏅 '; }
 .qr-box { display: flex; flex-direction: column; align-items: center; gap: 6px; } .qr-box canvas { background: #fff; padding: 10px; border-radius: 14px; width: 220px; height: 220px; image-rendering: pixelated; }
