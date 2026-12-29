@@ -118,7 +118,22 @@ class FilmPost extends GamePost {
 
 const LOOK = { garage: { aces: true, bloom: 0.1, bloomT: 1.8, sat: 1.12, con: 1.06, exposure: 1.0, vig: 0.22 } };
 // "7" çıkartması: doku dörtte birine sıkışmasın, iki yüzden de görünsün
-function fix7(car) { car.traverse(o => { if (o.name === 'decal') o.traverse(m => { if (m.isMesh && m.material.map?.image?.width === 512) { m.material = m.material.clone(); m.material.side = THREE.DoubleSide; const t = m.material.map = m.material.map.clone(); t.repeat.x = 0.25; t.offset.x = 0.375; t.needsUpdate = true; } }); }); }
+// kardan adam uçarken yerdeki kar eteği yerde kalır; altı yuvarlak kapanır
+function etekSil(o) {
+  o.updateWorldMatrix(true, true); const inv = o.matrixWorld.clone().invert(), v = new THREE.Vector3(), ms = []; o.traverse(m => { if (m.isMesh) ms.push(m); });
+  for (const m of ms) { const g = m.geometry = m.geometry.clone(), a = g.attributes.position, M = inv.clone().multiply(m.matrixWorld), y = [], r = []; for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i).applyMatrix4(M); y.push(v.y); r.push(Math.hypot(v.x, v.z)); } const ix = g.index ? Array.from(g.index.array) : y.map((_, i) => i), keep = []; for (let i = 0; i < ix.length; i += 3) { const t = [ix[i], ix[i + 1], ix[i + 2]]; if (t.some(q => y[q] < 0.12 && r[q] > 0.46) || t.every(q => y[q] < 0.1)) continue; keep.push(...t); } g.setIndex(keep); }
+  const k = new THREE.Mesh(new THREE.SphereGeometry(0.43, 28, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xf1eeea, roughness: 0.85 })); k.scale.y = 0.42; k.position.y = 0.155; k.castShadow = true; o.add(k);
+}
+// Bazı modellerde ön teker direksiyon kırık halde çizilmiş: dönerken yalpalamasın diye gerçek dingil bulunur, teker düz basılır (oyunun dosyası değişmez)
+export function dingil(w) {
+  const o = w.obj, P = o.parent; if (!P) return null; P.updateWorldMatrix(true, false); o.updateWorldMatrix(false, true); const inv = P.matrixWorld.clone().invert(), M = new THREE.Matrix4(), v = new THREE.Vector3(), pts = [];
+  o.traverse(m => { if (!m.isMesh) return; const a = m.geometry.attributes.position, st = Math.max(1, Math.floor(a.count / 1500)); M.multiplyMatrices(inv, m.matrixWorld); for (let i = 0; i < a.count; i += st) pts.push(v.fromBufferAttribute(a, i).applyMatrix4(M).clone()); }); if (pts.length < 20) return null;
+  const c = pts.reduce((s, p) => s.add(p), new THREE.Vector3()).multiplyScalar(1 / pts.length); let n = w.axis.clone(), best = 1e9; const gen = (d) => { let lo = 1e9, hi = -1e9; for (const p of pts) { const q = p.dot(d); if (q < lo) lo = q; if (q > hi) hi = q; } return hi - lo; }; // en ince yön = dingil
+  for (let step = 0.6; step > 0.004; step *= 0.6) for (let k = 0; k < 24; k++) { const a = k / 24 * Math.PI * 2, t1 = new THREE.Vector3(0, 1, 0).cross(n).normalize(), t2 = n.clone().cross(t1), d = n.clone().addScaledVector(t1, Math.cos(a) * step).addScaledVector(t2, Math.sin(a) * step).normalize(), g = gen(d); if (g < best) { best = g; n = d; } }
+  if (n.dot(w.axis) < 0) n.negate(); return { n, c, deg: THREE.MathUtils.radToDeg(n.angleTo(w.axis)) };
+}
+function fixAxle(car) { for (const w of car.userData.wheels || []) { const r = dingil(w); if (!r || r.deg < 3 || r.deg > 50) continue; const q = new THREE.Quaternion().setFromUnitVectors(r.n, w.axis), o = w.obj; o.position.sub(r.c).applyQuaternion(q).add(r.c); w.base = q.clone().multiply(w.base); o.quaternion.copy(w.base); } }
+function fix7(car) { fixAxle(car); car.traverse(o => { if (o.name === 'decal') o.traverse(m => { if (m.isMesh && m.material.map?.image?.width === 512) { m.material = m.material.clone(); m.material.side = THREE.DoubleSide; const t = m.material.map = m.material.map.clone(); t.repeat.x = 0.25; t.offset.x = 0.375; t.needsUpdate = true; } }); }); }
 const LANE = (e) => (e.x !== undefined ? e.x : ROAD.lanes[e.lane ?? 1]);
 
 // ---------- yarış sahnesi ----------
@@ -153,7 +168,7 @@ class RaceStage {
     const tu = t.update.bind(t); t.update = (dist, dt, time) => { // gerçek güncelleme; yalnızca arkada kalanların silinmesi geciktirilir
       const keep = []; for (let i = t.active.length - 1; i >= 0; i--) { const e = t.active[i]; if (e.z < dist - 24.5 && e.z > dist - behind && !(e.fly && e.fly.t > 2.4)) { keep.push(e); t.active.splice(i, 1); } }
       tu(dist, dt, time);
-      for (const e of t.active) { if (e.ry !== undefined && e.obj && !e._ry) { e._ry = 1; e.obj.rotation.y = e.ry; } if (e.kind === 'crates' && e.obj && e._v !== e.obj) { e._v = e.obj; e.obj.children.forEach((c, j) => { c.visible = e.one === undefined || j === e.one; }); } if (e.fly && e.fv) { /* şok dalgası kendi değerini yazdıysa geri al */ if (!e._f) { e._f = 1; Object.assign(e.fly, e.fv); } } }
+      for (const e of t.active) { if (e.type === 'snowman' && e.fly && e.obj && !e._k) { e._k = 1; etekSil(e.obj); } if (e.ry !== undefined && e.obj && !e._ry) { e._ry = 1; e.obj.rotation.y = e.ry; } if (e.kind === 'crates' && e.obj && e._v !== e.obj) { e._v = e.obj; e.obj.children.forEach((c, j) => { c.visible = e.one === undefined || j === e.one; }); } if (e.fly && e.fv) { /* şok dalgası kendi değerini yazdıysa geri al */ if (!e._f) { e._f = 1; Object.assign(e.fly, e.fv); } } }
       for (const e of keep) { const o = e.obj; if (!o) continue; if (e.kind === 'traffic' && e.speed > 0 && e.alive) e.z += e.speed * dt; if (e.fly) { e.fly.t += dt; e.fly.vy -= 25 * dt; o.position.x += e.fly.vx * dt; o.position.y = Math.max(0, o.position.y + e.fly.vy * dt); o.position.z -= e.fly.vz * dt; o.rotation.x += e.fly.rx * dt; o.rotation.z += e.fly.rz * dt; } else if (e.collectT > 0) o.visible = false; else o.position.z = -e.z; t.active.push(e); }
     };
     // dünya: kameranın baktığı yöne göre kaç parça kurulacağı
