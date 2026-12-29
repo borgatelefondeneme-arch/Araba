@@ -17,6 +17,7 @@ export class Ses {
     }
     if (this.c.state !== 'running') this.c.resume?.().catch(() => { });
   }
+  kis(on) { if (!this.c) return; const t = this.c.currentTime; this.gM.gain.setTargetAtTime(this.vol.muzik ** 1.5 * (on ? .35 : 1), t, .25); for (const n in this.amb) this.amb[n].o?.g.gain.setTargetAtTime(on ? 0 : this.amb[n].v * KAZANC[n], t, .2); }
   uyu(on) { if (!this.c) return; on ? this.c.suspend?.().catch(() => { }) : this.c.resume?.().catch(() => { }); }
   ayar(v) { if (v) Object.assign(this.vol, v); if (this.c) { this.gE.gain.value = this.vol.efekt ** 1.5; this.gM.gain.value = this.vol.muzik ** 1.5; } }
   play(n, vol = 1, hiz) {

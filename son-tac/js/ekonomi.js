@@ -7,10 +7,12 @@ const hyp = Math.hypot, rnd = (a, b) => a + Math.random() * (b - a), KN = { w: '
 
 export const Ekonomi = {
   // ---------- gündüz saati: gece kendiliğinden gelir ----------
-  gunBoy() { return D.GUN_BOY(this.S.day); },
+  gunBoy() { return D.GUN_BOY(this.S.day) * (this.geceAyar === 'uzun' && this.S.day > 1 ? 1.8 : 1); },
+  // ayarda “ben başlatayım” seçiliyse gün, kral hazır diyene kadar bitmez
+  geceTutan() { return this.geceAyar === 'ben' && this.S.day > 1 && this.S.flags.ilk; },
   kalan() { return Math.max(0, this.gunBoy() - (this.S.saat || 0)); },
   stepSaat(dt) {
-    if (this.phase !== 'gunduz' || this.saatDur?.()) return; const S = this.S, B = this.gunBoy(), once = S.saat || 0; S.saat = once + dt; const k = S.saat / B, gec = (s) => B - once > s && B - S.saat <= s;
+    if (this.phase !== 'gunduz' || this.saatDur?.()) return; const S = this.S, B = this.gunBoy(), once = S.saat || 0; if (this.geceTutan() && once + dt > B - 50) { S.saat = Math.max(once, B - 50); if (this.tutGun !== S.day) { this.tutGun = S.day; this.setEnv('ikindi', .07); this.emit('geceBekler'); } return; } S.saat = once + dt; const k = S.saat / B, gec = (s) => B - once > s && B - S.saat <= s;
     if (k > .66 && this.envTo === 'gunduz') this.setEnv('ikindi', .07); if (gec(45)) this.emit('aksamYakin', 45); if (gec(24)) this.setEnv('aksam', .11); if (gec(12)) { this.emit('aksamYakin', 12); this.ses.play('can', .6); } if (S.saat >= B) { S.saat = B; this.emit('gunBitti'); return; }
     // günde bir kez gökten taş düşebilir
     if (S.day > 2 && S.gk !== S.day && k > this.gokAn) { S.gk = S.day; if (Math.random() < .75) this.gokTasi(); }

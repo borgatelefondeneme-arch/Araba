@@ -16,20 +16,23 @@ async function basla() {
   const img = (src) => new Promise((r, x) => { const i = new Image(); i.onload = () => { adim(); r(i); }; i.onerror = x; i.src = src; }), tl = new THREE.TextureLoader();
   const [bin, json, dunya, kar, iO, iT, iA] = await Promise.all([fetch('assets/modeller-veri.json').then(r => r.json()).then(o => { const t = atob(o.b64), u = new Uint8Array(t.length); for (let i = 0; i < u.length; i++) u[i] = t.charCodeAt(i); adim(4); return u.buffer; }), fetch('assets/modeller.json').then(r => r.json()), tl.loadAsync('assets/dunya.png').then(t => (adim(), t)), tl.loadAsync('assets/karakter.png').then(t => (adim(), t)), ...['odun', 'tas', 'altin'].map(k => img(`img/i/${k}.webp`)), ses.load(adim), ...['900 54px "Alegreya Sans"', '900 54px "Kor Rakam"', '800 38px "Kor Rakam"', '800 38px "Alegreya Sans"', '500 20px "Alegreya Sans"', '800 60px "Grenze Gotisch"'].map(f => document.fonts.load(f, 'Aağşıİ0').catch(() => { }))]);
   $('yukleyazi').textContent = 'Kar yağıyor…'; await new Promise(r => setTimeout(r, 30));
-  const ayar = Object.assign({ muzik: .7, efekt: .9, kalite: 'oto', oto: 'yuksek', kendi: true }, oku(AYAR)); ses.ayar({ muzik: ayar.muzik, efekt: ayar.efekt });
+  const ayar = Object.assign({ muzik: .7, efekt: .9, kalite: 'oto', oto: 'yuksek', kendi: true, gece: 'oto', mola: true }, oku(AYAR)); ses.ayar({ muzik: ayar.muzik, efekt: ayar.efekt });
   const eng = new Engine($('sahne')), pack = new Pack(bin, json, dunya, kar), world = new World(eng, pack), fx = new FX(eng, pack), g = new Game(eng, pack, world, fx, ses); g.icons = { odun: iO, tas: iT, altin: iA };
-  const ui = new UI(g, ses), hik = new Senaryo(g, ui, ses); ui.ayarV = ayar; g.kendi = ayar.kendi !== false;
+  const ui = new UI(g, ses), hik = new Senaryo(g, ui, ses); ui.ayarV = ayar; g.kendi = ayar.kendi !== false; g.geceAyar = ayar.gece;
   // köy fenerleri ocak büyüyünce dikilir
   const fener = POSTS.map(([x, z]) => { const m = pack.mesh('post_lantern', .95); m.position.set(x, 0, z); m.rotation.y = x > 0 ? Math.PI : 0; m.visible = false; eng.scene.add(m); return m; });
-  const kal = () => { const q = ayar.kalite === 'oto' ? ayar.oto : ayar.kalite; if (eng.qname !== q) eng.setQuality(q); fx.k = eng.q.fx; world.snowU.k.value = q === 'dusuk' ? .5 : 1; }; kal(); ui.onAyar = (k) => { if (k === 'kalite') kal(); if (k === 'kendi') { g.kendi = ayar.kendi !== false; ui.kahramanlar(); } yaz(AYAR, ayar); };
+  const kal = () => { const q = ayar.kalite === 'oto' ? ayar.oto : ayar.kalite; if (eng.qname !== q) eng.setQuality(q); fx.k = eng.q.fx; world.snowU.k.value = q === 'dusuk' ? .5 : 1; }; kal(); ui.onAyar = (k) => { if (k === 'kalite') kal(); if (k === 'kendi') { g.kendi = ayar.kendi !== false; ui.kahramanlar(); } if (k === 'gece') { g.geceAyar = ayar.gece; g.tutGun = 0; } yaz(AYAR, ayar); };
   g.on('save', (s) => { g.sonKayit = s; yaz(KAYIT, s); });
   const boy = () => { const w = innerWidth, h = innerHeight; if (w && h && (w !== eng.w || h !== eng.h)) eng.resize(w, h); }; addEventListener('resize', boy); addEventListener('orientationchange', () => setTimeout(boy, 250));
 
   // ---- döngü ----
-  let son = 0, gizli = document.hidden, ort = 16, say = 0, dus = 0; const kare = (dt) => { g.update(dt); hik.tick(dt); ui.tick(dt); for (const m of fener) m.visible = (g.S?.b.ocak || 0) >= 2; };
+  let son = 0, gitti = 0, gizli = document.hidden, ort = 16, say = 0, dus = 0; const kare = (dt) => { g.update(dt); hik.tick(dt); ui.tick(dt); for (const m of fener) m.visible = (g.S?.b.ocak || 0) >= 2; };
   const dongu = (t) => { requestAnimationFrame(dongu); const ham = t - son; son = t; if (gizli || !g.S) return; const dt = Math.min(.05, ham / 1000); kare(dt); eng.render();
     if (ayar.kalite === 'oto' && ham < 200) { ort += (ham - ort) * .02; if (++say > 150) { say = 0; if (ort > 27 && ++dus > 1) { dus = 0; if ((eng.scale || 1) > .8 && eng.qname !== 'dusuk') { eng.scale = (eng.scale || 1) - .15; eng.resize(); } else { const s = { yuksek: 'orta', orta: 'dusuk' }[ayar.oto]; if (s) { eng.scale = 1; ayar.oto = s; kal(); yaz(AYAR, ayar); } } } else if (ort < 24) dus = 0; } } };
-  document.addEventListener('visibilitychange', () => { gizli = document.hidden; ses.uyu(gizli); son = performance.now(); if (gizli) { ui.kolSon(); if (g.phase === 'gunduz' && g.S?.flags.ilk && !hik.ilkgun) g.save(); } });
+  let dok = performance.now(); for (const n of ['pointerdown', 'pointermove', 'keydown']) addEventListener(n, () => { dok = performance.now(); }, true);
+  // uzun süre dokunulmazsa ve oyuna geri dönülünce mola ekranı açılır; kral elsiz savaşıyorsa da oyuncu bir şey kaçırmaz
+  setInterval(() => { if (ayar.mola !== false && !gizli && performance.now() - dok > 60000 && !ui.modal && ui.dokunAcik?.() && !hik.bekler) ui.mola('dokun'); }, 1500);
+  document.addEventListener('visibilitychange', () => { gizli = document.hidden; ses.uyu(gizli); son = performance.now(); if (!gizli) { dok = son; if (son - gitti > 4000) ui.mola('don'); } else gitti = son; if (gizli) { ui.kolSon(); if (g.phase === 'gunduz' && g.S?.flags.ilk && !hik.ilkgun) g.save(); } });
 
   // iOS arka planda ekran belleğini boşaltabilir: geri dönünce kaldığı yerden aç
   $('sahne').addEventListener('webglcontextlost', () => { if (g.phase === 'gunduz' && g.S?.flags.ilk && !hik.ilkgun) g.save(); const ac = () => { if (!document.hidden) setTimeout(() => location.reload(), 400); }; ac(); document.addEventListener('visibilitychange', ac); });

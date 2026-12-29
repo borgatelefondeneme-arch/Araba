@@ -73,6 +73,7 @@ export class Senaryo {
     ui.onSaat = async () => { if (g.phase !== 'gunduz' || ui.modal) return; if (this.kurtarma) { ui.balon('ece', 'Önce onu kurtaralım. Akşam olmadan köyde oluruz.', 4); return; } if (await ui.geceLevha() && g.phase === 'gunduz') this.geceyeGec(); };
     ui.onHedef = (x, z, ad) => { this.hedef = { x, z, ikon: 'bayrak', yazi: `${ad} yolunu izle`, t: 120 }; };
     g.on('gunBitti', () => this.geceyeGec()); g.on('aksamYakin', (s) => { if (s > 20) ui.balon('ece', hyp(g.king.x, g.king.z) > 30 ? 'Hava kararıyor. Köye dönme vakti!' : 'Hava kararıyor. Birazdan gelirler, hazırlan.', 5); else ui.bildir('Gece geliyor', ik('ay')); });
+    g.on('geceBekler', () => { if (!ui.modal && !this.mesgul) ui.balon('ece', 'Hazırlığın bitince saate dokun, geceyi sen başlat.', 6); });
     g.on('gokTasi', (x, z) => { ui.balon('ece', 'Gökten bir kaya düştü! İçi taş dolu, git kaz.', 6); if (!this.hedef) this.hedef = { x, z, ikon: 'tas', yazi: 'Gök taşını kaz', t: 70, bitti: () => !g.w.gok.alive }; });
     g.on('tukendi', (t) => { if (F().o_tuken || this.ilkgun || ui.modal || t.T.k === 'g') return; F().o_tuken = 1; ui.balon('ece', 'Burası bitti. Doğa yerinde saymaz: yenisi başka bir yerde çıkar.', 5); });
     g.on('araba', (o) => { ui.kazanc(g.king.x, 2.6, g.king.z, o); if (!F().o_araba) { F().o_araba = 1; ui.balon('ece', 'Terk edilmiş bir araba! Yolda gördükçe karıştır, içi boş olmaz.', 5); } });
@@ -124,7 +125,7 @@ export class Senaryo {
       const o = q.dinamik ? q.dinamik() : { ikon: q.ikon, yazi: q.yazi, say: q.say?.(), hedef: typeof q.hedef === 'function' ? q.hedef() : q.hedef }; if (!q.dinamik || !o.say) this.sonG = o; if (q.dinamik && !o.say) this.sonG = o; ui.gorev(o); this.sonO = o; g.guide = o.hedef || null; return;
     }
     // gece yaklaşınca uzaktaysan önce köye dön
-    const kal = g.phase === 'gunduz' && S.day > 1 && !this.mesgul && !this.kurtarma && ui.gunAcik ? g.kalan() : 99, uz = hyp(k.x, k.z); if (kal >= 40) this.eve = 0; else if (uz > 24) this.eve = 1; else if (uz < 13 && (this.eve || kal < 20)) this.eve = 2; // köye varınca “kapıda bekle”ye döner, gece başlayana kadar değişmez
+    const kal = g.phase === 'gunduz' && S.day > 1 && !this.mesgul && !this.kurtarma && ui.gunAcik && !g.geceTutan() ? g.kalan() : 99, uz = hyp(k.x, k.z); if (kal >= 40) this.eve = 0; else if (uz > 24) this.eve = 1; else if (uz < 13 && (this.eve || kal < 20)) this.eve = 2; // köye varınca “kapıda bekle”ye döner, gece başlayana kadar değişmez
     if (this.eve) { const o = this.sonO = this.eve < 2 ? { ikon: 'yuva', yazi: 'Köye dön, gece geliyor', hedef: [0, 4, 3], f: () => ui.koyeDon() } : { ikon: 'kule', yazi: 'Kapıda bekle, gece geliyor', hedef: [0, -HALF + 4.5, 2], f: () => ui.onSaat() }; ui.gorev(o); g.guide = this.eve > 1 && hyp(k.x, k.z + HALF - 4.5) < 5 ? null : o.hedef; return; }
     if (g.phase === 'gece' && this.kb) { const u = this.kb; g.guide = u.dead || u.yield || this.finalde ? (this.kb = null) : [u.x, u.z, 6]; if (this.kb) ui.gik = 'kemikkral'; return; }
     const H = this.hedef; if (H && g.phase === 'gunduz' && !this.mesgul) { H.t -= .12; if (H.bitti ? H.bitti() || H.t < 0 : hyp(k.x - H.x, k.z - H.z) < 5 || H.t < 0) { this.hedef = null; g.guide = null; } else { g.guide = [H.x, H.z, 2.6]; ui.gorev(this.sonO = { ikon: H.ikon, yazi: H.yazi, hedef: g.guide, f: H.f }); return; } }
