@@ -3,7 +3,7 @@
 {
   const ayar = { ses: true };
   const metinTemiz = s => String(s || '').replace(/[“”"«»]/g, '').replace(/…/g, '...').replace(/\s+/g, ' ').trim();
-  const sureTahmin = (m, d) => { const n = metinTemiz(m), h = n.length, dur = (n.match(/[.,!?;:]/g) || []).length; const hiz = { ofkeli: .92, mutlu: .95, saskin: .95, uzgun: 1.18, sinsi: 1.08 }[d] || 1; return Math.max(.9, (h * .064 + dur * .16 + .25) * hiz); };
+  const sureTahmin = (m, d) => { const n = metinTemiz(m), h = n.length, dur = (n.match(/[.,!?;:]/g) || []).length; const hiz = { ofkeli: .92, mutlu: .95, saskin: .95, korkmus: .94, uzgun: 1.18, sinsi: 1.08 }[d] || 1; return Math.max(.9, (h * .064 + dur * .16 + .25) * hiz); };
   /* anlatıcı kadroda yoktur; ona sabit bir ses verilir */
   const konusan = (dizi, p) => dizi.kadro.find(x => x.ad === p.kim) || (p.kim === 'Anlatıcı' ? { oyuncu: 'e_kadife', ses: 'kalin' } : {});
   const icten = p => p.t === 'ic' || p.t === 'esya' || p.t === 'yer';
@@ -62,7 +62,7 @@
   /* iPhone, tarayıcı sesine ancak bir dokunuşun içinde bir kez çağrıldıktan sonra izin verir */
   let sentezHata = 0; if (window.speechSynthesis) document.addEventListener('click', () => { try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch { } }, { once: true, capture: true });
   async function sentez(ses, dizi, p, tah) {
-    const k = konusan(dizi, p), u = new SpeechSynthesisUtterance(metinTemiz(p.soz)); u.voice = ses; u.lang = 'tr-TR'; const kadin = (k.oyuncu || 'k')[0] !== 'e'; const no = [...(k.oyuncu || '')].reduce((a, c) => a + c.charCodeAt(0), 0) % 5; u.pitch = String(k.oyuncu)[0] === 'c' ? 1.7 : (kadin ? 1.02 + no * .07 : .52 + no * .06) - (k.ses === 'kalin' ? .1 : 0) - (k.ses === 'yasli' ? .08 : 0); u.rate = ({ ofkeli: 1.14, mutlu: 1.08, saskin: 1.1, uzgun: .9, sinsi: .93 }[p.duygu] || 1.02) * (k.ses === 'yasli' ? .88 : 1); u.volume = p.t === 'ic' ? .8 : 1;
+    const k = konusan(dizi, p), u = new SpeechSynthesisUtterance(metinTemiz(p.soz)); u.voice = ses; u.lang = 'tr-TR'; const kadin = (k.oyuncu || 'k')[0] !== 'e'; const no = [...(k.oyuncu || '')].reduce((a, c) => a + c.charCodeAt(0), 0) % 5; u.pitch = String(k.oyuncu)[0] === 'c' ? 1.7 : (kadin ? 1.02 + no * .07 : .52 + no * .06) - (k.ses === 'kalin' ? .1 : 0) - (k.ses === 'yasli' ? .08 : 0); u.rate = ({ ofkeli: 1.14, mutlu: 1.08, saskin: 1.1, korkmus: 1.12, uzgun: .9, sinsi: .93 }[p.duygu] || 1.02) * (k.ses === 'yasli' ? .88 : 1); u.volume = p.t === 'ic' ? .8 : 1;
     let bit, bas; const bitti = new Promise(r => { bit = r; }), basladi = new Promise(r => { bas = r; }); u.onstart = () => bas(true); const t0 = saat(), kes = () => { /* ses kapatıldıysa replik yazıyla süresini tamamlar */ if (sustu) sayac(Math.max(0, tah - (saat() - t0))).then(bit); else bit(); }; u.onend = () => { bas(true); kes(); }; u.onerror = () => { bas(false); kes(); }; try { speechSynthesis.cancel(); speechSynthesis.speak(u); } catch { bas(false); } setTimeout(() => bas(false), 1500);
     if (!await basladi) { try { speechSynthesis.cancel(); } catch { } return null; } sayac(tah * 2.2 + 3).then(bit);
     return { bitti, sure: tah, seviye: g => sahte(g, tah * 1.4), kelimeler: kelimeAni(p.soz, tah), durdur: () => { try { speechSynthesis.cancel(); } catch { } bit(); }, sesli: true };
