@@ -23,4 +23,4 @@ if (!data.levelsV) {
 for (const [id, col] of Object.entries(data.colors || {})) { (data.custom[id] ||= {}).paint ||= col; }
 export const save = data;
 export function persist() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {} }
-export function resetSave() { const d = DEF(); for (const k of Object.keys(data)) delete data[k]; Object.assign(data, d); persist(); }
+export function resetSave() { const d = { ...DEF(), levelsV: 2 }; for (const k of Object.keys(data)) delete data[k]; Object.assign(data, d); persist(); }

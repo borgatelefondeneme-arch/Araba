@@ -244,7 +244,7 @@ export class World {
       for (const s of [-1, 1]) { const v = Math.floor(r() * this.bVariants.length); items.push({ block: v, x: s * (90 + r() * 60), z: z0 - r() * CL, ry: Math.PI / 2 }); }
     }
     // sokak lambaları
-    if (th === 'city' || th === 'village' || th === 'snow') for (const s of [-1, 1]) { const z = z0 - (s > 0 ? 4 : 24); P('street-light', s * 7.3, z, 7.2, s > 0 ? Math.PI : 0); items.push({ glow: true, x: s * 5.9, y: 7, z }); }
+    if (th === 'city' || th === 'village' || th === 'snow') for (const s of [-1, 1]) { const z = z0 - (s > 0 ? 4 : 24); P('street-light', s * 6.75, z, 7.2, -s * Math.PI / 2); items.push({ glow: true, x: s * 6.06, y: 7.02, z }); /* kol yola bakar, ışık tam lamba başının altında */ }
     // levhalar
     if (k % 3 === 1 || k % 25 === 3) {
       const nameIdx = this.signDefs.findIndex(d => d[0] === 'name'); const i = k % 25 === 3 ? nameIdx : Math.floor(r() * this.signDefs.length);

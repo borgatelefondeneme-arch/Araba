@@ -13,7 +13,7 @@ export class Kamera {
   constructor(race, mode = 'film') {
     this.r = race; this.film = mode !== 'sakin'; this.t = 0; this.k = 1; this.slow = null; this.cool = 0; this.first = true;
     this.N = 0; this.A = 0; this.T = 0; this.lat = 0; this.acc = 0; this.roll = 0; this.look = 0; this.pull = 0; this.side = 1; this.prevS = 0;
-    this.kF = new Yay(); this.kR = new Yay(70, 11); this.kY = new Yay(120, 14); this.kZ = new Yay(40, 9);
+    this.kX = new Yay(60, 12); this.yan = 0; this.bekle = null; this.kF = new Yay(); this.kR = new Yay(70, 11); this.kY = new Yay(120, 14); this.kZ = new Yay(40, 9);
     this.p = new THREE.Vector3(); this.l = new THREE.Vector3(); this.fov = 60; this.x = race.x || 0; this.lx = this.x; this.y = 0;
   }
   // ağır çekim: k = oyun hızı, s = gerçek saniye, ara = tekrar için bekleme
@@ -21,23 +21,24 @@ export class Kamera {
   hiz(dt) { // ana döngü her karede sorar: bu kare oyun ne kadar ilerlesin
     this.cool -= dt; let k = 1; if (this.slow) { k = this.slow.k; if ((this.slow.s -= dt) <= 0) this.slow = null; }
     const r = this.r; if (this.film && !r.mp && r.state === 'run') { // havada asılı kalma
-      if (r.trick && r.trick.t > 0.05 && r.trick.t < 0.5) k = Math.min(k, 0.42);
+      if (r.trick && r.trick.big && r.trick.t > 0.05 && r.trick.t < r.trick.s * 0.85) k = Math.min(k, 0.42);
       else if (this.big && r.y > 1.7 && Math.abs(r.vy) < 5) k = Math.min(k, 0.55);
     }
     this.k += (k - this.k) * Math.min(1, dt * (k < this.k ? 16 : 7)); return this.k;
   }
+  sonraYap(b) { this.bekle?.f(); this.bekle = b; }
   olay(ad, v = 0) { // oyundaki anlar
-    const F = this.film ? 1 : 0; if (!F && ad !== 'carpma') return;
-    if (ad === 'nitro') { this.kZ.vur(23); this.kF.vur(190); this.kR.vur(-0.35); }
+    const F = this.film ? 1 : 0; if (!F) return;
+    if (ad === 'nitro') { this.kZ.vur(-13); this.kF.vur(-90); this.sonraYap({ t: 0.13, f: () => { this.kZ.vur(40); this.kF.vur(290); this.kR.vur(-0.35); } }); } // önce yaklaşır, sonra geriye fırlar
     else if (ad === 'hiz') { this.kZ.vur(11); this.kF.vur(120); }
-    else if (ad === 'kilpayi') { this.kF.vur(120); this.kR.vur(v * 0.75); this.yavas(0.42, 0.24, 7); }
+    else if (ad === 'kilpayi') { this.kF.vur(-110); this.sonraYap({ t: 0.22, f: () => this.kF.vur(210) }); this.kR.vur(v * 0.9); this.kX.vur(-v * 13); this.kY.vur(-7); this.yavas(0.4, 0.38, 4); }
     else if (ad === 'gecis') { this.kF.vur(65); this.kR.vur(v * 0.35); }
     else if (ad === 'lider') { this.kF.vur(150); this.yavas(0.5, 0.3, 4); }
-    else if (ad === 'sok') { this.kY.vur(30); this.kZ.vur(30); this.kF.vur(250); this.yavas(0.28, 0.5); }
-    else if (ad === 'carpma') { this.kF.vur(-160 * (F || 0.3)); this.kZ.vur(-11 * F); this.kY.vur(-7 * F); this.kR.vur(v * 0.8 * F); this.yavas(0.3, 0.26); }
+    else if (ad === 'sok') { this.kY.vur(15); this.kZ.vur(30); this.kF.vur(250); this.yavas(0.28, 0.5); }
+    else if (ad === 'carpma') { this.kF.vur(-160); this.kZ.vur(-11); this.kY.vur(-6); this.kX.vur(v * 9); this.kR.vur(v * 0.8); this.yavas(0.3, 0.3); }
     else if (ad === 'kutu') { this.kF.vur(75); this.kR.vur(v * 0.3); }
     else if (ad === 'rampa') { this.big = true; this.side = this.r.x > 0.4 ? -1 : this.r.x < -0.4 ? 1 : (Math.random() < 0.5 ? -1 : 1); this.kF.vur(100); }
-    else if (ad === 'inis') { this.big = false; this.kY.vur(-10); this.kF.vur(80); }
+    else if (ad === 'inis') { this.big = false; this.kY.vur(-6); this.kF.vur(70); }
     else if (ad === 'bitis') { /* rakip olmayan taraftan çek */ { const r = this.r; let q = r.x * 0.2; for (const a of [...r.rivals, ...r.police]) if (a.d - r.dist > -40 && a.d - r.dist < 14) q += Math.sign(a.x - r.x) * 3; for (const a of r.remotes.values()) if (Math.abs(a.rd - r.dist) < 30) q += Math.sign(a.rx - r.x) * 3; this.bit = { t: 0, z: r.level.length + 11, s: q > 0 ? -1 : 1 }; } this.yavas(0.36, 0.85); this.kes = true; }
     else if (ad === 'son') { this.son = 0; }
   }
@@ -48,20 +49,26 @@ export class Kamera {
   takip(sp, por) { // sürüş kamerası (arabaya göre: x sağ, y yukarı, z geri)
     const r = this.r, h = clamp(r.car.userData.height || 1.4, 1.2, 2.9), N = this.N, A = this.A, F = this.film;
     if (!F) return { p: [r.x * 0.75, (por ? 4.4 : 3.5) + Math.max(0, h - 1.7) + r.y * 0.6, por ? 8.8 : 7.6], l: [r.x * 0.85, 1 + r.y * 0.5, -9], fov: (por ? 74 : 60) + sp * 5 + N * 6 };
-    const back = (por ? 7.9 - 0.7 * sp : 6.7 - 0.7 * sp) - 0.9 * N + clamp(this.acc * 0.045, -0.7, 1), up = h + (por ? 2.15 : 1.35) - (por ? 0.6 : 0.42) * sp - (por ? 0.75 : 0.5) * N; // yere yakın: hızlandıkça ve nitroda daha da alçalır
+    const L = r.halfL || 2, boy = clamp((L - 2.2) * 1.2, 0, 2.4) + clamp(((r.car.userData.height || 1.4) - 1.75) * 1.1, 0, 1.6); // uzun ve yüksek araçta kamera geri çekilir
+    const back = boy + (por ? 7.9 - 0.7 * sp : 6.7 - 0.7 * sp) - 0.9 * N + clamp(this.acc * 0.045, -0.7, 1), up = boy * 0.32 + h + (por ? 2.15 : 1.35) - (por ? 0.6 : 0.42) * sp - (por ? 0.75 : 0.5) * N; // yere yakın: hızlandıkça ve nitroda daha da alçalır
     const lowUp = Math.max(0.75, 0.85 + r.y * 0.42), k = A * (por ? 0.7 : 0.85);
-    return { p: [lerp(this.x, r.x + this.side * (por ? 1.5 : 2.1), k), lerp(up + r.y * 0.6, lowUp, k), back - 0.3 * k], l: [lerp(this.lx, r.x, k) + this.look, lerp((por ? 1.25 : 1.0) + r.y * 0.5, r.y * 0.8 + 0.8, k), lerp(-10, por ? -1.5 : -3.5, k)], fov: (por ? 74 + 6 * sp + 9 * N : 60 + 9 * sp + 13 * N) - 5 * this.T };
+    return { p: [lerp(this.x + this.kay, r.x + this.side * (por ? 1.5 : 2.1), k), lerp(up + r.y * 0.6 - Math.abs(this.yan) * (por ? 0.15 : 0.32), lowUp, k), back - 0.3 * k - Math.abs(this.yan) * 0.4], l: [lerp(this.lx, r.x, k) + this.look + this.yan * 0.5, lerp((por ? 1.25 : 1.0) + r.y * 0.5, r.y * 0.8 + 0.8, k), lerp(-10, por ? -1.5 : -3.5, k)], fov: (por ? 74 + 6 * sp + 9 * N : 60 + 9 * sp + 13 * N) - 5 * this.T };
   }
-  giris(cd, por) { // geri sayım: önden kahraman kare -> yandan süpürerek arkaya
-    const r = this.r, h = clamp(r.car.userData.height || 1.4, 1.2, 2.9), L = r.halfL || 2;
-    if (cd > 1.75 && r.police.length) { const k = io(seg(cd, 3.4, 1.75)); return { p: [-2.35 + 0.35 * k, 1.75 - 0.35 * k, lerp(43.5, 38, k)], l: [r.x - (por ? 1.15 : 0.6), 0.8, 0], fov: por ? 38 : 27 }; } // polisin arasından oyuncuya
-    if (cd > 1.75) { const k = io(seg(cd, 3.6, 1.75)), w = r.state === 'wait' ? Math.sin(this.t * 0.5) : lerp(-1, 0.75, k); return { p: [r.x + w * 1.5, 0.5 + h * 0.12 + 0.15 * k, -L - (por ? 5.4 : 3.7) + 0.5 * k], l: [r.x + w * -0.25, h * (por ? 0.72 : 0.62), 0], fov: por ? 56 : 46 }; }
-    const c = this.takip(0, por), k = io(seg(cd, 1.75, 0.25)), a = lerp(-118, 0, k) * D2R, R = lerp(por ? 7.6 : 5.6, c.p[2], k);
+  // kadraj payı: büyük araçta ve dar ekranda (tablet) kamera geri durur
+  get pay() { const r = this.r, h = r.car.userData.height || 1.4, L = r.halfL || 2; return Math.max(1, L / 2.2, h / 1.75) * (r.engine.aspect < 1 ? 1 : clamp(1.9 / r.engine.aspect, 1, 1.35)); }
+  giris(cd, por) { // geri sayım: tekerlek -> önden kahraman kare -> yandan süpürerek arkaya
+    const r = this.r, h = clamp(r.car.userData.height || 1.4, 1.2, 3.2), L = r.halfL || 2, W = r.halfW || 0.95, g = this.pay;
+    if (cd > 2.72 && r.state === 'countdown') { const k = seg(cd, 3.2, 2.72), w = L * 0.6; return { p: [r.x + W + 1.5 * g, 0.42 + 0.1 * h, -w - 1.5 * g + 0.5 * k], l: [r.x + W * 0.6, 0.3 + h * 0.18, -w + 0.45], fov: por ? 58 : 44 }; } // ön tekerlek
+    if (cd > 1.75) { // kovalamacada polisler arkada, çakarlar yanıyor
+      const pol = r.police.length > 0, k = io(seg(cd, r.state === 'wait' ? 3.6 : 2.72, 1.75)), w = r.state === 'wait' ? Math.sin(this.t * 0.5) : lerp(-1, 0.75, k), yan = pol ? 0.55 : 0;
+      return { p: [r.x + (pol ? 0.5 + 0.5 * k : w * 1.5), 0.5 + h * 0.12 + (pol ? 0.25 : 0.15 * k), -L - ((por ? 5.4 : 3.7) + (pol ? 0.7 : 0)) * g + 0.5 * k * (pol ? -1 : 1)], l: [r.x + yan * (por ? 0.4 : 1.4) + (pol ? 0 : w * -0.25), h * (por ? 0.72 : 0.62), 0], fov: por ? 56 : 46 };
+    }
+    const c = this.takip(0, por), k = io(seg(cd, 1.75, 0.25)), a = lerp(-118, 0, k) * D2R, R = lerp((por ? 7.6 : 5.6) * g, c.p[2], k);
     return { p: [lerp(r.x, c.p[0], k) + Math.sin(a) * R, lerp(0.8, c.p[1], k ** 1.4), Math.cos(a) * R], l: [lerp(r.x, c.l[0], k), lerp(h * 0.55, c.l[1], k), lerp(por ? 0 : -1.2, c.l[2], por ? k ** 4 : k * k)], fov: lerp(por ? 66 : 54, c.fov, k) };
   }
-  bitis(dt, por) { // bitiş: kamera çizginin ilerisinde yerde bekler, araba üstüne gelir, sonra önünde döner
-    const r = this.r, b = this.bit, h = clamp(r.car.userData.height || 1.4, 1.2, 2.9); b.t += dt; const near = (por ? 7.2 : 5.6) + (r.halfL - 2) * 0.8, z = Math.max(b.z - r.dist, near), k = io(seg(z, near + 6, near)), a = (18 + 26 * k + Math.min(20, Math.max(0, b.t - 1) * 8)) * D2R * b.s;
-    return { p: [r.x + Math.sin(a) * z, 0.55 + 0.75 * k + h * 0.1, -Math.cos(a) * z], l: [r.x, h * 0.55 + (por ? 0.5 : 0.25), 0], fov: por ? 60 : 47 };
+  bitis(dt, por) { // bitiş: kamera çizginin ilerisinde yerde bekler, araba üstüne gelir, sonra önünde döner; birinciye yaklaşır
+    const r = this.r, b = this.bit, h = clamp(r.car.userData.height || 1.4, 1.2, 3.2), g = this.pay; b.t += dt; const q = r.place === 1 || r.mode === 'police' ? io(seg(b.t, 0.7, 2)) : 0, near = (por ? 7.2 : 5.6) * g * (1 - 0.2 * q), z = Math.max(b.z + (g - 1) * 6 - r.dist, near), k = io(seg(z, near + 6, near)), a = (18 + 26 * k + Math.min(20, Math.max(0, b.t - 1) * 8)) * D2R * b.s;
+    return { p: [r.x + Math.sin(a) * z, 0.55 + (0.75 - 0.35 * q) * k + h * 0.1, -Math.cos(a) * z], l: [r.x, h * 0.55 + (por ? 0.5 : 0.25), 0], fov: (por ? 60 : 47) - 3 * q };
   }
   sonra(dt, por) { // kaza / yakalanma: arabanın çevresinde yavaş dönüş
     const c = this.takip(0, por), r = this.r; this.son += dt; const k = io(seg(this.son, 0, 1.8)), a = 62 * D2R * k * this.side, R = lerp(c.p[2], por ? 8 : 6.4, k);
@@ -74,16 +81,20 @@ export class Kamera {
     this.N += ((r.nitroT > 0 ? 1 : r.boostT > 0 ? 0.45 : 0) - this.N) * e(3.2); this.A += ((r.y > 0.5 && this.big && r.state === 'run' ? 1 : 0) - this.A) * e(this.big ? 7 : 5); this.T += ((r.trick ? 1 : 0) - this.T) * e(8);
     this.lat += (clamp(vx, -10, 10) - this.lat) * e(7); this.acc += (clamp(acc, -40, 40) - this.acc) * e(3);
     this.x += (r.x * (por ? 0.86 : 0.76) - this.x) * e(9); this.lx += (r.x * (por ? 0.93 : 0.87) - this.lx) * e(11);
+    // yakındaki araca doğru eğilme (düello ve kıl payı) + boş yolda yavaş süzülme
+    let yn = 0, ym = 1e9; if (F && r.state === 'run') { const bak = (x, d) => { const dz = d - r.dist, dx = x - r.x, m = Math.abs(dz) + Math.abs(dx); if (dz > -5.5 && dz < 9 && Math.abs(dx) < 4.2 && Math.abs(dx) > 1.2 && m < ym) { ym = m; yn = Math.sign(dx) * clamp((9 - dz) / 5, 0, 1); } }; for (const a of r.rivals) bak(a.x, a.d); for (const q of r.track.active) if (q.kind === 'traffic' && q.alive) bak(q.x, q.z); for (const q of r.remotes.values()) if (q.has) bak(q.rx, q.rd); }
+    this.yan += (yn - this.yan) * e(3.4); this.kay = F ? -this.yan * (por ? 0.45 : 0.95) + (r.state === 'run' ? Math.sin(this.t * 0.55) * 0.3 * (1 - Math.abs(this.yan)) * (por ? 0.5 : 1) : 0) : 0;
+    if (this.bekle && (this.bekle.t -= dt) <= 0) { const f = this.bekle.f; this.bekle = null; f(); }
     let look = this.lat * 0.09; const cop = r.police.find(p => p.pass && Math.abs(r.dist - p.d) < 14); if (cop) look += Math.sign(cop.x - r.x) * 0.9; this.look += ((F ? look : 0) - this.look) * e(5);
     const intro = r.state === 'countdown' || r.state === 'wait'; let c;
-    if (intro && F) { c = this.giris(r.state === 'wait' ? 3 : r.cd, por); if (this.pc !== undefined && this.pc > 1.75 && r.cd <= 1.75) this.kes = true; this.pc = r.state === 'wait' ? 3 : r.cd; }
+    if (intro && F) { c = this.giris(r.state === 'wait' ? 3 : r.cd, por); for (const q of [2.72, 1.75]) if (this.pc !== undefined && this.pc > q && r.cd <= q) this.kes = true; this.pc = r.state === 'wait' ? 3 : r.cd; }
     else if (this.bit) c = this.bitis(dt, por); else if (this.son !== undefined && F) c = this.sonra(dt, por); else c = this.takip(sp, por);
     // vuruşlar + yol titreşimi
-    const kf = this.kF.adim(dt), kr = this.kR.adim(dt), ky = this.kY.adim(dt), kz = this.kZ.adim(dt), sh = Math.max(0, r.shake), q = this.t * 21, am = (F ? sh * sh * 1.1 + sh * 0.25 : sh * 0.12), rum = F && r.state === 'run' && r.y < 0.05 ? 0.006 * sp + 0.02 * this.N : 0, n = am + rum; r.shake = Math.max(0, r.shake - dt);
-    const cine = intro || !!this.bit; cam.position.set(c.p[0] + nz(q, 1) * n, Math.max(0.42, c.p[1] + (cine ? 0 : ky) + nz(q * 1.13, 2) * n), -r.dist + c.p[2] + (cine ? 0 : kz * 0.8));
+    const kf = this.kF.adim(dt), kr = this.kR.adim(dt), ky = this.kY.adim(dt), kz = this.kZ.adim(dt), kx = this.kX.adim(dt), sh = Math.max(0, r.shake), q = this.t * 21, am = (F ? sh * sh * 1.1 + sh * 0.25 : sh * 0.12), rum = F && r.state === 'run' && r.y < 0.05 ? 0.006 * sp + 0.02 * this.N : 0, n = am + rum; r.shake = Math.max(0, r.shake - dt);
+    const cine = intro || !!this.bit; cam.position.set(c.p[0] + (cine ? 0 : kx) + nz(q, 1) * n, Math.max(0.42, c.p[1] + (cine ? 0 : ky) + nz(q * 1.13, 2) * n), -r.dist + c.p[2] + (cine ? 0 : kz * 0.8));
     this.l.set(c.l[0] + nz(q * 0.9, 3) * n * 0.7, c.l[1] + nz(q, 4) * n * 0.7, -r.dist + c.l[2]);
     const fov = c.fov + (cine ? 0 : kf); if (this.kes || this.first) { this.fov = fov; if (r.engine.post) r.engine.post.has = false; this.kes = this.first = false; } else this.fov += (fov - this.fov) * e(cine ? 14 : 9);
     cam.fov = clamp(this.fov, 35, por ? 98 : 92); cam.aspect = r.engine.aspect; cam.updateProjectionMatrix(); cam.up.set(0, 1, 0); cam.lookAt(this.l);
-    const roll = F && !cine ? clamp(-this.lat * 0.42, -4.2, 4.2) + (r.trick ? r.trick.dir * -5 * Math.sin(Math.min(1, r.trick.t / 0.6) * Math.PI) : 0) : 0; this.roll += (roll - this.roll) * e(9); const z = (this.roll * D2R) + kr * (cine ? 0 : 1); if (z) cam.rotateZ(z);
+    const roll = F && !cine ? clamp(-this.lat * 0.42, -4.2, 4.2) + (r.trick ? r.trick.dir * -5 * Math.sin(Math.min(1, r.trick.t / r.trick.s) * Math.PI) : 0) : 0; this.roll += (roll - this.roll) * e(9); const z = (this.roll * D2R) + kr * (cine ? 0 : 1); if (z) cam.rotateZ(z);
   }
 }

@@ -46,7 +46,7 @@ export function loadProp(name) {
     for (const pt of parts) pt.local.premultiply(base);
     // yaprak ve kar: ışık içinden süzülür (8. madde)
     if (!Q.lite && /tree|bush|grass|sunflower|snow|chalet/.test(name)) for (const m of new Set(parts.map(p => p.material))) if (m.isMeshStandardMaterial && !m.transparent) patch(m, 'leaf', '', Q);
-    return { name, parts: bakeSolids(parts), size, root };
+    return { name, parts: bakeSolids(parts, THEME_PROPS.city.includes(name) && PROPS[name].big ? size : null), size, root };
   });
   cache.set(name, p); p.catch(() => cache.delete(name));
   return p;
@@ -57,8 +57,21 @@ export async function preloadProps(names) { const r = await loadProps(names); fo
 export const propReady = (n) => ready.get(n);
 
 // Dokusuz, düz renkli parçaları köşe rengine çevirip TEK parçada birleştir (model başına çizim sayısı ~5 kat azalır)
-let solidMat = null;
-function bakeSolids(parts) {
+let solidMat = null, cityMat = null;
+// gece şehri: pencerelerin bir kısmı içeriden aydınlık (her binada başka pencereler)
+function cityMaterial() {
+  if (cityMat) return cityMat; const m = cityMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, metalness: 0.05 }); m.userData.shared = true; m.customProgramCacheKey = () => 'tk-pencere';
+  m.onBeforeCompile = (s) => {
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vIsik;').replace('#include <color_vertex>', `#include <color_vertex>
+      vIsik = vec3( 0. ); if ( color.r < - .5 ) { float bh = 0.;
+      #ifdef USE_INSTANCING
+        bh = fract( sin( floor( instanceMatrix[ 3 ].x ) * 3.71 + floor( instanceMatrix[ 3 ].z ) * 1.37 ) * 91.7 );
+      #endif
+        float h = fract( - color.r + bh ), k = fract( h * 37. ); if ( color.r < - 2.5 ) h = .1; vColor.rgb = vec3( .05, .09, .16 ); vIsik = h < .44 ? mix( vec3( 1., .52, .17 ), vec3( 1., .74, .42 ), k ) * ( .55 + .5 * k ) : vec3( .012, .02, .04 ); }`);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vIsik;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vIsik;');
+  }; return m;
+}
+function bakeSolids(parts, city) {
   const keep = [], solids = [];
   for (const p of parts) {
     const m = p.material;
@@ -70,13 +83,17 @@ function bakeSolids(parts) {
       const g = toFloat(p.geometry); g.applyMatrix4(p.local); g.deleteAttribute('uv');
       if (!g.attributes.normal) g.computeVertexNormals();
       const n = g.attributes.position.count, c = new Float32Array(n * 3), col = p.material.color || new THREE.Color(1, 1, 1);
-      for (let i = 0; i < n; i++) { c[i * 3] = col.r; c[i * 3 + 1] = col.g; c[i * 3 + 2] = col.b; }
+      const cam = city && /window_glass|win_glass|glass_blue/.test(p.material.name), vitrin = city && /display_back/.test(p.material.name), P = g.attributes.position, hu = city ? city.y / (/apartment-b/.test(p.material.name) ? 14 : /shop/.test(p.material.name) ? 7 : 26) : 1;
+      let grp = null; if (cam) { const ix = g.index ? g.index.array : null, nT = (ix ? ix.length : n) / 3, par = new Map(), key = (i) => `${Math.round(P.getX(i) / hu * 40)},${Math.round(P.getY(i) / hu * 40)},${Math.round(P.getZ(i) / hu * 40)}`, find = (a) => { while (par.get(a) !== a) { par.set(a, par.get(par.get(a))); a = par.get(a); } return a; }, ks = Array.from({ length: n }, (_, i) => key(i)); for (const k of ks) par.set(k, k); for (let t = 0; t < nT; t++) { const a = find(ks[ix ? ix[t * 3] : t * 3]), b = find(ks[ix ? ix[t * 3 + 1] : t * 3 + 1]), d = find(ks[ix ? ix[t * 3 + 2] : t * 3 + 2]); par.set(b, a); par.set(find(d), a); }
+        const sum = new Map(); for (let i = 0; i < n; i++) { const r = find(ks[i]), q = sum.get(r) || [0, 0, 0, 0]; q[0] += P.getX(i); q[1] += P.getY(i); q[2] += P.getZ(i); q[3]++; sum.set(r, q); } grp = ks.map(k => { const q = sum.get(find(k)), h = Math.sin(Math.floor(q[0] / q[3] / hu) * 12.9 + Math.floor(q[1] / q[3] / hu) * 78.2 + Math.floor(q[2] / q[3] / hu) * 37.7) * 4375.5; return h - Math.floor(h); }); }
+      for (let i = 0; i < n; i++) { if (cam || vitrin) { c[i * 3] = vitrin ? -3 : -1 - grp[i]; continue; } c[i * 3] = col.r; c[i * 3 + 1] = col.g; c[i * 3 + 2] = col.b; }
       g.setAttribute('color', new THREE.BufferAttribute(c, 3)); return g;
     });
     const merged = mergeGeometries(geos, false); if (!merged) return parts;
     solidMat ||= new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, metalness: 0.05 });
     solidMat.userData.shared = true;
-    return [...keep, { geometry: merged, material: solidMat, local: new THREE.Matrix4() }];
+    if (city) for (const k of keep) if (/shop_glass/.test(k.material.name)) { k.material.emissive = new THREE.Color(1, 0.66, 0.32); k.material.emissiveIntensity = 1.1; k.material.opacity = 0.5; } // vitrinler ışıklı
+    return [...keep, { geometry: merged, material: city ? cityMaterial() : solidMat, local: new THREE.Matrix4() }];
   } catch (e) { console.warn('bake', e); return parts; }
 }
 

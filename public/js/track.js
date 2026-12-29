@@ -256,7 +256,7 @@ export class TrackView {
     let key, obj;
     switch (e.kind) {
       case 'obst': key = 'o:' + e.type; obj = this.acquire(key, () => makeObstacle(e.type, this.r)); { const { hw, hl, h } = obj.userData; Object.assign(e, { hw, hl, h }); } if (e.type === 'snowman') kardanKoy(obj); break;
-      case 'traffic': key = 't:' + e.ttype + e.color; obj = this.acquire(key, () => { const c = buildCar(e.ttype, e.color, { lite: true }); if (e.ttype === 'police-car') addPoliceLights(c); return c; });
+      case 'traffic': key = 't:' + e.ttype + e.color; obj = this.acquire(key, () => { const c = buildCar(e.ttype, e.color, { lite: true }); this.gece?.(c); if (e.ttype === 'police-car') addPoliceLights(c); return c; });
         e.hw = obj.userData.halfW; e.hl = obj.userData.halfL; e.h = obj.userData.height + 0.15; break;
       case 'ramp': key = 'ramp'; obj = this.acquire(key, makeRamp); break;
       case 'boost': key = 'boost'; obj = this.acquire(key, makeBoost); break;
@@ -306,7 +306,7 @@ export class TrackView {
         if (o.userData.cop) { const b = Math.floor(time * 6 + e.z) % 2 === 0; o.userData.cop[0].visible = b; o.userData.cop[1].visible = !b; }
         if (e.kind === 'boost') o.userData.boost.material.map.offset.y = -time * 1.5;
         if (e.kind === 'star') o.rotation.y = Math.sin(time * 2.5 + e.z * 0.3) * 0.7; // hep kameraya dönük salınır (yandan çubuk gibi görünmesin)
-        else if (e.kind === 'diamond') { o.rotation.y = time * 2; o.position.y = e.y + Math.sin(time * 3 + e.z) * 0.15; }
+        else if (e.kind === 'diamond') { o.rotation.y = time * 2; if (!e.magnet) o.position.y = e.y + Math.sin(time * 3 + e.z) * 0.15; }
         else if (['magnet', 'nitro', 'shield'].includes(e.kind)) { o.rotation.y = time * 2; o.position.y = e.y + Math.sin(time * 3) * 0.15; }
         if (e.kind === 'traffic') { spinWheels(o, e.z); }
       }

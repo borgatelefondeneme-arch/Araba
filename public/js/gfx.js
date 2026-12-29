@@ -145,10 +145,10 @@ const REFL = (str, blur) => `
 // sokak lambaları (40 m arayla, iki yanda) ve far havuzu: ek ışık nesnesi olmadan
 const LIGHTS = `
   #if defined( TK_LAMP ) && ! defined( TK_FINE )
-  { float S0 = - vWP.z; for ( int i = 0; i < 2; i ++ ) { float of = i == 0 ? 4. : 24., kS = floor( ( S0 - of ) / 40. + .5 ) * 40. + of; vec3 L = vec3( ( i == 0 ? 5.7 : - 5.7 ) - vWP.x, 6.7 - vWP.y, - kS - vWP.z ); float d2 = dot( L, L ); vec3 lc = uLamp / ( d2 * .055 + 1. ) * smoothstep( 420., 60., d2 ), ld = ( viewMatrix * vec4( L / sqrt( d2 ), 0. ) ).xyz; reflectedLight.directDiffuse += lc * saturate( dot( geometryNormal, ld ) ) * material.diffuseContribution * RECIPROCAL_PI; float hs = saturate( dot( geometryNormal, normalize( ld + geometryViewDir ) ) ); reflectedLight.directSpecular += lc * tWet * ( pow( hs, 160. ) * .9 + pow( hs, 24. ) * .04 ); } }
+  { float S0 = - vWP.z; for ( int i = 0; i < 2; i ++ ) { float of = i == 0 ? 4. : 24., kS = floor( ( S0 - of ) / 40. + .5 ) * 40. + of; vec3 L = vec3( ( i == 0 ? 6.06 : - 6.06 ) - vWP.x, 6.7 - vWP.y, - kS - vWP.z ); float d2 = dot( L, L ); vec3 lc = uLamp / ( d2 * .055 + 1. ) * smoothstep( 420., 60., d2 ), ld = ( viewMatrix * vec4( L / sqrt( d2 ), 0. ) ).xyz; reflectedLight.directDiffuse += lc * saturate( dot( geometryNormal, ld ) ) * material.diffuseContribution * RECIPROCAL_PI; float hs = saturate( dot( geometryNormal, normalize( ld + geometryViewDir ) ) ); reflectedLight.directSpecular += lc * tWet * ( pow( hs, 160. ) * .5 + pow( hs, 24. ) * .035 ); } }
   #elif defined( TK_LAMP )
   { IncidentLight li; li.visible = true; float S0 = - vWP.z;
-    for ( int i = 0; i < 4; i ++ ) { float sd = i < 2 ? 1. : - 1., of = i < 2 ? 4. : 24., kS = ( floor( ( S0 - of ) / 40. ) + ( i == 0 || i == 2 ? 0. : 1. ) ) * 40. + of; vec3 L = vec3( sd * 5.7 - vWP.x, 6.7 - vWP.y, - kS - vWP.z ); float d2 = dot( L, L ); li.color = uLamp / ( d2 * .055 + 1. ) * smoothstep( 900., 60., d2 ); li.direction = normalize( ( viewMatrix * vec4( L, 0. ) ).xyz ); RE_Direct( li, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight ); } }
+    for ( int i = 0; i < 4; i ++ ) { float sd = i < 2 ? 1. : - 1., of = i < 2 ? 4. : 24., kS = ( floor( ( S0 - of ) / 40. ) + ( i == 0 || i == 2 ? 0. : 1. ) ) * 40. + of; vec3 L = vec3( sd * 6.06 - vWP.x, 6.7 - vWP.y, - kS - vWP.z ); float d2 = dot( L, L ); li.color = uLamp / ( d2 * .055 + 1. ) * smoothstep( 900., 60., d2 ); li.direction = normalize( ( viewMatrix * vec4( L, 0. ) ).xyz ); RE_Direct( li, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight ); } }
   #endif
   if ( uHead.x > 0. ) { float ds = - vWP.z - uCar.y - 1.8, lx = vWP.x - uCar.x; if ( ds > 0. ) { float w = .55 + ds * .24, f = exp( - lx * lx / ( w * w ) ) * smoothstep( .3, 5., ds ) / ( 1. + ds * ds * .0042 ); reflectedLight.directDiffuse += uHead * f * material.diffuseContribution; } }`;
 
@@ -217,7 +217,8 @@ const GROUND_MAP = `
     diffuseColor.rgb = mix( diffuseColor.rgb, vec3( .085, .115, .03 ) * ( .6 + n1.b ), smoothstep( .52, .72, n0.a ) * .75 ); tG = ( n1.rg - .5 ) * .6;
   #endif
   #ifdef TH_CITY
-    tRg = .7;
+    { float sw = smoothstep( 13.5, 13.4, abs( X ) ), row = floor( S / .8 ); vec2 pq = vec2( X / 1.2 + .5 * mod( row, 2. ), S / .8 ), pc = floor( pq ), pf = .5 - abs( fract( pq ) - .5 ), fwp = fwidth( pq ) + .012; float jn = min( smoothstep( .0, fwp.x + .012, pf.x ), smoothstep( .0, fwp.y + .018, pf.y ) ), ph = fract( sin( dot( pc, vec2( 12.99, 78.23 ) ) ) * 437.58 ); jn = mix( .8, jn, nr );
+      diffuseColor.rgb = mix( diffuseColor.rgb, vec3( .235, .225, .22 ) * ( .72 + .34 * mix( .5, ph, nr ) + .3 * ( n1.b - .5 ) ) * mix( .45, 1., jn ), sw ); tRg = mix( .7, .5 + .2 * ph, sw ); tFlat = sw; } // döşeme taşlı kaldırım
   #endif
   #ifndef TH_SNOW
     diffuseColor.rgb *= mix( 1., .45, smoothstep( 1.16, 1.0, lk ) ); tRg = mix( tRg, .35, smoothstep( 1.12, 1.0, lk ) );
@@ -353,14 +354,14 @@ export class Spray {
 }
 
 // ---------- 10) hacimsel ışık: far ve sokak lambası hüzmeleri ----------
-const BEAM = (inst) => ({ uniforms: { uN: GU.uN, uTime: GU.uTime, col: U(new V3(1, .9, .7)), I: U(1), pw: U(2.2) }, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, fog: false,
-  vertexShader: `varying vec3 vN2, vP2, vW2; varying float vT; void main(){ vT = uv.y; mat4 M = modelMatrix${inst ? ' * instanceMatrix' : ''}; vec4 w = M * vec4( position, 1. ); vW2 = w.xyz; vec4 p = viewMatrix * w; vP2 = - p.xyz; vN2 = mat3( viewMatrix ) * mat3( M ) * normal; gl_Position = projectionMatrix * p; }`,
-  fragmentShader: `uniform sampler2D uN; uniform float uTime, I, pw; uniform vec3 col; varying vec3 vN2, vP2, vW2; varying float vT; void main(){ float e = pow( abs( dot( normalize( vN2 ), normalize( vP2 ) ) ), pw ); float n = texture2D( uN, vW2.xz * .11 + vec2( uTime * .05, vW2.y * .17 - uTime * .03 ) ).b; float a = e * vT * vT * ( .45 + .8 * n ) * smoothstep( .6, 3.5, length( vP2 ) ); gl_FragColor = vec4( col * I * a, 1. );
+const BEAM = (inst) => ({ uniforms: { uN: GU.uN, uTime: GU.uTime, col: U(new V3(1, .9, .7)), I: U(1), pw: U(2.2), yn: U(0) }, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, fog: false,
+  vertexShader: `varying vec3 vN2, vP2, vW2, vA2; varying float vT; void main(){ vT = uv.y; mat4 M = modelMatrix${inst ? ' * instanceMatrix' : ''}; vec4 w = M * vec4( position, 1. ); vW2 = w.xyz; vec4 p = viewMatrix * w; vP2 = - p.xyz; vN2 = mat3( viewMatrix ) * mat3( M ) * normal; vA2 = mat3( viewMatrix ) * mat3( M ) * vec3( 0., 0., - 1. ); gl_Position = projectionMatrix * p; }`,
+  fragmentShader: `uniform sampler2D uN; uniform float uTime, I, pw, yn; uniform vec3 col; varying vec3 vN2, vP2, vW2, vA2; varying float vT; void main(){ float e = pow( abs( dot( normalize( vN2 ), normalize( vP2 ) ) ), pw ); float n = texture2D( uN, vW2.xz * .11 + vec2( uTime * .05, vW2.y * .17 - uTime * .03 ) ).b; float a = e * vT * vT * ( .45 + .8 * n ) * smoothstep( .6, 3.5, length( vP2 ) ); a *= mix( 1., .16 + .84 * smoothstep( .35, .95, abs( dot( normalize( vA2 ), normalize( vP2 ) ) ) ), yn ); gl_FragColor = vec4( col * I * a, 1. );
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }` });
 export function headBeams(car, I) { // arabaya bağlı iki far hüzmesi
-  const L = 11, g = new THREE.CylinderGeometry(.09, 1.55, L, 20, 1, true); g.translate(0, -L / 2, 0); g.rotateX(Math.PI / 2 - .035); g.scale(1, .62, 1); const p = BEAM(false); p.uniforms.I.value = I; const m = new THREE.ShaderMaterial(p), o = new THREE.Group();
+  const L = 11, g = new THREE.CylinderGeometry(.09, 1.55, L, 20, 1, true); g.translate(0, -L / 2, 0); g.rotateX(Math.PI / 2 - .035); g.scale(1, .62, 1); const p = BEAM(false); p.uniforms.I.value = I; p.uniforms.yn.value = 1; const m = new THREE.ShaderMaterial(p), o = new THREE.Group();
   for (const s of [-1, 1]) { const b = new THREE.Mesh(g, m); b.position.set(s * car.userData.halfW * .62, .68, -car.userData.halfL * .96); b.rotation.y = -s * .02; b.renderOrder = 7; b.frustumCulled = false; o.add(b); } o.userData.mat = m; o.userData.geo = g; car.add(o); return o;
 }
 export function lampCones(scene, I) { const g = new THREE.CylinderGeometry(.16, 2.9, 6.6, 18, 1, true); g.translate(0, -3.3, 0); const p = BEAM(true); p.uniforms.I.value = I; p.uniforms.col.value.set(1, .74, .42); p.uniforms.pw.value = 1.8; const im = new THREE.InstancedMesh(g, new THREE.ShaderMaterial(p), 40); im.count = 0; im.frustumCulled = false; im.renderOrder = 7; scene.add(im); return im; }

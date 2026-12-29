@@ -23,7 +23,13 @@ setSound(save.sound); setMusic(save.music !== false);
 
 // ---------- yardımcılar ----------
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200); }
-function wallet() { $('w-stars').textContent = save.dev ? '∞' : save.stars; $('w-dias').textContent = save.dev ? '∞' : save.diamonds; }
+function wallet() { $('w-stars').textContent = save.dev ? '∞' : kisa(save.stars); $('w-dias').textContent = save.dev ? '∞' : kisa(save.diamonds); }
+const kisa = (n) => n >= 10000 ? (Math.floor(n / 100) / 10).toString().replace('.', ',') + ' B' : n; // 19400 -> 19,4 B
+const dokunmatik = matchMedia('(pointer: coarse)').matches;
+if (!dokunmatik) $('lc-hint').innerHTML = '⌨️ ← → direksiyon · Boşluk: zıpla · Shift: nitro 🔥 · Q: şok 💥<br>Havada ← ya da →: takla! 🤸 · Esc: duraklat';
+// kart her açılışta en üstten başlar
+function kartAc(id) { $(id).classList.remove('hidden'); $(id).querySelector('.card').scrollTop = 0; }
+addEventListener('keydown', (e) => { if (e.key !== 'Enter' || e.repeat || document.activeElement?.matches('input,select,button')) return; const b = [...document.querySelectorAll('.modal:not(.hidden) .btn.primary')].pop(); if (b) { e.preventDefault(); b.click(); } });
 const carById = (id) => CARS.find(c => c.id === id) || CARS[0];
 const customOf = (c) => ({ ...defaultCustom(c), ...(save.custom[c.id] || {}) });
 const carColor = (c) => customOf(c).paint;
@@ -32,7 +38,7 @@ const upgOf = (c) => { const u = { ...(save.upgrades[c.id] || {}) }; for (const 
 function zoneFor(name) {
   const W = innerWidth, H = innerHeight, land = W > H;
   if (name === 'garage') { const r = $('car-zone').getBoundingClientRect(); if (r.width > 50 && r.height > 50) return { x: r.left, y: r.top, w: r.width, h: r.height }; return { x: 0, y: H * 0.15, w: W, h: H * 0.4 }; }
-  if (name === 'home') return land ? { x: 0, y: H * 0.25, w: W * 0.55, h: H * 0.7 } : { x: 0, y: H * 0.22, w: W, h: H * 0.34 };
+  if (name === 'home') return land ? { x: W * 0.02, y: H * (H > 560 ? 0.3 : 0.25), w: W * (H > 560 ? 0.56 : 0.55), h: H * (H > 560 ? 0.6 : 0.7) } : { x: 0, y: H * 0.22, w: W, h: H * 0.34 };
   return { x: 0, y: H * 0.2, w: W, h: H * 0.6 };
 }
 const stars = (n) => [1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}">★</i>`).join('');
@@ -167,7 +173,7 @@ function openLevelCard(l) {
   $('lc-len').textContent = `${(l.length / 1000).toFixed(1)} km`;
   $('lc-reward').textContent = `★ ${l.reward} + topladıkların`;
   $('lc-mode').innerHTML = l.mode === 'police' ? '🚓 <b>Polis Kovalamacası</b> – Polislere yakalanmadan bitişe ulaş! Şok dalgası polisleri geri iter.' : '🏁 <b>Yarış</b> – 4 rakibi geçip birinci ol! Kıl payı geçişler kombo ve nitro kazandırır.';
-  $('level-card').classList.remove('hidden');
+  kartAc('level-card');
 }
 $('lc-close').onclick = () => $('level-card').classList.add('hidden');
 $('lc-go').onclick = () => { $('level-card').classList.add('hidden'); startRace(currentLevel, { mp: false }); };
@@ -177,13 +183,20 @@ function tryFullscreen() { if (matchMedia('(pointer: coarse)').matches && !docum
 // Rakipler: oyuncunun arabası dışındaki araçlardan, bölüme göre sabit seçim
 function rivalsFor(level) {
   const pool = CARS.filter(c => c.id !== save.car && c.type !== 'concept' && c.id !== 'police' && c.id !== 'fire'), out = [];
-  for (let i = 0; i < 4; i++) { const c = pool[(level.n * 3 + i * 5) % pool.length]; out.push({ model: raceModel(c.type), color: c.colors[(level.n + i) % c.colors.length] }); }
+  // renk ailesi: herkes ayrı renkte olsun, oyuncunun arabası hemen seçilsin ('orig' her modelde başka, o yüzden kullanılmaz)
+  const aile = (h) => { const v = parseInt(String(h).slice(1), 16); if (!(v >= 0)) return 'kirmizi'; const r = v >> 16, g = (v >> 8) & 255, b = v & 255, M = Math.max(r, g, b), m = Math.min(r, g, b); if (M - m < 40) return M < 90 ? 'siyah' : 'beyaz'; const H = (M === r ? ((g - b) / (M - m) + 6) % 6 : M === g ? (b - r) / (M - m) + 2 : (r - g) / (M - m) + 4) * 60; return H < 18 || H > 345 ? 'kirmizi' : H < 42 ? 'turuncu' : H < 70 ? 'sari' : H < 170 ? 'yesil' : H < 250 ? 'mavi' : 'mor'; };
+  const me = carById(save.car), var_ = new Set([aile(customOf(me).paint)]), yedek = ['#1e88e5', '#fdd835', '#43a047', '#f5f5f5', '#ff7b1c', '#8e24aa', '#e53935'];
+  for (let i = 0; i < 4; i++) {
+    const c = pool[(level.n * 3 + i * 5) % pool.length], L = c.colors.filter(k => k !== 'orig'); let col = null;
+    for (const k of [...L.slice((level.n + i) % L.length), ...L, ...yedek]) if (!var_.has(aile(k))) { col = k; break; }
+    col ||= yedek[i]; var_.add(aile(col)); out.push({ model: raceModel(c.type), color: col });
+  }
   return out;
 }
 // Kamera: 'film' (hareketli açılar, kısa ağır çekim) ya da 'sakin' (sabit takip)
 const kameraModu = () => save.kamera || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'sakin' : 'film');
 function kameraYaz() { $('p-kam').textContent = kameraModu() === 'film' ? '🎥 Kamera: Film gibi' : '🎥 Kamera: Sakin'; }
-$('p-kam').onclick = () => { save.kamera = kameraModu() === 'film' ? 'sakin' : 'film'; persist(); kameraYaz(); if (race) race.kam.film = save.kamera === 'film'; };
+$('p-kam').onclick = () => { save.kamera = kameraModu() === 'film' ? 'sakin' : 'film'; persist(); kameraYaz(); if (race) { race.kam.film = save.kamera === 'film'; document.body.classList.toggle('sakin', !race.kam.film); } };
 async function startRace(level, o) {
   initAudio(); tryFullscreen();
   if (race) { race.dispose(); race = null; }
@@ -191,7 +204,7 @@ async function startRace(level, o) {
   $('loading').classList.remove('hidden');
   for (const s of ['home', 'map', 'garage', 'mp', 'settings']) $(s).classList.add('hidden');
   $('wallet').classList.add('hidden'); document.body.classList.remove('menu-bg');
-  screen = 'race'; raceMode = o; currentLevel = level; paused = false;
+  screen = 'race'; raceMode = o; currentLevel = level; paused = false; document.body.classList.remove('durdu');
   const car = carById(save.car);
   const players = (o.players || []).map(p => ({ ...p, model: raceModel(carById(p.car).type) }));
   const rivals = o.mp ? [] : level.mode === 'police' ? [] : rivalsFor(level);
@@ -202,7 +215,7 @@ async function startRace(level, o) {
     level, carDef: car, color: carColor(car), custom: customOf(car), upg: upgOf(car), stats: carStats(car, save.upgrades[car.id]),
     seed: o.mp ? o.seed : level.seed, mp: o.mp, net, players, myId: net.id, countdown: 3.2, waitGo: !!o.waitGo,
     rivals, steerMode: save.steer || 'free', kamera: kameraModu(),
-    onEnd: (r) => raceEnded(r), onPause: () => togglePause(true),
+    onEnd: (r) => raceEnded(r), onPause: () => togglePause(true), onResume: () => togglePause(false),
     onDegrade: () => { if (save.quality === 'auto' || save.quality === 'medium' || save.quality === 'high') { save.quality = 'low'; persist(); toast('Akıcı oynanış için grafik kalitesi Düşük yapıldı'); } },
   });
   // gölgelendiricileri yükleme ekranındayken derle (yarış ortasında donma olmasın)
@@ -213,7 +226,7 @@ async function startRace(level, o) {
   if (o.waitGo) { if (mpGo) race.go((mpGo.countdown || 3500) / 1000); else net.send({ t: 'ready' }); }
 }
 function raceEnded(r) {
-  if (raceMode.mp) { showMpResults(r); return; }
+  if (raceMode.mp) { showMpResults(r, mpBitti); return; }
   const l = currentLevel, firstTime = r.success && !save.levels[l.n];
   let bonusStars = 0, bonusDia = 0;
   if (r.success) { bonusStars = l.reward; if (r.rating === 3 && (save.levels[l.n] || 0) < 3) bonusDia = 3; if (firstTime) bonusDia += 1; }
@@ -222,8 +235,8 @@ function raceEnded(r) {
   persist();
   $('r-title').textContent = !r.success ? (r.caught ? 'Polis Yakaladı! 🚓' : 'Kaza Yaptın! 💥') : r.mode === 'race' ? (r.place === 1 ? 'Birinci Oldun! 🏆' : `${r.place}. Oldun 🏁`) : r.mode === 'police' ? 'Polisten Kaçtın! 🚓💨' : 'Bölüm Tamam! 🏁';
   $('r-rating').innerHTML = stars(r.rating);
-  $('r-body').innerHTML = `<div class="reward"><span>★ +${r.stars + bonusStars}</span><span>◆ +${r.diamonds + bonusDia}</span></div>
-    <p class="muted">Puan: <b>${r.score}</b> · Kıl payı: ${r.nearMisses} · Yıldız: ${r.stars}${r.success ? ` · Süre: ${r.time.toFixed(1)} sn` : ` · Yol: %${Math.round(r.dist / l.length * 100)}`}</p>
+  $('r-body').innerHTML = `<div class="reward"><span>★ <b data-say="${r.stars + bonusStars}"></b></span><span>◆ <b data-say="${r.diamonds + bonusDia}"></b></span></div>
+    <p class="muted olc"><span>Puan: <b>${r.score}</b></span><span>Kıl payı: <b>${r.nearMisses}</b></span><span>Yıldız: <b>${r.stars}</b></span><span>${r.success ? `Süre: <b>${r.time.toFixed(1)} sn</b>` : `Yol: <b>%${Math.round(r.dist / l.length * 100)}</b>`}</span></p>
     ${r.standings ? `<ul class="results">${r.standings.map(x => `<li class="${x.me ? 'me' : ''}"><span>${x.place}. ${x.name}</span><span>${x.place === 1 ? '🏆' : x.place === 2 ? '🥈' : x.place === 3 ? '🥉' : ''}</span></li>`).join('')}</ul>` : ''}
     ${r.success && r.rating < 3 ? `<p class="hint">${r.mode === 'race' ? '3 yıldız için birinci ol!' : r.mode === 'police' ? '3 yıldız için hiç yakalanma!' : '3 yıldız için yıldızların %70\'ini topla ve hiç çarpma!'}</p>` : ''}`;
   const btns = $('r-buttons'); btns.innerHTML = '';
@@ -231,22 +244,25 @@ function raceEnded(r) {
   B('Harita', '', () => exitRace('map'));
   B('Tekrar', '', () => startRace(l, { mp: false }));
   if (r.success && l.n < LEVELS.length) B('Sonraki ▶', 'primary', () => startRace(LEVELS[l.n], { mp: false }));
-  $('result').classList.remove('hidden');
+  $('result').querySelector('.card').classList.toggle('iki', !!r.standings); kartAc('result'); say();
 }
+// ödül sayarak artar
+function say() { for (const e of document.querySelectorAll('#r-body [data-say]')) { const n = +e.dataset.say, t0 = performance.now(), f = () => { const k = Math.min(1, (performance.now() - t0) / 800); e.textContent = '+' + Math.round(n * (1 - (1 - k) ** 3)); if (k < 1 && e.isConnected) requestAnimationFrame(f); }; f(); } }
 function exitRace(to) {
-  if (race) { race.dispose(); race = null; }
+  if (race) { race.dispose(); race = null; } paused = false; document.body.classList.remove('durdu');
   for (const id of ['result', 'pause']) $(id).classList.add('hidden');
   show(to);
 }
 function togglePause(on) {
-  if (!race || raceMode.mp) return;
-  paused = on; kameraYaz(); $('pause').classList.toggle('hidden', !on);
+  if (!race || (on && !['run', 'countdown', 'wait'].includes(race.state))) return;
+  const mp = raceMode.mp; paused = on && !mp; race.paused = on; kameraYaz(); $('p-title').textContent = mp ? 'Yarış sürüyor!' : 'Durduruldu'; $('p-retry').classList.toggle('hidden', mp); $('p-map').textContent = mp ? 'Yarıştan Çık' : 'Haritaya Dön'; $('pause').classList.toggle('hidden', !on); document.body.classList.toggle('durdu', paused);
 }
 $('hud-pause').onclick = () => togglePause(true);
 $('horn-btn').addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); sfx.horn(); });
 $('p-resume').onclick = () => togglePause(false);
 $('p-retry').onclick = () => startRace(currentLevel, { mp: false });
-$('p-map').onclick = () => exitRace('map');
+$('p-map').onclick = () => raceMode.mp ? mpCik() : exitRace('map');
+function mpCik() { net.send({ t: 'leave' }); mpRoom = null; mpMine = null; exitRace('mp'); }
 document.addEventListener('visibilitychange', () => { if (document.hidden && race && !raceMode.mp && race.state === 'run') togglePause(true); });
 
 // ---------- Birlikte oyna ----------
@@ -337,14 +353,15 @@ net.on('rooms', (m) => renderRooms(m.list));
 net.on('room', (m) => { mpRoom = m; if (screen === 'mp') renderMpRoom(); });
 net.on('rooms', (m) => { if (net.mode === 'peer' && !m.list.length) $('mp-rooms').innerHTML = '<p class="muted">Arkadaşının oda kodunu aşağıya yaz 👇</p>'; });
 net.on('error', (m) => toast(m.msg));
-net.on('start', (m) => { mpResults = []; mpGo = null; startRace(LEVELS[m.level - 1], { mp: true, seed: m.seed, players: m.players, waitGo: true }); });
+let mpBitti = false; // herkes bitirdi ama bitiş çekimi sürüyor
+net.on('start', (m) => { mpResults = []; mpGo = null; mpBitti = false; renderMpResults.paid = false; mpMine = null; startRace(LEVELS[m.level - 1], { mp: true, seed: m.seed, players: m.players, waitGo: true }); });
 // herkes yüklemeyi bitirince oda sahibi 'go' gönderir -> tüm cihazlarda geri sayım aynı anda başlar
 let mpGo = null;
 net.on('go', (m) => { mpGo = m; if (race && race.mp && race.state === 'wait') race.go((m.countdown || 3500) / 1000); });
 net.on('state', (m) => race?.remoteState(m));
 net.on('left', (m) => race?.removeRemote(m.id));
-net.on('finish', (m) => { mpResults = m.results; if (race?.ended || race?.state === 'finish') renderMpResults(false); for (const r of m.results) { const rr = race?.remotes.get(r.id); if (rr) rr.finished = true; } });
-net.on('raceEnd', (m) => { mpResults = m.results; if (race) { if (!race.ended) { race.ended = true; showMpResults(race.result(), true); } else renderMpResults(true); } });
+net.on('finish', (m) => { mpResults = m.results; if (race?.ended) renderMpResults(false); for (const r of m.results) { const rr = race?.remotes.get(r.id); if (rr) rr.finished = true; } });
+net.on('raceEnd', (m) => { mpResults = m.results; if (race) { if (!race.ended && race.state === 'finish') mpBitti = true; else if (!race.ended) { race.ended = true; showMpResults(race.result(), true); } else renderMpResults(true); } });
 let mpMine = null;
 function showMpResults(r, forced) {
   mpMine = r;
@@ -362,7 +379,8 @@ function renderMpResults(final) {
     ${mpMine ? `<div class="reward"><span>★ +${mpMine.stars}</span><span>◆ +${mpMine.diamonds + (won && final ? 3 : 0)}</span></div>` : ''}`;
   const btns = $('r-buttons'); btns.innerHTML = '';
   if (final) { const b = document.createElement('button'); b.className = 'btn primary'; b.textContent = 'Lobiye Dön'; b.onclick = () => { renderMpResults.paid = false; mpMine = null; exitRace('mp'); }; btns.appendChild(b); }
-  $('result').classList.remove('hidden');
+  else { const b = document.createElement('button'); b.className = 'btn'; b.textContent = 'Odadan Çık'; b.onclick = mpCik; btns.appendChild(b); }
+  $('result').querySelector('.card').classList.remove('iki'); $('pause').classList.add('hidden'); if ($('result').classList.contains('hidden')) kartAc('result');
 }
 
 // ---------- Ayarlar ----------
