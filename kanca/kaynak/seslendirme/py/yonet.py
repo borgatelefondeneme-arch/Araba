@@ -216,8 +216,6 @@ ON={'sesli-mesaj__1_7':'Dur.','yarim-tarif__1_10':'Bak.'}
 SOYLET={'eksi-bir__1b_9':["Bir arıza daha var. Baban, bizi evden çıkarıyor.","Bir arıza daha var. Baban... bizi evden çıkarıyor.","Bir arıza daha var. Senin baban, bizi evden çıkarıyor."][:2],
  'eksi-bir__1b_1':["Onunjusunu yemem usta. Babana iniyorum.","Onundjusunu yemem usta. Babana iniyorum.","Onuncu'sunu yemem, usta. Babana iniyorum.","Onuncu-sunu yemem usta. Babana iniyorum."],
  'kareli-defter__1b_5':["Cuma gejesi yakalanmam lazım.","Cuma gedjesi yakalanmam lazım."],
- 'eksi-bir__1a_5':["Ev sahibi kendi evinden çıkar mı oğlum?","Evsahibi kendi evinden çıkar mı oğlum?","Ev sahibi, kendi evinden çıkar mı, oğlum?"],
- 'eksi-bir__1a_6':["Aç şu çekmeceyi. İpi çöz de say.","Aç, şu çekmeceyi. İpi çöz de say."],
  'eksi-bir__1b_13':["Dur, cevap verme. Önce kâğıdı geri alsın.","Dur, cevap verme. Önje kâğıdı geri alsın."],
  'sesli-mesaj__1a_11':["O telefona sana kayıt bırakacaktı. Şifresi bende.","O telefona, sana, kayıt bırakacaktı. Şifresi bende."],
  'kareli-defter__1a_6':["Kasa... boş.","Kasa boş.","Kasa. Boş."],
