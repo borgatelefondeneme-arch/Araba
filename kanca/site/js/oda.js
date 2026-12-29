@@ -288,7 +288,9 @@ const k = []; for (const x of d.kadro) { if (!x.oyuncu || !x.ad || k.length >= 6
   async function akis(istem, { seviye = 'default', caba, sinyal, satir, dusun }) {
     const f = await sampleAl(); if (!f) throw { code: 'yok' }; let kalan = '', ilk = true;
     const ye = l => { l = l.trim().replace(/^```\w*|```$/g, '').replace(/,\s*$/, '').trim(); if (!l || l[0] !== '{') return; let v; try { v = JSON.parse(l); } catch { try { v = JSON.parse(l.replace(/[\u201c\u201d]/g, '"').replace(/,\s*}/g, '}')); } catch { return; } } satir(v); };
-    const o = { modelTier: seviye, cache: false, onText: ({ delta }) => { if (ilk) { ilk = false; dusun && dusun(false); } kalan += delta; const l = kalan.split('\n'); kalan = l.pop(); l.forEach(ye); } }; if (caba) o.effort = caba; if (sinyal) o.signal = sinyal; dusun && dusun(true); const r = await f(istem, o); if (ilk && r && r.text) r.text.split('\n').forEach(ye); else if (kalan.trim()) ye(kalan); return r;
+    const o = { modelTier: seviye, cache: false, onText: ({ delta }) => { if (ilk) { ilk = false; dusun && dusun(false); } kalan += delta; const l = kalan.split('\n'); kalan = l.pop(); l.forEach(ye); } }; if (caba) o.effort = caba; if (sinyal) o.signal = sinyal; dusun && dusun(true);
+    /* daha tek satır gelmeden kopan bağlantı bir kez kendiliğinden yeniden denenir; sınır, izin, ret gibi yanıtlar beklemeden söylenir */
+    const kalici = ['yok', 'not_granted', 'sampling_disabled', 'rate_limited', 'refused', 'session_expired', 'cancelled'], r = await f(istem, o).catch(async e => { if (!ilk || (sinyal && sinyal.aborted) || kalici.includes(e && e.code)) throw e; await new Promise(r => setTimeout(r, 1500)); if (sinyal && sinyal.aborted) throw { code: 'cancelled' }; return f(istem, o); }); if (ilk && r && r.text) r.text.split('\n').forEach(ye); else if (kalan.trim()) ye(kalan); return r;
   }
 
   async function kunye(fikir, { tur, basrol, kacin, kacinAd, sinyal, caba, olay = () => { } } = {}) {
