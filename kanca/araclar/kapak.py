@@ -6,6 +6,7 @@ from scipy.ndimage import gaussian_filter1d, median_filter
 D = 'site/kadro/'; Y = json.load(open(D + 'yuzler.json')); SIRA = ['sakin', 'mutlu', 'ofkeli', 'uzgun', 'saskin', 'sinsi']
 KIRPMAZ = {'ofkeli'}   # öfkede kaş göze değer, temiz kapanmaz
 KIR_SINIR = .006         # göz çukurunda bundan çok koyu kalıntı varsa o ifade göz kırpmaz
+ELE = {('k_orgu', 'sakin'), ('k_sari', 'sakin'), ('c_can', 'saskin')}   # saç teli kirpiğe karışıyor: bu ifade göz kırpmaz
 HIC = {'k_gozluk'}      # kalın gözlük çerçevesi üst kirpiğe değiyor: kapak çerçeveyi bozar, bu oyuncu göz kırpmaz
 ss = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 
@@ -59,9 +60,14 @@ def goz(rgb, lab, g, disSol, gevsek=False):
     uu = (xx - (cx0 + cx1) / 2) / (w / 2); kx = np.interp(xx[0], [cx0, cx1], [y0 - by0, y1 - by0]); km = (y0 + y1) / 2 - by0; dip = float(np.median(A[np.abs(u) < .25])) - acik * .1; dis = -uu if disSol else uu; cz = kx[None] + (dip - km) * np.clip(1 - uu * uu, 0, 1) ** .85 - w * .16 * np.clip(dis - .95, 0, 1)
     koyu = im[(ic) & (L[..., 0] < np.percentile(L[..., 0][ic], 18))].mean(0) * .8; kal = np.clip(w * .06, 2.8, 7.5) * np.where(dis > 0, np.clip(1 - np.abs(dis / 1.42) ** 2.2, 0, 1), np.clip(1 - np.abs(dis / 1.05) ** 3, 0, 1)) ** .8 * (.85 + .35 * np.clip(dis, -1, 1))
     al = ss(kal / 2 + .9, kal / 2 - .9, np.abs(yy - cz)) * (dis < 1.42) * (dis > -1.05)
-    golge = 1 - .15 * np.exp(-np.clip(cz - yy, 0, None) / (acik * .3)) - .05 * ss(0, 1, 1 - np.abs(yy - Uy[None] - 2) / (acik * .25))
+    golge = 1 - .11 * np.exp(-np.clip(cz - yy, 0, None) / (acik * .3)) - .05 * ss(0, 1, 1 - np.abs(yy - Uy[None] - 2) / (acik * .25))
+    golge = np.where(yy > cz, 1 - .04 * np.exp(-(yy - cz) / 3), golge)   # kapanan gözün altı gölgelenmez
     renk = dol * golge[..., None] * np.array([1., .985, .975]); renk = renk * (1 - al[..., None]) + koyu * al[..., None]
     ortu = ss(-1.6, .6, yy - Uy[None]) * ss(1.6, -.2, yy - np.maximum(Ay[None], cz + kal / 2)) * ss(1.7, 1.56, dis) * ss(-1.2, -1.06, dis); ortu = np.maximum(ortu, al)
+    # alt kirpikler ve göz akından kalan ince parlak çizgi: leke görülen sütunlarda göz altındaki dar şerit ten rengiyle örtülür
+    Ag = np.where(np.abs(Ay) < 9e3, Ay, -1e4)[None]; dipc = np.maximum(Ag, cz); serit = (yy > cz + kal / 2 - 1) & (yy < dipc + h * .46) & (np.abs(uu) < 1.42)
+    yerel = cv2.GaussianBlur(L[..., 0] * iyi, (0, 0), 11) / np.maximum(cv2.GaussianBlur(iyi, (0, 0), 11), 1e-3); leke = serit & ((L[..., 0] < yerel - 9) | (L[..., 0] > yerel + 10)); sut = cv2.dilate((leke.sum(0) >= 2).astype(np.uint8)[None], np.ones((1, max(5, int(w * .14))))).astype(np.float32)[0]; sut = gaussian_filter1d(sut, 4)
+    alt_ = ss(-1.5, .8, yy - (cz + kal / 2 - 1)) * ss(h * .5, h * .3, yy - dipc) * ss(1.46, 1.3, np.abs(uu)) * np.clip(sut * 1.3, 0, 1)[None]; ortu = np.maximum(ortu, alt_ * (1 - al))
     # kalıntı ölçümü: kapandıktan sonra göz çukurunda hâlâ koyu duran piksel (kapanan göze oranı)
     son = im * (1 - ortu[..., None]) + renk * ortu[..., None]; sL = cv2.cvtColor(np.clip(son, 0, 255).astype(np.float32) / 255, cv2.COLOR_RGB2LAB)[..., 0]; kpy = np.interp(xx[0], xs, np.array(kp), left=1e4, right=1e4)
     bolge = (np.abs(uu) < 1.02) & (yy > kpy[None] - h * .22) & (yy < cz - kal / 2 - 3); koyu2 = bolge & (sL < ten[0] - 24)
@@ -82,7 +88,7 @@ def oyuncu(o):
     G = max(c.shape[1] for c, _ in hucre); G += G % 2; T = sum(c.shape[0] for c, _ in hucre); atlas = np.zeros((T, G, 4), np.uint8); y = 0
     for d, (c, a) in zip(SIRA, hucre): atlas[y:y + c.shape[0], :c.shape[1], :3] = np.clip(c, 0, 255); atlas[y:y + c.shape[0], :c.shape[1], 3] = np.clip(a * 255, 0, 255); bilgi[d] = [round(float(v), 5) for v in bilgi[d] + [y / T, c.shape[0] / T, c.shape[1] / G]]; y += c.shape[0]
     for d in SIRA:
-        if d in KIRPMAZ or kirler[d] > KIR_SINIR: bilgi.pop(d, None)
+        if d in KIRPMAZ or (o, d) in ELE or kirler[d] > KIR_SINIR: bilgi.pop(d, None)
     print(o, ' '.join(f'{d}:{kirler[d] * 100:.2f}{"" if d in bilgi else " x"}' for d in SIRA))
     Image.fromarray(atlas).save(f'{D}{o}_kapak.webp', quality=86, method=6); return bilgi
 

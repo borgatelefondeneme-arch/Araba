@@ -11,10 +11,13 @@
   /* kayıt yolu planın kendisinde durur (p.kayit); replik değişirse kayıt düşer */
   const kayitYolu = (dizi, yol, i, p) => p && p.kayit ? 'ses/' + p.kayit : null;
   const kayitVeri = new Map(), ttsVeri = new Map();
+  /* kayıtlar bölüm başına tek dosyada durur; ses/dizin.json her repliğin yerini söyler: "eksi-bir/1a_3": [başlangıç, uzunluk] */
+  let dizinS = null; const paket = new Map(), indir = (y, tur) => fetch(y).then(r => { if (!r.ok) throw new Error('kayıt yok'); return r[tur](); });
+  const kayitAl = async y => { const d = await (dizinS || (dizinS = indir('ses/dizin.json', 'json').catch(e => { dizinS = null; throw e; }))), k = y.slice(4, -4), yer = d[k], b = `ses/${k.replace(/_\d+$/, '')}.mp3`; if (!yer) throw new Error('kayıt yok'); if (!paket.has(b)) { if (paket.size > 3) paket.delete(paket.keys().next().value); paket.set(b, indir(b, 'arrayBuffer').catch(e => { paket.delete(b); throw e; })); } return (await paket.get(b)).slice(yer[0], yer[0] + yer[1]); };
   const anahtar = (dizi, p) => { const k = konusan(dizi, p); return [k.oyuncu, k.ses, p.duygu, icten(p), metinTemiz(p.soz)].join('|'); };
   function hazirla(dizi, yol, i, p) {
     if (!ayar.ses || !p || !p.soz) return null; const y = kayitYolu(dizi, yol, i, p);
-    if (y) { if (!kayitVeri.has(y)) { if (kayitVeri.size > 40) kayitVeri.delete(kayitVeri.keys().next().value); kayitVeri.set(y, fetch(y).then(r => { if (!r.ok) throw new Error('kayıt yok'); return r.arrayBuffer(); }).catch(() => { kayitVeri.delete(y); return ttsHazirla(dizi, p); })); } return kayitVeri.get(y); }
+    if (y) { if (!kayitVeri.has(y)) { if (kayitVeri.size > 40) kayitVeri.delete(kayitVeri.keys().next().value); kayitVeri.set(y, kayitAl(y).catch(() => { kayitVeri.delete(y); return ttsHazirla(dizi, p); })); } return kayitVeri.get(y); }
     return ttsHazirla(dizi, p);
   }
   function ttsHazirla(dizi, p) {

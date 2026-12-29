@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 
 const KOK = join(dirname(fileURLToPath(import.meta.url)), '..', 'site', 'vitrin');
+const DIZIN = JSON.parse(readFileSync(join(KOK, '..', 'ses', 'dizin.json'), 'utf8'));
 const kume = s => new Set(s.split(/[\s|]+/).filter(Boolean));
 
 const TUR = kume('ask|sir|intikam|gerilim|komedi|aile|fantastik');
@@ -20,10 +21,10 @@ const ODA = createRequire(import.meta.url)('../site/js/oda.js');
 const ESYA = new Set([...ODA.ESYA, ...Object.keys(ODA.EYLEM)]), MEKAN = new Set(Object.keys(ODA.MEKAN)), OYUNCU = new Set(Object.keys(ODA.OYUNCU));
 const ALAN = {
   yer: kume('t mekan yazi soz kim duygu kz efekt muzik kalabalik'),
-  soz: kume('t kim duygu soz cekim aci hareket kalabalik karsi karsiDuygu mekan efekt muzik kz'),
-  bakis: kume('t kim duygu karsi karsiDuygu mekan cekim aci hareket kalabalik efekt muzik'),
+  soz: kume('t kim duygu soz cekim aci hareket kalabalik karsi karsiDuygu nesne nesneYer mekan efekt muzik kz'),
+  bakis: kume('t kim duygu karsi karsiDuygu nesne nesneYer mekan cekim aci hareket kalabalik efekt muzik'),
   esya: kume('t esya yuz yuz2 yazi kimden tel kagit kalem mekan soz kim duygu efekt muzik kz'),
-  ic: kume('t kim duygu soz mekan cekim aci hareket kalabalik efekt muzik kz'),
+  ic: kume('t kim duygu soz nesne nesneYer mekan cekim aci hareket kalabalik efekt muzik kz'),
 };
 
 const SOZ_SINIR = 560, PLAN_EN_AZ = 11, PLAN_EN_COK = 14, MEKAN_EN_COK = 3, CUMLE_KELIME = 9;
@@ -95,6 +96,8 @@ function denetle(dosya) {
         if (['ikili', 'gozler'].includes(x.cekim)) de(y, x.karsi && x.karsiDuygu, `${x.cekim} için karsi ve karsiDuygu gerekli`);
       }
       if (x.t === 'soz' || x.t === 'ic') de(y, dolu(x.soz), 'soz boş');
+      if (x.nesne) { de(y, ODA.ONDE.includes(x.nesne) || (d.yildiz && x.nesne === d.yildiz.kod) || !!(d.cizimler || {})[x.nesne], `nesne ${x.nesne}`); de(y, ['on', 'arka', 'yan'].includes(x.nesneYer), `nesneYer ${x.nesneYer}`); de(y, ['yakin', 'gogus'].includes(x.cekim) && !(x.cekim === 'gogus' && x.karsi), 'nesne yalnız yakin ya da tek kişilik gogus çekimde görünür'); }
+      if (x.tel) de(y, x.esya === 'telefon' && ['mesaj', 'giden', 'arama', 'aranan', 'ses', 'gorusme'].includes(x.tel), `tel ${x.tel}`);
       if (x.karsi) de(y, adlar.has(x.karsi) && x.karsi !== x.kim, `karsi ${x.karsi}`);
       if (x.karsiDuygu) de(y, x.karsi && DUYGU.has(x.karsiDuygu), `karsiDuygu ${x.karsiDuygu}`);
       if (x.efekt) de(y, EFEKT.has(x.efekt), `efekt ${x.efekt}`);
@@ -125,7 +128,7 @@ function denetle(dosya) {
     });
 
     /* sesli listesindeki her çekimin kaydı yerinde ve konuşan bir çekim */
-    for (const i of d.sesli?.[no] ?? []) { de(`${no}/${i + 1}`, p[i]?.soz, 'kaydı var ama repliği yok'); de(`${no}/${i + 1}`, existsSync(join(KOK, '..', 'ses', d.id, `${no}_${i}.mp3`)), 'ses kaydı eksik'); }
+    for (const i of d.sesli?.[no] ?? []) { de(`${no}/${i + 1}`, p[i]?.soz, 'kaydı var ama repliği yok'); de(`${no}/${i + 1}`, DIZIN[`${d.id}/${no}_${i}`] && existsSync(join(KOK, '..', 'ses', d.id, `${no}.mp3`)), 'ses kaydı eksik'); }
     de(no, toplam <= SOZ_SINIR, `konuşma ${toplam} karakter, sınır ${SOZ_SINIR}`);
     de(no, carpma <= 2, `${carpma} carpma`);
     de(no, genis >= 1 && genis <= 3, `${genis} geniş çekim (1-3 olmalı)`);
