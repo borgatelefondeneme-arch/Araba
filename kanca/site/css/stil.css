@@ -157,7 +157,7 @@ select,input[type=text],.duzen textarea{min-height:44px;width:100%;border-radius
 .kancaAd{text-wrap:balance}.video video{height:min(40svh,400px)}
 .kutu.kayitK{padding-bottom:0;gap:12px}.kayitAlt{position:sticky;bottom:0;display:grid;gap:4px;background:var(--krem);padding:10px 0 14px;margin:0;border-top:1px solid rgba(43,11,22,.14)}.alanlar.kayitAra{grid-template-columns:1fr}
 
-.sor.altta{align-items:flex-end;padding:18px 10px calc(10px + env(safe-area-inset-bottom))}@media(min-width:640px){.sor.altta{align-items:center}}.kutu .sayac{color:#7b2438;font-weight:600}
+.sor.altta{justify-content:flex-end;padding:18px 10px calc(10px + env(safe-area-inset-bottom))}@media(min-width:640px){.sor.altta{justify-content:center}}.kutu .alan input,.kutu .alan select{background-color:#fff;color:var(--murekkep);border:2px solid rgba(43,11,22,.55)}.kutu .alan input::placeholder,.kutu .alan textarea::placeholder{color:rgba(43,11,22,.62)}.kutu .sayac{color:#7b2438;font-weight:600}
 .kart .secim{animation:belir .38s ease-out both}@keyframes belir{from{opacity:0;transform:translateY(10px)}}@media(prefers-reduced-motion:reduce){.kart .secim{animation-duration:.01s}}
 .altsira.tek{justify-content:center}
 .kucuk{position:relative}.kucuk.ciziliyor::after{content:"Çiziliyor";position:absolute;inset:auto 0 0;padding:14px 2px 4px;font-size:13px;font-weight:650;line-height:1.1;text-align:center;color:var(--krem);background:linear-gradient(transparent,rgba(33,7,15,.92) 55%)}
