@@ -264,7 +264,7 @@ export class Race {
     if (this.state === 'countdown') {
       // çok oyunculuda gerçek saat: yavaş cihaz da aynı anda başlar
       if (this.goAt) this.cd = (this.goAt - performance.now()) / 1000; else this.cd -= dt; const n = Math.ceil(this.cd);
-      if (n !== this.lastBeep && n >= 0) { this.lastBeep = n; if (n > 0) { $('countdown').textContent = n; sfx.beep(false); if (n === 3 && !this.autoGas) this.banner('Ekrana BASILI TUT = GAZ 👆'); } else { $('countdown').textContent = 'BAŞLA!'; sfx.beep(true); } }
+      if (n !== this.lastBeep && n >= 0) { this.lastBeep = n; if (n > 0) { $('countdown').textContent = n; sfx.beep(false); if (n === 3 && !this.autoGas) this.banner('Ekrana BASILI TUT = GAZ 👆', 'gazyazi'); } else { $('countdown').textContent = 'BAŞLA!'; sfx.beep(true); } }
       if (this.cd <= 0) { this.state = 'run'; setTimeout(() => { if ($('countdown').textContent === 'BAŞLA!') $('countdown').textContent = ''; }, 700); }
     }
     const running = this.state === 'run';

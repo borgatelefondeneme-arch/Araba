@@ -68,7 +68,7 @@ html { height: 100%; background: #0e1420; }
 /* düğmeler kaydırmadan hep görünür; yatay telefonda kart iki sütun olur */
 .card > .row:last-child { position: sticky; bottom: -22px; margin: 0 -22px -22px; padding: 10px 22px 18px; background: linear-gradient(180deg, transparent, #131a2a 30%); z-index: 2; }
 .card .btn { white-space: nowrap; } .card .row > .btn { padding-left: 10px; padding-right: 10px; } .card .row > .btn.primary { flex: 1.35; }
-.olc { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; margin: 0; } .olc span { white-space: nowrap; }
+.olc { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; margin: 6px 0 0; } .olc span { white-space: nowrap; }
 .card h2 { margin: 0; font-size: 1.6rem; }
 .card .info { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-weight: 600; }
 .row { display: flex; gap: 10px; } .row > * { flex: 1; }
@@ -78,7 +78,7 @@ html { height: 100%; background: #0e1420; }
 @keyframes starIn { from { transform: scale(0) rotate(-90deg); } }
 @keyframes pop { from { transform: scale(.85); opacity: 0; } }
 .reward { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; font-size: 1.15rem; font-weight: 800; }
-.results { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; text-align: left; }
+.results { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; text-align: left; }
 .results li { background: rgba(255,255,255,.07); border-radius: 12px; padding: 10px 14px; display: flex; justify-content: space-between; font-weight: 700; }
 .results li.me { outline: 2px solid var(--acc2); }
 
@@ -267,7 +267,8 @@ body.sakin .konfeti { display: none; }
   #level-card .card { width: min(720px, 100%); display: grid; grid-template-columns: 1fr 1.25fr; column-gap: 20px; align-items: center; grid-template-areas: "t m" "r m" "s h" "i h" "b b"; }
   #lc-title { grid-area: t; } #lc-region { grid-area: r; margin: 0; } #lc-mode { grid-area: m; } #lc-stars { grid-area: s; } #level-card .info { grid-area: i; } #level-card .hint { grid-area: h; margin: 0; } #level-card .row { grid-area: b; }
   #result .card.iki { width: min(740px, 100%); display: grid; grid-template-columns: 1.1fr 1fr; column-gap: 20px; align-items: center; grid-template-areas: "t l" "s l" "w l" "o l" "k l" "b b"; }
-  .card.iki #r-body { display: contents; } .card.iki #r-title { grid-area: t; } .card.iki #r-rating { grid-area: s; font-size: 2.5rem; line-height: 1.1; } .card.iki .reward { grid-area: w; } .card.iki .olc { grid-area: o; } .card.iki .hint { grid-area: k; margin: 0; } .card.iki .results { grid-area: l; gap: 4px; } .card.iki .results li { padding: 6px 12px; } .card.iki #r-buttons { grid-area: b; }
+  .card.iki #r-body { display: contents; } .card.iki #r-title { grid-area: t; } .card.iki #r-rating { grid-area: s; font-size: 2.5rem; line-height: 1.1; } .card.iki .reward { grid-area: w; } .card.iki .olc { grid-area: o; margin: 0; } .card.iki .hint { grid-area: k; margin: 0; } .card.iki .results { margin: 0; grid-area: l; gap: 4px; } .card.iki .results li { padding: 6px 12px; } .card.iki #r-buttons { grid-area: b; }
   #pause .card { width: min(560px, 100%); display: grid; grid-template-columns: 1fr 1fr; } #pause h2 { grid-column: 1 / 3; } #pause .btn { width: 100%; }
 }
 body.sinema:not(.giris) .banner.kizil { color: #fff; -webkit-text-stroke: 1px #d50000; }
+body:not(.sinema) .banner.gazyazi { top: 43%; font-size: 1.5rem; } /* sakin kamerada geri sayım rakamının altında */
