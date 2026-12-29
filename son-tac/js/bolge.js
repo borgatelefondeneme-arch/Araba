@@ -1,5 +1,5 @@
 // Harita: ana vadi, zamanla açılan bölgeler, kaynak türleri ve yol bulma
-import { NO, W } from './diyar.js';
+import { NO, W, KAYITLI } from './diyar.js';
 const hyp = Math.hypot;
 export const HALF = 14, VADI_R = 44.6, RIVER_Z = 21.5, KOR_W = 4.6;
 export const GATES = { N: { x: 0, z: -HALF, dx: 0, dz: -1 }, E: { x: HALF, z: -4, dx: 1, dz: 0 }, W: { x: -HALF, z: -4, dx: -1, dz: 0 } };
@@ -17,7 +17,7 @@ const ILK = {
   buz: { ad: 'Kristal Yayla', gun: 12, x: -47, z: -48, r: 14, g: [-30.5, -29], renk: '#6fb7d8', kaynak: 'Kristal: hem taş hem altın', ac: ['mira', 'Kristallerin şarkısını duyuyorum. Kuzeybatı yolu açıldı.'] },
   guney: { ad: 'Kızıl Bağlar', gun: 14, x: 6, z: 66, r: 14, g: [9.5, 40.5], renk: '#d0702c', kaynak: 'Bol altın, kristal ve odun', ac: ['kuzgun', 'Mezarlığın arkasında bir bağ var. Yolunu buz kapamış. Yaprakları karın altında bile kızıl.'] },
 };
-export const BOLGE = NO === 1 ? ILK : Object.fromEntries(Object.entries(W.yer).map(([k, [x, z, r]]) => { const l = hyp(x, z), g = [x / l * 41, z / l * 41]; return [k, { ...W.bolge[k], x, z, r, g }]; }).sort((a, b) => a[1].gun - b[1].gun));
+export const BOLGE = NO === 1 ? ILK : Object.fromEntries(Object.entries(W.yer).map(([k, [x, z, r]]) => { const l = hyp(x, z), g = [x / l * 41, z / l * 41]; return [k, { ...W.bolge[k], gun: W.bolge[k].gun - (KAYITLI?.yad?.pusula ? 1 : 0), x, z, r, g }]; }).sort((a, b) => a[1].gun - b[1].gun));
 export const BID = Object.keys(BOLGE);
 const seg = (x, z, ax, az, bx, bz) => { const dx = bx - ax, dz = bz - az, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz))); return hyp(x - ax - dx * t, z - az - dz * t); };
 export const gecit = (b, x, z) => seg(x, z, b.g[0], b.g[1], b.x, b.z);
