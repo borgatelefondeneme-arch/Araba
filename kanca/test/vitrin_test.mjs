@@ -27,7 +27,7 @@ const ALAN = {
   ic: kume('t kim duygu soz nesne nesneYer mekan cekim aci hareket kalabalik efekt muzik kz'),
 };
 
-const SOZ_SINIR = 560, PLAN_EN_AZ = 11, PLAN_EN_COK = 14, MEKAN_EN_COK = 3, CUMLE_KELIME = 9;
+const SOZ_SINIR = 560, PLAN_EN_AZ = 11, PLAN_EN_COK = 15 /* 14 ve sondaki sözsüz karar görüntüsü */, MEKAN_EN_COK = 3, CUMLE_KELIME = 9;
 let hata = 0;
 const sayimlar = [];
 

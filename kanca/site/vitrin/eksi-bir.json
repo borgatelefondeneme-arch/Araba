@@ -272,10 +272,15 @@
           "karsi": "Tolga",
           "karsiDuygu": "saskin",
           "mekan": "asansor",
-          "efekt": "karart",
+          "efekt": "kalp",
           "muzik": "gerilim",
           "hareket": "yaklasir",
           "kz": [0.07, 0.43, 1.1, 1.5, 1.76]
+        },
+        {
+          "t": "esya",
+          "esya": "cizim:asansor-dugmesi",
+          "mekan": "asansor"
         }
       ],
       "son": {
