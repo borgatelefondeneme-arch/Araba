@@ -1,5 +1,5 @@
 """Hazır karelerdeki boyalı elleri keser: olay resimlerinde her oyuncunun kendi ten ve kumaş rengiyle kullanılır.
-Çıktı: site/el/<ad>.webp (ten katmanı) ve site/el/<ad>_k.webp (kol ağzı katmanı). Renkler griye yakın ortalamaya çekilir, sahnede çarpılarak boyanır."""
+Çıktı: kaynak/el/<ad>.webp (ten katmanı) ve kaynak/el/<ad>_k.webp (kol ağzı katmanı). Renkler griye yakın ortalamaya çekilir, sahnede çarpılarak boyanır."""
 import os, sys, numpy as np, cv2, json
 from PIL import Image
 KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site'); P = os.path.join(KOK, 'plan')
@@ -36,6 +36,6 @@ def yap(ad):
         out[tur] = np.dstack([np.clip(q, 0, 255), A * 255]).astype(np.uint8)
     hepsi = cv2.max(out[''][..., 3], out['_k'][..., 3] if '_k' in out else 0); ys, xs = np.where(hepsi > 8); x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1; olc = min(1, 460 / max(x1 - x0, y1 - y0))
     for tur, c in out.items():
-        c = c[y0:y1, x0:x1]; c = cv2.resize(c, None, fx=olc, fy=olc, interpolation=cv2.INTER_AREA); Image.fromarray(c[..., [2, 1, 0, 3]], 'RGBA').save(os.path.join(KOK, 'el', ad + tur + '.webp'), quality=90, method=6)
+        c = c[y0:y1, x0:x1]; c = cv2.resize(c, None, fx=olc, fy=olc, interpolation=cv2.INTER_AREA); Image.fromarray(c[..., [2, 1, 0, 3]], 'RGBA').save(os.path.join(KOK, '..', 'kaynak', 'el', ad + tur + '.webp'), quality=90, method=6)
     ty, tx = np.where(mt > 0); print(ad, c.shape[1], c.shape[0], 'ten', [round(float(v), 3) for v in ((tx.min() - x0) / (x1 - x0), (ty.min() - y0) / (y1 - y0), (tx.max() - x0) / (x1 - x0), (ty.max() - y0) / (y1 - y0))])
 for ad in sys.argv[1:] or E: yap(ad)

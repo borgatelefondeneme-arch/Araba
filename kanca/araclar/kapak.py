@@ -1,5 +1,5 @@
 """Her oyuncu ve ifade için kapalı göz parçası üretir: gözün içi çevredeki ten renginden doldurulur, kirpik çizgisi alta iner.
-   Çıktı: site/kadro/<oyuncu>_kapak.webp (altı ifade alt alta) ve site/kadro/kapak.json. python araclar/kapak.py [oyuncu ...]"""
+   Çıktı: kaynak/kapak/<oyuncu>_kapak.webp (altı ifade alt alta) ve site/kadro/kapak.json. python araclar/kapak.py [oyuncu ...]; sonra node araclar/paketle.mjs"""
 import json, sys, numpy as np, cv2
 from PIL import Image
 from scipy.ndimage import gaussian_filter1d, median_filter
@@ -90,7 +90,7 @@ def oyuncu(o):
     for d in SIRA:
         if d in KIRPMAZ or (o, d) in ELE or kirler[d] > KIR_SINIR: bilgi.pop(d, None)
     print(o, ' '.join(f'{d}:{kirler[d] * 100:.2f}{"" if d in bilgi else " x"}' for d in SIRA))
-    Image.fromarray(atlas).save(f'{D}{o}_kapak.webp', quality=86, method=6); return bilgi
+    Image.fromarray(atlas).save(f'kaynak/kapak/{o}_kapak.webp', quality=86, method=6); return bilgi
 
 if __name__ == '__main__':
     try: K = json.load(open(D + 'kapak.json'))

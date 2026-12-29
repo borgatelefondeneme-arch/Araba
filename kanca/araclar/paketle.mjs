@@ -1,8 +1,11 @@
-// Küçük dosyaları toplar (sayfa tek sürümde en çok 512 dosya tutar): kaynak/ içindeki tek tek kayıtlar bölüm başına bir mp3, derinlik haritaları tek json olur.
+// Küçük dosyaları toplar (sayfa tek sürümde en çok 512 dosya tutar): kaynak/ içindeki tek tek kayıtlar bölüm başına bir mp3, derinlik haritaları ve eller tek json, göz kapakları beşer oyunculuk json olur.
 // node araclar/paketle.mjs
 import fs from 'node:fs'; import path from 'node:path'; const K = new URL('../', import.meta.url).pathname, S = K + 'site/', no = f => +f.match(/_(\d+)\.mp3$/)[1];
 const dizin = {}; let ses = 0; for (const d of fs.readdirSync(K + 'kaynak/ses')) { const y = K + 'kaynak/ses/' + d; if (!fs.statSync(y).isDirectory()) continue; const g = {}; for (const f of fs.readdirSync(y)) if (f.endsWith('.mp3')) (g[f.replace(/_\d+\.mp3$/, '')] ||= []).push(f); fs.mkdirSync(S + 'ses/' + d, { recursive: true });
   for (const [b, l] of Object.entries(g)) { let a = 0; const p = l.sort((x, z) => no(x) - no(z)).map(f => { const v = fs.readFileSync(path.join(y, f)); dizin[`${d}/${f.slice(0, -4)}`] = [a, v.length]; a += v.length; return v; }); fs.writeFileSync(`${S}ses/${d}/${b}.mp3`, Buffer.concat(p)); ses++; } }
 fs.writeFileSync(S + 'ses/dizin.json', JSON.stringify(dizin));
 const der = {}; for (const k of ['mekan', 'plan']) for (const f of fs.readdirSync(K + 'kaynak/derinlik/' + k)) if (f.endsWith('_d.webp')) der[`${k}/${f}`] = 'data:image/webp;base64,' + fs.readFileSync(`${K}kaynak/derinlik/${k}/${f}`).toString('base64'); fs.writeFileSync(S + 'mekan/derinlik.json', JSON.stringify(der));
+const b64 = f => 'data:image/webp;base64,' + fs.readFileSync(f).toString('base64');
+{ const y = S + 'kadro/kapak.json', ham = fs.readFileSync(y, 'utf8'), k = JSON.parse(ham), l = Object.keys(k).sort(); for (const f of fs.readdirSync(S + 'kadro')) if (/^kapak_\d+\.json$/.test(f)) fs.unlinkSync(S + 'kadro/' + f); for (let i = 0; i * 5 < l.length; i++) { const p = {}; for (const o of l.slice(i * 5, i * 5 + 5)) { p[o] = b64(`${K}kaynak/kapak/${o}_kapak.webp`); k[o].p = i; } fs.writeFileSync(`${S}kadro/kapak_${i}.json`, JSON.stringify(p)); } fs.writeFileSync(y, JSON.stringify(k)); }
+{ const p = {}; for (const f of fs.readdirSync(K + 'kaynak/el').sort()) p[f.slice(0, -5)] = b64(`${K}kaynak/el/${f}`); fs.writeFileSync(S + 'kadro/el.json', JSON.stringify(p)); }
 console.log(ses, 'ses paketi,', Object.keys(dizin).length, 'replik,', Object.keys(der).length, 'derinlik haritası');

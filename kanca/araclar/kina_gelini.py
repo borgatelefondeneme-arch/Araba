@@ -22,7 +22,7 @@ for d in ['sakin', 'mutlu', 'ofkeli', 'uzgun', 'kirgin', 'saskin', 'sinsi']:
     k = cv2.morphologyEx(gog, cv2.MORPH_GRADIENT, np.ones((7, 7))); k[int(850 * O):] = 0; ser = (y(k, 1.2) * gm)[..., None] * .85; al = al * (1 - ser) + altin * ser
     tul = renk(yum(.42, 1.0, L), (74, 4, 16), (168, 22, 36), (232, 74, 66)); out = c * (1 - gm[..., None]) + al * gm[..., None]; out = out * (1 - duv[..., None]) + tul * duv[..., None]
     r = np.dstack([np.clip(out, 0, 255), im[..., 3]]).astype(np.uint8); Image.fromarray(r).save(f'{D}k_kina_{d}.webp', quality=88, method=6, exact=True); on.append(r)
-shutil.copy(D + 'k_gelin_kapak.webp', D + 'k_kina_kapak.webp')
+shutil.copy('kaynak/kapak/k_gelin_kapak.webp', 'kaynak/kapak/k_kina_kapak.webp')
 if len(sys.argv) > 1:
     j = Image.new('RGBA', (630 * 2 + 320 * 3, 948), (70, 50, 60, 255))
     for i, r in enumerate([on[0], on[1]]): j.alpha_composite(Image.fromarray(r).resize((630, 948)), (i * 630, 0))

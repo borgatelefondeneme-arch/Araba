@@ -4,7 +4,7 @@ import json, sys, numpy as np, cv2
 from PIL import Image
 D = 'site/kadro/'; K = json.load(open(D + 'kapak.json')); on = []
 for o, ds in sorted(K.items()):
-    at = np.asarray(Image.open(f'{D}{o}_kapak.webp').convert('RGBA')).copy(); T, G = at.shape[:2]; top = 0
+    at = np.asarray(Image.open(f'kaynak/kapak/{o}_kapak.webp').convert('RGBA')).copy(); T, G = at.shape[:2]; top = 0
     for d, (x, y, w, h, ac, ay, ah, aw) in ds.items():
         im = np.asarray(Image.open(f'{D}{o}_{d}.webp').convert('RGBA')); H, W = im.shape[:2]; px, py = round(x * W), round(y * H); ay0 = round(ay * T); pw, ph = round(aw * G), round(ah * T); parca = at[ay0:ay0 + ph, :pw]
         zemin = im[py:py + ph, px:px + pw, :3].astype(np.float32); a = parca[..., 3:].astype(np.float32) / 255
@@ -24,7 +24,7 @@ for o, ds in sorted(K.items()):
         m = cv2.dilate(m, np.ones((5, 5))); m[L < 24] = np.where(kara[L < 24] > 9, m[L < 24], 0); dol = cv2.inpaint(son, m, 6, cv2.INPAINT_TELEA); y_ = cv2.GaussianBlur(m, (0, 0), 1.2)[..., None] / 255.
         yeni = np.where(m[..., None] > 0, dol, np.where(a > .02, parca[..., :3], zemin)); parca[..., :3] = (yeni * y_ + np.where(a > .02, parca[..., :3], zemin) * (1 - y_)).astype(np.uint8); parca[..., 3] = np.maximum(parca[..., 3], (y_[..., 0] * 255).astype(np.uint8)); top += int((m > 0).sum())
         a = parca[..., 3:].astype(np.float32) / 255; on.append((o, d, son, (zemin * (1 - a) + parca[..., :3] * a).astype(np.uint8)))
-    if top: Image.fromarray(at).save(f'{D}{o}_kapak.webp', quality=90, method=6, exact=True); print(o, top)
+    if top: Image.fromarray(at).save(f'kaynak/kapak/{o}_kapak.webp', quality=90, method=6, exact=True); print(o, top)
 if len(sys.argv) > 1:
     c = 4; h = 120; j = Image.new('RGB', (c * 660, -(-len(on) // c) * h))
     for i, (o, d, e, y) in enumerate(on): j.paste(Image.fromarray(e), ((i % c) * 660, (i // c) * h)); j.paste(Image.fromarray(y), ((i % c) * 660 + 325, (i // c) * h))
