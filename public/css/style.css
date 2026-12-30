@@ -391,7 +391,7 @@ body.sakin #giris-yazi { transform: none; transition: opacity .2s; bottom: calc(
 @media (orientation: landscape) and (max-height: 345px) { .hud-rank { top: calc(84px + var(--safe-t)); font-size: 1.9rem; } #nitro-btn { width: 74px; height: 74px; bottom: calc(10px + var(--safe-b)); } #shock-btn { width: 58px; height: 58px; bottom: calc(94px + var(--safe-b)); } #horn-btn { width: 52px; height: 52px; right: 100px; bottom: calc(16px + var(--safe-b)); } }
 
 /* --- 14. tur --- */
-.node .nstars i:not(.on) { color: #dfe6f2; text-shadow: -1px 0 #14204a, 1px 0 #14204a, 0 1px #14204a, 0 -1px #14204a, 0 0 4px #14204a; }
+.node .nstars i:not(.on) { color: #56617c; text-shadow: -1px 0 rgba(255,255,255,.55), 1px 0 rgba(255,255,255,.55), 0 1px rgba(255,255,255,.55), 0 -1px rgba(255,255,255,.55); } .node.locked .nstars { visibility: hidden; }
 @media (orientation: portrait) { #pop.ust { top: 19%; } }
-@media (orientation: landscape) { #pop.ust, #pop.ust.altin, #pop.ust.buz { top: 13%; font-size: clamp(1.15rem, 2.4vw, 1.8rem); } body.sinema:not(.giris) .banner:not(.kizil):has(small) { top: 18vh; } }
+@media (orientation: landscape) { #pop.ust, #pop.ust.altin, #pop.ust.buz, #pop.ust.yan { top: 18%; font-size: clamp(1.15rem, 2.4vw, 1.8rem); } body.sinema:not(.giris) .banner:not(.kizil):has(small) { top: 18vh; } }
 #pop.kizil.dev { font-style: italic; font-size: clamp(1.9rem, 8vw, 3.2rem); }

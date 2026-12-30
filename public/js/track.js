@@ -144,8 +144,8 @@ function addPoliceLights(car) {
 function makeBarikat(T) {
   const S = res(), g = new THREE.Group(), c = buildCar('police-car', 'orig', { lite: true }); T.gece?.(c); addPoliceLights(c); g.add(c);
   for (const x of [-1.5, 1.5]) { const k = (propReady('traffic-cone') && propObject('traffic-cone', { h: 0.75 })) || mesh(S.coneGeo, S.cone); k.position.set(x, 0, 3.5); g.add(k); }
-  const p = mesh(new THREE.BoxGeometry(1.9, 0.36, 0.1), T.level?.theme === 'city' ? S.stripeGece : S.stripeMat, 0, 0.72, 3.1); g.add(p); for (const x of [-0.75, 0.75]) g.add(mesh(new THREE.BoxGeometry(0.07, 0.9, 0.07), S.metal, x, 0.45, 3.1), mesh(new THREE.BoxGeometry(0.07, 0.05, 0.6), S.metal, x, 0.03, 3.1));
-  const l = mesh(new THREE.SphereGeometry(0.11, 10, 8), new THREE.MeshStandardMaterial({ color: 0xffb300, emissive: 0xff8f00, emissiveIntensity: 3 }), 0, 1.0, 3.1, false); g.add(l);
+  const p = mesh(new THREE.BoxGeometry(1.9, 0.36, 0.1), T.level?.theme === 'city' ? S.stripeGece : S.stripeMat, 0, 0.27, 0), B = new THREE.Group(); B.position.set(0, 0.45, 3.1); g.add(B); B.add(p); for (const x of [-0.75, 0.75]) B.add(mesh(new THREE.BoxGeometry(0.07, 0.9, 0.07), S.metal, x, 0, 0), mesh(new THREE.BoxGeometry(0.07, 0.05, 0.6), S.metal, x, -0.42, 0));
+  const l = mesh(new THREE.SphereGeometry(0.11, 10, 8), new THREE.MeshStandardMaterial({ color: 0xffb300, emissive: 0xff8f00, emissiveIntensity: 3 }), 0, 0.55, 0, false); B.add(l);
   const u = c.userData; g.userData = { halfW: u.halfW, halfL: u.halfL, height: u.height, cop: u.cop, lamba: l, capraz: c }; return g;
 }
 // Gece yol engelleri: farla parlayan kırmızı-beyaz şerit ve sarı ikaz lambası (karanlıkta uzaktan seçilir)
@@ -165,6 +165,7 @@ function makeBoost() {
 }
 // Kırılabilir karton kutu yığını (nitro/kalkan gerekmez, çarpınca dağılır)
 let crateMat = null;
+const _dM = new THREE.Matrix4(), _dQ = new THREE.Quaternion(), _dR = new THREE.Quaternion();
 function makeCrates() {
   if (!crateMat) { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); x.fillStyle = '#c9a06a'; x.fillRect(0, 0, 64, 64); x.fillStyle = '#a57c48'; x.fillRect(0, 28, 64, 8); x.strokeStyle = '#7a5a30'; x.lineWidth = 3; x.strokeRect(2, 2, 60, 60); x.fillStyle = '#5a3d1e'; x.font = 'bold 14px Arial'; x.fillText('↑↑', 22, 22);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; crateMat = new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 }); }
@@ -270,7 +271,13 @@ export class TrackView {
     const p = this.pools.get(key); if (p && p.length) { const o = p.pop(); o.visible = true; return o; }
     return make();
   }
-  release(key, obj) { obj.visible = false; if (!this.pools.has(key)) this.pools.set(key, []); this.pools.get(key).push(obj); }
+  // çarpılan yığın dağılır: her kutu, duba ve tahta kendi yönüne uçar, yerde seker (barikatta polis arabası ana gövdedir)
+  dagit(e, o, F, dt) {
+    if (!F.par) { o.updateMatrixWorld(); F.par = o.children.slice(e.key === 'barikat' ? 1 : 0).map((c, i) => { c.userData.ev ||= { p: c.position.clone(), q: c.quaternion.clone() }; const P = c.getWorldPosition(new THREE.Vector3()), r = () => Math.random() - 0.5, s = Math.sign(P.x - o.position.x) || (i % 2 ? 1 : -1); return { c, P, Q: c.getWorldQuaternion(new THREE.Quaternion()), v: [F.vx * 0.5 + s * (2 + Math.random() * 3), F.vy * (0.6 + Math.random() * 0.5) + 1, F.vz * (0.75 + Math.random() * 0.4)], ax: new THREE.Vector3(r(), r(), r()).normalize(), w: 5 + Math.random() * 6 }; }); o.userData.dagik = true; }
+    o.updateMatrixWorld(); _dM.copy(o.matrixWorld).invert(); _dQ.copy(o.quaternion).invert();
+    for (const q of F.par) { q.v[1] -= 25 * dt; q.P.x += q.v[0] * dt; q.P.y += q.v[1] * dt; q.P.z -= q.v[2] * dt; if (q.P.y < 0.36) { q.P.y = 0.36; if (q.v[1] < -4) { q.v[1] *= -0.35; q.w *= 0.6; } else { q.v[1] = 0; q.w *= Math.pow(0.02, dt); } q.v[0] *= Math.pow(0.2, dt); q.v[2] *= Math.pow(0.1, dt); } q.Q.premultiply(_dR.setFromAxisAngle(q.ax, q.w * dt)); q.c.position.copy(q.P).applyMatrix4(_dM); q.c.quaternion.copy(_dQ).multiply(q.Q); }
+  }
+  release(key, obj) { if (obj.userData.dagik) { obj.userData.dagik = false; for (const c of obj.children) if (c.userData.ev) { c.position.copy(c.userData.ev.p); c.quaternion.copy(c.userData.ev.q); } } obj.visible = false; if (!this.pools.has(key)) this.pools.set(key, []); this.pools.get(key).push(obj); }
   spawn(e) {
     let key, obj;
     switch (e.kind) {
@@ -318,7 +325,7 @@ export class TrackView {
       }
       if (e.fly) { // çarpılınca savrulma
         if (e.type === 'snowman' && !e.uc) { e.uc = 1; kardanUcur(o); }
-        const F = e.fly; F.vy -= 25 * dt; o.position.x += F.vx * dt; o.position.z -= F.vz * dt; if (!F.yat) { o.rotation.x += F.rx * dt; o.rotation.z += F.rz * dt; }
+        const F = e.fly; if (F.vz !== undefined && !F.par && (e.key === 'crates' || e.key === 'barikat')) this.dagit(e, o, F, 0); F.vy -= 25 * dt; o.position.x += F.vx * dt; o.position.z -= F.vz * dt; if (!F.yat) { o.rotation.x += F.rx * dt; o.rotation.z += F.rz * dt; }
         if (e.type === 'snowman') o.position.y = Math.max(0, o.position.y + F.vy * dt);
         else { // yere değince bir kez seker, sonra kayarak durur; gövde zemine gömülmez
           const yer = Math.abs(o.position.x) > 7 && this.yerY ? this.yerY(o.position.x, o.position.z) : 0; F.y = (F.y ?? o.position.y) + F.vy * dt;
@@ -327,6 +334,7 @@ export class TrackView {
           if (F.yat) { // en yakın düz yüzüne (tekerlek, yan ya da tavan) yatar, köşesinde dengede kalmaz
             const i = Math.abs(m[5]) >= Math.abs(m[1]) ? 4 : 0, y = (i === 4 && e.type === 'cones') || Math.sign(m[i + 1]) || 1; _yA.set(m[i], m[i + 1], m[i + 2]).multiplyScalar(y).normalize(); _yQ.setFromUnitVectors(_yA, _yB); _yI.identity().slerp(_yQ, 1 - Math.exp(-9 * dt)); o.quaternion.premultiply(_yI); o.updateMatrix(); } o.position.y = F.y + Math.abs(m[1]) * (e.hw || 0.6) + Math.abs(m[9]) * (e.hl || 0.6) - Math.min(0, m[5] * (e.h || 1));
         }
+        if (F.par) this.dagit(e, o, F, dt);
       } else if (e.collectT > 0) {
         e.collectT += dt; o.scale.setScalar(Math.max(0.01, 1 - e.collectT * 5)); o.position.y += dt * 5; o.position.z = -dist - 1.2; // arabayla birlikte gidip küçülerek kaybolur
         if (e.collectT > 0.18) { o.visible = false; }

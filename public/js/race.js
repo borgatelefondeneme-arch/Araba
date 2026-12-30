@@ -316,7 +316,7 @@ export class Race {
   }
   hudSon() {
     if (!this.bitSus && this.state === 'run' && this.level.length - this.dist < Math.max(45, this.speed * 1.3)) { this.bitSus = true; $('banner').classList.add('cekil'); $('pop').classList.add('cekil'); this.sonraPop = null; } // bitiş pankartının üstü boş kalır
-    if (!this.finalBanner && this.state === 'run' && this.level.length - this.dist < 300) { this.finalBanner = true; this.banner('SON 300 METRE! 🏁'); this.kam.olay('son300'); }
+    if (!this.finalBanner && this.state === 'run' && this.level.length - this.dist < 300 && !(this.kam.kp || this.kam.slow?.k === 0.36)) { this.finalBanner = true; this.banner('SON 300 METRE! 🏁'); this.kam.olay('son300'); }
     this.setT('hud-score', this.score); this.setT('hud-combo', this.combo > 1 ? `x${this.combo}` : '');
     const sb = $('shock-btn'); sb.style.setProperty('--fill', Math.min(1, this.shock) * 100 + '%'); sb.classList.toggle('ready', this.shock >= 1);
   }
@@ -328,7 +328,7 @@ export class Race {
   // uçarken gelen iyi haberler inişi bekler: en güzel an kapanmaz
   sigdir(el) { el.style.fontSize = ''; const w = el.offsetWidth, m = innerWidth * 0.86; if (w > m) el.style.setProperty('font-size', parseFloat(getComputedStyle(el).fontSize) * m / w + 'px', 'important'); void el.offsetWidth; } // dar telefonda yazı kenardan taşmaz
   // yazı, savrulan aracın ters yanında (yatay) ya da daha yukarıda (dikey) durur
-  yazYan(s) { const el = $('pop'); if (!this.kam.film || this.kam.sinema) return; if (this.engine.aspect < 1 || !s) { el.classList.add('ust'); if (this.engine.aspect >= 1) el.style.setProperty('--vur', '1.06'); } else if (s) { el.style.left = 50 + s * (el.classList.contains('buz') ? 13 : 20) + '%'; el.style.setProperty('--vur', '1.06'); } }
+  yazYan(s) { const el = $('pop'); if (this.kam.sinema || (!this.kam.film && s)) return; if (this.engine.aspect < 1 || !s) { el.classList.add('ust'); if (this.engine.aspect >= 1) el.style.setProperty('--vur', '1.06'); } else if (s) { el.style.left = 50 + s * (el.classList.contains('buz') ? 13 : 20) + '%'; el.style.setProperty('--vur', '1.06'); } }
   popText(txt, tur = '', alt = '') {
     if (txt && this.bitSus && this.state === 'run' && tur !== 'kizil') return;
     if (tur === 'buz' && this.y > 0.8) tur = 'yan'; // havada atılan şokun haberi beklemez, küçük çıkar
@@ -446,7 +446,7 @@ export class Race {
     }
     if (this.onRamp) {
       const e = this.onRamp;
-      if (this.dist >= e.z + e.len || Math.abs(this.x - e.x) > 2.1 + this.halfW * 0.8) { this.onRamp = null; this.vy = 11 + this.speed * 0.02; this.y = e.h; sfx.jump(); if (this.bantAcik && this.siraAf?.n === 1) { /* 'LİDERSİN!' okunana kadar kalır */ } else { $('banner').classList.add('cekil'); this.popText('UÇUŞ! ✈️', 'yan'); } this.kam.olay('rampa'); }
+      if (this.dist >= e.z + e.len || Math.abs(this.x - e.x) > 2.1 + this.halfW * 0.8) { this.onRamp = null; this.vy = 11 + this.speed * 0.02; this.y = e.h; sfx.jump(); if (this.bantAcik && this.siraAf?.n === 1) { /* 'LİDERSİN!' okunana kadar kalır */ } else { $('banner').classList.add('cekil'); this.popText('UÇUŞ! ✈️', 'yan'); if (this.engine.aspect < 1) this.yazYan(0); else $('pop').classList.add('alta'); /* yatayda sol üstte, uçan arabadan uzakta */ } this.kam.olay('rampa'); }
       else { this.y = (this.dist - e.z) / e.len * e.h; const f = this.x - e.x; if (Math.abs(f) > 0.9) this.kaydir(this.tx - Math.sign(f) * 5 * dt); return; } // kenardan binen araba rampaya ortalanır
     }
     if (this.y > 0 || this.vy > 0) {
@@ -598,7 +598,7 @@ export class Race {
     { let m = 1e9; this.sokYon = 0; const bak = (x, d) => { const u = Math.abs(d - this.dist - 4); if (u < m && Math.abs(x - this.x) > 0.8) { m = u; this.sokYon = Math.sign(x - this.x); } }; for (const p of this.police) if (p.fly) bak(p.x, p.d); for (const a of this.rivals) if (a.spin === 1 || a.hop) bak(a.x, a.d); for (const e of this.track.active) if (e.fly) bak(e.x, e.z); }
     this.kam.olay('sok', n + rn); n = Math.floor(n); const pu = 20 * n + 50 * pn + 30 * rn;
     $('banner').classList.add('cekil'); // o anın haberi ortada büyük çıkar
-    if (pn) { this.addScore(pu); this.sonraPop = [this.time + 0.42, `POLİS SAVRULDU! +${pu}`, 'altin']; } // önce uçuş görünür, sonra yazı
+    if (pn) { this.addScore(pu); this.sonraPop = [this.time + 0.62, `POLİS SAVRULDU! +${pu}`, 'altin']; } // önce uçuş görünür, sonra yazı
     else { const uz = Math.min(99, ...this.rivals.filter(a => a.hop).map(a => a.hop.uz)), y = `ŞOK DALGASI! 💥 ${pu ? '+' + pu : ''}`; if (uz > 10 && uz < 90 && this.kam.film && !this.mp && this.y <= 0.8) this.addScore(pu, y, 'yan'); else { this.addScore(pu, y, 'buz'); this.yazYan(this.y <= 0.8 ? -(this.sokYon || 0) : 0); } } // uzaktaki uçarken yazı önünü kapatmaz
   }
 
@@ -762,7 +762,7 @@ export class Race {
     const erken = !this.basti || this.runT < 5; // ilk saniyelerde ve parmak daha ekrana değmeden yakalamaz
     this.yavasT = running && !erken && this.invT <= 0 && v0 < ps * 0.72 ? (this.yavasT || 0) + dt : 0; const av = this.yavasT > 0.45;
     if (av && !this.avYazi) { this.avYazi = this.time; this.popText('GAZLA! 🚓', 'kizil', this.police.some(p => !p.fly && !(p.sersem > 0) && p.d < this.dist && (p.speed ?? 0) > this.speed + 0.5) ? 'Polis yaklaşıyor' : ''); } else if (!av && this.avYazi && this.time - this.avYazi > 3) this.avYazi = 0;
-    if (running && (this.barN || 0) < 3 && this.time - (this.kardanT ?? -9) > 1 && this.time - (this.sokZ ?? -9) > 1.3) { const e = this.track.active.find(e => e.block && e.alive && !e.duy && e.z - this.dist > 30 && e.z - this.dist < 78); if (e) { for (const q of this.track.active) if (q.block && Math.abs(q.z - e.z) < 4) q.duy = true; this.barN = (this.barN || 0) + 1; this.popText('BARİKAT! 🚧', 'kizil', 'Aradan geç'); } }
+    if (running && (this.barN || 0) < 3 && this.time - (this.kardanT ?? -9) > 1 && this.time - (this.sokZ ?? -9) > 1.3) { const e = this.track.active.find(e => e.block && e.alive && !e.duy && e.z - this.dist > 30 && e.z - this.dist < 78); if (e && (this.y < 0.6 || e.z - this.dist < 42)) { for (const q of this.track.active) if (q.block && Math.abs(q.z - e.z) < 4) q.duy = true; this.barN = (this.barN || 0) + 1; this.popText('BARİKAT! 🚧', 'kizil', 'Aradan geç'); } }
     this.police.forEach((p, pi) => {
       if (giris) { const por = this.engine.aspect < 1; p.d = on ? -this.halfL - 4.4 - pi * 1.2 - (this.cd - 1.5) * 1.2 : -30 - pi * 14; p.x = (pi ? 1 : -1) * (on ? (por ? 3 : 4.3) : 3.4); } // açılış çekiminde iki yanda, hemen arkada
       const parlak = on ? 1.6 : 1; p.gr.scale.setScalar(2.1 * parlak); p.gb.scale.setScalar(2.1 * parlak); p.gr.material.opacity = p.gb.material.opacity = on ? 0.95 : 0.6;
