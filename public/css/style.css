@@ -393,4 +393,5 @@ body.sakin #giris-yazi { transform: none; transition: opacity .2s; bottom: calc(
 /* --- 14. tur --- */
 .node .nstars i:not(.on) { color: #dfe6f2; text-shadow: -1px 0 #14204a, 1px 0 #14204a, 0 1px #14204a, 0 -1px #14204a, 0 0 4px #14204a; }
 @media (orientation: portrait) { #pop.ust { top: 19%; } }
+@media (orientation: landscape) { #pop.ust, #pop.ust.altin, #pop.ust.buz { top: 13%; font-size: clamp(1.15rem, 2.4vw, 1.8rem); } body.sinema:not(.giris) .banner:not(.kizil):has(small) { top: 18vh; } }
 #pop.kizil.dev { font-style: italic; font-size: clamp(1.9rem, 8vw, 3.2rem); }

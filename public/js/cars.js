@@ -139,7 +139,7 @@ function prepare(key, scene) {
       }
       if (meta.concept && /^paint/.test(n)) panelDuzelt(m); if (meta.concept && (n === 'mechanical' || !n)) { m.color.setScalar(n ? 0.13 : 0.03); if (n) m.metalness = 0.35; } // takla atarken altı tek parça siyah görünmesin
       if (/tire/.test(n) && !meta.concept && m.map?.image) { m.map = griDoku(m.map); m.envMapIntensity = 0.5; } if (/_(rim|hubcap)_x/.test(n)) { m.metalness = 0.75; m.roughness = 0.24; } /* jant göğü yansıtır */ if (n.includes('charcoal')) m.color.setRGB(0.04, 0.041, 0.046); // lastik lacivert değil siyah
-      if (/_(tire|trim_charcoal|rubber_trim|hubcap_charcoal)|^tire/.test(n)) lastikNotr(m);
+      if (/_(tire|trim_charcoal|rubber_trim|hubcap_charcoal)|^tire/.test(n)) lastikNotr(m); else if (meta.concept && m.isMeshStandardMaterial && !n.includes('glass') && !/^paint/.test(n)) koyuNotr(m);
       if (n.includes('glass')) { m.envMapIntensity = 1.6; m.roughness = Math.min(m.roughness, 0.06); }
       return m;
     };
