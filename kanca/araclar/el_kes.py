@@ -3,6 +3,9 @@
 import os, sys, numpy as np, cv2, json
 from PIL import Image
 KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site'); P = os.path.join(KOK, 'plan')
+
+def kare_yolu(ad):   # anahtar resminin kolları artık gri: el parçaları renkli ilk hâlinden kesilir
+    return os.path.join(KOK, '..', 'kaynak', 'plan', 'anahtarver_kesik.webp') if ad == 'anahtarver' else os.path.join(P, ad + '.webp')
 # ad: (kare, kırpma, ölçek, ten çokgeni, kumaş çokgeni, çıkarılacak çokgenler); çokgenler kırpmanın ölçeklenmiş hâlinde
 E = {
  'tut': ('yirtma', (650, 300, 1024, 900), 1.0333, [(36,136),(52,92),(150,42),(192,38),(228,70),(268,78),(304,130),(324,188),(348,262),(342,335),(322,430),(252,356),(262,330),(236,302),(206,308),(178,292),(138,270),(108,262),(90,238),(62,242),(38,202)], [(322,190),(386,226),(386,604),(300,590),(236,512),(212,470),(250,366),(320,432),(346,335),(350,262)], []),
@@ -12,7 +15,7 @@ E = {
  'dayan': ('omuzael', (0, 500, 620, 1300), .775, [(104,192),(130,120),(190,60),(222,44),(280,34),(330,36),(414,56),(414,72),(388,82),(372,120),(340,184),(400,140),(428,134),(432,156),(390,220),(318,272),(262,292),(240,290),(150,196)], [(0,300),(60,216),(110,190),(160,196),(206,228),(240,280),(258,310),(258,380),(200,470),(190,520),(120,566),(0,620)], []),
 }
 def yap(ad):
-    kare, k, s, ten, kum, cik = E[ad]; a = np.array(Image.open(os.path.join(P, kare + '.webp')).convert('RGBA').crop(k)); h, w = a.shape[:2]; g = lambda l: (np.array(l, np.float32) / s).round().astype(np.int32)
+    kare, k, s, ten, kum, cik = E[ad]; a = np.array(Image.open(kare_yolu(kare)).convert('RGBA').crop(k)); h, w = a.shape[:2]; g = lambda l: (np.array(l, np.float32) / s).round().astype(np.int32)
     b = a[..., :3][..., ::-1].copy(); al = a[..., 3]; hsv = cv2.cvtColor(b, cv2.COLOR_BGR2HSV)
     def bolge(l, bu, ob):
         m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [g(l)], 1); o = np.zeros((h, w), np.uint8); cv2.fillPoly(o, [g(ob)], 1); ic = cv2.erode(m, np.ones((13, 13))); dis = cv2.dilate(m, np.ones((11, 11)))
