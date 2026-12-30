@@ -1,7 +1,7 @@
 /* Kanca uygulama: ana ekran, yazar odası ve dizi sayfası. */
 {
   const { el, koy, dugme, ikonDugme, bildir, hata, katman, sor, secSor, afisResmi, yuzResmi } = K.p; const $ = id => document.getElementById(id);
-  const VITRIN = ['sesli-mesaj', 'dolapta-kocam-var', 'eksi-bir', 'kupenin-teki', 'sahte-torun', 'kareli-defter', 'yarim-tarif']; let ham = [], vitrin = [], tur = null, kahraman = 0, vitrinHata = false;
+  const VITRIN = ['sesli-mesaj', 'dolapta-kocam-var', 'kurulmadan-oten-saat', 'eksi-bir', 'kupenin-teki', 'sahte-torun', 'kareli-defter', 'yarim-tarif']; let ham = [], vitrin = [], tur = null, kahraman = 0, vitrinHata = false;
   const TURAD = K.oda.TUR; const ls = f => { try { return f(window.localStorage); } catch { return null; } };
   for (const [k, v] of Object.entries(K.depo.fotolar())) K.sahne.ozelMekan(k, v);
 
@@ -14,7 +14,8 @@
   /* diziye özel çizimler: çizilmişler sahneye tanıtılır, eksikler arkada çizdirilir ve gelince bütün kopyalara yazılır */
   const cizilen = new Map(), cizIsi = new Map(), cizDinle = new Set(), cizKodlar = d => [d.yildiz && d.yildiz.kod, ...Object.keys(d.cizimler || {})].filter(Boolean);
   const yaziBagla = (kod, svg, n) => { cizilen.set(kod, svg); K.sahne.ozelCizim(kod, svg, n); document.dispatchEvent(new CustomEvent('kanca-cizildi', { detail: kod })); }; document.addEventListener('kanca-yazi', e => yaziBagla(e.detail.kod, e.detail.svg, e.detail.n));
-  const cizimBagla = d => { if (d) { K.oda.yildizBagla(d); for (const k of cizKodlar(d)) { const n = K.oda.cizKayit(d, k); if (!n.svg && cizilen.has(k)) n.svg = cizilen.get(k); if (n.yer === 'mekan' || n.yer === 'olay') K.sahne.sahneTanit(k, n); if (n.svg && (!K.sahne.cizimVar(k) || (n.foto && JSON.stringify((K.sahne.sahneBilgi(k) || {}).foto) !== JSON.stringify(n.foto)))) K.sahne.ozelCizim(k, n.svg, n); } } return d; };
+  const cizDizi = new Map(); K.sahne.komsuBagla(kod => { const d = cizDizi.get(kod), n = d && K.oda.cizKayit(d, kod); if (!n) return null; for (const b of Object.values(d.bolumler || {})) { const P = b.planlar || [], i = P.findIndex(p => p.esya === kod); if (i < 0) continue; for (const j of [i + 1, i - 1, i + 2, i - 2]) { const q = P[j]; if (q && ['soz', 'bakis', 'ic'].includes(q.t) && q.kim && !(n.kim || []).includes(q.kim) && (!q.mekan || !P[i].mekan || q.mekan === P[i].mekan) && d.kadro.some(k => k.ad === q.kim)) return q.kim; } } return null; });
+  const cizimBagla = d => { if (d) { K.oda.yildizBagla(d); for (const k of cizKodlar(d)) { cizDizi.set(k, d); const n = K.oda.cizKayit(d, k); if (!n.svg && cizilen.has(k)) n.svg = cizilen.get(k); if (n.yer === 'mekan' || n.yer === 'olay') K.sahne.sahneTanit(k, n); if (n.svg && (!K.sahne.cizimVar(k) || (n.foto && JSON.stringify((K.sahne.sahneBilgi(k) || {}).foto) !== JSON.stringify(n.foto)))) K.sahne.ozelCizim(k, n.svg, n); } } return d; };
   /* çizimin kalan süresi (saniye): model yazmaya başladıysa gelen harften, başlamadıysa önceki çizimlerden tahmin edilir */
   const cizBas = new Map(), cizYol = new Map(); const TAHMIN = { nesne: { ort: 75, harf: 9000 }, sahne: { ort: 90, harf: 12500 } }, cizTur = new Map(), tahmin = k => TAHMIN[cizTur.get(k) || 'nesne']; const cizKalan = k => { if (!cizIsi.has(k) || K.sahne.cizimVar(k)) return 0; const s = performance.now(), y = cizYol.get(k); if (!y) return Math.max(35, tahmin(k).ort - (s - (cizBas.get(k) || s)) / 1000); const gecen = (s - y.t0) / 1000, hiz = Math.max(60, gecen > 2 ? y.n / gecen : 210); return Math.max(2, (tahmin(k).harf - y.n) / hiz + 1.5); };
   /* ressam çalışırken resmin o ana kadarki hâli: açık kalan etiketler kapatılıp küçük bir resim olarak gösterilir */
@@ -39,12 +40,14 @@
   /* geri gelen kişiye hiç açmadığı dizi önce gösterilir; sıra yalnız sayfa açılırken kurulur, gezerken yer değiştirmez */
   const vitrinSirala = () => { const y = vitrin.filter(d => elDegmemis(dizi(d.id) || d)); if (y.length && y.length < vitrin.length) vitrin = [...y, ...vitrin.filter(d => !y.includes(d))]; };
   const kartAlt = d => { const a = devam(d).alt; return d.vitrin && a && elDegmemis(d) && vitrin.some(v => !elDegmemis(dizi(v.id) || v)) ? `Yeni: ${a.toLocaleLowerCase('tr')}` : a; };
-  const kartDizi = d => el('button.afis', { type: 'button', 'data-dizi': d.id, onclick: () => diziAc(d) }, afisResmi(d), el('span.yaz', {}, el('b', {}, d.baslik), el('small', {}, kartAlt(d))));
+  /* uzun kelimeli başlık küçük kartın kenarına dayanmasın */
+  const kartAd = m => { const u = Math.max(...String(m).split(/\s+/).map(k => k.length)); return el('b', u > 8 ? { style: `font-size:${Math.max(13, 23 * 8.6 / u).toFixed(1)}px` } : {}, m); };
+  const kartDizi = d => el('button.afis', { type: 'button', 'data-dizi': d.id, onclick: () => diziAc(d) }, afisResmi(d), el('span.yaz', {}, kartAd(d.baslik), el('small', {}, kartAlt(d))));
   /* yazımı süren diziler: ana ekranda kartı durur, dokununca yazar odasına dönülür; aynı cümle ikinci kez yazdırılmaz */
   const yazimlar = new Map(), yazimAd = y => y.baslik || 'Yeni dizin', yazimAlt = y => `${y.adim}, ${Math.round((performance.now() - y.bas) / 1000)} sn`;
-  const yazimKart = y => el('button.afis.yazimda', { type: 'button', onclick: () => y.ac() }, el('span.yazimFikir', { hidden: !!y.baslik }, `“${y.fikir}”`), el('span.yaz', {}, el('b', {}, yazimAd(y)), el('small', {}, yazimAlt(y))));
+  const yazimKart = y => el('button.afis.yazimda', { type: 'button', onclick: () => y.ac() }, el('span.yazimFikir', { hidden: !!y.baslik }, `“${y.fikir}”`), el('span.yaz', {}, kartAd(yazimAd(y)), el('small', {}, yazimAlt(y))));
   const cekYaz = () => { const v = yazimlar.has($('fikir').value.trim()); $('cek').lastChild.textContent = v ? 'Yazılışına dön' : 'Diziyi çek'; };
-  setInterval(() => { [...document.querySelectorAll('#benim .yazimda')].forEach((e, i) => { const y = [...yazimlar.values()].filter(x => x.arkada)[i]; if (y) { e.querySelector('b').textContent = yazimAd(y); e.querySelector('.yazimFikir').hidden = !!y.baslik; e.querySelector('small').textContent = yazimAlt(y); } }); }, 1000);
+  setInterval(() => { [...document.querySelectorAll('#benim .yazimda')].forEach((e, i) => { const y = [...yazimlar.values()].filter(x => x.arkada)[i]; if (y) { const b = e.querySelector('b'), a = yazimAd(y); if (b.textContent !== a) b.replaceWith(kartAd(a)); e.querySelector('.yazimFikir').hidden = !!y.baslik; e.querySelector('small').textContent = yazimAlt(y); } }); }, 1000);
   function rafCiz() { $('vitrin').replaceChildren(...(vitrinHata ? [el('div.bos', {}, el('p', {}, 'Hazır diziler yüklenemedi.'), dugme('ikinci', 'tekrar', 'Yeniden dene', vitrinYukle))] : vitrin.map(v => kartDizi(dizi(v.id) || v)))); const b = benimkiler(), yz = [...yazimlar.values()].filter(y => y.arkada), var1 = !!(b.length || yz.length), bb = $('benimBolum'); bb.hidden = !var1; $('benim').replaceChildren(...yz.map(yazimKart), ...b.map(kartDizi)); { const f = document.querySelector('.yazihane'), once = !!(bb.compareDocumentPosition(f) & 4); if (var1 !== once) var1 ? f.before(bb) : f.after(bb); } cekYaz(); }
 
   /* ana ekranda sessiz oynayan sahne */

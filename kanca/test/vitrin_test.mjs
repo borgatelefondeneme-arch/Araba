@@ -23,7 +23,7 @@ const ALAN = {
   yer: kume('t mekan yazi soz kim duygu kz efekt muzik kalabalik'),
   soz: kume('t kim duygu soz cekim aci hareket kalabalik karsi karsiDuygu nesne nesneYer mekan efekt muzik kz'),
   bakis: kume('t kim duygu dis disDuygu soz kz karsi karsiDuygu nesne nesneYer mekan cekim aci hareket kalabalik efekt muzik'),
-  esya: kume('t arka eski yakin esya yuz yuz2 yazi kimden tel kagit kalem mekan soz kim duygu efekt muzik kz'),
+  esya: kume('t arka eski yakin esya yuz yuz2 kimin hal yirtik yari yirtilan foto yazi kimden tel kagit kalem mekan soz kim duygu efekt muzik kz'),
   ic: kume('t kim duygu soz nesne nesneYer mekan cekim aci hareket kalabalik efekt muzik kz'),
 };
 
@@ -86,7 +86,7 @@ function denetle(dosya) {
       if (!alan) return;
       for (const k of Object.keys(x)) de(y, alan.has(k), `'${x.t}' planında '${k}' alanı yok`);
 
-      if (x.t !== 'esya') { de(y, MEKAN.has(x.mekan), `mekan ${x.mekan}`); mekanlar.add(x.mekan); }
+      if (x.t !== 'esya') { de(y, MEKAN.has(x.mekan) || ((d.cizimler || {})[x.mekan] || {}).yer === 'mekan', `mekan ${x.mekan}`); mekanlar.add(x.mekan); }
       if (['soz', 'bakis', 'ic'].includes(x.t)) {
         de(y, adlar.has(x.kim), `kim ${x.kim}`);
         de(y, DUYGU.has(x.duygu), `duygu ${x.duygu}`);
@@ -107,7 +107,7 @@ function denetle(dosya) {
         if (!cz && x.esya !== 'evrak' && x.esya !== 'gazete') de(y, existsSync(join(KOK, '..', ODA.EYLEM[x.esya] ? 'plan' : 'esya', x.esya + '.webp')), `resmi yok: ${x.esya}`);
         if (x.esya === 'telefon') de(y, dolu(x.kimden) && dolu(x.yazi), 'telefonda kimden ve yazi gerekli');
         if (x.esya === 'evrak') de(y, dolu(x.kimden) && dolu(x.yazi), 'evrakta kimden (belgenin adı) ve yazi gerekli');
-        if (['foto', 'golge', 'yuzlesme'].includes(x.esya)) de(y, x.arka || adlar.has(x.yuz) && (x.esya !== 'yuzlesme' || (adlar.has(x.yuz2) && x.yuz2 !== x.yuz)), `${x.esya}: kim olduğu (yuz) yazılmalı`);
+        if (['foto', 'golge', 'yuzlesme'].includes(x.esya)) de(y, x.arka || (x.esya === 'foto' && /^(kız|erkek) çocuk$/.test(x.yuz) && adlar.has(x.kimin)) || adlar.has(x.yuz) && (x.esya !== 'yuzlesme' || (adlar.has(x.yuz2) && x.yuz2 !== x.yuz)), `${x.esya}: kim olduğu (yuz) yazılmalı`);
         if (x.esya === 'mektup') de(y, dolu(x.yazi), 'mektupta yazi gerekli');
         if (x.yazi) de(y, x.yazi.length <= 60, `yazi uzun (${x.yazi.length})`);
       }
@@ -128,7 +128,7 @@ function denetle(dosya) {
     });
 
     /* sesli listesindeki her çekimin kaydı yerinde ve konuşan bir çekim */
-    for (const i of d.sesli?.[no] ?? []) { de(`${no}/${i + 1}`, p[i]?.soz, 'kaydı var ama repliği yok'); de(`${no}/${i + 1}`, DIZIN[`${d.id}/${no}_${i}`] && existsSync(join(KOK, '..', 'ses', d.id, `${no}.mp3`)), 'ses kaydı eksik'); }
+    for (const i of d.sesli?.[no] ?? []) { de(`${no}/${i + 1}`, p[i]?.soz, 'kaydı var ama repliği yok'); de(`${no}/${i + 1}`, DIZIN[`${d.id}/${no}_${i}`] && existsSync(join(KOK, '..', 'ses', d.id, `${DIZIN[`${d.id}/${no}_${i}`][2] || no}.mp3`)), 'ses kaydı eksik'); }
     de(no, toplam <= SOZ_SINIR, `konuşma ${toplam} karakter, sınır ${SOZ_SINIR}`);
     de(no, carpma <= 2, `${carpma} carpma`);
     de(no, genis >= 1 && genis <= 3, `${genis} geniş çekim (1-3 olmalı)`);
