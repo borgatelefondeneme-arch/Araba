@@ -106,6 +106,12 @@ function panelDuzelt(m) {
   float pSapma; { vec3 gn = normalize( cross( dFdx( vViewPosition ), dFdy( vViewPosition ) ) ); pSapma = smoothstep( .5, .93, dot( gn, normal ) ); normal = normalize( mix( gn, normal, pSapma ) ); nonPerturbedNormal = normal; }`).replace('#include <opaque_fragment>', 'outgoingLight *= mix( .42, 1., pSapma );\n#include <opaque_fragment>'); };
   m.customProgramCacheKey = () => 'tk-panel'; return m;
 }
+// lastik her ışıkta renksizdir: sarı güneş, turuncu lamba ya da gece ışığı onu kahverengi/lacivert göstermez
+export function lastikNotr(m) {
+  if (m.onBeforeCompile.notr) return; const eski = m.onBeforeCompile, ek = m.customProgramCacheKey.bind(m), ad = ek();
+  m.onBeforeCompile = function (s, r) { eski.call(this, s, r); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight = mix( vec3( dot( outgoingLight, vec3( .25, .6, .15 ) ) ), outgoingLight, .1 );\n#include <opaque_fragment>'); };
+  m.onBeforeCompile.notr = true; m.customProgramCacheKey = () => 'tk-notr' + ad; m.needsUpdate = true;
+}
 function griDoku(t) { // lastik dokusu: mavi tonu alınır
   if (griler.has(t.source)) return griler.get(t.source); try { const s = Math.min(512, t.image.width), cv = document.createElement('canvas'); cv.width = s; cv.height = Math.max(1, Math.round(s * t.image.height / t.image.width)); const x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(t.image, 0, 0, cv.width, cv.height); const id = x.getImageData(0, 0, cv.width, cv.height), d = id.data; for (let i = 0; i < d.length; i += 4) { const l = d[i] * 0.3 + d[i + 1] * 0.5 + d[i + 2] * 0.2, renkli = Math.max(d[i], d[i + 1], d[i + 2]) > 110; if (!renkli) { d[i] = l; d[i + 1] = l; d[i + 2] = l * 1.05; } } x.putImageData(id, 0, 0); const y = t.clone(); y.source = new THREE.Source(cv); y.needsUpdate = true; griler.set(t.source, y); return y; } catch { return t; }
 }
@@ -127,6 +133,7 @@ function prepare(key, scene) {
       }
       if (meta.concept && /^paint/.test(n)) panelDuzelt(m); if (meta.concept && (n === 'mechanical' || !n)) { m.color.setScalar(n ? 0.13 : 0.03); if (n) m.metalness = 0.35; } // takla atarken altı tek parça siyah görünmesin
       if (/tire/.test(n) && !meta.concept && m.map?.image) { m.map = griDoku(m.map); m.envMapIntensity = 0.5; } if (/_(rim|hubcap)_x/.test(n)) { m.metalness = 0.75; m.roughness = 0.24; } /* jant göğü yansıtır */ if (n.includes('charcoal')) m.color.setRGB(0.04, 0.041, 0.046); // lastik lacivert değil siyah
+      if (/_(tire|trim_charcoal)|^tire/.test(n)) lastikNotr(m);
       if (n.includes('glass')) { m.envMapIntensity = 1.6; m.roughness = Math.min(m.roughness, 0.06); }
       return m;
     };
@@ -318,7 +325,7 @@ function buildLite(key, color) {
 const solma = new Map();
 function yakinSol(car) {
   car.traverse(o => { const m = o.material; if (!o.isMesh || !m?.isMeshStandardMaterial) return;
-    if (!solma.has(m)) { const c = m.clone(); c.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n  { float yk = length( vViewPosition ); if ( yk < 2.3 && fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( .06711056, .00583715 ) ) ) ) > smoothstep( .9, 2.3, yk ) ) discard; }'); }; c.customProgramCacheKey = () => 'yakin'; solma.set(m, c); }
+    if (!solma.has(m)) { const c = m.clone(); c.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n  { float yk = length( vViewPosition ); if ( yk < 2.3 && fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( .06711056, .00583715 ) ) ) ) > smoothstep( .9, 2.3, yk ) ) discard; }'); }; c.customProgramCacheKey = () => 'yakin'; if (/_(tire|trim_charcoal)|^Tire/.test(m.name || '')) lastikNotr(c); solma.set(m, c); }
     o.material = solma.get(m); }); return car;
 }
 export function buildCar(key, color, opts = {}) {
