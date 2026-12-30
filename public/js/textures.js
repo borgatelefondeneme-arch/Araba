@@ -139,10 +139,10 @@ export function makeBlobShadow() {
 export function makeLabel(text, color = '#fff') {
   const c = canvas(256, 64), ctx = c.getContext('2d');
   ctx.font = '900 38px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-  const k = Math.min(1, 236 / ctx.measureText(text).width); ctx.save(); ctx.translate(128, 24); ctx.scale(k, 1);
+  const tw = ctx.measureText(text).width, k = Math.min(1, 236 / tw); ctx.save(); ctx.translate(128, 24); ctx.scale(k, 1);
   ctx.strokeStyle = 'rgba(10,16,32,.95)'; ctx.lineWidth = 9; ctx.strokeText(text, 0, 0); ctx.fillStyle = '#fff'; ctx.fillText(text, 0, 0); ctx.restore();
   ctx.beginPath(); ctx.moveTo(116, 48); ctx.lineTo(140, 48); ctx.lineTo(128, 61); ctx.closePath(); ctx.strokeStyle = 'rgba(10,16,32,.95)'; ctx.lineWidth = 5; ctx.stroke(); ctx.fillStyle = color; ctx.fill();
-  return tex(c, true, false);
+  const t = tex(c, true, false); t.userData.en = Math.min(1, (tw * k + 16) / 256); return t;
 }
 export function makeCheckerTexture() {
   const c = canvas(256, 64), ctx = c.getContext('2d');

@@ -89,7 +89,7 @@ function renderGarage(highlight) {
     else { b.textContent = 'Bu arabayı seç'; b.classList.add('primary'); b.onclick = () => { save.car = car.id; persist(); sfx.buy(); renderGarage(); }; }
   } else {
     b.innerHTML = `Satın al: ${costHtml(car.price)}${eksik(car.price)}`; b.classList.add('primary'); b.disabled = !canPay(car.price);
-    b.onclick = () => { if (!canPay(car.price)) return; pay(car.price); save.owned[car.id] = true; save.car = car.id; persist(); sfx.buy(); toast(`${car.name} senin! 🎉`); renderGarage(); };
+    b.onclick = () => { if (!canPay(car.price)) return; pay(car.price); save.owned[car.id] = true; save.car = car.id; persist(); sfx.buy(); toast(`${car.name} senin! 🎉`); renderGarage(); { const f = gtab, it = preview[f] !== undefined && ITEMS[f]?.find(i => i.id === preview[f]); if (it) showTry(car, f, it, true); } }; // denenen parça varsa alttaki düğme de yenilenir
   }
   act.appendChild(b);
   // sekmeler

@@ -278,10 +278,11 @@ export class Race {
   banner(txt, tur = '', alt = '') { const el = $('banner'), p = $('pop'); el.textContent = txt; if (alt) { const s = document.createElement('small'); s.textContent = alt; el.appendChild(s); p.classList.remove('go'); } else p.classList.add('alta'); el.className = 'banner ' + tur; void el.offsetWidth; el.classList.add('go'); this.bantT = performance.now(); }
   get bantAcik() { const b = $('banner'); return b.classList.contains('go') && !b.classList.contains('gazyazi') && performance.now() - (this.bantT || -1e9) < 1500; }
   // uçarken gelen iyi haberler inişi bekler: en güzel an kapanmaz
+  sigdir(el) { el.style.fontSize = ''; const w = el.offsetWidth, m = innerWidth * 0.9; if (w > m) el.style.setProperty('font-size', parseFloat(getComputedStyle(el).fontSize) * m / w + 'px', 'important'); void el.offsetWidth; } // dar telefonda yazı kenardan taşmaz
   popText(txt, tur = '', alt = '') {
     if (txt && tur !== 'kizil' && tur !== 'yan' && this.y > 0.8 && this.state === 'run') { this.havaPop = [txt, tur, alt]; return; }
     const el = $('pop'), var_ = this.bantAcik; if (var_ && tur === 'kizil') $('banner').classList.remove('go'); el.textContent = txt; if (alt) { const s = document.createElement('small'); s.textContent = alt; el.appendChild(s); }
-    el.className = tur + (var_ && tur !== 'kizil' ? ' alta' : ''); void el.offsetWidth; el.classList.add('go');
+    el.className = tur + (var_ && tur !== 'kizil' ? ' alta' : ''); this.sigdir(el); el.classList.add('go');
   }
 
   // ---------- Güncelleme ----------
@@ -562,7 +563,9 @@ export class Race {
   etiket(l, car, dz) {
     if (this.rivals.length && dz > this.etSinir) { l.visible = false; return; }
     const o = this.state === 'finish' || this.state === 'crashed' ? 0 : THREE.MathUtils.clamp((dz - 2.5) / 4, 0, 1) * THREE.MathUtils.clamp((140 - dz) / 20, 0, 1); l.visible = o > 0.02 && !this.kam.sinema; if (!l.visible) return;
-    const D = this.camera.position.distanceTo(car.position), h = Math.min(1, 25 * 2 * D * Math.tan(this.camera.fov * Math.PI / 360) / Math.min(innerHeight, 900)); l.material.opacity = o; l.scale.set(h * 4, h, 1);
+    const D = this.camera.position.distanceTo(car.position), tn = Math.tan(this.camera.fov * Math.PI / 360), h = Math.min(1.8, 25 * 2 * D * tn / Math.min(innerHeight, 900)); l.material.opacity = o; l.scale.set(h * 4, h, 1);
+    // kenara taşacak ad içeri kayar
+    const v = l.getWorldPosition(this._ev ||= new THREE.Vector3()).applyMatrix4(this.camera.matrixWorldInverse), en = Math.max(0.1, -v.z * tn * this.camera.aspect), yari = h * 2 * (l.material.map.userData.en || 0.6), k = THREE.MathUtils.clamp(v.x, -en + yari, en - yari) - v.x; l.center.x = 0.5 - k / (h * 4);
   }
   makeRivals(list) {
     const names = ['Ali', 'Zeynep', 'Mert', 'Elif', 'Can', 'Defne', 'Emir', 'Ece'];
