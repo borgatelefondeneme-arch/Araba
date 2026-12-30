@@ -71,7 +71,7 @@ function buildMerged(key, color, opts) {
   const inv = new THREE.Matrix4().copy(ud.body.matrixWorld).invert();
   const groups = new Map(), alias = new Map(), remove = [];
   ud.body.traverse(o => {
-    if (!o.isMesh || wheelSet.has(o) || Array.isArray(o.material)) return;
+    if (!o.isMesh || wheelSet.has(o) || Array.isArray(o.material) || (o.name === 'fabrika_kanat' && !opts.noShadow)) return; // oyuncunun kanadı garajdaki seçime göre gizlenir
     const mat = o.material, mk = (mat.name || '').replace(/\.\d+$/, '') + '|' + mat.uuid;
     const m = alias.get(mk) || (alias.set(mk, mat), mat);
     const g = toFloat(o.geometry); g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld));
@@ -136,6 +136,7 @@ function prepare(key, scene) {
   outer.updateMatrixWorld(true);
   if (key === '1990s-sports-car') scene.traverse(o => { if (!o.isMesh || !/_body$/.test(o.name)) return; const P = o.geometry.attributes.position, v = new THREE.Vector3(), M = o.matrixWorld, I = M.clone().invert(); for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(M); if (v.z > 1.955 && Math.min(Math.hypot(v.x - 0.42, v.y - 0.24), Math.hypot(v.x - 0.3, v.y - 0.24)) < 0.0415) { v.y += 0.075; v.z -= 0.05; v.applyMatrix4(I); P.setXYZ(i, v.x, v.y, v.z); } } P.needsUpdate = true; }); // egzoz uçları tampona yaslanır, altında asılı durmaz
   if (key === 'muscle-car') { const I = scene.matrixWorld.clone().invert(), fm = new THREE.MeshStandardMaterial({ color: 0xf4f6fa, roughness: 0.18, metalness: 0.1, emissive: 0xfff3d8, emissiveIntensity: 0.22 }), fg = new THREE.SphereGeometry(0.053, 16, 10); fg.scale(1, 1, 0.45); fm.name = 'far_cami'; for (const x of [-0.58, -0.4, 0.4, 0.58]) { const f = new THREE.Mesh(fg, fm); f.applyMatrix4(new THREE.Matrix4().makeTranslation(x, 0.61, Math.abs(x) > 0.5 ? -2.315 : -2.305).premultiply(I)); scene.add(f); } } // far camı gövde boyasıyla boyanmaz
+  if (key === '1990s-sports-car') fabrikaKanat(scene);
   // tekerlekler: dönme ekseni = arabanın yan ekseni (dış uzayda +x), her tekerleğin ebeveyn uzayına çevrilir
   const wheels = [];
   const parentQ = new THREE.Quaternion();
@@ -162,6 +163,19 @@ function prepare(key, scene) {
   return outer;
 }
 
+// Şimşek GT'nin kendi kanadı gövdeden ayrılır: garajda başka kanat takılınca gizlenebilir
+function fabrikaKanat(scene) {
+  const L = []; scene.traverse(o => { if (o.isMesh && /_body_pbr/.test(o.material.name || '')) L.push(o); });
+  for (const o of L) {
+    const g = o.geometry, P = g.attributes.position, I = g.index, N = P.count; if (!I) continue; const v = new THREE.Vector3(), ata = Array.from({ length: N }, (_, i) => i), bul = (x) => { while (ata[x] !== x) { ata[x] = ata[ata[x]]; x = ata[x]; } return x; }, yer = new Map(), Y = new Float32Array(N), Z = new Float32Array(N);
+    for (let i = 0; i < N; i++) { v.fromBufferAttribute(P, i).applyMatrix4(o.matrixWorld); Y[i] = v.y; Z[i] = v.z; const k = `${v.x.toFixed(3)},${v.y.toFixed(3)},${v.z.toFixed(3)}`; if (yer.has(k)) ata[bul(i)] = bul(yer.get(k)); else yer.set(k, i); }
+    for (let i = 0; i < I.count; i += 3) { const a = bul(I.getX(i)); ata[bul(I.getX(i + 1))] = a; ata[bul(I.getX(i + 2))] = a; }
+    const kutu = new Map(); for (let i = 0; i < N; i++) { const r = bul(i), k = kutu.get(r) || { y: 9, z: 9 }; k.y = Math.min(k.y, Y[i]); k.z = Math.min(k.z, Z[i]); kutu.set(r, k); }
+    const govde = [], kanat = []; for (let i = 0; i < I.count; i += 3) { const k = kutu.get(bul(I.getX(i))); (k.y > 0.7 && k.z > 1.6 ? kanat : govde).push(I.getX(i), I.getX(i + 1), I.getX(i + 2)); }
+    if (!kanat.length || !govde.length) continue; const g2 = new THREE.BufferGeometry(); for (const a in g.attributes) g2.setAttribute(a, g.attributes[a]); g2.setIndex(kanat); g.setIndex(govde);
+    const m = new THREE.Mesh(g2, o.material); m.name = 'fabrika_kanat'; m.castShadow = m.receiveShadow = true; o.updateMatrix(); o.matrix.decompose(m.position, m.quaternion, m.scale); o.parent.add(m);
+  }
+}
 // itfaiye altın saat ışığında somona dönmesin: dokudaki kırmızılar koyulaşır ve doygunlaşır
 function koyuKirmizi(scene) {
   const gor = new Map(); scene.traverse(o => { const m = o.isMesh && o.material, im = m?.map?.image; if (!im) return; if (gor.has(m.map)) { m.map = gor.get(m.map); return; }

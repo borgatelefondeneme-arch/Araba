@@ -79,7 +79,7 @@ export const RIMS = [
   { id: '#76ff03', name: 'Neon Yeşil', price: 200 }, { id: '#ff4081', name: 'Pembe', price: 150 }, { id: '#ff9100', name: 'Turuncu', price: 150 },
 ];
 export const SPOILERS = [
-  { id: 'none', name: 'Yok', price: 0, icon: '—' }, { id: 'lip', name: 'Dudak', price: 100, icon: '▁' }, { id: 'duck', name: 'Ördek Kuyruk', price: 200, icon: '◢' },
+  { id: 'none', name: 'Orijinal', price: 0, icon: '—' }, { id: 'lip', name: 'Dudak', price: 100, icon: '▁' }, { id: 'duck', name: 'Ördek Kuyruk', price: 200, icon: '◢' },
   { id: 'gt', name: 'GT Kanat', price: 350, icon: '╤' }, { id: 'big', name: 'Dev Kanat', price: 600, icon: '╦' },
 ];
 export const NEONS = [

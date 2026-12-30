@@ -16,13 +16,13 @@ const M = {
 
 const MEMO = new Map();
 class Surface {
-  constructor(car) {
+  constructor(car, ek = '') {
     this.car = car; car.updateMatrixWorld(true);
     this.inv = car.matrixWorld.clone().invert();
     this.meshes = []; car.userData.body.traverse(o => { if (o.isMesh && o.visible) this.meshes.push(o); });
     this.ready = false;
     const ud = car.userData; this.L = ud.halfL; this.W = ud.halfW; this.H = ud.height;
-    this.memo = MEMO.get(ud.key) || new Map(); MEMO.set(ud.key, this.memo); // yüzey sorguları model başına bir kez hesaplanır
+    this.memo = MEMO.get(ud.key + ek) || new Map(); MEMO.set(ud.key + ek, this.memo); // yüzey sorguları model başına bir kez hesaplanır
   }
   cast(o, d) {
     const key = `${o.x.toFixed(3)},${o.y.toFixed(3)},${o.z.toFixed(3)}|${d.x},${d.y},${d.z}`;
@@ -125,7 +125,7 @@ const tube = (len, r, mat) => { const m = new THREE.Mesh(new THREE.CylinderGeome
  */
 export function applyMods(car, custom = {}, upg = {}) {
   const old = car.getObjectByName('mods'); if (old) car.remove(old);
-  const ud = car.userData, S = new Surface(car);
+  const ud = car.userData; let fk = null; ud.body.traverse(o => { if (o.name === 'fabrika_kanat') fk = o; }); if (fk) fk.visible = !(custom.spoiler && custom.spoiler !== 'none'); const S = new Surface(car, fk && !fk.visible ? '|kanatsiz' : '');
   const g = new THREE.Group(); g.name = 'mods'; car.add(g);
   const parts = {}; const part = (name) => (parts[name] ||= (() => { const p = new THREE.Group(); p.name = name; g.add(p); return p; })());
   const paintHex = custom.paint && custom.paint !== 'orig' ? custom.paint : '#d32f2f';

@@ -24,6 +24,12 @@ function konfeti() {
 const hsvCss = ([h, s, v]) => { const l = v * (1 - s / 2), d = Math.min(l, 1 - l); return `hsl(${Math.round(h)} ${Math.round((d ? (v - l) / d : 0) * 100)}% ${Math.round(l * 100)}%)`; };
 // ilerleme çubuğundaki nokta: rakibin araba rengi, canlı tonda
 const noktaRenk = (c) => { const q = {}; new THREE.Color(/^#/.test(c) ? c : '#e53935').getHSL(q, THREE.SRGBColorSpace); if (q.s < 0.2) return q.l > 0.45 ? '#ffffff' : '#1b2029'; return `hsl(${Math.round(q.h * 360)} ${Math.round(Math.max(q.s, 0.8) * 100)}% ${Math.round(THREE.MathUtils.clamp(q.l, 0.42, 0.56) * 100)}%)`; };
+// ekrandaki parmaklar: yükleme ekranında ya da önceki yarışta basılmış parmak yeni yarışta da gaz sayılır
+const PARMAK = { n: 0, x: 0, y: 0, id: null, hedef: null };
+{ const say = (e) => { PARMAK.n = e.touches.length; const t = e.touches[0]; if (t) { PARMAK.x = t.clientX; PARMAK.y = t.clientY; PARMAK.id = t.identifier; PARMAK.hedef = t.target; } }, W = { capture: true, passive: true };
+  addEventListener('touchstart', (e) => { say(e); const h = e.target; if (h && h.id !== 'touch') { const bit = (q) => { say(q); if (!q.touches.length) { h.removeEventListener('touchend', bit); h.removeEventListener('touchcancel', bit); } }; h.addEventListener('touchend', bit); h.addEventListener('touchcancel', bit); } }, W); // hedefi silinen parmak da sayılır
+  for (const a of ['touchmove', 'touchend', 'touchcancel']) addEventListener(a, say, W); }
+
 export class Race {
   constructor(engine, opts) {
     this.engine = engine; this.o = opts;
@@ -165,6 +171,10 @@ export class Race {
       const t = e.changedTouches ? e.changedTouches[0] : e;
       if (this.steerMode === 'lane' && !kaydi && !vUsed && performance.now() - st < 350) this.steer(t.clientX < innerWidth / 2 ? -1 : 1);
     };
+    if (PARMAK.n > 0) { this.touching = true; sx = lx = PARMAK.x; sy = ly = PARMAK.y; st = -9999; lt = performance.now(); this._stx = this.tx; used = vUsed = kaydi = false; }
+    const dis = PARMAK.n > 0 && PARMAK.hedef !== el ? PARMAK.id : null; // yükleme ekranında başlayan dokunuşun olayları oyun alanına gelmez
+    this.onDis = (e) => { if (dis === null) return; const t = [...e.changedTouches].find(q => q.identifier === dis); if (!t || t.target === el) return; if (e.type === 'touchmove') this.onTM({ type: 'touchmove', changedTouches: [t] }); else { this.onTE({ touches: e.touches, changedTouches: [t] }); this.disBitir?.(); } };
+    if (dis !== null) { const h = PARMAK.hedef, A = ['touchmove', 'touchend', 'touchcancel']; for (const a of A) h.addEventListener(a, this.onDis, { passive: true }); this.disBitir = () => { for (const a of A) h.removeEventListener(a, this.onDis); this.disBitir = null; }; }
     this.onKey = (e) => {
       const k = e.key.toLowerCase(), down = e.type === 'keydown', esc = k === 'escape' || k === 'p';
       if (this.paused) { if (!down) this.keyDir = 0; else if (esc && !e.repeat) this.o.onResume?.(); return; }
@@ -190,6 +200,7 @@ export class Race {
     $('shock-btn').addEventListener('pointerdown', this.onShockBtn);
   }
   unbindInput() {
+    this.disBitir?.();
     const el = $('touch');
     el.removeEventListener('touchstart', this.onTS); el.removeEventListener('touchmove', this.onTM); el.removeEventListener('touchend', this.onTE); el.removeEventListener('touchcancel', this.onTE);
     el.removeEventListener('mousedown', this.onTS); el.removeEventListener('mousemove', this.onTM); el.removeEventListener('mouseup', this.onTE);
@@ -301,7 +312,7 @@ export class Race {
     this.setT('hud-score', this.score); this.setT('hud-combo', this.combo > 1 ? `x${this.combo}` : '');
     const sb = $('shock-btn'); sb.style.setProperty('--fill', Math.min(1, this.shock) * 100 + '%'); sb.classList.toggle('ready', this.shock >= 1);
   }
-  flash(color) { if (!this.kam.film) return; const f = $('flash'); f.style.background = `radial-gradient(ellipse at center, transparent 42%, ${color} 115%)`; // yalnız kenarlar parlar, yol hep görünür
+  flash(color) { if (!this.kam.film) return; const f = $('flash'); if (this.engine.aspect < 1) color = color.replace(/[\d.]+\)$/, a => Math.min(parseFloat(a), 0.55) + ')'); f.style.background = `radial-gradient(ellipse at center, transparent 42%, ${color} 115%)`; // yalnız kenarlar parlar, yol hep görünür
     f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
   // büyük yazı ile küçük yazı üst üste binmez: büyük yazı varken küçük olan bir satır aşağıda durur
   banner(txt, tur = '', alt = '') { const el = $('banner'), p = $('pop'); el.textContent = txt; if (alt) { const s = document.createElement('small'); s.textContent = alt; el.appendChild(s); p.classList.remove('go'); } else if (performance.now() - (this.popT || -1e9) < 900) p.classList.add('alta'); else p.classList.remove('go'); /* eski yazı yeniden belirmez */ el.className = 'banner ' + tur; void el.offsetWidth; el.classList.add('go'); this.bantT = performance.now(); }
