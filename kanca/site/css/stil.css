@@ -28,11 +28,11 @@ main{min-height:100%}
 .perde{position:relative;height:min(72svh,640px);min-height:430px;overflow:hidden;background:#150409}
 .sahne,.sahne canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .sahne img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.perde::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,rgba(33,7,15,.82) 62%,var(--gece));pointer-events:none}
+.perde::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,rgba(33,7,15,.72) 40%,rgba(33,7,15,.86) 62%,var(--gece));pointer-events:none}
 .perde header{position:absolute;inset:0 0 auto;padding:calc(12px + env(safe-area-inset-top)) 18px 26px;background:linear-gradient(rgba(33,7,15,.75),transparent);z-index:2}
 .marka{font-size:26px}
 .kunye{position:absolute;inset:auto 0 0;padding:0 18px 20px;z-index:2;display:grid;gap:8px}
-.kunye h1{font-size:clamp(44px,14vw,64px);text-transform:none;text-wrap:balance}
+.kunye h1{text-shadow:0 0 16px rgba(33,7,15,.75),0 2px 5px rgba(33,7,15,.7);font-size:clamp(44px,14vw,64px);text-transform:none;text-wrap:balance}
 .kunye p{font-size:18px;color:var(--krem);max-width:34ch}.kunye .sira{margin-top:6px}.kunye .ana{min-width:128px}
 .yan{display:grid;gap:34px;padding:0 0 calc(28px + env(safe-area-inset-bottom))}
 .yan>section:not(.yazihane),.yan>footer{padding-inline:18px}
