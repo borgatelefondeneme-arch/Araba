@@ -160,6 +160,7 @@ function arabaAl(car) {
   const f = gtab, it = preview[f] !== undefined && ITEMS[f]?.find(i => i.id === preview[f]); if (it) showTry(car, f, it, true); // denenen parça ekranda kalır
 }
 function showTry(car, field, it, owned) {
+  requestAnimationFrame(() => document.querySelector('#g-body .item.on')?.scrollIntoView({ block: 'nearest' })); // satın alma çubuğu açılınca seçili kart örtülmez
   const t = $('g-try'); t.classList.remove('hidden'); t.innerHTML = '';
   const cancel = document.createElement('button'); cancel.className = 'btn'; cancel.textContent = 'Vazgeç';
   cancel.onclick = () => { preview = boyaKal(car, owned); renderGarage(); };

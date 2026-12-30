@@ -141,7 +141,7 @@ void RE_Direct_TK( const in IncidentLight dl, const in vec3 gp, const in vec3 N,
 const REFL = (str, blur) => `
   if ( uRefOn > 0. ) { vec4 rp = uRefM * vec4( vWP, 1. ); vec2 ru = rp.xy / rp.w; vec3 nw = ( vec4( normal, 0. ) * viewMatrix ).xyz; ru += nw.xz * vec2( .10, .16 ); float lod = ${blur};
     vec3 rc = ( texture2DLodEXT( uRef, ru, lod ).rgb * 2. + texture2DLodEXT( uRef, ru + vec2( 0., .006 + lod * .006 ), lod ).rgb + texture2DLodEXT( uRef, ru - vec2( 0., .006 + lod * .006 ), lod ).rgb ) * .25;
-    rc = min( rc, vec3( 3. ) ); float fr = .05 + .95 * pow( 1. - saturate( dot( normal, geometryViewDir ) ), 4. ); reflectedLight.indirectSpecular = mix( reflectedLight.indirectSpecular, rc * fr, uRefOn * ${str} ); }`.replace(/texture2DLodEXT/g, 'textureLod');
+    rc = min( rc, vec3( 1.5 ) ); float fr = .05 + .95 * pow( 1. - saturate( dot( normal, geometryViewDir ) ), 4. ); reflectedLight.indirectSpecular = mix( reflectedLight.indirectSpecular, rc * fr, uRefOn * ${str} ); }`.replace(/texture2DLodEXT/g, 'textureLod');
 // sokak lambaları (40 m arayla, iki yanda) ve far havuzu: ek ışık nesnesi olmadan
 const LIGHTS = `
   #if defined( TK_LAMP ) && ! defined( TK_FINE )

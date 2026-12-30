@@ -120,7 +120,7 @@ export class World {
     // yol
     const rt = roadTextures(L, theme), RL = 600;
     for (const t of [rt.map, rt.normal, rt.rough]) if (t) t.repeat.set(1, RL / ROAD.texLen);
-    const road = this.road = new THREE.Mesh(new THREE.PlaneGeometry(ROAD.halfWidth * 2, RL), new THREE.MeshStandardMaterial({
+    const road = this.road = new THREE.Mesh(new THREE.PlaneGeometry(ROAD.halfWidth * 2, RL, 2, 60), new THREE.MeshStandardMaterial({ // küçük parçalar: tek dev üçgende derinlik hassasiyeti bozulup neon ve gölge kesiliyordu
       map: rt.map, normalMap: q.lite ? null : rt.normal, roughnessMap: q.fx ? rt.rough : null, normalScale: new THREE.Vector2(0.9, 0.9), roughness: theme === 'city' ? 0.55 : 1, metalness: 0 })); if (q.lite && theme === 'city') { road.material.emissive.set(0xffffff); road.material.emissiveMap = rt.map; road.material.emissiveIntensity = 0.13; } /* düşük kalitede gece yolu ve çizgiler seçilsin */ patch(road.material, 'road', theme, q); if (!q.fx) { rt.map.anisotropy = q.lite ? 2 : 4; if (rt.normal) rt.normal.anisotropy = 2; }
     road.rotation.x = -Math.PI / 2; road.position.y = 0.01; road.receiveShadow = true; scene.add(road); this.roadLen = RL;
     // kaldırım taşı (bordür)
