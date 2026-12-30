@@ -339,8 +339,6 @@
           "duygu": "kirgin",
           "cekim": "gogus",
           "soz": "Başka çocukluk resmim yok benim.",
-          "nesne": "cizim:18f6sdp",
-          "nesneYer": "on",
           "muzik": "sus",
           "kz": [0.06, 0.47, 0.97, 1.4, 1.64]
         },
@@ -475,7 +473,7 @@
         {
           "t": "esya",
           "mekan": "cizim:kuurfj",
-          "esya": "cekmece",
+          "esya": "cekmece", "foto": {"yuz": "kız çocuk", "eski": true, "kimin": "Nihal", "hal": "goz"},
           "kim": "Nihal",
           "soz": "Saat elinizden düştü. Öyle diyeceksiniz, tamam mı?",
           "muzik": "gerilim",
@@ -515,14 +513,11 @@
           "kz": [0.07, 1.26, 1.7, 2.08, 3.33, 3.47, 3.61]
         },
         {
-          "t": "soz",
+          "t": "esya",
           "mekan": "cizim:kuurfj",
           "kim": "Nihal",
-          "duygu": "sakin",
-          "cekim": "gogus",
           "soz": "Müşterinin saati. Düştü, kırıldı işte.",
-          "nesne": "cizim:18f6sdp",
-          "nesneYer": "on",
+          "esya": "cizim:18f6sdp",
           "muzik": "gizem",
           "kz": [0.06, 0.67, 1.69, 2.05, 2.39]
         },

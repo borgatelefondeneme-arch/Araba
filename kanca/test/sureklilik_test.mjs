@@ -117,6 +117,12 @@ const y26 = await p.evaluate(async () => {
   return [a.yirtYazi, b.esya + '|' + b.yazi + '|' + (b.yuz || ''), c.foto && c.foto.yuz, e.esya + '|' + e.yuz, f.esya + '|' + (f.yirtYazi || ''), g.foto && g.foto.yuz, h.esya + '|' + h.yuz + '|' + h.yirtik + '|' + h.soz, onceki.yirtYazi];
 });
 const Y26 = ['Selin, yüzüğü aldım. Yüzüğü Galip Bey getirdi.', 'yaziyakin|Yüzüğü Galip Bey getirdi.|', 'Emre', 'foto|Emre', 'yirtma|', 'Emre', 'foto|Emre|sol|Yarısı sende kaldı.', 'Her ay para yolladım']; bak('yırtılan kâğıt, izlenen mektup ya da fotoğraftır ' + JSON.stringify(y26), JSON.stringify(y26) === JSON.stringify(Y26));
+/* 27. tur, Nermin: çekmeceye saklanan fotoğraf çekmecede görünür, yırtılmış ya da sözü edilmemiş fotoğraf görünmez */
+const n27 = await p.evaluate(async () => {
+  const I = K.oda._istem, d = await (await fetch('vitrin/kurulmadan-oten-saat.json')).json(), dene = (yol, P, sor) => { const b = { planlar: P, son: { soru: 'x', a: { etiket: 'a' }, b: { etiket: 'b' } } }; I.fotoEsle({ ...d, ...sor }, b, yol); const c = b.planlar.find(p => p.esya === 'cekmece'); return c.foto ? c.foto.yuz + '|' + c.foto.hal : '-'; }, C = (soz, ek) => ({ t: 'esya', esya: 'cekmece', mekan: 'saatci', kim: 'Nihal', soz, ...ek }), S = soz => ({ t: 'soz', kim: 'Sinan', soz, mekan: 'saatci' });
+  return [dene('1b', [C('Saat elinizden düştü.'), S('Tamam.')]), dene('1a', [C('Saat elinizden düştü.'), S('Tamam.')]), dene('1a', [S('Fotoğrafı nereye koydun?'), C('Buraya.')]), dene('1b', [{ t: 'esya', esya: 'yirtma', kim: 'Nihal', yuz: 'Nihal', yirtilan: 'foto', mekan: 'saatci', soz: 'Bitti.' }, C('Fotoğraf yok artık.')]), dene('1b', [C('Saat düştü.')], { foto: undefined }), dene('1b', [C('Düştü.', { elle: true })])];
+});
+const N27 = ['kız çocuk|goz', '-', 'kız çocuk|goz', '-', '-', '-']; bak('çekmecede saklanan fotoğraf görünür ' + JSON.stringify(n27), JSON.stringify(n27) === JSON.stringify(N27));
 /* 26. tur, Murat: ateşe yarısı giren fotoğraf ateşten yarım çıkar; mum ışığında açılan bölüm mumla aydınlanır; uzun sözcük telefona sığar */
 const m26 = await p.evaluate(async () => {
   const I = K.oda._istem, d = await (await fetch('vitrin/kurulmadan-oten-saat.json')).json(), k = 'cizim:t3'; d.cizimler[k] = { ad: 'Fotoğraf ateşten çekiliyor', tarif: "Nihal'in eli fotoğrafı sobanın alevinden çekiyor, köşesi yanmış", yer: 'olay', foto: { yuz: 'kız çocuk', eski: true, kimin: 'Nihal', hal: 'goz' } };
