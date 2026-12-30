@@ -110,7 +110,7 @@ function prepare(key, scene) {
     const fix = (m) => {
       const n = (m.name || '').toLowerCase();
       if (meta.concept && m.transmission > 0) { // pahalı iletim (transmission) yerine hafif cam
-        return new THREE.MeshPhysicalMaterial({ name: m.name, color: 0x101820, roughness: 0.02, metalness: 0, transparent: true, opacity: 0.4, clearcoat: 1, envMapIntensity: 1.5, side: THREE.DoubleSide });
+        return new THREE.MeshPhysicalMaterial({ name: m.name, color: 0x101820, roughness: 0.02, metalness: 0, transparent: true, opacity: 0.55, clearcoat: 1, envMapIntensity: 1.5, side: THREE.DoubleSide });
       }
       if (n.includes('body_pbr')) { // cilalı otomobil boyası görünümü
         return new THREE.MeshPhysicalMaterial({ name: m.name, map: m.map, normalMap: m.normalMap, roughnessMap: m.roughnessMap, metalnessMap: m.metalnessMap, roughness: 1, metalness: 1, side: m.side, clearcoat: 0.9, clearcoatRoughness: 0.06, envMapIntensity: 1.1 });
@@ -120,6 +120,7 @@ function prepare(key, scene) {
     };
     o.material = Array.isArray(o.material) ? o.material.map(fix) : fix(o.material);
   });
+  if (key === 'concept-race') inner.add(kabin());
   outer.updateMatrixWorld(true);
   // tekerlekler: dönme ekseni = arabanın yan ekseni (dış uzayda +x), her tekerleğin ebeveyn uzayına çevrilir
   const wheels = [];
@@ -173,6 +174,13 @@ function detectPaint(scene) {
 }
 
 // Belirli renk için boyanmış malzeme seti
+// yarış modelinde iç mekân yok: camdan boş kabuk görünmesin diye koyu taban, panel ve koltuklar
+function kabin() {
+  const k = (w, h, l, x, y, z) => { const g = new THREE.BoxGeometry(w, h, l).toNonIndexed(); g.translate(x, y, -z); return g; };
+  const L = [k(1.6, 0.6, 2.45, 0, 0.5, 0.12), k(1.4, 0.1, 0.4, 0, 0.83, -0.82), k(1.3, 0.12, 0.5, 0, 0.86, 1.12)];
+  for (const x of [-0.4, 0.4]) L.push(k(0.5, 0.2, 0.17, x, 0.88, 0.3), k(0.26, 0.12, 0.11, x, 1.0, 0.34), k(0.5, 0.05, 0.5, x, 0.81, 0));
+  const m = new THREE.Mesh(mergeGeometries(L, false), new THREE.MeshStandardMaterial({ name: 'Kabin', color: 0x1c2028, roughness: 0.75, metalness: 0.1 })); m.castShadow = false; m.receiveShadow = true; return m;
+}
 const paintCache = new Map();
 function paintedMaterials(tpl, color) {
   const key = tpl.userData.key + color;

@@ -69,8 +69,8 @@ export class Kamera {
     return { p: [lerp(r.x, c.p[0], k) + Math.sin(a) * R, lerp(0.8, c.p[1], k ** 1.4), Math.cos(a) * R], l: [lerp(r.x, c.l[0], k), lerp(h * 0.55, c.l[1], k), lerp(por ? 0 : -1.2, c.l[2], por ? k ** 4 : k * k)], fov: lerp(por ? 66 : 54, c.fov, k) };
   }
   bitis(dt, por) { // bitiş: kamera çizginin ilerisinde yerde bekler, araba üstüne gelir, sonra önünde döner; birinciye yaklaşır
-    const r = this.r, b = this.bit, h = clamp(r.car.userData.height || 1.4, 1.2, 3.2), g = this.pay; b.t += dt; const q = r.place === 1 || r.mode === 'police' ? io(seg(b.t, 0.7, 2)) : 0, near = (por ? 9.6 : 5.6) * g * (1 - (por ? 0.08 : 0.2) * q), z = Math.max(b.z + (g - 1) * 6 - r.dist, near), k = io(seg(z, near + 6, near)), a = (por ? 12 + 18 * k + Math.min(10, Math.max(0, b.t - 1) * 5) : 18 + 26 * k + Math.min(20, Math.max(0, b.t - 1) * 8)) * D2R * b.s;
-    return { p: [r.x + Math.sin(a) * z, 0.55 + (0.75 - 0.35 * q) * k + h * 0.1, -Math.cos(a) * z], l: [r.x, h * 0.55 + (por ? 0.5 : 0.25), 0], fov: (por ? 60 : 47) - 3 * q };
+    const r = this.r, b = this.bit, h = clamp(r.car.userData.height || 1.4, 1.2, 3.2), g = this.pay; b.t += dt; const q = r.place === 1 || r.mode === 'police' ? io(seg(b.t, 0.7, 2)) : 0, near = (por ? 9.6 : 5.6) * g * (1 - (por ? 0.08 : 0.09) * q), z = Math.max(b.z + (g - 1) * 6 - r.dist, near), k = io(seg(z, near + 6, near)), a = (por ? 12 + 18 * k + Math.min(10, Math.max(0, b.t - 1) * 5) : 18 + 26 * k + Math.min(20, Math.max(0, b.t - 1) * 8)) * D2R * b.s;
+    return { p: [r.x + Math.sin(a) * z, 0.55 + (0.75 - 0.35 * q) * k + h * 0.1, -Math.cos(a) * z], l: [r.x, h * 0.55 + (por ? 0.5 : 0.25 - 0.17 * q), 0], fov: (por ? 60 : 47) - 3 * q };
   }
   sonra(dt, por) { // kaza / yakalanma: arabanın çevresinde yavaş dönüş
     const c = this.takip(0, por), r = this.r; this.son += dt; const k = io(seg(this.son, 0, 1.8)), a = 62 * D2R * k * this.side, R = lerp(c.p[2], (por ? 11 : 7.2) * clamp(this.pay, 1, 1.35), k);

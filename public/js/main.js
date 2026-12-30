@@ -89,7 +89,7 @@ function renderGarage(highlight) {
     else { b.textContent = 'Bu arabayı seç'; b.classList.add('primary'); b.onclick = () => { save.car = car.id; persist(); sfx.buy(); renderGarage(); }; }
   } else {
     b.innerHTML = `Satın al: ${costHtml(car.price)}${eksik(car.price)}`; b.classList.add('primary'); b.disabled = !canPay(car.price);
-    b.onclick = () => { if (!canPay(car.price)) return; pay(car.price); save.owned[car.id] = true; save.car = car.id; persist(); sfx.buy(); toast(`${car.name} senin! 🎉`); renderGarage(); { const f = gtab, it = preview[f] !== undefined && ITEMS[f]?.find(i => i.id === preview[f]); if (it) showTry(car, f, it, true); } }; // denenen parça varsa alttaki düğme de yenilenir
+    b.onclick = () => arabaAl(car);
   }
   act.appendChild(b);
   // sekmeler
@@ -150,17 +150,22 @@ function renderGarage(highlight) {
   if (!preview || !Object.keys(preview).length) $('g-try').classList.add('hidden');
   wallet();
 }
+function arabaAl(car) {
+  if (!canPay(car.price)) return; pay(car.price); save.owned[car.id] = true; save.car = car.id; persist(); sfx.buy(); toast(`${car.name} senin! 🎉`); renderGarage();
+  const f = gtab, it = preview[f] !== undefined && ITEMS[f]?.find(i => i.id === preview[f]); if (it) showTry(car, f, it, true); // denenen parça ekranda kalır
+}
 function showTry(car, field, it, owned) {
   const t = $('g-try'); t.classList.remove('hidden'); t.innerHTML = '';
   const cancel = document.createElement('button'); cancel.className = 'btn'; cancel.textContent = 'Vazgeç';
   cancel.onclick = () => { preview = {}; renderGarage(); };
   const buy = document.createElement('button'); buy.className = 'btn primary';
   const has = itemOwned(field, it);
-  if (!owned) { buy.textContent = 'Önce arabayı satın al'; buy.disabled = true; }
+  if (!owned) { buy.innerHTML = `Önce arabayı al: ${costHtml(car.price)}${eksik(car.price)}`; buy.disabled = !canPay(car.price); }
   else if (has) { buy.textContent = 'Uygula'; }
   else { buy.innerHTML = `Satın al ★ ${it.price}${eksik({ stars: it.price })}`; buy.disabled = save.stars < it.price; }
   if (owned) { const s = document.createElement('small'); s.className = 'secili'; s.textContent = it.name; buy.prepend(s); }
   buy.onclick = () => {
+    if (!owned) return arabaAl(car);
     if (!has) { if (save.stars < it.price) return; pay({ stars: it.price }); save.items[field + ':' + it.id] = true; }
     (save.custom[car.id] ||= {})[field] = it.id; persist(); preview = {}; sfx.buy(); toast(`${it.name} takıldı! ✨`); renderGarage(field);
   };
@@ -245,7 +250,7 @@ function raceEnded(r) {
   $('r-body').innerHTML = `<div class="reward"><span><b class="ic star">★</b><b data-say="${r.stars + bonusStars}"></b></span><span><b class="ic dia">◆</b><b data-say="${r.diamonds + bonusDia}"></b></span></div>
     <p class="muted olc"><span>Puan: <b>${r.score}</b></span><span>Kıl payı: <b>${r.nearMisses}</b></span><span>${r.success ? `Süre: <b>${r.time.toFixed(1)} sn</b>` : `Yol: <b>%${Math.round(r.dist / l.length * 100)}</b>`}</span></p>
     ${r.standings ? `<ul class="results">${r.standings.map(x => `<li class="${x.me ? 'me' : ''}"><span>${x.place}. ${x.name}</span><span>${x.place === 1 ? '🏆' : x.place === 2 ? '🥈' : x.place === 3 ? '🥉' : ''}</span></li>`).join('')}</ul>` : ''}
-    ${r.success && l.n === LEVELS.length && r.place === 1 ? '<p class="hint">Köyden Gece Şehri\'ne bütün rakipleri geçtin. Sen bir şampiyonsun! 🎉</p>' : ''}${r.success && r.rating < 3 ? `<p class="hint">${r.mode === 'race' ? '3 yıldız için birinci ol!' : r.mode === 'police' ? '3 yıldız için hiç can kaybetme! ❤️❤️❤️' : '3 yıldız için yıldızların %70\'ini topla ve hiç çarpma!'}</p>` : ''}${!r.success ? `<p class="hint">${r.dist / l.length > 0.7 ? 'Çok az kalmıştı! Bir daha dene 💪' : r.caught ? 'İpucu: Polis yaklaşınca nitroya bas, sıkışırsan şok dalgası at.' : 'İpucu: Engele varmadan şerit değiştir; şok dalgası önünü açar.'}</p>` : ''}`;
+    ${r.success && l.n === LEVELS.length && r.place === 1 ? '<p class="hint">Köyden Gece Şehri\'ne bütün rakipleri geçtin. Sen bir şampiyonsun! 🎉</p>' : ''}${r.success && r.rating < 3 ? `<p class="hint">${r.mode === 'race' ? (r.foto?.onde ? `📸 ${r.foto.ad} ${r.foto.s.toFixed(1).replace('.', ',')} sn farkla geçti! Nitronu sona sakla 🔥` : '3 yıldız için birinci ol!') : r.mode === 'police' ? '3 yıldız için hiç can kaybetme! ❤️❤️❤️' : '3 yıldız için yıldızların %70\'ini topla ve hiç çarpma!'}</p>` : ''}${!r.success ? `<p class="hint">${r.dist / l.length > 0.7 ? 'Çok az kalmıştı! Bir daha dene 💪' : r.caught ? '🔥 Polis yaklaşınca NİTRO! Sıkışırsan 💥 ŞOK!' : '💥 ŞOK önünü açar! Engele varmadan yana kaç.'}</p>` : ''}`;
   const btns = $('r-buttons'); btns.innerHTML = '';
   const B = (t, cls, f) => { const b = document.createElement('button'); b.className = 'btn ' + cls; b.textContent = t; b.onclick = () => { sfx.click(); f(); }; btns.appendChild(b); };
   B('Harita', '', () => exitRace('map'));

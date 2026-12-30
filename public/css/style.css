@@ -344,3 +344,9 @@ body.adgoster #ipucu { bottom: calc(196px + var(--safe-b)); }
 .shock { font-size: .82rem; opacity: .85; } .shock.ready { opacity: 1; }
 .node .nstars i { color: #3b4663; text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px rgba(255,255,255,.8); } .node .nstars i.on { text-shadow: 0 0 6px rgba(255,200,0,.8), 0 1px 0 #7a4a00; }
 .upg .btn.primary { background: linear-gradient(180deg, #e65c00, #c44200); }
+
+/* --- 5. tur --- */
+.marker.rakip { width: 13px; height: 13px; border: 2px solid #fff; box-shadow: 0 0 3px rgba(0,0,0,.7); }
+body:has(#ipucu.on) #hud-arka { opacity: 0; transition: none; }
+@media (orientation: portrait) { .hearts { top: calc(77px + var(--safe-t)); } .hud-score { top: calc(110px + var(--safe-t)) !important; } }
+#r-body .hint { color: #fff; font-size: 1.08rem; font-weight: 700; }

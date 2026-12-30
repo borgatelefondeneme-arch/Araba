@@ -218,7 +218,7 @@ export class World {
       P('power-pole', 9.6, z0 - 20, 9.5, 0);
     } else if (th === 'forest') {
       scatter(['grass-clump'], Math.round(16 * this.engine.quality.grass), 7, 16);
-      scatter(['pine-tree', 'spruce-tree', 'pine-tree', 'birch-tree', 'autumn-tree'], Math.round(22 * q), 9.5, 85);
+      scatter(['pine-tree', 'spruce-tree', 'pine-tree', 'birch-tree', 'autumn-tree'], Math.round(22 * q * (this.engine.quality.lite ? 1.5 : 1)), 9.5, this.engine.quality.lite ? 60 : 85);
       scatter(['tree-stump', 'small-rock-set', 'boulder-rock-set', 'bush'], Math.round(5 * q), 8, 30);
       if (r() < 0.12) house(['log-cabin'], 20, 34, 6.5);
     } else if (th === 'desert') {
