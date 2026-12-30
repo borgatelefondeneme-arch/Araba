@@ -145,4 +145,28 @@ const m26 = await p.evaluate(async () => {
 const M26 = ['sag-yanik', 'sag-yanik', 'mum mum', 'kara kara', 'kara kara', 'acik acik kara', 'mum mum', 'acik acik']; bak('yarım fotoğraf yarım kalır, mum ışığı sürer ' + JSON.stringify(m26), JSON.stringify(m26) === JSON.stringify(M26));
 const kd = await p.evaluate(() => { const S = d => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280"><path id="yazi" d="${d}" stroke="#222" stroke-width="50"/></svg>`, y = d => { const m = K.oda._istem.yaziDegis(S(d).replace('id="yazi"', 'id="yaziYol"'), 'Rıza, 1 telefon'); return /id="yaziYol" d="([^"]+)"/.exec(m)[1] + '|' + /font-size="(\d+)"/.exec(m)[1]; }; return [y('M380 900 L710 860'), y('M200 900 L560 880')]; });
 bak('olay resmindeki yazı telefon kadrajında kalır ' + JSON.stringify(kd), / 61\d \d+\|50$/.test(kd[0]) && kd[1].startsWith('M200 900 L560 880'));
+/* 28. tur, Elif: önceki bölümde okunan mektup yırtılırken yazısı üstünde durur. Zeynep: "Al montumu" denince mont verilen kişide kalır */
+const m28 = await p.evaluate(() => {
+  const o = K.oda, I = o._istem, kadro = [{ ad: 'Yusuf', oyuncu: 'e_mavi', rol: '' }, { ad: 'Zeliha', oyuncu: 'k_gelin', rol: '' }, { ad: 'Serkan', oyuncu: 'e_damat', rol: '' }], yeni = () => ({ id: 'd', baslik: 'D', kadro, bolumler: {}, secimler: {}, cizimler: {} });
+  const kur = (d, yol, l) => { const b = { planlar: [], son: { soru: 'x', a: {}, b: {} } }; for (const v of l) { const q = o.planTemiz(v, d, b.planlar[b.planlar.length - 1]); if (q) for (const z of I.okuGoster(d, b, q, yol)) { b.planlar.push(z); I.yaziEsle(d, b, yol, true); } } I.yaziEsle(d, b, yol); d.bolumler[yol] = b; return b.planlar; };
+  const soz = (kim, s, ek) => ({ t: 'soz', kim, soz: s, cekim: 'gogus', mekan: 'koy', duygu: 'sakin', ...ek });
+  const a = yeni(); kur(a, '1', [soz('Zeliha', 'Bu ne?'), { t: 'esya', esya: 'mektup', yazi: 'Kilidi bu akşam senin için açtım.', mekan: 'koy' }, soz('Zeliha', 'Kim yazdı bunu?')]); const y = kur(a, '1a', [soz('Zeliha', 'Ver onu bana.'), { t: 'esya', esya: 'yirtma', mekan: 'koy', kim: 'Serkan', soz: 'Bitti bu iş, yürü arabaya.' }, soz('Zeliha', 'Ne yaptın?')])[1];
+  const mt = (l, i) => { const d = yeni(); return kur(d, '1', l).map(p => `${p.t}:${p.esya || p.kim}:${(p.kh || {}).Zeliha || '-'}${(p.kh || {}).Yusuf ? '!' : ''}`).slice(i).join(' '); };
+  const m = mt([soz('Yusuf', 'Al montumu. Bin arkaya, abim geliyor.', { karsi: 'Zeliha', cekim: 'omuz' }), { t: 'esya', esya: 'omuzael', mekan: 'koy' }, soz('Serkan', 'Dur orada!'), soz('Zeliha', 'Sağ ol.', { mekan: 'araba' })], 0);
+  const n = ['Montumu aldın mı?', 'Montumu ver bana.', 'Montumun cebinden al.', 'Giyme o montu.'].map(s => mt([soz('Yusuf', s, { karsi: 'Zeliha', cekim: 'omuz' }), soz('Zeliha', 'Peki.')], 1)).join(' ');
+  const d = yeni(); kur(d, '1', [soz('Yusuf', 'Şu ceketi giy, donacaksın.', { karsi: 'Zeliha', cekim: 'omuz' }), soz('Zeliha', 'Peki.')]); const s1 = kur(d, '1a', [soz('Zeliha', 'Isındım.')])[0].kh, s2 = kur(d, '1b', [soz('Zeliha', 'Eve geldik.', { mekan: 'mutfak' })])[0].kh;
+  return [y.esya, y.yirtYazi || '', y.yuz || '', m, n, JSON.stringify([s1, s2])];
+});
+bak('önceki bölümün mektubu yazısıyla yırtılır, eller sözü söyleyenindir ' + JSON.stringify(m28.slice(0, 3)), m28[0] === 'yirtma' && m28[1] === 'Kilidi bu akşam senin için açtım.' && m28[2] === 'Serkan');
+bak('verilen mont verilen kişide kalır ' + JSON.stringify(m28.slice(3)), m28[3] === 'soz:Yusuf:- bakis:Zeliha:mont soz:Serkan:mont soz:Zeliha:mont' && m28[4] === 'soz:Zeliha:- soz:Zeliha:- soz:Zeliha:- soz:Zeliha:-' && m28[5] === '[{"Zeliha":"mont"},null]');
+const m29 = await p.evaluate(() => {
+  const I = K.oda._istem, kadro = [{ ad: 'Yusuf', oyuncu: 'e_mavi', rol: '' }, { ad: 'Zeliha', oyuncu: 'k_gelin', rol: '' }], C = { 'cizim:yol': { ad: 'Karlı köy yolu', tarif: 'dağ yolu, tipi', yer: 'mekan', kod: 'cizim:yol' }, 'cizim:kab': { ad: 'Kar küreme kabini', tarif: 'camında tipi', yer: 'mekan', kod: 'cizim:kab' } };
+  const cam = (l, ek = {}) => { const b = { planlar: l.map(m => ({ t: 'soz', kim: 'Zeliha', soz: 'Peki.', cekim: 'gogus', mekan: m, duygu: 'sakin' })), son: { soru: 'x', a: {}, b: {} } }, d = { id: 'd', baslik: 'D', kadro, bolumler: { 1: b }, secimler: {}, cizimler: C, ...ek }; I.yaziEsle(d, b, '1'); return b.planlar.map(p => p.cam || '-').join(' '); };
+  const c = [cam(['koy', 'araba']), cam(['cadde', 'araba']), cam(['araba', 'araba', 'cizim:yol']), cam(['koy', 'araba', 'mahalle', 'araba']), cam(['mutfak', 'araba']), cam(['mutfak', 'araba'], { ozet: 'Dağ köyünde tipi başlar.' })];
+  const d = { baslik: 'D', kadro, bolumler: {}, cizimler: {} }, ist = n => { const q = I.istemCizim(d, n); return typeof q === 'string' ? q : JSON.stringify(q); };
+  const h = [ist({ ad: 'Telsiz', tarif: 'eski el telsizi', kod: 'cizim:t', yer: 'masa' }), ist({ ad: 'Bardak devriliyor', tarif: 'çay bardağı masada devriliyor', kod: 'cizim:b', yer: 'olay' }), ist({ ad: 'Çığ iniyor', tarif: 'yamaçtan çığ iniyor', kod: 'cizim:c', yer: 'olay' })].map(s => /uçuşan (kar|tane)/.test(s));
+  return [c, h];
+});
+bak('arabanın camında hikâyenin geçtiği yer görünür ' + JSON.stringify(m29[0]), m29[0].join('|') === '- koy|- -|cizim:yol cizim:yol -|- koy - -|- -|- koy');
+bak('eşyaya kar yağdırılmaz, çığ sahnesine karışılmaz ' + JSON.stringify(m29[1]), JSON.stringify(m29[1]) === '[true,true,false]');
 await t.kapat(); process.exit(kotu);

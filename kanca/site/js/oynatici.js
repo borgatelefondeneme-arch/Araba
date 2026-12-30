@@ -12,7 +12,7 @@
     const rolKisa = r => { const k = String(r || '').split(/[.;]/)[0].trim(); return k.length > 40 ? k.slice(0, 38).replace(/\s\S*$/, '') + '…' : k; }; let ilkRol = null;
     let dizi, yol, bolum, i = -1, nesil = 0, durak = false, bas = performance.now() / 1000, donuk = 0, durT = 0, cizim = 0, konus = null, kon0 = 0, muzikSon = null, atla = null, kayit = false, sessizOku = false, isim = new Set(), isimT = 0, isimS = 3, isimAd = null, tekrar = false, gorunur = true;
     const saat = () => (durak ? durT : performance.now() / 1000) - donuk; K.konusma.saatKur(saat);
-    const bul = ad => dizi && K.oda.kisiBul(dizi, ad); bul.kadro = () => dizi && dizi.kadro;
+    const bul = ad => dizi && K.oda.kisiBul(dizi, ad); bul.kadro = () => dizi && dizi.kadro; bul.mesgul = () => K.oda.mesgul(dizi);
     /* hoparlördeki görüşme birkaç çekim sürüyorsa süre baştan başlamaz */
     const hat = p => p && p.t === 'esya' && p.esya === 'telefon' && K.sahne.telTur(p) === 'gorusme';
     const telSn = i => { const p = bolum.planlar[i]; if (!hat(p)) return 0; const l = bolum.planlar.slice(0, i), ilk = l.findIndex(q => hat(q) && q.kimden === p.kimden); return ilk < 0 ? 0 : l.slice(ilk).reduce((a, q) => a + planSure(q), 0); };
