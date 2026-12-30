@@ -143,6 +143,8 @@ function denetle(dosya) {
 const dosyalar = readdirSync(KOK).filter(f => f.endsWith('.json')).sort();
 if (!dosyalar.length) { console.error('HATA: vitrin boş'); process.exit(1); }
 dosyalar.forEach(denetle);
+/* her oyuncunun yüz ölçüsü ve altı ifadesi yerinde mi: ölçüsü olmayan oyuncu ekranda hiç görünmez */
+{ const KD = join(KOK, '..', 'kadro'), YZ = JSON.parse(readFileSync(join(KD, 'yuzler.json'), 'utf8')); for (const o of OYUNCU) { if (!YZ[o] || !YZ[o].sakin) { console.error('HATA: yüz ölçüsü yok', o); hata++; } for (const h of ['sakin', 'mutlu', 'ofkeli', 'uzgun', 'saskin', 'sinsi']) if (!existsSync(join(KD, `${o}_${h}.webp`))) { console.error('HATA: resim yok', o, h); hata++; } } }
 console.table(sayimlar);
 console.log(hata ? `${hata} hata` : `Tamam: ${dosyalar.length} dizi, ${sayimlar.length} bölüm`);
 process.exit(hata ? 1 : 0);
