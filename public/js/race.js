@@ -328,14 +328,14 @@ export class Race {
   // uçarken gelen iyi haberler inişi bekler: en güzel an kapanmaz
   sigdir(el) { el.style.fontSize = ''; const w = el.offsetWidth, m = innerWidth * 0.86; if (w > m) el.style.setProperty('font-size', parseFloat(getComputedStyle(el).fontSize) * m / w + 'px', 'important'); void el.offsetWidth; } // dar telefonda yazı kenardan taşmaz
   // yazı, savrulan aracın ters yanında (yatay) ya da daha yukarıda (dikey) durur
-  yazYan(s) { const el = $('pop'); if (this.kam.sinema || (!this.kam.film && s)) return; if (this.engine.aspect < 1 || !s) { el.classList.add('ust'); if (this.engine.aspect >= 1) el.style.setProperty('--vur', '1.06'); } else if (s) { el.style.left = 50 + s * (el.classList.contains('buz') ? 13 : 20) + '%'; el.style.setProperty('--vur', '1.06'); } }
+  yazYan(s) { const el = $('pop'); if (el.classList.contains('alta') || this.kam.sinema || (!this.kam.film && s)) return; if (this.engine.aspect < 1 || !s) { el.classList.add('ust'); if (this.engine.aspect >= 1) el.style.setProperty('--vur', '1.06'); } else if (s) { el.style.left = 50 + s * (el.classList.contains('buz') ? 13 : 20) + '%'; el.style.setProperty('--vur', '1.06'); } }
   popText(txt, tur = '', alt = '') {
     if (txt && this.bitSus && this.state === 'run' && tur !== 'kizil') return;
     if (tur === 'buz' && this.y > 0.8) tur = 'yan'; // havada atılan şokun haberi beklemez, küçük çıkar
     if (txt && tur !== 'kizil' && tur !== 'yan' && this.y > 0.8 && this.state === 'run') { this.havaPop = [txt, tur, alt]; return; }
     if (txt && !tur && this.popBuyuk && performance.now() - this.popT < 850) { if (!/^(HIZ|KUTU|SÜRT|DEVİR)/.test(txt)) this.sonraPop ||= [this.time + 0.8, txt, tur, alt]; return; } this.popBuyuk = !!txt && !!tur; // küçük haber, büyük anın yazısını silmez
     const el = $('pop'); el.style.left = ''; const var_ = this.bantAcik || (txt && this.time - (this.kardanT ?? -9) < 0.7); if (var_ && tur === 'kizil') $('banner').classList.remove('go'); el.textContent = txt; if (alt) { const s = document.createElement('small'); s.textContent = alt; el.appendChild(s); }
-    el.className = tur + (var_ && tur !== 'kizil' ? ' alta' : ''); this.sigdir(el); el.style.setProperty('--vur', Math.max(1.06, Math.min(2, innerWidth * 0.92 / Math.max(1, el.offsetWidth))).toFixed(2)); el.classList.add('go'); this.popT = performance.now();
+    el.className = tur + ((var_ && tur !== 'kizil') || (tur === 'yan' && this.y > 0.8 && this.engine.aspect >= 1) ? ' alta' : ''); this.sigdir(el); el.style.setProperty('--vur', Math.max(1.06, Math.min(2, innerWidth * 0.92 / Math.max(1, el.offsetWidth))).toFixed(2)); el.classList.add('go'); this.popT = performance.now();
   }
 
   // ---------- Güncelleme ----------
@@ -582,7 +582,7 @@ export class Race {
   }
   useShock() {
     if (this.state !== 'run' || this.shock < 1) return;
-    this.sokAtti = true; this.sokZ = this.time; $('pop').classList.remove('go'); this.sonraPop = this.havaPop = null; this.popBuyuk = false; this.shock = 0; this.ringT = 0.7; this.ring.visible = true; this.shake = 0.26; this.flash('rgba(128,216,255,0.3)'); sfx.shock?.() || sfx.crash();
+    this.sokAtti = true; this.sokZ = this.time; $('pop').classList.remove('go'); this.sonraPop = this.havaPop = null; this.popBuyuk = false; this.shock = 0; { const I = this._ip; if (I?.simdi && I.simdi !== 'sok') { I.simdi = null; I.t = this.time; } $('ipucu').classList.remove('on'); } this.ringT = 0.7; this.ring.visible = true; this.shake = 0.26; this.flash('rgba(128,216,255,0.3)'); sfx.shock?.() || sfx.crash();
     let n = 0, rn = 0;
     for (const e of this.track.active) {
       if (!e.alive || !(e.kind === 'obst' || e.kind === 'traffic' || e.kind === 'crates')) continue;
@@ -629,7 +629,7 @@ export class Race {
   gizle() {
     const c = this.camera.position, son = this.state === 'finish' || this.state === 'crashed', yan = this.kam.bit ? this.kam.bit.s : this.kam.side;
     for (const e of this.track.active) {
-      const o = e.obj; if (o && e.kind === 'ramp') { o.visible = !(this.kam.pf && -o.position.z < this.dist - 1); continue; } if (!o || e.collectT > 0 || e.kind === 'finish' || e.kind === 'boost') continue; const p = o.position, dx = Math.abs(p.x - c.x), dz = Math.abs(p.z - c.z), yer = -p.z - this.dist;
+      const o = e.obj; if (o && e.kind === 'ramp') { o.visible = !(this.kam.pf && -o.position.z < this.dist - 1); continue; } if (o && e.collectT > 0 && this.kam.pf) o.visible = false; /* önden bakışta toplanan yıldız arabayı örtmez */ if (!o || e.collectT > 0 || e.kind === 'finish' || e.kind === 'boost') continue; const p = o.position, dx = Math.abs(p.x - c.x), dz = Math.abs(p.z - c.z), yer = -p.z - this.dist;
       if (e.kind === 'obst' || e.kind === 'traffic' || e.kind === 'crates') o.visible = !(e.fly ? dx < (e.hw || 1) + 1.5 && dz < (e.hl || 1) + 2 && Math.abs(p.y + 0.8 - c.y) < 2.6 : dx < (e.hw || 1) + (this.kam.kp ? 0.12 : 0.75) && dz < (e.hl || 1) + (this.kam.kp ? 0.35 : 2.1)) && !(son && Math.abs(yer) < 7 && (p.x - this.x) * yan > 0.8) && !(this.state === 'run' && this.y > 0.6 && !e.fly && yer < -this.halfL - (e.hl || 1) * 0.6 && yer > -13 && Math.abs(p.x - this.x) < (e.hw || 1) + 1.6) && !(this.kam.pf && (yer < -3 || yer > this.halfL + 0.5) && yer > -46 && yer < this.kam.pf.D + 3 && Math.abs(p.x) < 6.5); // üstünden atlanan araç, inişte arabayı örtmez
       else o.visible = !(yer < 1 && p.distanceToSquared(c) < 18) && !(this.kam.pf && yer > -34 && yer < 28) && !(son && Math.abs(yer) < 14);
     }
@@ -653,7 +653,8 @@ export class Race {
   }
   makeRivals(list) {
     const names = ['Ali', 'Zeynep', 'Mert', 'Elif', 'Can', 'Defne', 'Emir', 'Ece'];
-    list.slice(0, 4).forEach((r, i) => {
+    list = list.slice(0, 4); const iri = (q) => q && /monster|fire/.test(q.model); if (iri(list[2])) { const j = [1, 0, 3].find(j => list[j] && !iri(list[j])); if (j !== undefined) [list[2], list[j]] = [list[j], list[2]]; } // dev araç oyuncunun tam önünde durmaz: sıra çekiminde arabayı, yarışta yolu kapatmaz
+    list.forEach((r, i) => {
       const car = buildCar(r.model, r.color, this.hafif()); this.scene.add(car); if (this.world.T.night) this.geceIsik(car);
       const renk = noktaRenk(r.color), lane = [0, 2, 1, 0][i], d = (this.level.n >= 33 ? [6, 6, 20, 34] : [6, 6, 14, 22])[i], nm = r.name || names[(this.level.n + i) % names.length];
       const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeLabel(nm, renk === '#1b2029' ? '#aeb8c6' : renk), depthTest: false, transparent: true })); label.scale.set(2.6, 0.65, 1); label.position.y = car.userData.height + 1.1; label.renderOrder = 10; label.layers.set(1); car.add(label);
@@ -746,7 +747,7 @@ export class Race {
       }
       // sollama (geçme) bonusu
       const ov = Math.sign(dz) || 1;
-      if (running && a.ov !== ov) { const yine = this.time - (a.gecT ?? -99) < 6; a.gecT = this.time; if (yine) this.yineT = this.time;
+      if (running && a.ov !== ov) { const yine = this.time - (a.gecT ?? -99) < (ov > 0 ? 2.5 : 6); a.gecT = this.time; if (yine) this.yineT = this.time;
         if (ov < 0 && !yine) { { const o = this.sonGec, L = o && this.time - o.t < 1.1 ? [...o.L.filter(q => q !== a.name), a.name] : [a.name]; this.sonGec = { t: this.time, L, txt: L.length > 1 ? `${L.slice(0, -1).join(', ')} ve ${L.at(-1)} geçildi · +${30 * L.length}` : `${a.name} geçildi · +30` }; } if (this.time - (a.degT ?? -9) > 1 && this.invT <= 0 && this.y < 1 && Math.abs(dx) < a.hw + this.gW + 0.9) this.nearMiss(Math.sign(dx)); else { this.addScore(30); this.kam.olay('gecis', Math.sign(dx)); } } } // haber, sıra yazısının altında tek kez çıkar
       a.ov = ov;
       const c = a.car; spinWheels(c, a.d); c.visible = dz > -60 && dz < 320 && (this.kam.dizi || (a === this.foto?.a && this.state === 'finish' && (this.kam.bit?.t ?? 9) < 1.35) || !this.kapatir(a.x, a.d, a)) && !this.perde(a.x, a.d, a, a) && !(running && this.y > 0.9 && dz < -a.hl && dz > -12 && Math.abs(dx) < a.hw + 1.7); c.position.set(a.x, 0, -a.d); this.etiket(a.label, c, a.hop ? 999 : dz);
