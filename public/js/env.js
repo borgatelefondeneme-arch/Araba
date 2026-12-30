@@ -124,11 +124,17 @@ export class PropInstancer {
     const meshes = t.parts.map(p => { const im = new THREE.InstancedMesh(p.geometry, p.material, cap); im.userData.shared = true; im.castShadow = !!Q.propShadows && name !== 'grass-clump' && name !== 'sunflower'; im.receiveShadow = true; im.frustumCulled = false; im.count = 0; this.scene.add(im); return { im, local: p.local }; });
     const set = { t, meshes, cap, n: 0 }; this.sets.set(name, set); return set;
   }
+  // yer dolunca kapasite büyür: karlı dağda ve geriye bakan çekimde ağaçlar eksik kalmasın
+  buyut(s) {
+    if (s.cap >= this.cap * 8) return false; const cap = s.cap * 2;
+    for (const mm of s.meshes) { const a = mm.im, b = new THREE.InstancedMesh(a.geometry, a.material, cap); b.instanceMatrix.array.set(a.instanceMatrix.array); b.userData = a.userData; b.castShadow = a.castShadow; b.receiveShadow = a.receiveShadow; b.frustumCulled = false; b.layers.mask = a.layers.mask; b.renderOrder = a.renderOrder; this.scene.remove(a); this.scene.add(b); a.dispose(); mm.im = b; }
+    s.cap = cap; return true;
+  }
   begin() { for (const s of this.sets.values()) s.n = 0; }
   mark() { for (const s of this.sets.values()) s.near = s.n; } // yakın örneklerin sayısı (yansımada yalnızca bunlar çizilir)
   limit(on) { for (const s of this.sets.values()) for (const mm of s.meshes) mm.im.count = on ? Math.min(s.n, s.near ?? s.n) : s.n; }
   add(name, x, y, z, height, ry = 0) {
-    const s = this.ensure(name); if (!s || s.n >= s.cap) return false;
+    const s = this.ensure(name); if (!s || (s.n >= s.cap && !this.buyut(s))) return false;
     const k = height / s.t.size.y;
     _q.setFromAxisAngle(_up, ry); _p.set(x, y, z); _s.set(k, k, k); _m.compose(_p, _q, _s);
     for (const mm of s.meshes) { _m2.multiplyMatrices(_m, mm.local); mm.im.setMatrixAt(s.n, _m2); }

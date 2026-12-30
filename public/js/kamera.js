@@ -35,7 +35,7 @@ export class Kamera {
     else if (ad === 'yakin') { this.kF.vur(-110); this.kR.vur(v * 0.7); this.kX.vur(-v * 13); this.kY.vur(-8); this.yavas(0.4, 0.42, 'yakin', 5); } // kıl payı: tam yanından geçerken yavaşlar
     else if (ad === 'gecis') { this.kF.vur(65); this.kR.vur(v * 0.35); }
     else if (ad === 'lider') { this.kF.vur(150); this.yavas(0.5, 0.3, 'lider', 8); }
-    else if (ad === 'sok') { this.kY.vur(15); this.kZ.vur(30); this.kF.vur(250); if (v > 0) { this.kL.vur(5); this.yavas(0.34, 0.6, 'sok', 6); } }
+    else if (ad === 'sok') { if (v > 0) this.cool = 0; this.kY.vur(15); this.kZ.vur(30); this.kF.vur(250); if (v > 0) { this.kL.vur(5); this.yavas(0.34, 0.6, 'sok', 6); } }
     else if (ad === 'kardan') { this.kF.vur(-150); this.kL.vur(21); this.kR.vur(v * 0.3); this.yavas(0.36, 0.6, 'kardan', 6); } // kardan adam göğe uçar, kamera başını kaldırır
     else if (ad === 'carpma') { this.kF.vur(-160); this.kZ.vur(-11); this.kY.vur(-6); this.kX.vur(v * 9); this.kR.vur(v * 0.8); this.cool = 0; this.yavas(0.3, 0.3, 'carpma', 3); }
     else if (ad === 'kutu') { this.kF.vur(75); this.kR.vur(v * 0.3); }
@@ -54,15 +54,15 @@ export class Kamera {
     const L = r.halfL || 2, boy = clamp((L - 2.2) * 1.2, 0, 2.4) + clamp(((r.car.userData.height || 1.4) - 1.75) * 1.1, 0, 1.6); // uzun ve yüksek araçta kamera geri çekilir
     const back = boy + (por ? 7.9 - 0.7 * sp : 6.7 - 0.7 * sp) - 0.9 * N + clamp(this.acc * 0.045, -0.7, 1), up = boy * 0.32 + h + (por ? 2.15 : 1.35) - (por ? 0.6 : 0.42) * sp - (por ? 0.75 : 0.5) * N; // yere yakın: hızlandıkça ve nitroda daha da alçalır
     const kan = r.kanatY ? (r.kanatY + 0.14) * (24 + back) / (24 + L * 0.8) : 0, lowUp = Math.max(0.75, 0.85 + r.y * 0.42), k = A * (por ? 0.7 : 0.85); // kan: kanadın üstünden yol görünsün
-    return { p: [lerp(this.x + this.kay, r.x + this.side * (por ? 1.5 : 2.1), k), lerp(Math.max(kan, up - Math.abs(this.yan) * (por ? 0.15 : 0.32)) + r.y * 0.6, lowUp, k), back - 0.3 * k - Math.abs(this.yan) * 0.4], l: [lerp(this.lx, r.x, k) + this.look + this.yan * 0.5, lerp((por ? 1.25 : 1.0) + r.y * 0.5, r.y * 0.8 + 0.8, k), lerp(-10, por ? -1.5 : -3.5, k)], fov: (por ? 74 + 6 * sp + 9 * N : 60 + 9 * sp + 13 * N) - 5 * this.T };
+    return { p: [lerp(this.x + this.kay, r.x + this.side * (por ? 1.7 : 3.3), k), lerp(Math.max(kan, up - Math.abs(this.yan) * (por ? 0.15 : 0.32)) + r.y * 0.6, lowUp, k), back - (por ? 0.3 : 0.8) * k - Math.abs(this.yan) * 0.4], l: [lerp(this.lx, r.x, k) + this.look + this.yan * 0.5, lerp((por ? 1.25 : 1.0) + r.y * 0.5, r.y * 0.8 + 0.8, k), lerp(-10, por ? -1.5 : -2.8, k)], fov: (por ? 74 + 6 * sp + 9 * N : 60 + 9 * sp + 13 * N) - 5 * this.T };
   }
   // kadraj payı: büyük araçta ve dar ekranda (tablet) kamera geri durur
   get pay() { const r = this.r, h = r.car.userData.height || 1.4, L = r.halfL || 2; return Math.max(1, L / 2.2, h / 1.75) * (r.engine.aspect < 1 ? 1 : clamp(1.9 / r.engine.aspect, 1, 1.35)); }
   giris(cd, por) { // geri sayım: tekerlek -> önden kahraman kare -> yandan süpürerek arkaya
     const r = this.r, h = clamp(r.car.userData.height || 1.4, 1.2, 3.2), L = r.halfL || 2, W = r.halfW || 0.95, g = this.pay;
-    if (cd > 2.72 && r.state === 'countdown') { const k = seg(cd, 3.2, 2.72), w = L * 0.6; return { p: [r.x + W + 1.5 * g, 0.42 + 0.1 * h, -w - 1.5 * g + 0.5 * k], l: [r.x + W * 0.6, 0.3 + h * 0.18, -w + 0.45], fov: por ? 58 : 44 }; } // ön tekerlek
+    if (cd > 2.62 && r.state === 'countdown') { const k = seg(cd, 3.2, 2.62), T = r.onTeker, m = T.r / 0.34; return { p: [r.x + W + (1.55 - 0.25 * k) * m, T.r * 1.05, T.z - (1.05 - 0.35 * k) * m], l: [r.x + W * 0.8, T.r * 1.12, T.z + 0.12 * m], fov: por ? 46 : 32 }; } // ön tekerlek: jant ekranı doldurur
     if (cd > 1.75) { // kovalamacada polisler arkada, çakarlar yanıyor
-      const pol = r.police.length > 0, k = io(seg(cd, r.state === 'wait' ? 3.6 : 2.72, 1.75)), w = r.state === 'wait' ? Math.sin(this.t * 0.5) : lerp(-1, 0.75, k), yuk = pol ? 0.25 + Math.max(0, h - 1.6) * 0.5 : 0.15 * k;
+      const pol = r.police.length > 0, k = io(seg(cd, r.state === 'wait' ? 3.6 : 2.62, 1.75)), w = r.state === 'wait' ? Math.sin(this.t * 0.5) : lerp(-1, 0.75, k), yuk = pol ? 0.25 + Math.max(0, h - 1.6) * 0.5 : 0.15 * k;
       return { p: [r.x + (pol ? 0.7 - 1.4 * k : w * 1.5), 0.5 + h * 0.12 + yuk, -L - ((por ? 5.4 : 3.7) + (pol ? 0.7 : 0)) * g + 0.5 * k * (pol ? -1 : 1)], l: [r.x + (pol ? 0 : w * -0.25), h * (por ? 0.72 : 0.62), 0], fov: por ? 56 : 46 };
     }
     const c = this.takip(0, por), k = io(seg(cd, 1.75, 0.25)), a = lerp(-80, 0, k) * D2R, R = lerp((por ? 7.6 : 5.6) * g, c.p[2], k);
@@ -92,7 +92,7 @@ export class Kamera {
   guncelle(dt, vx) { // dt: gerçek süre (ağır çekimde kamera akmaya devam eder)
     const r = this.r, cam = r.camera, por = r.engine.aspect < 1, F = this.film, e = (k) => 1 - Math.exp(-k * dt); this.t += dt;
     const sp = clamp((r.speed - 12) / 34, 0, 1), acc = dt > 0 ? (r.speed - this.prevS) / Math.max(dt, 1e-3) : 0; this.prevS = r.speed;
-    this.N += ((r.nitroT > 0 ? 1 : r.boostT > 0 ? 0.45 : 0) - this.N) * e(3.2); this.A += ((r.y > 0.5 && this.big && r.state === 'run' ? 1 : 0) - this.A) * e(this.big ? 7 : 5); this.T += ((r.trick ? 1 : 0) - this.T) * e(8);
+    this.N += ((r.nitroT > 0 ? 1 : r.boostT > 0 ? 0.45 : 0) - this.N) * e(3.2); this.A += ((r.y > (r.vy < 0 ? 1.5 : 0.5) && this.big && r.state === 'run' ? 1 : 0) - this.A) * e(this.big ? 7 : 5); this.T += ((r.trick ? 1 : 0) - this.T) * e(8);
     this.lat += (clamp(vx, -10, 10) - this.lat) * e(7); this.acc += (clamp(acc, -40, 40) - this.acc) * e(3);
     this.x += (r.x * (por ? 0.86 : 0.76) - this.x) * e(9); this.lx += (r.x * (por ? 0.93 : 0.87) - this.lx) * e(11);
     // yakındaki araca doğru eğilme (düello ve kıl payı) + boş yolda yavaş süzülme
@@ -102,7 +102,7 @@ export class Kamera {
     if (this.bekle && (this.bekle.t -= dt) <= 0) { const f = this.bekle.f; this.bekle = null; f(); }
     let look = this.lat * 0.09; const cop = r.police.find(p => p.pass && Math.abs(r.dist - p.d) < 14); if (cop) look += Math.sign(cop.x - r.x) * 0.9; this.look += ((F ? look : 0) - this.look) * e(5);
     const intro = r.state === 'countdown' || r.state === 'wait'; let c;
-    if (intro && F) { c = this.giris(r.state === 'wait' ? 3 : r.cd, por); for (const q of [2.72, 1.75]) if (this.pc !== undefined && this.pc > q && r.cd <= q) this.kes = true; this.pc = r.state === 'wait' ? 3 : r.cd; }
+    if (intro && F) { c = this.giris(r.state === 'wait' ? 3 : r.cd, por); for (const q of [2.62, 1.75]) if (this.pc !== undefined && this.pc > q && r.cd <= q) this.kes = true; this.pc = r.state === 'wait' ? 3 : r.cd; }
     else if (this.bit) c = this.bitis(dt, por); else if (this.son !== undefined && F) c = this.sonra(dt, por); else c = this.takip(sp, por);
     if (F && this.sz > 0.002 && !intro && !this.bit && this.son === undefined) { const s = this.sz * (1 - this.A), y = (this.szY || 1) * (por ? 0.55 : 1) * s; c.p[0] += y * 1.75; c.p[1] = Math.max(r.kanatY ? c.p[1] : 1.25, c.p[1] - 0.4 * s); c.l[0] -= y * 0.35; c = this.kisit(c); }
     if (this.bit || ((intro || this.son !== undefined) && F)) c = this.kisit(c);

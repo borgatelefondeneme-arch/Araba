@@ -1,7 +1,7 @@
 // Menü / garaj sahnesi: büyük, parmakla çevrilebilen ve yakınlaştırılabilen araba
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildCar, loadModel } from './cars.js';
+import { buildCar, loadModel, carBirak } from './cars.js';
 import { applyMods, animateMods } from './mods.js';
 import { assetURL } from './assets.js';
 
@@ -66,7 +66,7 @@ export class Showroom {
     this.onLoading?.(false);
     let car;
     try { car = buildCar(type, custom.paint, { finish: custom.finish }); } catch (e) { console.warn(e); return; }
-    if (this.car) this.turn.remove(this.car);
+    if (this.car) { this.turn.remove(this.car); carBirak(this.car); }
     this.car = car; this.turn.add(car);
     let mods = null; try { mods = applyMods(car, custom, upg); } catch (e) { console.warn('mods', e); }
     const ud = car.userData; this.blob.visible = true; this.blob.scale.set(ud.halfW * 2.6, ud.halfL * 2.4, 1);

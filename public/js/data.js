@@ -14,7 +14,7 @@ export const CARS = [
     kit: { finish: 'metal', spoiler: 'big', decal: 'stripes', rim: '#1a1a1a', tint: 'dark' }, look: { speed: 4, handling: 5, nitro: 5 } },
   { id: 'conceptrally', name: 'Konsept X Ralli', type: 'concept', price: { diamonds: 170 }, base: { speed: 4, handling: 5, nitro: 4, magnet: 3, armor: 5 }, colors: ['#1e88e5', '#fafafa', '#43a047', '#d32f2f', '#ff9100'],
     kit: { finish: 'gloss', spoiler: 'gt', decal: 'number', rim: '#e0e0e0' }, look: { armor: 5, speed: 2, nitro: 2 } },
-  { id: 'concept', name: 'Konsept X (Ultra)', type: 'concept', price: { diamonds: 150 }, base: { speed: 5, handling: 5, nitro: 5, magnet: 3, armor: 3 }, colors: ['#a80000', '#e8e8ec', '#2b2d33', '#0d47a1', '#ff6d00'] },
+  { id: 'concept', name: 'Konsept X (Ultra)', type: 'concept', price: { diamonds: 150 }, base: { speed: 5, handling: 5, nitro: 5, magnet: 3, armor: 3 }, colors: ['#a80000', '#e8e8ec', '#2b2d33', '#0d47a1', '#ff6d00'], kit: { neon: '#00e5ff' } },
 ];
 
 export const UPGRADES = [

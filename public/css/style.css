@@ -323,3 +323,24 @@ body.adgoster #giris-yazi { opacity: 1; transform: none; bottom: calc(92px + var
   #mp-room .room-code b { font-size: 1.5rem; } #mp-room .player { padding: 6px 10px; } #mp-level-box .field { flex-direction: row; align-items: center; } #mp-level { padding: 8px; flex: 1; min-width: 0; } #mp-invite .btn { padding-top: 9px; padding-bottom: 9px; } #mp-room:has(#mp-invite.hidden) { grid-template-columns: 1fr 1.3fr; }
 }
 #r-body .results + .reward, #r-body .reward + .results, #r-body .results { margin-top: 10px; }
+
+/* --- 4. tur --- */
+#hud-arka { position: absolute; left: 50%; bottom: calc(14px + var(--safe-b)); transform: translateX(-50%); background: rgba(10,18,36,.82); border: 2px solid #ffb300; color: #fff; font: 900 italic 1.05rem system-ui; padding: 5px 14px; border-radius: 999px; white-space: nowrap; opacity: 0; transition: opacity .18s, left .2s; pointer-events: none; }
+#hud-arka.on { opacity: 1; } #hud-arka.dip { border-color: #ff5252; background: rgba(120,10,16,.88); }
+@media (orientation: portrait) { #hud-arka { bottom: calc(112px + var(--safe-b)); } }
+body.sinema #hud-arka { opacity: 0; }
+.marker.rakip { width: 11px; height: 11px; border-width: 1.5px; border-color: #10182c; box-shadow: none; }
+.banner.cekil, #pop.cekil { opacity: 0 !important; transition: opacity .14s; }
+#hud.bitti #hud-pause, #hud.bitti .hud-rank.danger, #hud.bitti .hud-rank.soz { visibility: hidden; }
+.hud-rank.danger { color: #fff; -webkit-text-stroke: 5px #d50000; }
+.hud-rank.soz { font-size: 1.4rem; }
+body.adgoster #ipucu { bottom: calc(196px + var(--safe-b)); }
+@media (orientation: landscape) { .power { top: calc(178px + var(--safe-t)); } body.adgoster #giris-yazi i { display: none; } body.adgoster #ipucu { bottom: calc(14px + var(--safe-b)); } }
+@media (orientation: landscape) and (max-height: 560px) { .power { top: calc(162px + var(--safe-t)); } }
+#giris-yazi span { background: #c84300; } #giris-yazi span i { font-style: inherit; }
+.tab.on, .upg .btn, .item .price { text-shadow: 0 1px 2px rgba(0,0,0,.55); }
+.tab.on { background: linear-gradient(180deg, #d95000, #b83a00); font-size: .95rem; }
+.upg .btn.primary, .upg .btn { font-size: .98rem; }
+.shock { font-size: .82rem; opacity: .85; } .shock.ready { opacity: 1; }
+.node .nstars i { color: #3b4663; text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px rgba(255,255,255,.8); } .node .nstars i.on { text-shadow: 0 0 6px rgba(255,200,0,.8), 0 1px 0 #7a4a00; }
+.upg .btn.primary { background: linear-gradient(180deg, #e65c00, #c44200); }

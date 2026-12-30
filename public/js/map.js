@@ -4,7 +4,7 @@ import { rng } from './textures.js';
 
 const STEP = 150, PAD = 140;
 
-export function renderMap(wrap, save, onPick) {
+export function renderMap(wrap, save, onPick, son = 0) {
   wrap.innerHTML = '';
   const W = Math.min(wrap.clientWidth || innerWidth, 760), H = PAD * 2 + (LEVELS.length - 1) * STEP;
   const inner = document.createElement('div'); inner.className = 'map-inner'; inner.style.width = W + 'px'; inner.style.height = H + 'px';
@@ -50,7 +50,7 @@ export function renderMap(wrap, save, onPick) {
     ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(reg.name, x0 + tw / 2, y + 1);
   });
   // bölüm düğmeleri
-  let current = null;
+  let current = null, odak = null;
   pts.forEach((p) => {
     const l = p.l, unlocked = l.n <= save.unlocked, best = save.levels[l.n] || 0;
     const b = document.createElement('button'); b.className = 'node' + (unlocked ? '' : ' locked') + (l.n === save.unlocked ? ' current' : '');
@@ -58,12 +58,13 @@ export function renderMap(wrap, save, onPick) {
     b.innerHTML = `${l.mode === 'police' ? '<span class="mode">🚓</span>' : ''}<span class="num">${unlocked ? l.n : '🔒'}</span><span class="nstars">${[1, 2, 3].map(i => `<i class="${i <= best ? 'on' : ''}">★</i>`).join('')}</span>`;
     if (unlocked) b.onclick = () => onPick(l);
     inner.appendChild(b);
-    if (l.n === Math.min(save.unlocked, LEVELS.length)) current = p;
+    if (l.n === Math.min(save.unlocked, LEVELS.length)) current = p; if (l.n === son) odak = p;
   });
   if (current) {
     const car = document.createElement('div'); car.className = 'map-car'; car.textContent = '🚗';
     car.style.left = current.x + 'px'; car.style.top = (current.y - 52) + 'px'; inner.appendChild(car);
-    requestAnimationFrame(() => { const h = wrap.clientHeight; wrap.scrollTop = current.y - Math.max(92, Math.min(h * 0.6, h - STEP - 62)); /* az önce bitirilen bölüm ve yıldızları da görünür */ });
+    if (!odak || save.unlocked - son <= 1) odak = current; // az önce oynanan eski bölümden dönünce harita orada açılır
+    requestAnimationFrame(() => { const h = wrap.clientHeight; wrap.scrollTop = odak.y - Math.max(92, Math.min(h * 0.6, h - STEP - 62)); /* az önce bitirilen bölüm ve yıldızları da görünür */ });
   }
 }
 

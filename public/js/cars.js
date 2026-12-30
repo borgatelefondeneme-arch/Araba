@@ -80,7 +80,7 @@ function buildMerged(key, color, opts) {
     (groups.get(m) || groups.set(m, []).get(m)).push(g); remove.push(o);
   });
   for (const o of remove) o.parent.remove(o);
-  for (const [mat, list] of groups) { const mg = mergeGeometries(list, false); if (!mg) continue; const mesh = new THREE.Mesh(mg, mat); mesh.castShadow = !opts.noShadow; mesh.receiveShadow = true; ud.body.add(mesh); }
+  for (const [mat, list] of groups) { const mg = mergeGeometries(list, false); if (!mg) continue; mg.userData.own = true; const mesh = new THREE.Mesh(mg, mat); mesh.castShadow = !opts.noShadow; mesh.receiveShadow = true; ud.body.add(mesh); }
   return car;
 }
 // Yarışta kullanılacak (hafif) model anahtarı
@@ -281,7 +281,7 @@ function buildLite(key, color) {
 const solma = new Map();
 function yakinSol(car) {
   car.traverse(o => { const m = o.material; if (!o.isMesh || !m?.isMeshStandardMaterial) return;
-    if (!solma.has(m)) { const c = m.clone(); c.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n  { float yk = length( vViewPosition ); if ( yk < 3. && fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( .06711056, .00583715 ) ) ) ) > smoothstep( 1.3, 3., yk ) ) discard; }'); }; c.customProgramCacheKey = () => 'yakin'; solma.set(m, c); }
+    if (!solma.has(m)) { const c = m.clone(); c.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n  { float yk = length( vViewPosition ); if ( yk < 2.3 && fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( .06711056, .00583715 ) ) ) ) > smoothstep( .9, 2.3, yk ) ) discard; }'); }; c.customProgramCacheKey = () => 'yakin'; solma.set(m, c); }
     o.material = solma.get(m); }); return car;
 }
 export function buildCar(key, color, opts = {}) {
@@ -306,6 +306,19 @@ function buildCarFull(key, color, opts = {}) {
   car.userData = { ...tpl.userData, wheels, body: car.children[0] };
   if (opts.lite) { const sh = shadowBlob(tpl.userData); car.add(sh); }
   return car;
+}
+// bu arabaya özel üretilmiş geometri ve ad yazısı bırakılır (paylaşılan modeller kalır)
+export function carBirak(car) {
+  if (!car) return; const mods = car.getObjectByName('mods'); mods?.traverse(o => { if (o.isMesh) o.geometry.dispose(); });
+  car.traverse(o => { if (o.isMesh && o.geometry.userData.own) o.geometry.dispose(); if (o.isSprite && o.material.map?.userData.en) { o.material.map.dispose(); o.material.dispose(); } });
+}
+// gövdenin arka (yon 1) ya da ön (yon -1) yüzeyi: far ve alev havada durmasın. Model başına bir kez hesaplanır.
+const YUZEY = new Map(), ray = new THREE.Raycaster();
+export function yuzeyZ(car, x, y, yon = 1) {
+  const u = car.userData, k = `${u.key}|${x.toFixed(2)}|${y.toFixed(2)}|${yon}`; if (YUZEY.has(k)) return YUZEY.get(k);
+  car.updateMatrixWorld(true); const o = car.localToWorld(new THREE.Vector3(x, y, yon * 9)), h = car.localToWorld(new THREE.Vector3(x, y, 0)).sub(o).normalize(); ray.set(o, h); ray.far = 12;
+  const m = []; u.body.traverse(q => { if (q.isMesh && q.visible) m.push(q); }); let z = null; try { const v = ray.intersectObjects(m, false)[0]; if (v) z = car.worldToLocal(v.point.clone()).z; } catch { /* yüzey bulunamazsa sabit yer kullanılır */ }
+  if (z !== null && Math.abs(z) < u.halfL * 0.5) z = null; YUZEY.set(k, z); return z;
 }
 export function isLoaded(key) { return ready.has(key); }
 

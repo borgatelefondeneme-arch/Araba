@@ -58,7 +58,7 @@ function show(name) {
   if (name !== 'race') playMusic('menu');
   showroom.active = name === 'garage' || name === 'home';
   if (name === 'home' || name === 'mp' || name === 'settings') { showroom.zone = zoneFor(name); const c = carById(save.car); showroom.setCar(c.type, customOf(c), upgOf(c)); showroom.resetView(); }
-  if (name === 'map') renderMap($('map-wrap'), save, openLevelCard);
+  if (name === 'map') renderMap($('map-wrap'), save, openLevelCard, currentLevel?.n);
   if (name === 'garage') { garageIdx = CARS.findIndex(c => c.id === save.car); preview = {}; gtab = 'up'; renderGarage(); requestAnimationFrame(() => { showroom.zone = zoneFor('garage'); }); }
   if (name === 'mp') enterMp();
   if (name === 'settings') { $('s-name').value = save.name; $('s-quality').value = save.quality; $('s-sound').checked = save.sound; $('s-fps').checked = !!save.showFps; $('s-steer').value = save.steer || 'free'; $('s-kam').value = kameraModu(); $('s-music').checked = save.music !== false; }
@@ -220,7 +220,7 @@ async function startRace(level, o) {
   race = new Race(engine, {
     level, carDef: car, color: carColor(car), custom: customOf(car), upg: upgOf(car), stats: carStats(car, save.upgrades[car.id]),
     seed: o.mp ? o.seed : level.seed, mp: o.mp, net, players, myId: net.id, countdown: 3.2, waitGo: !!o.waitGo,
-    rivals, steerMode: save.steer || 'free', kamera: kameraModu(), acemi: !o.mp && level.n <= 3 && !save.levels[level.n], gazIpucu: Object.keys(save.levels).length < 3,
+    rivals, steerMode: save.steer || 'free', kamera: kameraModu(), final: !o.mp && level.n === LEVELS.length, acemi: !o.mp && level.n <= 3 && !save.levels[level.n], gazIpucu: Object.keys(save.levels).length < 3,
     onEnd: (r) => raceEnded(r), onPause: () => togglePause(true), onResume: () => togglePause(false),
     onDegrade: () => { if (save.quality === 'auto' || save.quality === 'medium' || save.quality === 'high') { save.quality = 'low'; persist(); toast('Akıcı oynanış için grafik kalitesi Düşük yapıldı'); } },
   });
@@ -236,16 +236,16 @@ function raceEnded(r) {
   if (raceMode.mp) { showMpResults(r, mpBitti); return; }
   const l = currentLevel, firstTime = r.success && !save.levels[l.n];
   let bonusStars = 0, bonusDia = 0;
-  if (r.success) { bonusStars = l.reward; if (r.rating === 3 && (save.levels[l.n] || 0) < 3) bonusDia = 3; if (firstTime) bonusDia += 1; }
+  if (r.success) { bonusStars = l.reward; if (r.rating === 3 && (save.levels[l.n] || 0) < 3) bonusDia = 3; if (firstTime) bonusDia += 1; if (l.n === LEVELS.length && r.place === 1 && (save.levels[l.n] || 0) < 3) bonusDia += 50; } // son bölümün birincisine ödül
   save.stars += r.stars + bonusStars; save.diamonds += r.diamonds + bonusDia;
   if (r.success) { save.levels[l.n] = Math.max(save.levels[l.n] || 0, r.rating); save.unlocked = Math.max(save.unlocked, Math.min(LEVELS.length, l.n + 1)); }
   persist();
-  $('r-title').textContent = !r.success ? (r.caught ? 'Polis Yakaladı! 🚓' : 'Kaza Yaptın! 💥') : r.mode === 'race' ? (r.place === 1 ? 'BİRİNCİ OLDUN! 🏆' : `${r.place}. Oldun 🏁`) : r.mode === 'police' ? 'Polisten Kaçtın! 🚓💨' : 'Bölüm Tamam! 🏁';
+  $('r-title').textContent = !r.success ? (r.caught ? 'Polis Yakaladı! 🚓' : 'Kaza Yaptın! 💥') : r.mode === 'race' ? (r.place === 1 ? (l.n === LEVELS.length ? 'ŞAMPİYON OLDUN! 👑' : 'BİRİNCİ OLDUN! 🏆') : `${r.place}. Oldun 🏁`) : r.mode === 'police' ? 'Polisten Kaçtın! 🚓💨' : 'Bölüm Tamam! 🏁';
   $('r-title').classList.toggle('altin', r.success && (r.mode === 'police' || r.place === 1)); $('r-rating').innerHTML = stars(r.rating);
   $('r-body').innerHTML = `<div class="reward"><span><b class="ic star">★</b><b data-say="${r.stars + bonusStars}"></b></span><span><b class="ic dia">◆</b><b data-say="${r.diamonds + bonusDia}"></b></span></div>
     <p class="muted olc"><span>Puan: <b>${r.score}</b></span><span>Kıl payı: <b>${r.nearMisses}</b></span><span>${r.success ? `Süre: <b>${r.time.toFixed(1)} sn</b>` : `Yol: <b>%${Math.round(r.dist / l.length * 100)}</b>`}</span></p>
     ${r.standings ? `<ul class="results">${r.standings.map(x => `<li class="${x.me ? 'me' : ''}"><span>${x.place}. ${x.name}</span><span>${x.place === 1 ? '🏆' : x.place === 2 ? '🥈' : x.place === 3 ? '🥉' : ''}</span></li>`).join('')}</ul>` : ''}
-    ${r.success && r.rating < 3 ? `<p class="hint">${r.mode === 'race' ? '3 yıldız için birinci ol!' : r.mode === 'police' ? '3 yıldız için hiç yakalanma!' : '3 yıldız için yıldızların %70\'ini topla ve hiç çarpma!'}</p>` : ''}${!r.success ? `<p class="hint">${r.dist / l.length > 0.7 ? 'Çok az kalmıştı! Bir daha dene 💪' : r.caught ? 'İpucu: Polis yaklaşınca nitroya bas, sıkışırsan şok dalgası at.' : 'İpucu: Engele varmadan şerit değiştir; şok dalgası önünü açar.'}</p>` : ''}`;
+    ${r.success && l.n === LEVELS.length && r.place === 1 ? '<p class="hint">Köyden Gece Şehri\'ne bütün rakipleri geçtin. Sen bir şampiyonsun! 🎉</p>' : ''}${r.success && r.rating < 3 ? `<p class="hint">${r.mode === 'race' ? '3 yıldız için birinci ol!' : r.mode === 'police' ? '3 yıldız için hiç can kaybetme! ❤️❤️❤️' : '3 yıldız için yıldızların %70\'ini topla ve hiç çarpma!'}</p>` : ''}${!r.success ? `<p class="hint">${r.dist / l.length > 0.7 ? 'Çok az kalmıştı! Bir daha dene 💪' : r.caught ? 'İpucu: Polis yaklaşınca nitroya bas, sıkışırsan şok dalgası at.' : 'İpucu: Engele varmadan şerit değiştir; şok dalgası önünü açar.'}</p>` : ''}`;
   const btns = $('r-buttons'); btns.innerHTML = '';
   const B = (t, cls, f) => { const b = document.createElement('button'); b.className = 'btn ' + cls; b.textContent = t; b.onclick = () => { sfx.click(); f(); }; btns.appendChild(b); };
   B('Harita', '', () => exitRace('map'));

@@ -179,7 +179,7 @@ export class World {
     this.bVariants = [];
     for (let i = 0; i < 9; i++) {
       const w = i > 5 ? 15 : 12 + (i % 3) * 6, h = i > 5 ? [13, 17, 21][i - 6] : 30 + i * 12, d = i > 5 ? 9 : 14; // son üçü: yol kenarındaki boşlukları dolduran alçak bloklar
-      const mat = new THREE.MeshStandardMaterial({ map: makeFacadeTexture(30 + i), emissiveMap: makeWindowTexture(50 + i, 0.45), emissive: 0xffffff, emissiveIntensity: 1.7, roughness: 0.35, metalness: 0.4 });
+      const mat = new THREE.MeshStandardMaterial({ map: makeFacadeTexture(30 + i), emissiveMap: makeWindowTexture(50 + i, this.engine.quality.lite ? 0.27 : 0.45), emissive: 0xffffff, emissiveIntensity: this.engine.quality.lite ? 1.15 : 1.7, roughness: 0.35, metalness: 0.4 });
       const im = new THREE.InstancedMesh(buildingGeo(w, h, d), mat, 60); im.count = 0; im.frustumCulled = false; this.scene.add(im);
       this.bVariants.push({ w, h, d, im });
     }
@@ -263,7 +263,7 @@ export class World {
     this.props.begin(); const CT = this.contacts, nearK = Math.min(maxK, minK + (this.geri ? 9 : 5)); CT.begin();
     const signN = this.signInst.map(() => 0); let poleN = 0, postN = 0; const bN = (this.bVariants || []).map(() => 0); const glows = [];
     for (let k = minK; k <= maxK; k++) { if (k === nearK) this.props.mark(); for (const it of this.chunks.get(k) || []) {
-      if (it.name) { this.props.add(it.name, it.x, it.y || 0, it.z, it.h, it.ry); if (k <= nearK) this.contact(it); }
+      if (it.name) { if (this.props.add(it.name, it.x, it.y || 0, it.z, it.h, it.ry) && k <= nearK) this.contact(it); }
       else if (it.post) { if (postN < 400) { m.makeTranslation(it.x, 0, it.z); this.posts.setMatrixAt(postN++, m); } }
       else if (it.glow) glows.push(it.x, it.y, it.z);
       else if (it.sign !== undefined) {
