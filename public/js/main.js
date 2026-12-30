@@ -213,7 +213,7 @@ function rivalsFor(level) {
 // Kamera: 'film' (hareketli açılar, kısa ağır çekim) ya da 'sakin' (sabit takip)
 const kameraModu = () => save.kamera || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'sakin' : 'film');
 function kameraYaz() { $('p-kam').textContent = kameraModu() === 'film' ? '🎥 Kamera: Film gibi' : '🎥 Kamera: Sakin'; }
-$('p-kam').onclick = () => { save.kamera = kameraModu() === 'film' ? 'sakin' : 'film'; persist(); kameraYaz(); if (race) { race.kam.film = save.kamera === 'film'; document.body.classList.toggle('sakin', !race.kam.film); } };
+$('p-kam').onclick = () => { save.kamera = kameraModu() === 'film' ? 'sakin' : 'film'; persist(); kameraYaz(); if (race) { race.kam.film = save.kamera === 'film'; if (!race.kam.film) race.kam.sakinles(); document.body.classList.toggle('sakin', !race.kam.film); } };
 async function startRace(level, o) {
   initAudio(); tryFullscreen();
   if (race) { race.dispose(); race = null; }
