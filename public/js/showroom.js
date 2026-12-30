@@ -13,12 +13,12 @@ export class Showroom {
     this.bg = new THREE.TextureLoader().load(assetURL('img/village-bg.jpg'), (t) => { t.colorSpace = THREE.SRGBColorSpace; this.fitBg(); });
     this.bg.colorSpace = THREE.SRGBColorSpace; s.background = this.bg; s.backgroundIntensity = 1;
     const pm = new THREE.PMREMGenerator(engine.renderer);
-    s.environment = pm.fromScene(new RoomEnvironment(), 0.03).texture; s.environmentIntensity = 0.5; pm.dispose();
+    s.environment = pm.fromScene(new RoomEnvironment(), 0.03).texture; s.environmentIntensity = 0.36; pm.dispose();
     this.camera = new THREE.PerspectiveCamera(35, engine.aspect, 0.1, 200);
-    const sun = new THREE.DirectionalLight(0xffe2b8, 2.6); sun.position.set(-7, 9, 4); sun.castShadow = engine.quality.shadows > 0;
+    const sun = new THREE.DirectionalLight(0xfff0dc, 2); sun.position.set(-7, 9, 4); sun.castShadow = engine.quality.shadows > 0;
     sun.shadow.mapSize.set(engine.quality.shadows || 1024, engine.quality.shadows || 1024); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; sun.shadow.radius = 4;
     const sc = sun.shadow.camera; sc.left = sc.bottom = -6; sc.right = sc.top = 6; sc.near = 1; sc.far = 30; s.add(sun);
-    s.add(new THREE.HemisphereLight(0xbfd8ff, 0x6b5a40, 0.45));
+    s.add(new THREE.HemisphereLight(0xbfd8ff, 0x6b5a40, 0.32));
     const fill = new THREE.DirectionalLight(0xcfe0ff, 0.5); fill.position.set(5, 3, 6); s.add(fill);
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.45 }));
     floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; s.add(floor);
@@ -113,7 +113,7 @@ export class Showroom {
     cam.position.set(Math.sin(a) * d * ce, ty + Math.sin(this.el) * d, Math.cos(a) * d * ce);
     cam.lookAt(0, ty, 0);
     cam.setViewOffset(W, H, W / 2 - (z.x + z.w / 2), H / 2 - (z.y + z.h / 2), W, H);
-    this.engine.renderer.toneMappingExposure = 0.9;
+    this.engine.renderer.toneMapping = THREE.CustomToneMapping; this.engine.renderer.toneMappingExposure = 0.95; // yarıştaki renk ayarının aynısı: seçilen boya iki yerde de aynı görünür
   }
   render(dt) { this.engine.render(this.scene, this.camera, dt); }
 }

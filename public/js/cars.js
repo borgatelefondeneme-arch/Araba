@@ -112,6 +112,12 @@ export function lastikNotr(m) {
   m.onBeforeCompile = function (s, r) { eski.call(this, s, r); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight = mix( vec3( dot( outgoingLight, vec3( .25, .6, .15 ) ) ), outgoingLight, .1 );\n#include <opaque_fragment>'); };
   m.onBeforeCompile.notr = true; m.customProgramCacheKey = () => 'tk-notr' + ad; m.needsUpdate = true;
 }
+// boyanın içindeki siyah plastikler (çamurluk, tampon, ızgara): yansıma renksizleşir, paslı kahverengi görünmez
+export function koyuNotr(m) {
+  if (m.onBeforeCompile.koyu) return m; const eski = m.onBeforeCompile, ad = m.customProgramCacheKey();
+  m.onBeforeCompile = function (s, r) { eski.call(this, s, r); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', '{ float kM = max( diffuseColor.r, max( diffuseColor.g, diffuseColor.b ) ), km = min( diffuseColor.r, min( diffuseColor.g, diffuseColor.b ) ), ky = ( 1. - smoothstep( .1, .16, kM ) ) * ( 1. - smoothstep( .45, .7, ( kM - km ) / max( kM, .012 ) ) ); outgoingLight = mix( outgoingLight, vec3( dot( outgoingLight, vec3( .25, .6, .15 ) ) ) * .8, ky * .92 ); }\n#include <opaque_fragment>'); };
+  m.onBeforeCompile.koyu = true; m.customProgramCacheKey = () => 'tk-koyu' + ad; m.needsUpdate = true; return m;
+}
 function griDoku(t) { // lastik dokusu: mavi tonu alınır
   if (griler.has(t.source)) return griler.get(t.source); try { const s = Math.min(512, t.image.width), cv = document.createElement('canvas'); cv.width = s; cv.height = Math.max(1, Math.round(s * t.image.height / t.image.width)); const x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(t.image, 0, 0, cv.width, cv.height); const id = x.getImageData(0, 0, cv.width, cv.height), d = id.data; for (let i = 0; i < d.length; i += 4) { const l = d[i] * 0.3 + d[i + 1] * 0.5 + d[i + 2] * 0.2, renkli = Math.max(d[i], d[i + 1], d[i + 2]) > 110; if (!renkli) { d[i] = l; d[i + 1] = l; d[i + 2] = l * 1.05; } } x.putImageData(id, 0, 0); const y = t.clone(); y.source = new THREE.Source(cv); y.needsUpdate = true; griler.set(t.source, y); return y; } catch { return t; }
 }
@@ -129,11 +135,11 @@ function prepare(key, scene) {
         return new THREE.MeshPhysicalMaterial({ name: m.name, color: 0x101820, roughness: 0.02, metalness: 0, transparent: true, opacity: 0.55, clearcoat: 1, envMapIntensity: 1.5, side: THREE.DoubleSide });
       }
       if (n.includes('body_pbr')) { // cilalı otomobil boyası görünümü
-        return new THREE.MeshPhysicalMaterial({ name: m.name, map: m.map, normalMap: m.normalMap, roughnessMap: m.roughnessMap, metalnessMap: m.metalnessMap, roughness: 1, metalness: 1, side: m.side, clearcoat: 0.9, clearcoatRoughness: 0.06, envMapIntensity: 1.1 });
+        return koyuNotr(new THREE.MeshPhysicalMaterial({ name: m.name, map: m.map, normalMap: m.normalMap, roughnessMap: m.roughnessMap, metalnessMap: m.metalnessMap, roughness: 1, metalness: 1, side: m.side, clearcoat: 0.9, clearcoatRoughness: 0.06, envMapIntensity: 1.1 }));
       }
       if (meta.concept && /^paint/.test(n)) panelDuzelt(m); if (meta.concept && (n === 'mechanical' || !n)) { m.color.setScalar(n ? 0.13 : 0.03); if (n) m.metalness = 0.35; } // takla atarken altı tek parça siyah görünmesin
       if (/tire/.test(n) && !meta.concept && m.map?.image) { m.map = griDoku(m.map); m.envMapIntensity = 0.5; } if (/_(rim|hubcap)_x/.test(n)) { m.metalness = 0.75; m.roughness = 0.24; } /* jant göğü yansıtır */ if (n.includes('charcoal')) m.color.setRGB(0.04, 0.041, 0.046); // lastik lacivert değil siyah
-      if (/_(tire|trim_charcoal)|^tire/.test(n)) lastikNotr(m);
+      if (/_(tire|trim_charcoal|rubber_trim|hubcap_charcoal)|^tire/.test(n)) lastikNotr(m);
       if (n.includes('glass')) { m.envMapIntensity = 1.6; m.roughness = Math.min(m.roughness, 0.06); }
       return m;
     };
@@ -241,7 +247,7 @@ function paintedMaterials(tpl, color) {
     }
     ctx.putImageData(id, 0, 0);
     const t = new THREE.CanvasTexture(cv); t.flipY = body.map.flipY; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
-    const nb = body.clone(); nb.map = t; map.set(body, nb);
+    const nb = koyuNotr(body.clone()); nb.map = t; map.set(body, nb);
     // boya renginde düz malzemeler (jant kapağı vb.)
     tpl.traverse(o => {
       if (!o.isMesh || map.has(o.material) || o.material.map) return;
@@ -276,7 +282,7 @@ function finishMaterials(tpl, color, finish, base) {
     if (f.dropMaps) { m.metalnessMap = null; m.roughnessMap = null; }
     Object.assign(m, { metalness: f.metalness, roughness: f.roughness, clearcoat: f.clearcoat, clearcoatRoughness: f.clearcoatRoughness, iridescence: f.iridescence || 0 });
     if (f.iridescenceIOR) m.iridescenceIOR = f.iridescenceIOR;
-    m.needsUpdate = true; out.set(orig, m);
+    if (/_body_pbr/.test(n)) koyuNotr(m); m.needsUpdate = true; out.set(orig, m);
   });
   finCache.set(key, out); return out;
 }
@@ -325,7 +331,7 @@ function buildLite(key, color) {
 const solma = new Map();
 function yakinSol(car) {
   car.traverse(o => { const m = o.material; if (!o.isMesh || !m?.isMeshStandardMaterial) return;
-    if (!solma.has(m)) { const c = m.clone(); c.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n  { float yk = length( vViewPosition ); if ( yk < 2.3 && fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( .06711056, .00583715 ) ) ) ) > smoothstep( .9, 2.3, yk ) ) discard; }'); }; c.customProgramCacheKey = () => 'yakin'; if (/_(tire|trim_charcoal)|^Tire/.test(m.name || '')) lastikNotr(c); solma.set(m, c); }
+    if (!solma.has(m)) { const c = m.clone(); c.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n  { float yk = length( vViewPosition ); if ( yk < 2.3 && fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( .06711056, .00583715 ) ) ) ) > smoothstep( .9, 2.3, yk ) ) discard; }'); }; c.customProgramCacheKey = () => 'yakin'; if (/_(tire|trim_charcoal|rubber_trim|hubcap_charcoal)|^Tire/.test(m.name || '')) lastikNotr(c); else if (/_body_pbr/.test(m.name || '')) koyuNotr(c); solma.set(m, c); }
     o.material = solma.get(m); }); return car;
 }
 export function buildCar(key, color, opts = {}) {
