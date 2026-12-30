@@ -377,3 +377,8 @@ body.sakin #giris-yazi { transform: none; transition: opacity .2s; bottom: calc(
 .hud-score, .hud-rank.danger, .hud-rank.soz, .hud-prog .lvl { background: rgba(10,18,34,.42); border-radius: 10px; padding: 1px 9px; } .hud-prog .lvl { display: inline-block; font-size: .92rem; } .hud-score:empty { background: none; }
 @media (orientation: landscape) { body.sinema:not(.giris) .banner:not(.kizil) { top: 21vh; } } /* kutlama yazısı bitiş pankartının altında */
 @media (orientation: portrait) { #giris-yazi i { display: none; } } /* şerit tek satır */
+
+/* --- 11. tur --- */
+.hud-rank.lider { animation: liderParla 1.05s ease-out; } @keyframes liderParla { 0% { scale: 1; } 18%, 55% { scale: 1.7; color: #ffd54f; filter: drop-shadow(0 0 14px #ffb300); } 100% { scale: 1; } } .hud-rank { transform-origin: 100% 50%; }
+@media (orientation: portrait) { .bar h2.hbas { font-size: .98rem; white-space: nowrap; } }
+@media (orientation: landscape) { #pause .card:has(#p-retry.hidden) #p-resume, #pause .card:has(#p-retry[style*="none"]) #p-resume { grid-column: 1 / 3; } }

@@ -400,7 +400,7 @@ function renderMpResults(final) {
   $('r-rating').innerHTML = '';
   const list = mpResults.map(x => `<li class="${x.id === net.id ? 'me' : ''}"><span>${x.place}. ${escapeHtml(x.name)}</span><span>${x.time.toFixed(1)} sn · ★${x.stars}</span></li>`).join('');
   $('r-body').innerHTML = `<ul class="results">${list || ''}</ul>${final ? '' : '<p class="muted">Diğer oyuncular bekleniyor…</p>'}
-    ${mpMine ? `<div class="reward"><span><b class="ic star">★</b>+${mpMine.stars}</span><span><b class="ic dia">◆</b>+${mpMine.diamonds + (won && final ? 3 : 0)}</span></div>` : ''}`;
+    ${mpMine ? `<div class="reward"><span><b class="ic star">★</b>+${mpMine.stars}</span>${final || mpMine.diamonds ? `<span><b class="ic dia">◆</b>+${mpMine.diamonds + (won && final ? 3 : 0)}</span>` : ''}</div>` : ''}`;
   const btns = $('r-buttons'); btns.innerHTML = '';
   if (final) { const b = document.createElement('button'); b.className = 'btn primary'; b.textContent = 'Lobiye Dön'; b.onclick = () => { renderMpResults.paid = false; mpMine = null; exitRace('mp'); }; btns.appendChild(b); }
   else { const b = document.createElement('button'); b.className = 'btn'; b.textContent = 'Odadan Çık'; b.onclick = mpCik; btns.appendChild(b); }

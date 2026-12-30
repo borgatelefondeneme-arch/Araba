@@ -120,7 +120,7 @@ function prepare(key, scene) {
         return new THREE.MeshPhysicalMaterial({ name: m.name, map: m.map, normalMap: m.normalMap, roughnessMap: m.roughnessMap, metalnessMap: m.metalnessMap, roughness: 1, metalness: 1, side: m.side, clearcoat: 0.9, clearcoatRoughness: 0.06, envMapIntensity: 1.1 });
       }
       if (meta.concept && (n === 'mechanical' || !n)) { m.color.setScalar(n ? 0.13 : 0.03); if (n) m.metalness = 0.35; } // takla atarken altı tek parça siyah görünmesin
-      if (/tire/.test(n) && !meta.concept && m.map?.image) { m.map = griDoku(m.map); m.envMapIntensity = 0.5; } if (n.includes('charcoal')) m.color.setRGB(0.04, 0.041, 0.046); // lastik lacivert değil siyah
+      if (/tire/.test(n) && !meta.concept && m.map?.image) { m.map = griDoku(m.map); m.envMapIntensity = 0.5; } if (/_(rim|hubcap)_x/.test(n)) { m.metalness = 0.75; m.roughness = 0.24; } /* jant göğü yansıtır */ if (n.includes('charcoal')) m.color.setRGB(0.04, 0.041, 0.046); // lastik lacivert değil siyah
       if (n.includes('glass')) { m.envMapIntensity = 1.6; m.roughness = Math.min(m.roughness, 0.06); }
       return m;
     };
@@ -129,6 +129,7 @@ function prepare(key, scene) {
   if (key === 'concept-race') inner.add(kabin());
   outer.updateMatrixWorld(true);
   if (key === '1990s-sports-car') scene.traverse(o => { if (!o.isMesh || !/_body$/.test(o.name)) return; const P = o.geometry.attributes.position, v = new THREE.Vector3(), M = o.matrixWorld, I = M.clone().invert(); for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(M); if (v.z > 1.955 && Math.min(Math.hypot(v.x - 0.42, v.y - 0.24), Math.hypot(v.x - 0.3, v.y - 0.24)) < 0.0415) { v.y += 0.075; v.z -= 0.05; v.applyMatrix4(I); P.setXYZ(i, v.x, v.y, v.z); } } P.needsUpdate = true; }); // egzoz uçları tampona yaslanır, altında asılı durmaz
+  if (key === 'muscle-car') { const I = scene.matrixWorld.clone().invert(), fm = new THREE.MeshStandardMaterial({ color: 0xf4f6fa, roughness: 0.18, metalness: 0.1, emissive: 0xfff3d8, emissiveIntensity: 0.22 }), fg = new THREE.SphereGeometry(0.053, 16, 10); fg.scale(1, 1, 0.45); fm.name = 'far_cami'; for (const x of [-0.58, -0.4, 0.4, 0.58]) { const f = new THREE.Mesh(fg, fm); f.applyMatrix4(new THREE.Matrix4().makeTranslation(x, 0.61, Math.abs(x) > 0.5 ? -2.315 : -2.305).premultiply(I)); scene.add(f); } } // far camı gövde boyasıyla boyanmaz
   // tekerlekler: dönme ekseni = arabanın yan ekseni (dış uzayda +x), her tekerleğin ebeveyn uzayına çevrilir
   const wheels = [];
   const parentQ = new THREE.Quaternion();
