@@ -1,0 +1,24 @@
+/* sözde geçenle görünen aynı kalır: okunan ad yakından görünür, fotoğraftaki çocuk değişmez, kapatılan kap kapalı durur. node test/sureklilik_test.mjs */
+import { ac } from './kopru.mjs';
+const t = await ac({ hiz: 1 }), p = t.sayfa, hata = []; p.on('pageerror', e => hata.push(e.message)); let kotu = 0; const bak = (ad, v) => { console.log(v ? 'TAMAM' : 'HATA ', ad); if (!v) kotu = 1; };
+await p.waitForSelector('#vitrin .afis');
+const r = await p.evaluate(() => {
+  const o = K.oda, I = o._istem, kadro = [{ ad: 'Zeynep', oyuncu: 'k_gozluk', rol: 'anne' }, { ad: 'Muhittin', oyuncu: 'e_patron', rol: 'baba' }, { ad: 'Ozan', oyuncu: 'c_can', rol: 'oğul' }];
+  const yeni = () => ({ id: 'd', baslik: 'D', kadro, bolumler: {}, cizimler: { 'cizim:acik': { ad: 'Açık valiz', hal: 'Deri valiz', tarif: 'Kapağı açık kahverengi deri valiz; içinde küçük ayakkabı, tabanında kazınmış ad', yer: 'masa', yazi: 'Muhittin' }, 'cizim:halka': { ad: 'Yüzüğün içi', tarif: 'gümüş yüzük, içinde kazınmış ad', yer: 'masa', yazi: 'Salih' } }, yildiz: { ad: 'Deri valiz', kod: 'cizim:yil', tarif: 'kahverengi deri valiz', yer: 'masa', svg: '<svg><rect id="hazir_valiz"/></svg>' } });
+  const kur = (d, yol, l) => { const b = { planlar: [] }; for (const v of l) { const q = o.planTemiz(v, d, b.planlar[b.planlar.length - 1]); if (q) for (const z of I.okuGoster(d, b, q, yol)) { b.planlar.push(z); I.yaziEsle(d, b, yol, true); } } I.yaziEsle(d, b, yol); d.bolumler[yol] = b; return b.planlar; };
+  const M = 'bakkal', soz = (kim, s, ek) => ({ t: 'soz', kim, soz: s, cekim: 'yakin', mekan: M, duygu: 'saskin', ...ek }), foto = kimin => ({ t: 'esya', esya: 'foto', yuz: 'erkek çocuk', kimin, eski: true, mekan: M, kim: 'Zeynep', soz: 'Bu kim?' });
+  const d = yeni(), a = kur(d, '1', [foto('Ozan'), { t: 'esya', esya: 'ciz:Açık valiz', mekan: M }, soz('Zeynep', "'Muhittin'… Babamın adı bu."), soz('Muhittin', 'Bırak onu.', { nesne: 'yildiz', nesneYer: 'on' }), soz('Muhittin', 'Kapat şu valizi!', { nesne: 'yildiz', nesneYer: 'on' })]);
+  const b = kur(d, '1a', [soz('Zeynep', 'Kilitledim.', { nesne: 'yildiz', nesneYer: 'on' }), foto('Muhittin'), { t: 'esya', esya: 'ciz:Açık valiz', mekan: M, kim: 'Zeynep', soz: 'Bak içine.' }, soz('Muhittin', 'Adım yazıyor üstünde. Nereden buldun?')]);
+  const e = kur(yeni(), '1', [{ t: 'esya', esya: 'ciz:Yüzüğün içi', mekan: M }, soz('Zeynep', "'Salih'… Kim bu Salih?"), soz('Ozan', "'Git' dedi bana."), { t: 'esya', esya: 'yaziyakin', yazi: 'Nermin 1987', yuzey: 'ahsap', mekan: M, kim: 'Ozan', soz: 'Nermin, 1987.' }, { t: 'esya', esya: 'yaziyakin', mekan: M, kim: 'Ozan', soz: 'Bir şey yazıyor.' }]);
+  const f = yeni(); f.kadro = [kadro[0], kadro[1], kadro[2]]; const g = kur(f, '1', [{ ...foto('Muhittin'), soz: 'Aynı Ozan bu.' }]);
+  return { a, b, e, g };
+});
+const oz = l => l.map(q => q.esya === 'yaziyakin' ? `[${q.yuzey}:${q.yazi}]${q.soz || ''}` : q.nesne || q.esya || q.soz);
+bak('okunan ad deride yakından görünür, tepki yüzde kalır', oz(r.a).slice(1, 4).join('|') === "cizim:acik|[deri:Muhittin]'Muhittin'…|Babamın adı bu.");
+bak('açılan kap aynı bölümde açık kalır', r.a[4].nesne === 'cizim:acik'); bak('kapatılınca kapalı hâline döner', r.a[5].nesne === 'cizim:yil'); bak('yeni bölümde kilitli kap kapalıdır', r.b[0].nesne === 'cizim:yil');
+bak('fotoğraftaki çocuk bölümden bölüme değişmez', r.b[1].kimin === 'Ozan'); bak('"Aynı Ozan bu" denen çocuk Ozan gibidir', r.g[0].kimin === 'Ozan');
+bak('"adım yazıyor" denirken ad görünür', oz(r.b).slice(3).join('|') === '[deri:Muhittin]Adım yazıyor üstünde.|Nereden buldun?');
+bak('yazısı zaten okunan nesneye ikinci çekim eklenmez', oz(r.e)[1] === "'Salih'… Kim bu Salih?"); bak('aktarılan söz okuma sayılmaz', oz(r.e)[2] === "'Git' dedi bana."); bak('yazarın istediği yakın çekim olduğu gibi kalır', oz(r.e)[3] === '[ahsap:Nermin 1987]Nermin, 1987.'); bak('yazısız yakın çekim söze döner', r.e[4].t === 'soz');
+const k = await p.evaluate(async () => { const y = async (yuzey, yazi) => { const x = await K.sahne.kare({ t: 'esya', esya: 'yaziyakin', yuzey, yazi, mekan: 'bakkal' }, () => null, 180, 320, { an: 1.4 }), i = new Image(); await new Promise(r => { i.onload = r; i.src = x; }); const c = document.createElement('canvas'); c.width = 180; c.height = 320; const z = c.getContext('2d'); z.drawImage(i, 0, 0, 180, 320); return z.getImageData(20, 90, 140, 90).data; }; const s = []; for (const yz of ['deri', 'kumas', 'metal', 'ahsap', 'kagit']) { const a = await y(yz, 'Muhittin'), b = await y(yz, 'İ'); let f = 0; for (let i = 0; i < a.length; i += 4) f += Math.abs(a[i] - b[i]) > 24 ? 1 : 0; s.push(Math.round(f / (a.length / 4) * 100)); } return s; });
+bak(`beş yüzeyde de yazı görünür (%${k.join(', %')})`, k.every(x => x >= 3)); bak('sayfa hatası yok ' + hata.join(' | '), !hata.length);
+await t.kapat(); process.exit(kotu);
