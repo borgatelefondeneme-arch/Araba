@@ -171,7 +171,7 @@ export function applyMods(car, custom = {}, upg = {}) {
     const pl = new THREE.Mesh(new THREE.PlaneGeometry(W * 2 + 1.4, L * 2 + 1.2), mat); pl.rotation.x = -Math.PI / 2; pl.position.y = 0.025; pl.renderOrder = 1; P.add(pl);
     const tubeMat = new THREE.MeshBasicMaterial({ color: mat.color });
     // çubuk iki tekerleğin arasında biter (lastiği delmez)
-    const wz = ud.wheels.map(w => car.worldToLocal(w.obj.getWorldPosition(new THREE.Vector3())).z), on = wz.length ? Math.min(...wz) + ud.wr * 1.55 : -L * 0.75, ark = wz.length ? Math.max(...wz) - ud.wr * 1.12 : L * 0.75;
+    const wz = ud.wheels.map(w => car.worldToLocal(w.obj.getWorldPosition(new THREE.Vector3())).z), on = wz.length ? Math.min(...wz) + ud.wr * (/^concept/.test(ud.key || '') ? 2.3 : 1.55) : -L * 0.75, ark = wz.length ? Math.max(...wz) - ud.wr * 1.12 : L * 0.75;
     for (const sx of [-1, 1]) { const t = tube(Math.max(0.6, ark - on), 0.025, tubeMat); t.rotation.x = Math.PI / 2; t.position.set(sx * (W - 0.15), 0.12, (on + ark) / 2); t.castShadow = false; P.add(t); }
     P.userData.neon = { mat, tubeMat, rainbow: custom.neon === 'rainbow' };
   }
@@ -275,7 +275,7 @@ export function animateMods(car, t) {
 // Kamera odakları: hangi parça seçilince araba nasıl dönsün (yerel açı φ: 0 = arka, π = ön)
 export const FOCUS = {
   paint: { phi: 2.35, el: 0.28, zoom: 1 }, finish: { phi: 2.35, el: 0.4, zoom: 1.05 }, rim: { phi: 1.75, el: 0.12, zoom: 1.35 },
-  spoiler: { phi: 0.55, el: 0.42, zoom: 1.15 }, neon: { phi: 1.6, el: 0.1, zoom: 1.05 }, decal: { phi: 1.45, el: 0.25, zoom: 1.1 }, tint: { phi: 2.2, el: 0.3, zoom: 1.15 },
+  spoiler: { phi: 0.55, el: 0.42, zoom: 0.98 }, neon: { phi: 1.6, el: 0.1, zoom: 1.05 }, decal: { phi: 1.45, el: 0.25, zoom: 1.1 }, tint: { phi: 2.2, el: 0.3, zoom: 1.15 },
   speed: { phi: 2.7, el: 0.6, zoom: 1.25 }, handling: { phi: 1.6, el: 0.08, zoom: 1.2 }, nitro: { phi: 0.35, el: 0.15, zoom: 1.3 },
   magnet: { phi: 2.0, el: 0.75, zoom: 1.15 }, armor: { phi: 2.85, el: 0.25, zoom: 1.25 },
 };

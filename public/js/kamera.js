@@ -73,8 +73,8 @@ export class Kamera {
     return { p: [r.x + Math.sin(a) * z, 0.55 + (0.75 - 0.35 * q) * k + h * 0.1, -Math.cos(a) * z], l: [r.x, h * 0.55 + (por ? 0.5 : 0.25 - 0.17 * q), 0], fov: (por ? 60 : 47) - 3 * q };
   }
   sonra(dt, por) { // kaza / yakalanma: arabanın çevresinde yavaş dönüş
-    const c = this.takip(0, por), r = this.r; this.son += dt; const k = io(seg(this.son, 0, 1.8)), a = 62 * D2R * k * this.side, R = lerp(c.p[2], (por ? 11 : 7.2) * clamp(this.pay, 1, 1.35), k);
-    return { p: [r.x + Math.sin(a) * R, lerp(c.p[1], 1.5, k), Math.cos(a) * R], l: [lerp(c.l[0], r.x, k), lerp(c.l[1], 0.7, k), lerp(c.l[2], 0, k)], fov: lerp(c.fov, por ? 62 : 50, k) };
+    const c = this.takip(0, por), r = this.r; this.son += dt; const k = io(seg(this.son, 0, 1.8)), pol = por && r.police.length > 0, a = (pol ? 36 : 62) * D2R * k * this.side, R = lerp(c.p[2], (por ? 11 : 7.2) * clamp(this.pay, 1, 1.35), k);
+    return { p: [r.x + Math.sin(a) * R, lerp(c.p[1], 1.5, k), Math.cos(a) * R], l: [lerp(c.l[0], r.x, k), lerp(c.l[1], 0.7, k), lerp(c.l[2], pol ? -3 : 0, k)], fov: lerp(c.fov, por ? 62 : 50, k) };
   }
 
   // yol boşken ve oyuncu şerit değiştirmezken kamera yana kayıp alçalır; ilk engelde ya da harekette hemen toparlar

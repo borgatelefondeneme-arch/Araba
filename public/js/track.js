@@ -59,7 +59,7 @@ function res() {
     hay: M({ color: 0xd8b45c, roughness: 1 }), wood: M({ color: 0x7a5534, roughness: 0.9 }), woodEnd: M({ color: 0xc9a36b, roughness: 0.9 }),
     rock: M({ color: 0x8c6a4c, roughness: 0.95, flatShading: true }), snow: M({ color: 0xffffff, roughness: 0.55 }), coal: M({ color: 0x111111 }), carrot: M({ color: 0xff7a00 }),
     concrete: M({ color: 0xb8b6b0, roughness: 0.9 }),
-    gold: M({ color: 0xffc21a, metalness: 1, roughness: 0.2, emissive: 0x7a4a00, emissiveIntensity: 0.55 }), starGeo,
+    gold: M({ color: 0xffcb1f, metalness: 0.5, roughness: 0.28, emissive: 0xb87200, emissiveIntensity: 0.75 }), starGeo,
     diamond: new THREE.MeshPhysicalMaterial({ color: 0x7ef0ff, metalness: 0.05, roughness: 0.02, emissive: 0x0b9cc4, emissiveIntensity: 0.9, clearcoat: 1, iridescence: 0.8, flatShading: true }),
     diamondGeo: new THREE.OctahedronGeometry(0.5, 0).scale(0.8, 1.15, 0.8),
     rampTop: M({ map: chevT, roughness: 0.5 }), rampSide: M({ color: 0x2c2f33, metalness: 0.7, roughness: 0.5 }), rampGeo,
@@ -311,8 +311,13 @@ export class TrackView {
       }
       if (e.fly) { // çarpılınca savrulma
         if (e.type === 'snowman' && !e.uc) { e.uc = 1; kardanUcur(o); }
-        e.fly.vy -= 25 * dt; o.position.x += e.fly.vx * dt; o.position.y = Math.max(0, o.position.y + e.fly.vy * dt); o.position.z -= e.fly.vz * dt;
-        o.rotation.x += e.fly.rx * dt; o.rotation.z += e.fly.rz * dt;
+        const F = e.fly; F.vy -= 25 * dt; o.position.x += F.vx * dt; o.position.z -= F.vz * dt; o.rotation.x += F.rx * dt; o.rotation.z += F.rz * dt;
+        if (e.type === 'snowman') o.position.y = Math.max(0, o.position.y + F.vy * dt);
+        else { // yere değince bir kez seker, sonra kayarak durur; gövde zemine gömülmez
+          const yer = Math.abs(o.position.x) > 7 && this.yerY ? this.yerY(o.position.x, o.position.z) : 0; F.y = (F.y ?? o.position.y) + F.vy * dt;
+          if (F.y < yer) { F.y = yer; if (F.vy < -5) { F.vy *= -0.32; F.rx *= 0.5; F.rz *= 0.5; F.vx *= 0.6; F.vz *= 0.7; } else { const q = Math.pow(0.02, dt); F.vy = 0; F.rx *= q; F.rz *= q; F.vx *= q; F.vz *= q; } }
+          o.updateMatrix(); const m = o.matrix.elements; o.position.y = F.y + Math.abs(m[1]) * (e.hw || 0.6) + Math.abs(m[9]) * (e.hl || 0.6) - Math.min(0, m[5] * (e.h || 1));
+        }
       } else if (e.collectT > 0) {
         e.collectT += dt; o.scale.setScalar(Math.max(0.01, 1 - e.collectT * 5)); o.position.y += dt * 5; o.position.z = -dist - 1.2; // arabayla birlikte gidip küçülerek kaybolur
         if (e.collectT > 0.18) { o.visible = false; }

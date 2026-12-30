@@ -350,3 +350,10 @@ body.adgoster #ipucu { bottom: calc(196px + var(--safe-b)); }
 body:has(#ipucu.on) #hud-arka { opacity: 0; transition: none; }
 @media (orientation: portrait) { .hearts { top: calc(77px + var(--safe-t)); } .hud-score { top: calc(110px + var(--safe-t)) !important; } }
 #r-body .hint { color: #fff; font-size: 1.08rem; font-weight: 700; }
+
+/* --- 6. tur --- */
+.marker.rakip.ak { border-color: #27303f; }
+#ipucu { transition-duration: .18s; }
+#r-body .hint { text-wrap: balance; }
+@media (orientation: landscape) { body:has(#garage:not(.hidden)) #toast { left: 25vw; bottom: calc(46px + var(--safe-b)); max-width: 44vw; } }
+body:has(#hud.nogas) #ipucu.on { opacity: 0; }

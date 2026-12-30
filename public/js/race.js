@@ -21,6 +21,9 @@ function konfeti() {
   for (let i = 0; i < 54; i++) { const p = document.createElement('i'), r = Math.random; p.style.cssText = `left:${(r() * 100).toFixed(1)}%;background:${R[i % 6]};animation-delay:${(r() * 1.1).toFixed(2)}s;animation-duration:${(2.2 + r() * 1.6).toFixed(2)}s;--sx:${(r() * 120 - 60).toFixed(0)}px;--dn:${(360 + r() * 900).toFixed(0)}deg;width:${(6 + r() * 6).toFixed(0)}px`; k.appendChild(p); }
   document.body.appendChild(k); setTimeout(() => k.remove(), 5200);
 }
+const hsvCss = ([h, s, v]) => { const l = v * (1 - s / 2), d = Math.min(l, 1 - l); return `hsl(${Math.round(h)} ${Math.round((d ? (v - l) / d : 0) * 100)}% ${Math.round(l * 100)}%)`; };
+// ilerleme çubuğundaki nokta: rakibin araba rengi, canlı tonda
+const noktaRenk = (c) => { const q = {}; new THREE.Color(/^#/.test(c) ? c : '#e53935').getHSL(q, THREE.SRGBColorSpace); if (q.s < 0.2) return q.l > 0.45 ? '#ffffff' : '#1b2029'; return `hsl(${Math.round(q.h * 360)} ${Math.round(Math.max(q.s, 0.8) * 100)}% ${Math.round(THREE.MathUtils.clamp(q.l, 0.42, 0.56) * 100)}%)`; };
 export class Race {
   constructor(engine, opts) {
     this.engine = engine; this.o = opts;
@@ -28,7 +31,7 @@ export class Race {
     this.level = level; this.stats = stats; this.mp = !!opts.mp;
     this.world = new World(engine, level.theme, opts.seed);
     this.scene = this.world.scene;
-    this.track = new TrackView(this.scene, level, opts.seed); if (this.world.T.night) this.track.gece = (c) => this.geceIsik(c, 0.7);
+    this.track = new TrackView(this.scene, level, opts.seed); this.track.yerY = (x, z) => Math.max(0, this.world.heightAt(x, z)); if (this.world.T.night) this.track.gece = (c) => this.geceIsik(c, 0.7);
     // sinema görünümü: bölgeye özel renk, parlama, güneş huzmesi (gfx.js / post.js)
     const T = this.world.T; engine.renderer.toneMapping = THREE.CustomToneMapping; engine.renderer.toneMappingExposure = T.look * 16 + T.exposure;
     this.fx = { look: T.look, exposure: T.exposure, bloom: T.bloom, bloomT: T.bloomT ?? 1.15, vig: 0.24, sunDir: this.world.sunDir, shafts: T.shafts, boxes: [], shutter: 1 };
@@ -218,23 +221,27 @@ export class Race {
     const g = s && this.state !== 'finish' && this.state !== 'crashed', ad = !this.kam.film && (this.state === 'wait' || (this.state === 'countdown' && this.cd > 1.3)), k = (s ? 1 : 0) + (g ? 2 : 0) + (ad ? 4 : 0); if (k === this._sin) return; this._sin = k; document.body.classList.toggle('adgoster', ad); document.body.classList.toggle('sinema', s); document.body.classList.toggle('giris', g); }
   // ilk bölümlerde yarış sırasında tek tek, kısa ipuçları
   ipucu() {
-    const el = $('ipucu'); if (!this.o.acemi) return; const I = this._ip ||= { bitti: new Set(), simdi: null, t: 0, x: this.tx }, pc = this.autoGas, k = I.simdi;
-    const kapat = () => { I.bitti.add(k); I.simdi = null; I.t = this.time; el.classList.remove('on'); };
+    const el = $('ipucu'); if (!this.o.acemi) return; const I = this._ip ||= { bitti: new Set(this.o.ogrendi || []), kaza: 0, simdi: null, t: 0, x: this.tx }, pc = this.autoGas, k = I.simdi;
+    const kapat = (oldu) => { I.bitti.add(k); if (oldu) this.o.ogren?.(k); I.simdi = null; I.t = this.time; el.classList.remove('on'); };
+    const on = (f, a, b) => this.track.active.some(e => e.alive && f(e) && e.z - this.dist > a && e.z - this.dist < b), rampa = e => e.kind === 'ramp', alcak = e => e.kind === 'obst' && e.h < 1.12 && Math.abs(e.x - this.x) < 2.4;
+    if (this.sokAtti && !I.bitti.has('sok') && k !== 'sok') { I.bitti.add('sok'); this.o.ogren?.('sok'); }
     if (this.state !== 'run') { if (k) kapat(); return; }
-    if (k) { const s = this.time - I.t; if (s > 4.5 || (s > 1 && ((k === 'don' && Math.abs(this.tx - I.x) > 1.4) || (k === 'nitro' && this.nitroT > 0) || (k === 'sok' && this.shock < 0.6) || (k === 'takla' && this.trick) || (k === 'zipla' && this.y > 0.5)))) kapat(); return; }
+    if (k) { const s = this.time - I.t, oldu = k === 'don' ? s > 1 && Math.abs(this.tx - I.x) > 1.4 : k === 'nitro' ? this.nitroT > 0 : k === 'sok' ? this.shock < 0.6 : k === 'takla' ? !!this.trick : this.y > 0.5 && !this.trick;
+      const gecti = k === 'takla' ? this.y < 0.2 && !on(rampa, -8, 80) : k === 'zipla' ? !on(alcak, 1, 52) : false; // engel ya da rampa geride kaldıysa yazı hemen gider
+      if (oldu || s > 4.5 || (s > 0.3 && (gecti || this.crashes > I.kaza))) { if (!oldu && s <= 4.5) { I.simdi = null; I.t = this.time; el.classList.remove('on'); } else kapat(oldu); } return; }
     if (this.runT < 1.2 || !this.gas || this.time - I.t < 1.2) return;
-    const on = (f, a, b) => this.track.active.some(e => e.alive && f(e) && e.z - this.dist > a && e.z - this.dist < b), yaz = (ad, t) => { I.simdi = ad; I.t = this.time; I.x = this.tx; el.textContent = t; el.classList.add('on'); };
+    const yaz = (ad, t) => { I.simdi = ad; I.kaza = this.crashes; I.t = this.time; I.x = this.tx; el.textContent = t; el.classList.add('on'); };
     if (!I.bitti.has('don')) yaz('don', pc ? '← → tuşlarıyla dön' : '👈 Parmağını kaydır, araba döner 👉');
-    else if (!I.bitti.has('takla') && on(e => e.kind === 'ramp', 12, 75)) yaz('takla', pc ? '🛫 Rampada uç, havada ← ya da →: TAKLA!' : '🛫 Rampada uç, havada yana kaydır: TAKLA!');
+    else if (!I.bitti.has('takla') && !(this.mode === 'police' && this.hearts < 2) && on(rampa, 12, 75)) yaz('takla', pc ? '🛫 Rampada uç, havada ← ya da →: TAKLA!' : '🛫 Rampada uç, havada yana kaydır: TAKLA!');
     else if (!I.bitti.has('sok') && this.shock >= 1 && !this.sokAtti && (on(e => e.kind === 'obst' || e.kind === 'traffic' || e.kind === 'crates', 8, 34) || this.police.some(p => Math.abs(this.dist - p.d) < 12))) yaz('sok', pc ? '💥 Q tuşuna bas: önündeki her şey uçsun!' : '💥 ŞOK düğmesine bas: hepsi uçsun!');
     else if (!I.bitti.has('nitro') && this.nitro >= 0.95 && this.nitroT <= 0) yaz('nitro', pc ? '🔥 Nitro doldu: Shift tuşuna bas!' : '🔥 Nitro doldu! Parmağını aşağı kaydır');
-    else if (!I.bitti.has('zipla') && on(e => e.kind === 'obst' && e.h < 1.12 && Math.abs(e.x - this.x) < 2, 18, 48)) yaz('zipla', pc ? '⬆️ Boşluk tuşu: ZIPLA!' : '⬆️ Parmağını yukarı kaydır: ZIPLA!');
+    else if (!I.bitti.has('zipla') && on(alcak, 18, 48)) yaz('zipla', pc ? '⬆️ Boşluk tuşu: ZIPLA!' : '⬆️ Parmağını yukarı kaydır: ZIPLA!');
   }
   hudMarkers() {
     const box = $('hud-markers'); box.innerHTML = '';
     for (const r of this.remotes.values()) { const m = document.createElement('div'); m.className = 'marker'; m.style.background = r.renk || r.color; m.title = r.name; m.id = 'mk-' + r.id; box.appendChild(m); }
-    this.rivals?.forEach((a, i) => { const m = document.createElement('div'); m.className = 'marker rakip'; m.style.background = a.renk; m.id = 'mk-r' + i; box.appendChild(m); a.nokta = m; });
-    const me = document.createElement('div'); me.className = 'marker me'; me.id = 'mk-me'; me.style.background = this.o.color; box.appendChild(me);
+    this.rivals?.forEach((a, i) => { const m = document.createElement('div'); m.className = 'marker rakip' + (a.renk === '#ffffff' ? ' ak' : ''); m.style.background = a.renk; m.id = 'mk-r' + i; box.appendChild(m); a.nokta = m; });
+    const me = document.createElement('div'); me.className = 'marker me'; me.id = 'mk-me'; { const P = this.car?.userData.paint?.hsv, o = this.o.color; me.style.background = /^#/.test(o) ? o : P ? hsvCss(P) : this.o.carDef.id === 'police' ? '#1e3a8a' : '#e53935'; } box.appendChild(me);
   }
   setT(id, v) { this._hc ||= {}; if (this._hc[id] === v) return; this._hc[id] = v; $(id).textContent = v; } // sadece değişince yaz
   hud(dt) {
@@ -245,7 +252,11 @@ export class Race {
     const p = Math.min(1, this.dist / this.level.length);
     $('hud-bar').style.transform = `scaleX(${p})`; $('mk-me').style.left = (p * 100) + '%';
     for (const r of this.remotes.values()) { const m = $('mk-' + r.id); if (m) m.style.left = Math.min(100, r.rd / this.level.length * 100) + '%'; }
-    for (const a of this.rivals) if (a.nokta) a.nokta.style.left = Math.min(100, Math.max(0, a.d / this.level.length * 100)) + '%';
+    if (this.rivals.length) { // üst üste binen noktalar birkaç piksel aralanır
+      const W = this._cubG === innerWidth ? this._cub : (this._cubG = innerWidth, this._cub = $('hud-markers').clientWidth || 300), ben = p * W, yer = (a) => a.d / this.level.length * W, S = [...this.rivals].sort((a, b) => a.d - b.d); let s = ben + 3;
+      for (const a of S) if (a.nokta && a.d >= this.dist) { s = Math.max(yer(a), s + 9); a.nokta.style.left = Math.min(W, s) + 'px'; } s = ben - 3;
+      for (const a of S.reverse()) if (a.nokta && a.d < this.dist) { s = Math.min(yer(a), s - 9); a.nokta.style.left = Math.max(0, s) + 'px'; }
+    }
     this.arkadan();
     const nb = $('nitro-btn'); nb.style.setProperty('--fill', (this.nitroT > 0 ? this.nitroT / this.nitroDur : Math.min(1, this.nitro)) * 100 + '%');
     nb.classList.toggle('ready', this.nitro >= 0.95 && this.nitroT <= 0); nb.classList.toggle('active', this.nitroT > 0);
@@ -335,7 +346,7 @@ export class Race {
     if (this.state === 'crashed') this.speed *= Math.pow(0.02, dt);
     this.dist += this.speed * dt;
     // yatay
-    if (this.keyDir && this.state === 'run') this.tx = THREE.MathUtils.clamp(this.tx + this.keyDir * (8 + st.handling) * dt, -5.1, 5.1);
+    if (this.keyDir && this.state === 'run') this.tx = THREE.MathUtils.clamp(this.tx + this.keyDir * (8 + st.handling) * (this.rdt || dt), -5.1, 5.1);
     const tx = this.steerMode === 'lane' ? ROAD.lanes[this.lane] : this.tx, k = 7 + st.handling * 0.9;
     const px = this.x; this.x += (tx - this.x) * (1 - Math.exp(-k * dt));
     const vx = (this.x - px) / Math.max(dt, 1e-4);
@@ -368,7 +379,8 @@ export class Race {
     let sy = 0, sr = 0; if (this.savr) { const s = this.savr; s.t += this.rdt || dt; const k = Math.min(1, s.t / 1.05), o = 1 - (1 - k) ** 3; sy = s.yon * o * 3.95; sr = s.yon * Math.sin(k * Math.PI) * 0.13; }
     if (this.yat) { const s = this.yat; s.t += this.rdt || dt; const k = Math.min(1, s.t / 0.55), w = Math.sin(Math.min(1, k * 1.15) * Math.PI) * (1 - k * 0.4); sr += s.yon * w * 0.2; sy += s.yon * w * 0.22; if (k >= 1 && s.t > 2.5) this.yat = null; }
     if (this.savr || this.yat) this.kazaFx(this.rdt || dt); // kaza: araba kendi çevresinde savrulur, kaputtan duman çıkar
-    c.rotation.set(pitch, -vx * 0.035 + sy, this.roll - trickA + sr);
+    this.sap = THREE.MathUtils.lerp(this.sap || 0, THREE.MathUtils.clamp(-vx * 0.035, -0.3, 0.3), 1 - Math.exp(-16 * dt));
+    c.rotation.set(pitch, this.sap + sy, this.roll - trickA + sr);
     spinWheels(c, this.dist); animateMods(c, this.time);
     { const p = this.invT > 0 && this.parla && this.state === 'run' ? (this.kam.film ? (this.world.T.night ? 0.05 : 0.11) * (0.5 - 0.5 * Math.cos(this.time * 10)) : 0.07 * Math.min(1, this.invT)) : 0; if (p || this._par) for (const q of this.isik) { q.m.emissive.copy(q.e).multiplyScalar(q.i).addScalar(p); q.m.emissiveIntensity = p ? 1 : q.i; if (!p) q.m.emissive.copy(q.e); } this._par = p; } // darbeden sonra araba kaybolmaz, parlar
     for (const f of this.flames) { f.visible = this.nitroT > 0; if (f.isSprite) f.scale.setScalar(f.userData.k * (0.85 + Math.random() * 0.3)); else f.scale.set(1, 0.8 + Math.random() * 0.5, 1); }
@@ -500,12 +512,12 @@ export class Race {
     for (const p of D.parca) { if (!p.on) continue; const o = p.m.position; p.v[1] -= 20 * dt; o.x += p.v[0] * dt; o.y += p.v[1] * dt; o.z += p.v[2] * dt; if (o.y < 0.1) { o.y = 0.1; p.v[1] = Math.abs(p.v[1]) > 2 ? -p.v[1] * 0.35 : 0; p.v[0] *= 0.6; p.v[2] *= 0.6; p.w = p.w.map(w => w * 0.55); } p.m.rotation.x += p.w[0] * dt; p.m.rotation.y += p.w[1] * dt; p.m.rotation.z += p.w[2] * dt; }
   }
   finish() {
-    this.place = 1 + this.rivals.filter(a => a.d >= this.level.length).length;
+    const an = this.time - (this.dist - this.level.length) / Math.max(this.speed, 1), once = (a) => a.fin !== undefined && a.fin < an; this.place = 1 + this.rivals.filter(once).length; // aynı karede geçenlerde de burnu önde olan kazanır
     this.sonSira = [...this.rivals].sort((p, q) => (p.fin ?? 1e9) - (q.fin ?? 1e9) || q.d - p.d); // sıra çizgiyi geçtiğin anda kesinleşir
     const mpBir = this.mp && this.remotes.size > 0 && ![...this.remotes.values()].some(r => r.finished || r.rd >= this.level.length);
     $('hud').classList.add('bitti'); this.state = 'finish'; this.endT = 0; this.finishTime = this.runT || 0; sfx.win(); this.kam.olay('bitis'); $('pop').classList.remove('go'); this.invT = 0; if (mpBir || (this.place === 1 && !this.mp)) { konfeti(); if (this.o.final) { setTimeout(konfeti, 700); setTimeout(konfeti, 1500); } }
-    const kr = this.mode === 'race' ? [...this.rivals].sort((p, q) => Math.abs(p.d - this.dist) - Math.abs(q.d - this.dist))[0] : null, fk = kr ? Math.abs(kr.d - this.dist) : 99; this.foto = fk < 6 ? { ad: kr.name, m: fk, s: Math.max(0.05, fk / Math.max(12, this.speed)), onde: kr.d > this.dist } : null; // çizgide burun buruna
-    this.banner(this.mode === 'race' ? (this.place === 1 ? (this.o.final ? 'ŞAMPİYONSUN! 👑' : 'BİRİNCİSİN! 🏆') : `${this.place}. oldun 🏁`) : this.mode === 'police' ? 'KAÇTIN! 🚓💨' : mpBir ? 'BİRİNCİSİN! 🏆' : 'BİTİŞ! 🏁', 'iyi', this.foto ? `📸 FOTO FİNİŞ! ${this.foto.ad} ${this.foto.onde ? 'çizgide geçti' : 'burnunun dibinde'}` : '');
+    const kr = this.mode === 'race' ? [...this.rivals].sort((p, q) => Math.abs(p.d - this.dist) - Math.abs(q.d - this.dist))[0] : null, fk = kr ? Math.abs(kr.d - this.dist) : 99; this.foto = fk < 6 ? { ad: kr.name, m: fk, s: Math.max(0.05, once(kr) ? an - kr.fin : fk / Math.max(12, this.speed)), onde: once(kr) } : null; // çizgide burun buruna
+    this.banner(this.mode === 'race' ? (this.place === 1 ? (this.o.final ? 'ŞAMPİYONSUN! 👑' : 'BİRİNCİSİN! 🏆') : `${this.place}. oldun 🏁`) : this.mode === 'police' ? 'KAÇTIN! 🚓💨' : mpBir ? 'BİRİNCİSİN! 🏆' : this.mp && this.remotes.size ? `${1 + [...this.remotes.values()].filter(r => r.finished || r.rd >= this.level.length).length}. oldun 🏁` : 'BİTİŞ! 🏁', 'iyi', this.foto ? `📸 FOTO FİNİŞ! ${this.foto.ad} ${this.foto.onde ? 'çizgide geçti' : 'burnunun dibinde'}` : '');
     if (this.mp) this.o.net.send({ t: 'finish', time: +this.finishTime.toFixed(2), stars: this.starsGot });
   }
   result() {
@@ -555,9 +567,9 @@ export class Race {
   // ---------- rakipler ve polis ----------
   // gece: araçların önünde sarı far, arkasında kırmızı stop parıltısı (araç başına tek çizim)
   geceIsik(car, k = 0.8, ben = false) {
-    const u = car.userData, kon = /^concept/.test(u.key || ''), y = u.height * (kon ? 0.735 : u.height > 2.75 ? 0.3 : u.height > 2.1 ? 0.54 : 0.47), ax = u.halfW * (kon ? 0.44 : 0.7), ox = u.halfW * 0.66, az = Math.min(yuzeyZ(car, ax, y) ?? u.halfL, u.halfL) + 0.05, oz = Math.max(yuzeyZ(car, ox, y, -1) ?? -u.halfL, -u.halfL) - 0.05, g = new THREE.BufferGeometry(), P = [], C = [], T = [], I = [];
-    const q = (x, z, w, h, d, r, gr, b) => { const n = P.length / 3; for (const [a, t] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { P.push(x + a * w * d, y + t * h, z); C.push(r, gr, b); T.push(a * 0.5 + 0.5, t * 0.5 + 0.5); } I.push(n, n + 1, n + 2, n, n + 2, n + 3); };
-    for (const s of [-1, 1]) { q(s * ax, az, ben ? 0.3 : 0.5, ben ? 0.19 : 0.3, 1, 1 * k, 0.09 * k, 0.04 * k); q(s * ox, oz, ben ? 0.24 : 0.5, ben ? 0.16 : 0.42, -1, 1 * k, 0.86 * k, 0.6 * k); }
+    const u = car.userData, kon = /^concept/.test(u.key || ''), y = u.height * (kon ? 0.735 : u.height > 2.75 ? 0.3 : u.height > 2.1 ? 0.54 : 0.47), ax = u.halfW * (kon ? 0.44 : 0.7), ox = u.halfW * 0.66, az = Math.min(yuzeyZ(car, ax, y) ?? u.halfL, u.halfL) + 0.05, oz = Math.max(yuzeyZ(car, ox, kon ? u.height * 0.5 : y, -1) ?? -u.halfL, -u.halfL) - 0.05, oy = kon ? u.height * 0.5 : y, g = new THREE.BufferGeometry(), P = [], C = [], T = [], I = [];
+    const q = (x, y, z, w, h, d, r, gr, b) => { const n = P.length / 3; for (const [a, t] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { P.push(x + a * w * d, y + t * h, z); C.push(r, gr, b); T.push(a * 0.5 + 0.5, t * 0.5 + 0.5); } I.push(n, n + 1, n + 2, n, n + 2, n + 3); };
+    for (const s of [-1, 1]) { q(s * ax, y, az, ben ? 0.3 : 0.5, ben ? 0.19 : 0.3, 1, 1 * k, 0.09 * k, 0.04 * k); q(s * ox, oy, oz, ben ? 0.24 : 0.5, ben ? 0.16 : 0.42, -1, 1 * k, 0.86 * k, 0.6 * k); }
     g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(T, 2)); g.setIndex(I);
     const yap = (b) => { const q = new THREE.MeshBasicMaterial({ map: glowTex(), vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -40 }); q.customProgramCacheKey = () => 'tk-aracisik' + (b ? 1 : 0);
       q.onBeforeCompile = (h) => { h.vertexShader = h.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vColor.rgb *= smoothstep( .18, .75, abs( dot( normalize( mat3( modelViewMatrix ) * vec3( 0., 0., 1. ) ), normalize( mvPosition.xyz ) ) ) )' + (b ? ';' : ' * mix( .42, 1., smoothstep( 5., 14., - mvPosition.z ) );')); }; return q; }; // yandan bakınca söner
@@ -605,8 +617,8 @@ export class Race {
     const names = ['Ali', 'Zeynep', 'Mert', 'Elif', 'Can', 'Defne', 'Emir', 'Ece'];
     list.slice(0, 4).forEach((r, i) => {
       const car = buildCar(r.model, r.color, this.hafif()); this.scene.add(car); if (this.world.T.night) this.geceIsik(car);
-      const renk = ['#ffd54f', '#80d8ff', '#ff8a80', '#b9f6ca'][i], lane = [0, 2, 1, 0][i], d = (this.level.n >= 33 ? [6, 6, 20, 34] : [6, 6, 14, 22])[i], nm = r.name || names[(this.level.n + i) % names.length];
-      const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeLabel(nm, renk), depthTest: false, transparent: true })); label.scale.set(2.6, 0.65, 1); label.position.y = car.userData.height + 1.1; label.renderOrder = 10; label.layers.set(1); car.add(label);
+      const renk = noktaRenk(r.color), lane = [0, 2, 1, 0][i], d = (this.level.n >= 33 ? [6, 6, 20, 34] : [6, 6, 14, 22])[i], nm = r.name || names[(this.level.n + i) % names.length];
+      const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeLabel(nm, renk === '#1b2029' ? '#aeb8c6' : renk), depthTest: false, transparent: true })); label.scale.set(2.6, 0.65, 1); label.position.y = car.userData.height + 1.1; label.renderOrder = 10; label.layers.set(1); car.add(label);
       const fl = this.alevKur(car); fl.visible = false; car.add(fl);
       this.rivals.push({ car, label, flame: fl, nitroT: 0, nitroCd: 6 + i * 3, name: nm, renk, d, x: ROAD.lanes[lane], tx: ROAD.lanes[lane], speed: 0, bas: i === 3, skill: 0.9 + i * 0.025 + (this.level.n / 40) * 0.06, slowT: 0, think: 0, hw: Math.min(car.userData.govW || car.userData.halfW, 1.45), hl: car.userData.halfL, spin: 0, ov: 1 });
     });
@@ -635,8 +647,9 @@ export class Race {
     const lv = Math.min(1, this.level.n / 36), kalan = this.level.length - this.dist, bitti = this.state === 'finish';
     const base = this.level.speed + prog * 5 + 1.5 + Math.max(0, (this.baseSpeed || 0) - this.level.speed - prog * 5 - 1.5) * 0.75; // hızlı arabaya rakip de hızlanır (yükseltme yine avantaj)
     { const o = this.rivals.map(a => a.d - this.dist).filter(q => q > 2.5).sort((p, q) => p - q); this.etSinir = (o[1] ?? o[0] ?? 0) + 0.01; }
+    if (this.nitroT > 0) { if (this.time - (this.nitroSon ?? -9) > 0.5) for (const a of this.rivals) a.nF = a.d - this.dist; this.nitroSon = this.time; }
     for (const a of this.rivals) {
-      const lead = a.d - this.dist;
+      const lead = a.d - this.dist, koru = running && lead < 0 && this.time - (this.nitroSon ?? -9) < 2; // nitron yanarken ve bittikten 2 sn sonrasına kadar arkadaki öne geçemez
       let ts = base * a.skill * (lead > 30 ? 0.86 : lead > 12 ? 0.95 : lead < -30 ? 1.1 + Math.min(0.3, (-lead - 30) / 150) : lead < -10 ? 1.05 : 1);
       if (this.level.n >= 33 && this.dist < 750 && !(a.slowT > 0) && (a.skill > 0.97) && lead > 0 && lead < 42) ts = base * a.skill * 1.17; // zor bölümlerde öndeki ikili ilk 750 m kaçar
       const firsat = this.ceza > 0 && running; // sen kaza yapınca yanındaki basıp gider
@@ -645,6 +658,7 @@ export class Race {
         ts = THREE.MathUtils.clamp(this.speed + (yer - lead) * 0.4, base * (firsat ? 1.05 : 0.8), Math.max(base * 1.22, Math.min(this.speed, base * 1.35) * 1.06, lead < -14 && kalan > 320 ? this.speed * 1.1 + 2 : 0));
         if (this.nitroT > this.nitroDur - 1.5 && lead < -3) ts = Math.min(ts, base * 1.04); // nitronun ödülü: önce fark açılır, sonra o da basar
         // lider yalnız kalmaz: baş rakip ara ara nitroyla atağa kalkar, yanına gelir, zor bölümlerde bir an öne geçer
+        if (koru) { a.atak = null; a.atakCd = Math.max(a.atakCd ?? 4, 2.5); }
         a.atakCd = lead < 0 && this.invT <= 0 ? (a.atakCd ?? 4) - dt : (a.atakCd ?? 4);
         if (!a.atak && a.atakCd <= 0 && kalan > 480) a.atak = { t: 0, on: 0 };
         if (a.atak) { const A = a.atak; A.t += dt; if (lead > -1) A.on += dt; ts = Math.max(ts, Math.min(this.speed + (THREE.MathUtils.lerp(0, 5, lv) - lead) * 0.75, this.speed * 1.18 + 3)); if (A.on > 1.7 || A.t > 9 || kalan < 340) { a.atak = null; a.atakCd = 6 + Math.random() * 5; } }
@@ -656,8 +670,9 @@ export class Race {
       if (a.slowT > 0) { a.slowT -= dt; ts *= 0.45; }
       // rakipler de nitro kullanır
       if (running) { a.nitroCd -= dt; if (a.nitroCd <= 0 && a.nitroT <= 0 && lead < 40) { a.nitroT = 2; a.nitroCd = 9 + Math.random() * 8; } }
-      if (a.nitroT > 0) { a.nitroT -= dt; if (!a.atak) ts *= 1.35; } a.flame.visible = a.nitroT > 0 || ((!!a.atak || (a.bas && kalan < 320)) && running && lead < 3 && lead > -22 && a.speed > this.speed + 0.8); if (a.flame.visible) a.flame.scale.z = 0.8 + Math.random() * 0.5;
-      if (a.fin === undefined && a.d >= this.level.length) a.fin = this.time;
+      if (a.nitroT > 0) { a.nitroT -= dt; if (!a.atak) ts *= 1.35; }
+      if (running && lead < 0 && (koru || (a.bas && !firsat && !a.atak))) ts = Math.min(ts, this.speed + (koru ? THREE.MathUtils.clamp((Math.min(a.nF ?? -8, -5) - lead) * 0.6, -6, 6) : 7));
+      a.flame.visible = a.nitroT > 0 || ((!!a.atak || (a.bas && kalan < 320)) && running && lead < 3 && lead > -22 && a.speed > this.speed + 0.8); if (a.flame.visible) a.flame.scale.z = 0.8 + Math.random() * 0.5;
       if (bitti) { // bitiş çekimi: önde bitirenler uzaklaşır, arkadakiler sırasıyla yaklaşıp durur; kimse oyuncunun içine ya da kameranın önüne girmez
         const boy = a.hl + this.halfL, en = a.hw + this.gW + 0.35;
         if (lead > 0) ts = Math.max(18, this.speed + 9); else ts = THREE.MathUtils.clamp(this.speed + (-boy - 7.5 - this.sonSira.indexOf(a) * 4.5 - lead) * 0.9, 0, 45);
@@ -665,8 +680,8 @@ export class Race {
         if (lead <= 0 && lead > -boy - 1 && Math.abs(a.x - this.x) < en) a.d -= Math.min(lead + boy + 1, 9 * dt);
         a.nitroT = 0; a.speed += (ts - a.speed) * Math.min(1, dt * 3);
       } else if (a.d >= this.level.length) ts = 12;
-      if (running) a.speed += (ts - a.speed) * Math.min(1, dt * (a.atak ? 3 : a.bas ? 1.5 : 0.9)); else if (!bitti) a.speed = 0;
-      a.d += a.speed * dt;
+      if (running) a.speed += (ts - a.speed) * Math.min(1, dt * (koru && a.speed > ts ? 7 : a.atak ? 3 : a.bas ? 1.5 : 0.9)); else if (!bitti) a.speed = 0;
+      a.d += a.speed * dt; if (a.fin === undefined && a.d >= this.level.length) a.fin = this.time - (a.d - this.level.length) / Math.max(a.speed, 1); // çizgiyi kare içinde geçtiği an
       // engelden kaçınma
       if ((a.think -= dt) <= 0) {
         a.think = 0.2;
@@ -684,8 +699,8 @@ export class Race {
       const yuk = a.car.userData.height, temas = running && Math.abs(dz) < (a.hl + this.halfL) * 0.92 && Math.abs(dx) < a.hw + this.gW;
       if (temas && this.y > yuk * 0.5 && this.y < yuk + 0.25 && this.vy < 0) { this.vy = 7.5; a.slowT = Math.max(a.slowT, 0.8); a.degT = this.time; sfx.bump(); this.addScore(40, 'ÜSTÜNDEN SEKTİN! 🦘 +40'); } // havadan tavanına inince seker
       else if (temas && this.y < yuk * 0.8) {
-        const s2 = Math.sign(dx) || 1; a.x += s2 * 0.6; a.tx = THREE.MathUtils.clamp(a.tx + s2 * 1.5, -3.4, 3.4); this.x -= s2 * 0.2; this.kaydir(this.tx - s2 * 0.35); a.degT = this.time;
-        if (dz > 0) this.speed *= 0.93; else a.slowT = Math.max(a.slowT, 0.4);
+        const s2 = Math.sign(dx) || 1, ic = a.hw + this.gW - Math.abs(dx), it = Math.min(ic, ic * 13 * dt + 2.5 * dt), sin = 6.55 - (a.car.userData.govW || a.hw), x0 = a.x; a.x = THREE.MathUtils.clamp(a.x + s2 * it * 0.7, -Math.max(sin, Math.abs(x0) > sin ? Math.abs(x0) : 0), Math.max(sin, Math.abs(x0) > sin ? Math.abs(x0) : 0)); a.tx = THREE.MathUtils.clamp(a.tx + s2 * 1.5, -3.4, 3.4); const kal = it - Math.abs(a.x - x0); this.x -= s2 * kal; this.kaydir(this.tx - s2 * (kal + 3 * dt)); a.degT = this.time;
+        if (dz > 0) this.speed *= ic > 0.7 ? 0.95 : 0.985; else a.slowT = Math.max(a.slowT, 0.4);
         if (!a.bumpT || this.time - a.bumpT > 0.6) { a.bumpT = this.time; sfx.bump(); this.shake = 0.2; }
       }
       // sollama (geçme) bonusu
@@ -693,8 +708,8 @@ export class Race {
       if (running && a.ov !== ov) { const yine = this.time - (a.gecT ?? -99) < 6; a.gecT = this.time; if (yine) this.yineT = this.time;
         if (ov < 0 && !yine) { this.sonGec = { t: this.time, txt: `${a.name} geçildi · +30` }; if (this.time - (a.degT ?? -9) > 1 && this.invT <= 0 && this.y < 1 && Math.abs(dx) < a.hw + this.gW + 0.9) this.nearMiss(Math.sign(dx)); else { this.addScore(30); this.kam.olay('gecis', Math.sign(dx)); } } } // haber, sıra yazısının altında tek kez çıkar
       a.ov = ov;
-      const c = a.car; spinWheels(c, a.d); c.visible = dz > -60 && dz < 320 && !this.kapatir(a.x, a.d, a) && !this.perde(a.x, a.d, a, a); c.position.set(a.x, 0, -a.d); this.etiket(a.label, c, dz);
-      if (a.spin > 0) { a.spin = Math.max(0, a.spin - dt); c.rotation.y = (1 - a.spin) * Math.PI * 2; } else c.rotation.y = -(a.tx - a.x) * 0.05;
+      const c = a.car; spinWheels(c, a.d); c.visible = dz > -60 && dz < 320 && !this.kapatir(a.x, a.d, a) && !this.perde(a.x, a.d, a, a) && !(running && this.y > 0.9 && dz < -a.hl && dz > -12 && Math.abs(dx) < a.hw + 1.7); c.position.set(a.x, 0, -a.d); this.etiket(a.label, c, dz);
+      { const sin = 6.6 - (a.car.userData.govW || a.hw); if (Math.abs(a.x) > sin) a.x = Math.sign(a.x) * Math.max(sin, Math.abs(a.x) - 4 * dt); } if (a.spin > 0) { a.spin = Math.max(0, a.spin - dt); c.rotation.y = (1 - a.spin) * Math.PI * 2; } else c.rotation.y = -(a.tx - a.x) * 0.05;
     }
     if (this.police.length) this.updatePolis(dt, running, base);
   }
@@ -733,7 +748,7 @@ export class Race {
       }
       if (running) { if (p.pass || p.sersem > 0) p.speed += (ts - p.speed) * Math.min(1, dt * 7); else p.speed += (ts - p.speed) * Math.min(1, dt * 2.4); }
       else if (this.state === 'crashed') { // son yakalanış: biri arkanda, biri önünde çaprazlar; kameranın önü açık kalır
-        const s = this.kam.side, gen = this.halfL * 0.75 + p.hw + 0.55, onde = -(this.halfL + p.hl + 0.7), yan = this.x - s * gen, sig = Math.abs(yan) < 5.9, one = pi !== (this.yakalayan ?? 0) && (sig || gap < onde), yer = one ? onde - 1.1 : this.halfL + p.hl + 1.9;
+        const s = this.kam.side, gen = this.halfL * 0.75 + p.hw + 0.55, onde = -(this.halfL + p.hl + 0.7), yan = this.x - s * gen, sig = Math.abs(yan) < 5.9, dik = this.engine.aspect < 1, one = (dik ? pi === (this.yakalayan ?? 0) : pi !== (this.yakalayan ?? 0)) && (sig || gap < onde), yer = one ? onde - 1.1 : this.halfL + p.hl + 1.9;
         p.speed = clamp((gap - yer) * 2.4, -12, one && Math.abs(p.x - this.x) < gen - 0.25 && gap > onde ? Math.max(0, (gap - this.halfL * 1.1 - p.hl) * 3) : 30); hx = one ? (gap > onde ? yan : clamp(this.x - s * 1.5, -4.9, 4.9)) : clamp(this.x - s * 1.1, -4.9, 4.9); p.car.rotation.y = 0; } // yandan geçer, tamamen öne çıkınca önünü keser
       else if (this.state === 'finish') p.speed = Math.max(0, p.speed - 16 * dt); else p.speed = 0;
       p.d += p.speed * dt; if (!giris) p.x += (hx - p.x) * (1 - Math.exp(-(p.pass?.ph === 'yakala' ? 5 : this.state === 'crashed' ? 6.5 : 2.6) * dt));
@@ -749,7 +764,7 @@ export class Race {
         if (this.hearts <= 0) { this.caught = true; this.state = 'crashed'; this.endT = 0; this.kam.olay('son'); engineStop(); sfx.sirenStop?.(); sfx.lose(); if (this.kam.sinema) { this.popText(''); this.banner('YAKALANDIN! 🚓', 'kizil'); } }
       }
       const blink = Math.floor(this.time * (this.kam.film ? 6 : 2)) % 2 === 0; p.red.visible = p.gr.visible = blink; p.blue.visible = p.gb.visible = !blink;
-      const g2 = this.dist - p.d; spinWheels(p.car, p.d); p.car.visible = g2 > -320 && g2 < 90 && !((this.state === 'run' || this.state === 'crashed') && !p.fly && this.kapatir(p.x, p.d, p)); p.car.position.set(p.x, p.y || 0, -p.d); p.car.rotation.y = p.sersem > 0 && !p.fly ? (1.9 - p.sersem) * 6.6 : 0; p.car.rotation.z = p.fly ? -p.fly.a : 0;
+      const g2 = this.dist - p.d; spinWheels(p.car, p.d); p.car.visible = g2 > -320 && g2 < 90 && !((this.state === 'run' || this.state === 'crashed') && !p.fly && this.kapatir(p.x, p.d, p)); p.car.position.set(p.x, (p.y || 0) + (p.fly ? Math.abs(Math.sin(p.fly.a)) * p.hw + Math.max(0, -Math.cos(p.fly.a)) * p.car.userData.height : 0), -p.d); p.car.rotation.y = p.sersem > 0 && !p.fly ? (1.9 - p.sersem) * 6.6 : 0; p.car.rotation.z = p.fly ? -p.fly.a : 0;
     });
     if (!giris) { const [a, b] = this.police; if (a && b && !a.fly && !b.fly) { const o = Math.abs(a.d - b.d), ly = a.hl + b.hl + 0.25, dx = Math.abs(a.x - b.x), lx = a.hw + b.hw + 0.15; if (o < ly && dx < lx) { const g = a.d < b.d ? a : b, i = g === a ? b : a, s = Math.sign(g.x - i.x) || 1; if (ly - o < lx - dx || this.state !== 'run') g.d -= Math.min(ly - o, 16 * dt); else g.x = clamp(g.x + s * Math.min(lx - dx, 9 * dt), -6, 6); g.car.position.set(g.x, g.y || 0, -g.d); } } }
     let near = 1e9; this.policeAhead = false; for (const p of this.police) { if (p.fly || p.sersem > 0) continue; const m = Math.abs(this.dist - p.d); if (m < near) { near = m; this.policeAhead = p.d > this.dist + 4; } } // ekrandaki mesafe hep en yakın polis

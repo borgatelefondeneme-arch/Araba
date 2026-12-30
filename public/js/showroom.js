@@ -70,7 +70,7 @@ export class Showroom {
     this.car = car; this.turn.add(car);
     let mods = null; try { mods = applyMods(car, custom, upg); } catch (e) { console.warn('mods', e); }
     const ud = car.userData; this.blob.visible = true; this.blob.scale.set(ud.halfW * 2.6, ud.halfL * 2.4, 1);
-    this.R = Math.hypot(ud.halfL, ud.halfW); this.Hc = ud.height; { const r = this.R * 1.1; const b = new THREE.Box3().setFromObject(car); this.R = Math.max(this.R, Math.hypot(Math.max(b.max.z, -b.min.z), ud.halfW)); // kanat ve tampon da kadraja sığsın
+    this.R = Math.hypot(ud.halfL, ud.halfW); this.Hc = ud.height; { const r = this.R * 1.1; const q = this.turn.rotation.y; this.turn.rotation.y = 0; this.turn.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(car); this.turn.rotation.y = q; this.R = Math.max(this.R, Math.hypot(Math.max(b.max.z, -b.min.z), Math.max(b.max.x, -b.min.x, ud.halfW))); // kanat ve tampon da kadraja sığsın
       this.plat.visible = true; this.plat.scale.set(r, 1, r); }
     const neon = custom.neon && custom.neon !== 'none';
     this.neonLight.intensity = neon ? 3 : 0; if (neon && custom.neon !== 'rainbow') this.neonLight.color.set(custom.neon);
