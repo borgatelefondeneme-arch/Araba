@@ -68,7 +68,7 @@
   const kayitUyari = ne => { if (kayitUyari.oldu) return; kayitUyari.oldu = true; bildir(ne === 'hesap' ? 'Dizi hesabına yazılamadı, şimdilik yalnız bu cihazda duruyor.' : ne === 'gelmedi' ? 'Hesabındaki diziler şu an gelmedi. Sayfayı biraz sonra yenile.' : 'Bu tarayıcı kayıt tutmuyor. Dizin sayfa açık kaldıkça burada.', 6); }; K.depo.kayipDinle(kayitUyari);
   function kaydet(d) { if (d.vitrin && vitrin.some(v => v.id === d.id)) vitrin = vitrin.map(v => v.id === d.id ? d : v); if (!K.depo.kaydet(d)) kayitUyari(); }
   /* aynı oyuncu başka bir dizide de oynuyorsa bu dizide başka renk giyer */
-  const kostumVer = (d, k) => { const n = [...vitrin, ...benimkiler()].filter(x => x.id !== d.id && x.kadro.some(y => y.oyuncu === k.oyuncu)).length; if (n) k.kostum = n; else delete k.kostum; };
+  const kostumVer = (d, k) => { const n = [...vitrin, ...benimkiler()].filter(x => x.id !== d.id && x.kadro.some(y => y.oyuncu === k.oyuncu)).length, v = K.sahne.kostumSec(d.kadro, k, n); if (v) k.kostum = v; else delete k.kostum; };
   let izT; const izlendi = (d, y, i, bitti) => { if (bitti) delete d.yarim; else d.yarim = { y, i }; if (d.izlenen !== y || bitti) { d.izlenen = y; d.gezilen = { ...(d.gezilen || {}), [y]: 1 }; clearTimeout(izT); izT = setTimeout(() => kaydet(d), 1200); } };
 
   /* --- yazar odası --- */

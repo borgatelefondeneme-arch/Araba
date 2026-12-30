@@ -169,4 +169,10 @@ const m29 = await p.evaluate(() => {
 });
 bak('arabanın camında hikâyenin geçtiği yer görünür ' + JSON.stringify(m29[0]), m29[0].join('|') === '- koy|- -|cizim:yol cizim:yol -|- koy - -|- -|- cizim:yol|- koy');
 bak('eşyaya kar yağdırılmaz, çığ sahnesine karışılmaz ' + JSON.stringify(m29[1]), JSON.stringify(m29[1]) === '[true,true,false]');
+const m30 = await p.evaluate(() => { const S = K.sahne, svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280"><g id="arka"><rect width="720" height="1280"/></g><g id="on"><rect width="9" height="9"/></g></svg>', k = (kod, n) => S.ozelCizim(kod, svg, n); k('cizim:kb', { ad: 'Küreme Kabini', tarif: 'kar küreme aracının kabini', yer: 'mekan', yedek: 'araba' }); k('cizim:dus', { ad: 'Seher kara yığılıyor', tarif: 'Seher tipide karlı yolun ortasına düşüyor', yer: 'olay', hareket: 'sarsilir' }); k('cizim:bat', { ad: 'Battaniyeye saklanıyor', tarif: 'koltuk dibine büzülen Seher', yer: 'olay', hareket: 'sarsilir' });
+  return [S.arkaGercek('cizim:dus', 'cizim:kb'), S.arkaGercek('cizim:dus', 'araba'), S.arkaGercek('cizim:dus', 'mutfak'), S.arkaGercek('cizim:dus', 'koy'), S.arkaGercek('cizim:bat', 'cizim:kb')]; });
+bak('dışarıda geçen olayın arkasında aracın içi durmaz ' + JSON.stringify(m30), JSON.stringify(m30) === '[false,false,false,true,true]');
+const m31 = await p.evaluate(() => { const S = K.sahne, kur = (l, n) => { const d = l.map(o => ({ ad: o, oyuncu: o })); d.forEach(k => { const v = S.kostumSec(d, k, n); if (v) k.kostum = v; }); return d.map(k => k.kostum || 0).join(''); }; const d = { baslik: 'D', kadro: [], bolumler: {}, cizimler: {} }, I = K.oda._istem, b = JSON.stringify(I.istemCizim(d, { ad: 'Bebek bilekliği', tarif: 'plastik, soluk', yazi: 'Uslu Bebek', kod: 'cizim:q' }));
+  return [kur(['k_ogretmen', 'e_bez', 'e_patron'], 2), kur(['e_bez', 'e_patron'], 0), kur(['e_kobalt'], 1), /taca benzer/.test(b), /açık duran sayfa boş/.test(b)]; });
+bak('aynı dizide iki kişi aynı renk giymez, takı yassı durur ' + JSON.stringify(m31), JSON.stringify(m31) === '["222","10","1",true,true]');
 await t.kapat(); process.exit(kotu);
