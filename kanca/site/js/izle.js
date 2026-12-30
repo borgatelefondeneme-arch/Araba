@@ -16,7 +16,7 @@
     if (S.kuruldu) return; S.kuruldu = true;
     S.dilim = el('div.dilim', { 'aria-hidden': 'true' }); S.ad = el('b'); S.alt = el('span'); S.sesD = ikonDugme('ses', 'Sesi kapat', () => sesAyar(!sessiz)); S.okunan = el('p.gizli', { 'aria-live': 'polite' });
     S.senD = etiketli('senaryo', 'Senaryoyu aç ve değiştir', () => { oyn.duraklat(true); senIz = JSON.stringify(D.bolumler[Y].planlar); K.senaryo.ac(D, Y, { plan: Math.max(0, oyn.plan), kapaninca: senaryodanDon }); }, 'Senaryo'); S.kayD = etiketli('kaydet', 'Bölümü video olarak kaydet', () => videoKaydet(), 'Video');
-    S.bekle = el('div.bekliyor', { hidden: true }, el('i')); S.durak = el('div.durakIsaret', { hidden: true }, ikon('oynat')); S.kart = el('div.kart', { hidden: true, role: 'group', 'aria-labelledby': 'kararSorusu' }); S.yaz = el('div.yaziyor', { hidden: true }); S.kaySerit = el('div.kaySerit', { hidden: true });
+    S.bekle = el('div.bekliyor', { hidden: true }, el('i'), el('span', { role: 'status' })); S.durak = el('div.durakIsaret', { hidden: true }, ikon('oynat')); S.kart = el('div.kart', { hidden: true, role: 'group', 'aria-labelledby': 'kararSorusu' }); S.yaz = el('div.yaziyor', { hidden: true }); S.kaySerit = el('div.kaySerit', { hidden: true });
     let bas = null, kaydi = 0;
     S.dokun = el('button.dokun', { type: 'button', 'aria-label': 'Oynat ya da duraklat. Sol kenar önceki, sağ kenar sonraki çekim. Yukarı kaydırınca sonraki dizi.', onclick: e => {
       if (kaydediyor || performance.now() - kaydi < 400 || performance.now() - acilis < 900) return; const r = S.kol.getBoundingClientRect(), x = e.detail ? (e.clientX - r.left) / r.width : .5; if (x < .27) cekimGit('geri'); else if (x > .73) cekimGit('ileri'); else oyn.duraklat(!oyn.durak);
@@ -37,7 +37,7 @@
   let birakD = null;
   function sahneyeAl() {
     kur(); acik = true; kok.hidden = false; K.p.kilitle(); K.p.geriKur(); S.kol.prepend(tuval); oyn.sahne.boyut(); if (birakD) birakD();
-    birakD = oyn.dinle((t, v) => { if (t === 'plan') { dilimle(); dilimBoya(v); D && !kaydediyor && K.app.izlendi(D, Y, v); } else if (t === 'soz') { if (sessiz || !v.sesli) S.okunan.textContent = `${v.kim ? v.kim + ': ' : ''}${v.metin}`; } else if (t === 'bekliyor') S.bekle.hidden = !v; else if (t === 'durak') { S.durak.hidden = !v; S.kol.classList.toggle('durdu', v); } else if (t === 'son' && !kaydediyor) sonKart(); });
+    birakD = oyn.dinle((t, v) => { if (t === 'plan') { dilimle(); dilimBoya(v); D && !kaydediyor && K.app.izlendi(D, Y, v); } else if (t === 'soz') { if (sessiz || !v.sesli) S.okunan.textContent = `${v.kim ? v.kim + ': ' : ''}${v.metin}`; } else if (t === 'bekliyor') { S.bekle.hidden = !v; S.bekle.lastChild.textContent = typeof v === 'string' ? v : ''; } else if (t === 'durak') { S.durak.hidden = !v; S.kol.classList.toggle('durdu', v); } else if (t === 'son' && !kaydediyor) sonKart(); });
   }
   /* yazılan bölüm ekrandan ayrılınca durmaz: arkada biter, haber verilir */
   const ayril = () => { if (!bagli) return; const w = bagli; bagli = null; w.izleyen = false; if (w.b.yaziliyor && w.d.bolumler[w.yol] === w.b) delete w.d.bolumler[w.yol]; };
