@@ -100,6 +100,12 @@ function dingilDuzelt(o, axis) {
 }
 
 const griler = new Map();
+// ince panel aralıklarında bozuk normaller göğü beyaz leke gibi yansıtmasın: şüpheli yerde yüzeyin gerçek yönü kullanılır
+function panelDuzelt(m) {
+  m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
+  float pSapma; { vec3 gn = normalize( cross( dFdx( vViewPosition ), dFdy( vViewPosition ) ) ); pSapma = smoothstep( .5, .93, dot( gn, normal ) ); normal = normalize( mix( gn, normal, pSapma ) ); nonPerturbedNormal = normal; }`).replace('#include <opaque_fragment>', 'outgoingLight *= mix( .42, 1., pSapma );\n#include <opaque_fragment>'); };
+  m.customProgramCacheKey = () => 'tk-panel'; return m;
+}
 function griDoku(t) { // lastik dokusu: mavi tonu alınır
   if (griler.has(t.source)) return griler.get(t.source); try { const s = Math.min(512, t.image.width), cv = document.createElement('canvas'); cv.width = s; cv.height = Math.max(1, Math.round(s * t.image.height / t.image.width)); const x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(t.image, 0, 0, cv.width, cv.height); const id = x.getImageData(0, 0, cv.width, cv.height), d = id.data; for (let i = 0; i < d.length; i += 4) { const l = d[i] * 0.3 + d[i + 1] * 0.5 + d[i + 2] * 0.2, renkli = Math.max(d[i], d[i + 1], d[i + 2]) > 110; if (!renkli) { d[i] = l; d[i + 1] = l; d[i + 2] = l * 1.05; } } x.putImageData(id, 0, 0); const y = t.clone(); y.source = new THREE.Source(cv); y.needsUpdate = true; griler.set(t.source, y); return y; } catch { return t; }
 }
@@ -119,7 +125,7 @@ function prepare(key, scene) {
       if (n.includes('body_pbr')) { // cilalı otomobil boyası görünümü
         return new THREE.MeshPhysicalMaterial({ name: m.name, map: m.map, normalMap: m.normalMap, roughnessMap: m.roughnessMap, metalnessMap: m.metalnessMap, roughness: 1, metalness: 1, side: m.side, clearcoat: 0.9, clearcoatRoughness: 0.06, envMapIntensity: 1.1 });
       }
-      if (meta.concept && (n === 'mechanical' || !n)) { m.color.setScalar(n ? 0.13 : 0.03); if (n) m.metalness = 0.35; } // takla atarken altı tek parça siyah görünmesin
+      if (meta.concept && /^paint/.test(n)) panelDuzelt(m); if (meta.concept && (n === 'mechanical' || !n)) { m.color.setScalar(n ? 0.13 : 0.03); if (n) m.metalness = 0.35; } // takla atarken altı tek parça siyah görünmesin
       if (/tire/.test(n) && !meta.concept && m.map?.image) { m.map = griDoku(m.map); m.envMapIntensity = 0.5; } if (/_(rim|hubcap)_x/.test(n)) { m.metalness = 0.75; m.roughness = 0.24; } /* jant göğü yansıtır */ if (n.includes('charcoal')) m.color.setRGB(0.04, 0.041, 0.046); // lastik lacivert değil siyah
       if (n.includes('glass')) { m.envMapIntensity = 1.6; m.roughness = Math.min(m.roughness, 0.06); }
       return m;
@@ -196,7 +202,7 @@ function paintedMaterials(tpl, color) {
   const meta = MODELS[tpl.userData.key], map = new Map();
   const target = new THREE.Color(color);
   if (meta.concept) {
-    tpl.traverse(o => { if (o.isMesh && /^Paint 1/.test(o.material.name)) { const m = o.material.clone(); m.color.copy(target); m.metalness = 0.6; m.roughness = 0.3; map.set(o.material, m); } });
+    tpl.traverse(o => { if (o.isMesh && /^Paint 1/.test(o.material.name)) { const m = o.material.clone(); m.color.copy(target); m.metalness = 0.6; m.roughness = 0.3; panelDuzelt(m); map.set(o.material, m); } });
   } else if (tpl.userData.paint) {
     const P = tpl.userData.paint, [ph, ps, pv] = P.hsv;
     const tr = target.clone().convertLinearToSRGB(), T = [tr.r * 255, tr.g * 255, tr.b * 255];
