@@ -148,6 +148,7 @@ function renderGarage(highlight) {
     }
   }
   if (!preview || !Object.keys(preview).length) $('g-try').classList.add('hidden');
+  body.querySelector('.item.on')?.scrollIntoView({ block: 'nearest' }); // takılı parça yarım kalmaz
   wallet();
 }
 // kilitli arabada denenen (ücretsiz) boya, sekme değişince de kalır

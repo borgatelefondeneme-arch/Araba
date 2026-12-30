@@ -141,7 +141,7 @@ void RE_Direct_TK( const in IncidentLight dl, const in vec3 gp, const in vec3 N,
 const REFL = (str, blur) => `
   if ( uRefOn > 0. ) { vec4 rp = uRefM * vec4( vWP, 1. ); vec2 ru = rp.xy / rp.w; vec3 nw = ( vec4( normal, 0. ) * viewMatrix ).xyz; ru += nw.xz * vec2( .10, .16 ); float lod = ${blur};
     vec3 rc = ( texture2DLodEXT( uRef, ru, lod ).rgb * 2. + texture2DLodEXT( uRef, ru + vec2( 0., .006 + lod * .006 ), lod ).rgb + texture2DLodEXT( uRef, ru - vec2( 0., .006 + lod * .006 ), lod ).rgb ) * .25;
-    float fr = .05 + .95 * pow( 1. - saturate( dot( normal, geometryViewDir ) ), 4. ); reflectedLight.indirectSpecular = mix( reflectedLight.indirectSpecular, rc * fr, uRefOn * ${str} ); }`.replace(/texture2DLodEXT/g, 'textureLod');
+    rc = min( rc, vec3( 3. ) ); float fr = .05 + .95 * pow( 1. - saturate( dot( normal, geometryViewDir ) ), 4. ); reflectedLight.indirectSpecular = mix( reflectedLight.indirectSpecular, rc * fr, uRefOn * ${str} ); }`.replace(/texture2DLodEXT/g, 'textureLod');
 // sokak lambaları (40 m arayla, iki yanda) ve far havuzu: ek ışık nesnesi olmadan
 const LIGHTS = `
   #if defined( TK_LAMP ) && ! defined( TK_FINE )
@@ -254,7 +254,7 @@ export function patch(m, kind, theme, q) {
       .replace('#include <map_fragment>', kind === 'road' ? ROAD_MAP : kind === 'ground' ? GROUND_MAP : LAKE_MAP)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp( tRg, .04, 1. );\n#ifdef USE_ROUGHNESSMAP\n roughnessFactor = clamp( tRg + ( texture2D( roughnessMap, vRoughnessMapUv ).g - .7 ) * .4 * ( 1. - tFlat ) * step( .12, tRg ), .04, 1. );\n#endif')
       .replace('#include <normal_fragment_maps>', `vec3 nF = normal;\n#include <normal_fragment_maps>\n normal = normalize( mix( normal, nF, clamp( tFlat + tWet * ${kind === 'lake' ? '0.' : '.6'} + tCov * .55, 0., 1. ) ) + ( viewMatrix * vec4( - tG.x, 0., tG.y, 0. ) ).xyz );${q.lite ? '' : `\n if ( nr > .01 ) normal = tkBump( normal, tH, nr );`}`)
-      .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n' + (theme === 'city' && kind === 'road' ? ' reflectedLight.directSpecular *= .06;\n' : '') /* ay ıslak yolda beyaz top gibi parlamasın; sokak lambasının uzun yansıması kalır */ + (q.lite ? '' : LIGHTS) + (q.fx && (kind === 'lake' || theme === 'city' && kind === 'road') ? REFL('tWet', kind === 'lake' ? (theme === 'snow' ? '1.2' : '.4') : 'mix( 3.2, .5, tFlat )') : ''))
+      .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n' + (theme === 'city' && kind === 'road' ? ' reflectedLight.directSpecular *= 0.; reflectedLight.indirectSpecular = min( reflectedLight.indirectSpecular, vec3( .07, .08, .11 ) );\n' : '') /* gökyüzü yansımasındaki ay ıslak yolda beyaz top gibi parlamasın; sokak lambasının uzun yansıması kalır */ + (q.lite ? '' : LIGHTS) + (q.fx && (kind === 'lake' || theme === 'city' && kind === 'road') ? REFL('tWet', kind === 'lake' ? (theme === 'snow' ? '1.2' : '.4') : 'mix( 3.2, .5, tFlat )') : ''))
       .replace('#include <opaque_fragment>', (theme === 'snow' && kind === 'ground' ? '#if NUM_DIR_LIGHTS > 0\n outgoingLight += directionalLights[ 0 ].color * tGl * 1.6 * saturate( dot( reflectedLight.directDiffuse, vec3( 1.2 ) ) );\n#endif\n' : '') + '#include <opaque_fragment>');
     if (theme === 'snow' && lv) f = f.replace('#include <fog_fragment>', `#include <fog_fragment>
  { float uz = smoothstep( 80., 240., length( vWP - cameraPosition ) ) * smoothstep( 5., 30., vWP.y ); if ( uz > .01 ) { // uzak dağlar: güneşli kar, gölgeli yamaç ve kaya damarı (düz karton gibi durmasın)

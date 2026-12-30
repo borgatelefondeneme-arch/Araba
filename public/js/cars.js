@@ -99,6 +99,10 @@ function dingilDuzelt(o, axis) {
   const q = new THREE.Quaternion().setFromUnitVectors(n, axis); o.position.sub(c).applyQuaternion(q).add(c); o.quaternion.premultiply(q); o.updateWorldMatrix(false, true);
 }
 
+const griler = new Map();
+function griDoku(t) { // lastik dokusu: mavi tonu alınır
+  if (griler.has(t.source)) return griler.get(t.source); try { const s = Math.min(512, t.image.width), cv = document.createElement('canvas'); cv.width = s; cv.height = Math.max(1, Math.round(s * t.image.height / t.image.width)); const x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(t.image, 0, 0, cv.width, cv.height); const id = x.getImageData(0, 0, cv.width, cv.height), d = id.data; for (let i = 0; i < d.length; i += 4) { const l = d[i] * 0.3 + d[i + 1] * 0.5 + d[i + 2] * 0.2, renkli = Math.max(d[i], d[i + 1], d[i + 2]) > 110; if (!renkli) { d[i] = l; d[i + 1] = l; d[i + 2] = l * 1.05; } } x.putImageData(id, 0, 0); const y = t.clone(); y.source = new THREE.Source(cv); y.needsUpdate = true; griler.set(t.source, y); return y; } catch { return t; }
+}
 function prepare(key, scene) {
   const meta = MODELS[key];
   const outer = new THREE.Group();
@@ -116,6 +120,7 @@ function prepare(key, scene) {
         return new THREE.MeshPhysicalMaterial({ name: m.name, map: m.map, normalMap: m.normalMap, roughnessMap: m.roughnessMap, metalnessMap: m.metalnessMap, roughness: 1, metalness: 1, side: m.side, clearcoat: 0.9, clearcoatRoughness: 0.06, envMapIntensity: 1.1 });
       }
       if (meta.concept && (n === 'mechanical' || !n)) { m.color.setScalar(n ? 0.13 : 0.03); if (n) m.metalness = 0.35; } // takla atarken altı tek parça siyah görünmesin
+      if (/tire/.test(n) && !meta.concept && m.map?.image) { m.map = griDoku(m.map); m.envMapIntensity = 0.5; } if (n.includes('charcoal')) m.color.setRGB(0.04, 0.041, 0.046); // lastik lacivert değil siyah
       if (n.includes('glass')) { m.envMapIntensity = 1.6; m.roughness = Math.min(m.roughness, 0.06); }
       return m;
     };
@@ -200,6 +205,7 @@ function paintedMaterials(tpl, color) {
     for (let i = 0; i < d.length; i += 4) {
       const [h, s, v] = rgb2hsv(d[i] / 255, d[i + 1] / 255, d[i + 2] / 255);
       let dh = Math.abs(h - ph); if (dh > 180) dh = 360 - dh;
+      if (v < 0.36 && h > 195 && h < 265 && dh > 26) { const g = (d[i] * 0.3 + d[i + 1] * 0.5 + d[i + 2] * 0.2) * 0.75; d[i] = g; d[i + 1] = g; d[i + 2] = g * 1.06; continue; } // koyu lacivert çıta siyaha yakın gri
       if (dh > 26 || s < ps * 0.45) continue;
       const w = Math.min(1, (26 - dh) / 10) * Math.min(1, (s - ps * 0.45) / (ps * 0.3));
       const k = v / pv;
