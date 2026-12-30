@@ -5,7 +5,7 @@
   const ikon = ad => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = IK[ad]; return s; };
   const dugme = (sinif, ad, metin, on, o = {}) => el('button.' + sinif, { type: 'button', onclick: on, ...o }, ad && ikon(ad), metin);
   const ikonDugme = (ad, etiket, on, o = {}) => el('button.ikon', { type: 'button', 'aria-label': etiket, title: etiket, onclick: on, ...o }, ikon(ad));
-  let bt; const bildir = (m, sn = 4, is) => { const b = document.getElementById('bildir'), kapa = () => { b.classList.remove('acik', 'isli'); b.dizi = null; }; b.dizi = is && is.dizi; b.replaceChildren(el('span', {}, m)); b.classList.toggle('isli', !!is); if (is) b.append(dugme('ana', null, is.etiket, () => { kapa(); is.on(); })); b.classList.add('acik'); clearTimeout(bt); bt = setTimeout(kapa, sn * 1000); };
+  let bt; const bildir = (m, sn = 4, is) => { const b = document.getElementById('bildir'), kapa = () => { b.classList.remove('acik', 'isli'); b.dizi = null; }; b.dizi = is && is.dizi; b.replaceChildren(el('span', {}, m)); b.classList.toggle('isli', !!is); if (is) b.append(dugme('ana', null, is.etiket, () => { kapa(); is.on(); })); b.classList.add('acik'); if (!is) setTimeout(() => document.addEventListener('pointerdown', () => { if (!b.classList.contains('isli')) kapa(); }, { once: true, capture: true }), 500);   /* düğmesiz bildirim ilk dokunuşta çekilir, altındakini örtmez */ clearTimeout(bt); bt = setTimeout(kapa, sn * 1000); };
   /* tam ekran katman; geri/Esc ile kapanır, odağı geri verir */
   const yigin = [];
   /* en üstteki dışında her şey hareketsiz: odak ve dokunma arkaya kaçmaz */
