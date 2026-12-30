@@ -42,6 +42,7 @@ const OYUNCU = {
   k_zincir: { ses: 'kadin', perde: 0.96, formant: 0.960, hiz: 1.05, alt: 0.5, ust: -0.5, orta: [1900, 1.5], nefes: 0.12, titreme: 0.25, oynaklik: 1.1 },
   k_orgu: { ses: 'kadin', perde: 0.82, formant: 0.920, hiz: 1.12, alt: 1, ust: -2, orta: [1200, 2], nefes: 0.18, titreme: 0.5, oynaklik: 0.85 },
   e_fume: { ses: 'erkek', perde: 0.87, formant: 0.925, hiz: 1.06, alt: 3, ust: -1.5, orta: [600, 1.5], nefes: 0.05, puruz: 0.25, oynaklik: 0.85 },
+  e_mudur: { ses: 'erkek', perde: 0.99, formant: 0.955, hiz: 1.07, alt: 0, ust: -1, orta: [1500, 2], nefes: 0.06, puruz: 0.12, oynaklik: 0.9 },
   e_kazak: { ses: 'erkek', perde: 1.00, formant: 1.000, hiz: 1.04, alt: 1, ust: -1.5, orta: [1600, 0.5], nefes: 0.16, oynaklik: 0.9 },
   c_can: { ses: 'kadin', perde: 1.34, formant: 1.120, hiz: 0.96, alt: -2.5, ust: 0.5, orta: [3000, 1], nefes: 0.05, oynaklik: 1.15 },
   e_siyah: { ses: 'erkek', perde: 0.95, formant: 0.970, hiz: 1.02, alt: 2, ust: 0, orta: [2400, 0.5], nefes: 0.10, oynaklik: 0.95 },
