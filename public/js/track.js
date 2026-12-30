@@ -40,7 +40,7 @@ function res() {
   const cv = document.createElement('canvas'); cv.width = 256; cv.height = 64; const c = cv.getContext('2d');
   c.fillStyle = '#fff'; c.fillRect(0, 0, 256, 64); c.fillStyle = '#d50000';
   for (let i = -2; i < 10; i++) { c.beginPath(); c.moveTo(i * 32, 64); c.lineTo(i * 32 + 16, 64); c.lineTo(i * 32 + 48, 0); c.lineTo(i * 32 + 32, 0); c.fill(); }
-  const stripeT = new THREE.CanvasTexture(cv); stripeT.colorSpace = THREE.SRGBColorSpace;
+  const stripeT = new THREE.CanvasTexture(cv); stripeT.colorSpace = THREE.SRGBColorSpace; const stripeG = stripeT.clone(); stripeG.repeat.set(0.5, 1); // gece: daha geniş şerit, uzaktan da kırmızı-beyaz seçilir
   const cv2 = document.createElement('canvas'); cv2.width = 64; cv2.height = 256; const c2 = cv2.getContext('2d');
   c2.fillStyle = '#ffcc00'; c2.fillRect(0, 0, 64, 256); c2.fillStyle = '#111';
   for (let y = 0; y < 256; y += 64) { c2.beginPath(); c2.moveTo(0, y + 40); c2.lineTo(32, y + 10); c2.lineTo(64, y + 40); c2.lineTo(64, y + 58); c2.lineTo(32, y + 28); c2.lineTo(0, y + 58); c2.fill(); }
@@ -50,11 +50,14 @@ function res() {
   const starGeo = new THREE.ExtrudeGeometry(starShape, { depth: 0.12, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.06, bevelSegments: 3 }); starGeo.center();
   const rampShape = new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(7, 0), new THREE.Vector2(7, 1.3)]);
   const rampGeo = new THREE.ExtrudeGeometry(rampShape, { depth: 3, bevelEnabled: false }); rampGeo.translate(0, 0, -1.5); rampGeo.rotateY(Math.PI / 2);
+  { const uv = rampGeo.attributes.uv, q = rampGeo.groups.find(g => g.materialIndex === 0); for (let i = q.start; i < q.start + q.count; i++) { const j = rampGeo.index ? rampGeo.index.getX(i) : i; if (!uv.done?.has(j)) { (uv.done ||= new Set()).add(j); uv.setY(j, 1 - (uv.getX(j) * 1.3 / 7 - uv.getY(j)) / 1.3); } } delete uv.done; }
+  const cvY = document.createElement('canvas'); cvY.width = cvY.height = 64; { const y = cvY.getContext('2d'); y.fillStyle = '#34373c'; y.fillRect(0, 0, 64, 64); y.fillStyle = '#ffcc00'; y.fillRect(0, 0, 64, 15); y.fillStyle = '#111'; for (const a of [0, 32]) { y.beginPath(); y.moveTo(a, 0); y.lineTo(a + 14, 0); y.lineTo(a + 24, 15); y.lineTo(a + 10, 15); y.fill(); } }
+  const yanT = new THREE.CanvasTexture(cvY); yanT.colorSpace = THREE.SRGBColorSpace; yanT.wrapS = THREE.RepeatWrapping; yanT.anisotropy = 4; // rampanın yanı: üst kenarda sarı-siyah şerit
   // rampanın üst yüzeyine UV ayarı
   const coneGeo = new THREE.ConeGeometry(0.28, 0.75, 16); coneGeo.translate(0, 0.375, 0);
   const M = (o) => new THREE.MeshStandardMaterial(o);
   R = {
-    stripeMat: M({ map: stripeT, roughness: 0.5 }), stripeGece: M({ map: stripeT, roughness: 0.5, emissive: 0xffffff, emissiveMap: stripeT, emissiveIntensity: 0.55 }), lambaGece: M({ color: 0xffb300, emissive: 0xff9100, emissiveIntensity: 3 }), haleGece: new THREE.SpriteMaterial({ map: haleT(), color: 0xffa726, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }), metal: M({ color: 0x8a9099, metalness: 0.8, roughness: 0.4 }),
+    stripeMat: M({ map: stripeT, roughness: 0.5 }), stripeGece: M({ map: stripeG, color: 0x4a4a4a, roughness: 0.9, emissive: 0xff9c8a, emissiveMap: stripeG, emissiveIntensity: 0.6 }), lambaGece: M({ color: 0xffb300, emissive: 0xff9100, emissiveIntensity: 3 }), haleGece: new THREE.SpriteMaterial({ map: haleT(), color: 0xffa726, transparent: true, opacity: 0.4, depthWrite: false, blending: THREE.AdditiveBlending }), metal: M({ color: 0x8a9099, metalness: 0.8, roughness: 0.4 }),
     cone: M({ color: 0xff5a00, roughness: 0.55 }), coneBand: M({ color: 0xf2f2f2, roughness: 0.4 }), coneGeo,
     hay: M({ color: 0xd8b45c, roughness: 1 }), wood: M({ color: 0x7a5534, roughness: 0.9 }), woodEnd: M({ color: 0xc9a36b, roughness: 0.9 }),
     rock: M({ color: 0x8c6a4c, roughness: 0.95, flatShading: true }), snow: M({ color: 0xffffff, roughness: 0.55 }), coal: M({ color: 0x111111 }), carrot: M({ color: 0xff7a00 }),
@@ -62,7 +65,7 @@ function res() {
     gold: M({ color: 0xffcb1f, metalness: 0.5, roughness: 0.28, emissive: 0xb87200, emissiveIntensity: 0.75 }), starGeo,
     diamond: new THREE.MeshPhysicalMaterial({ color: 0x7ef0ff, metalness: 0.05, roughness: 0.02, emissive: 0x0b9cc4, emissiveIntensity: 0.9, clearcoat: 1, iridescence: 0.8, flatShading: true }),
     diamondGeo: new THREE.OctahedronGeometry(0.5, 0).scale(0.8, 1.15, 0.8),
-    rampTop: M({ map: chevT, roughness: 0.5 }), rampSide: M({ color: 0x2c2f33, metalness: 0.7, roughness: 0.5 }), rampGeo,
+    rampTop: M({ map: chevT, roughness: 0.85 }), rampSide: M({ map: yanT, roughness: 0.6, emissive: 0xffffff, emissiveMap: yanT, emissiveIntensity: 0.14 }), rampGeo,
     glow: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false }),
     checker: makeCheckerTexture(),
   };
@@ -148,8 +151,8 @@ function makeBarikat(T) {
 // Gece yol engelleri: farla parlayan kırmızı-beyaz şerit ve sarı ikaz lambası (karanlıkta uzaktan seçilir)
 function geceIsaret(g, d) {
   const S = res(), w = d.hw * 2 - 0.25, y = Math.min(d.h * 0.62, 0.72), z = d.hl + 0.03;
-  g.add(mesh(new THREE.BoxGeometry(w, 0.24, 0.05), S.stripeGece, 0, y, z, false));
-  for (const x of [-w / 2 + 0.1, w / 2 - 0.1]) { const m = mesh(new THREE.SphereGeometry(0.1, 10, 8), S.lambaGece, x, d.h + 0.06, 0, false); g.add(m); const s = new THREE.Sprite(S.haleGece); s.scale.setScalar(1.5); s.position.copy(m.position); g.add(s); }
+  g.add(mesh(new THREE.BoxGeometry(w, 0.38, 0.05), S.stripeGece, 0, y, z, false));
+  for (const x of [-w / 2 + 0.1, w / 2 - 0.1]) { const m = mesh(new THREE.SphereGeometry(0.1, 10, 8), S.lambaGece, x, d.h + 0.06, 0, false); g.add(m); const s = new THREE.Sprite(S.haleGece); s.scale.setScalar(0.95); s.position.copy(m.position); g.add(s); }
 }
 // Hız şeridi: yerde parlayan ok desenli şerit
 let boostTex = null;

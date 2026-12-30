@@ -216,7 +216,7 @@ select option { background: #1a2233; }
 .police-glow::after { box-shadow: inset 0 0 60px 8px rgba(50,120,255,.9); opacity: 0; }
 .police-glow.on::after { animation: copflash 1.3s ease-in-out infinite; } /* yumuşak geçiş: göz yormaz */
 @keyframes copflash { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
-body.sakin .police-glow::after { animation: none !important; opacity: 1; } body.durdu .police-glow { opacity: 0 !important; }
+body.sakin .police-glow::after { animation: none !important; opacity: 1; } body.durdu .police-glow { opacity: 0 !important; } body.durdu #banner, body.durdu #pop, body.durdu #flash { animation-play-state: paused !important; }
 body.sakin #flash { display: none; }
 .banner { position: fixed; left: 0; right: 0; top: 38%; z-index: 26; text-align: center; font: 900 italic clamp(1.8rem, 9vw, 3.4rem) system-ui; color: #fff; -webkit-text-stroke: 2px #d50000; text-shadow: 0 4px 10px rgba(0,0,0,.6); opacity: 0; pointer-events: none; }
 .banner.go { animation: bant 1.6s ease-out; }
