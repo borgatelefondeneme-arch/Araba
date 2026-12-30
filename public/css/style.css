@@ -152,6 +152,7 @@ select option { background: #1a2233; }
 #pop { position: fixed; left: 50%; top: 30%; transform: translateX(-50%); z-index: 26; font-size: clamp(1.4rem, 6vw, 2.4rem); font-weight: 900; pointer-events: none; opacity: 0; text-shadow: 0 4px 16px rgba(0,0,0,.7); white-space: nowrap; }
 #pop.go { animation: popt 1.1s ease-out; }
 @keyframes popt { 0% { opacity: 0; transform: translate(-50%, 6px) scale(.7); } 15% { opacity: 1; transform: translate(-50%, 0) scale(1.06); } 70% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 0); } }
+@keyframes poptvur { 0% { opacity: 0; transform: translate(-50%, 0) scale(calc(var(--vur, 1.4) * 1.25)); } 7% { opacity: 1; transform: translate(-50%, 0) scale(var(--vur, 1.4)); } 19% { opacity: 1; transform: translate(-50%, 0) scale(var(--vur, 1.4)); } 28% { transform: translate(-50%, 0) scale(1); } 74% { opacity: 1; transform: translate(-50%, 0) scale(1); } 100% { opacity: 0; transform: translate(-50%, 0) scale(1); } }
 #flash { position: fixed; inset: 0; z-index: 24; pointer-events: none; opacity: 0; }
 #flash.go { animation: flash .45s ease-out; }
 @keyframes flash { from { opacity: 1; } to { opacity: 0; } }
@@ -360,3 +361,14 @@ body:has(#hud.nogas) #ipucu.on { opacity: 0; }
 
 /* --- 7. tur --- */
 body:has(#hud.nogas) #hud-arka { opacity: 0; transition: none; }
+
+/* --- 8. tur --- */
+body:not(.sakin) #pop.altin.go:not(.alta), body:not(.sakin) #pop.buz.go:not(.alta) { animation: poptvur 1.6s ease-out; } /* büyük an: yazı önce iri vurur, sonra küçülür */
+#giris-yazi.son { opacity: 0 !important; transition: opacity .18s; }
+body.sakin #giris-yazi { transform: none; transition: opacity .2s; bottom: calc(92px + var(--safe-b)); } body.sakin:not(.adgoster) #giris-yazi { opacity: 0; }
+@media (orientation: landscape) { body.sakin #giris-yazi i { display: none; } }
+#hud.bitti #shock-btn, #hud.bitti #nitro-btn, #hud.bitti #horn-btn { opacity: 0; pointer-events: none; }
+.upg .ds { font-size: .88rem; color: #d3dcf0; } .item .pr { font-size: .88rem; } .swatches { gap: 6px; }
+.drag-hint { font-size: min(.92rem, 3.4vw); font-weight: 700; background: rgba(8,14,28,.78); opacity: 1; }
+.yolum { position: relative; height: 12px; margin: 14px 26px 12px 10px; border-radius: 999px; background: rgba(255,255,255,.16); } .yolum i { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: linear-gradient(90deg, #29b6f6, #66e08a); }
+.yolum b { position: absolute; top: 50%; font-size: 1.35rem; line-height: 1; transform: translate(-50%, -58%) scaleX(-1); } .yolum s { position: absolute; right: -24px; top: 50%; transform: translateY(-50%); text-decoration: none; font-size: 1.2rem; line-height: 1; }

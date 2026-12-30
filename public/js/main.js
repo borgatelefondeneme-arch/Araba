@@ -252,7 +252,7 @@ function raceEnded(r) {
   $('r-title').textContent = !r.success ? (r.caught ? 'Polis Yakaladı! 🚓' : 'Kaza Yaptın! 💥') : r.mode === 'race' ? (r.place === 1 ? (l.n === LEVELS.length ? 'ŞAMPİYON OLDUN! 👑' : 'BİRİNCİ OLDUN! 🏆') : `${r.place}. Oldun 🏁`) : r.mode === 'police' ? 'Polisten Kaçtın! 🚓💨' : 'Bölüm Tamam! 🏁';
   $('r-title').classList.toggle('altin', r.success && (r.mode === 'police' || r.place === 1)); $('r-rating').innerHTML = stars(r.rating);
   $('r-body').innerHTML = `<div class="reward"><span><b class="ic star">★</b><b data-say="${r.stars + bonusStars}"></b></span><span><b class="ic dia">◆</b><b data-say="${r.diamonds + bonusDia}"></b></span></div>
-    <p class="muted olc"><span>Puan: <b>${r.score}</b></span><span>Kıl payı: <b>${r.nearMisses}</b></span><span>${r.success ? `Süre: <b>${r.time.toFixed(1)} sn</b>` : `Yol: <b>%${Math.round(r.dist / l.length * 100)}</b>`}</span></p>
+    <p class="muted olc"><span>Puan: <b>${r.score}</b></span><span>Kıl payı: <b>${r.nearMisses}</b></span><span>${r.success ? `Süre: <b>${r.time.toFixed(1)} sn</b>` : ''}</span></p>${r.success ? '' : `<div class="yolum" role="img" aria-label="Yolun yüzde ${Math.round(r.dist / l.length * 100)} kadarını gittin"><i style="width:${Math.min(97, Math.round(r.dist / l.length * 100))}%"></i><b style="left:${Math.min(94, Math.max(3, Math.round(r.dist / l.length * 100)))}%">🚗</b><s>🏁</s></div>`}
     ${r.standings ? `<ul class="results">${r.standings.map(x => `<li class="${x.me ? 'me' : ''}"><span>${x.place}. ${x.name}</span><span>${x.place === 1 ? '🏆' : x.place === 2 ? '🥈' : x.place === 3 ? '🥉' : ''}</span></li>`).join('')}</ul>` : ''}
     ${r.success && l.n === LEVELS.length && r.place === 1 ? '<p class="hint">Köyden Gece Şehri\'ne bütün rakipleri geçtin. Sen bir şampiyonsun! 🎉</p>' : ''}${r.success && r.rating < 3 ? `<p class="hint">${r.mode === 'race' ? (r.foto?.onde ? `📸 ${r.foto.ad} ${r.foto.s < 0.06 ? 'bir burun farkla' : r.foto.s.toFixed(1).replace('.', ',') + ' sn farkla'} geçti! ${r.foto.nitro ? 'Nitroya biraz daha erken bas' : 'Nitronu sona sakla'} 🔥` : '3 yıldız için birinci ol!') : r.mode === 'police' ? '3 yıldız için hiç can kaybetme! ❤️❤️❤️' : '3 yıldız için yıldızların %70\'ini topla ve hiç çarpma!'}</p>` : ''}${!r.success ? `<p class="hint">${r.dist / l.length > 0.7 ? 'Çok az kalmıştı! Bir daha dene 💪' : r.caught ? ({ gaz: '👆 Parmağını kaldırma, gaz hep açık kalsın!', sok: 'Polis yanına gelince 💥 ŞOK\'a bas!', nitro: 'Polis yaklaşınca 🔥 NİTRO\'ya bas!' }[r.neden] || 'Engellere çarpma, hızını koru! 🏎️') : (r.sokVar ? 'Önün kapalıysa 💥 ŞOK\'a bas!' : 'Engeli görünce yana kay! 👈👉')}</p>` : ''}`;
   const btns = $('r-buttons'); btns.innerHTML = '';
@@ -265,19 +265,23 @@ function raceEnded(r) {
 // ödül sayarak artar
 function say() { for (const e of document.querySelectorAll('#r-body [data-say]')) { const n = +e.dataset.say, t0 = performance.now(), f = () => { const k = Math.min(1, (performance.now() - t0) / 800); e.textContent = '+' + Math.round(n * (1 - (1 - k) ** 3)); if (k < 1 && e.isConnected) requestAnimationFrame(f); }; f(); } }
 function exitRace(to) {
+  clearTimeout(devamZ);
   if (race) { race.dispose(); race = null; } paused = false; sesBekle(false); document.body.classList.remove('durdu');
   for (const id of ['result', 'pause']) $(id).classList.add('hidden');
   show(to);
 }
 function togglePause(on) {
   if (!race || (on && !['run', 'countdown', 'wait'].includes(race.state))) return;
-  const mp = raceMode.mp; paused = on && !mp; race.paused = on; sesBekle(paused); kameraYaz(); $('p-title').textContent = mp ? 'Yarış sürüyor!' : 'Durduruldu'; $('p-retry').classList.toggle('hidden', mp); $('p-map').textContent = mp ? 'Yarıştan Çık' : 'Haritaya Dön'; sesYaz(); $('pause').classList.toggle('hidden', !on); document.body.classList.toggle('durdu', paused); if (on) odakVer('pause'); else odakBirak();
+  const mp = raceMode.mp, say3 = !on && paused && !mp && race.state === 'run'; clearTimeout(devamZ); if (on && race.state === 'run') $('countdown').textContent = ''; paused = (on && !mp) || say3; race.paused = on; sesBekle(on && !mp); kameraYaz(); $('p-title').textContent = mp ? 'Yarış sürüyor!' : 'Durduruldu'; $('p-retry').classList.toggle('hidden', mp); $('p-map').textContent = mp ? 'Yarıştan Çık' : 'Haritaya Dön'; sesYaz(); $('pause').classList.toggle('hidden', !on); document.body.classList.toggle('durdu', paused); if (on) odakVer('pause'); else odakBirak(); if (say3) devamSay(3);
 }
 $('hud-pause').onclick = () => togglePause(true);
 function sesYaz() { $('p-ses').textContent = save.sound ? '🔊 Ses: Açık' : '🔇 Ses: Kapalı'; }
 $('p-ses').onclick = () => { save.sound = !save.sound; persist(); setSound(save.sound); setMusic(save.music !== false); sesYaz(); };
 $('horn-btn').addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); sfx.horn(); });
 $('p-resume').onclick = () => togglePause(false);
+// Devam: kısa 3-2-1, parmak yerine gelsin
+let devamZ = 0;
+function devamSay(n) { clearTimeout(devamZ); const el = $('countdown'); if (!race || !paused) return; if (n > 0) { el.textContent = n; devamZ = setTimeout(() => devamSay(n - 1), 420); } else { el.textContent = ''; paused = false; document.body.classList.remove('durdu'); } }
 $('p-retry').onclick = () => startRace(currentLevel, { mp: false });
 $('p-map').onclick = () => raceMode.mp ? mpCik() : exitRace('map');
 function mpCik() { net.send({ t: 'leave' }); mpRoom = null; mpMine = null; exitRace('mp'); }

@@ -115,6 +115,7 @@ function prepare(key, scene) {
       if (n.includes('body_pbr')) { // cilalı otomobil boyası görünümü
         return new THREE.MeshPhysicalMaterial({ name: m.name, map: m.map, normalMap: m.normalMap, roughnessMap: m.roughnessMap, metalnessMap: m.metalnessMap, roughness: 1, metalness: 1, side: m.side, clearcoat: 0.9, clearcoatRoughness: 0.06, envMapIntensity: 1.1 });
       }
+      if (meta.concept && (n === 'mechanical' || !n)) { m.color.setScalar(n ? 0.13 : 0.03); if (n) m.metalness = 0.35; } // takla atarken altı tek parça siyah görünmesin
       if (n.includes('glass')) { m.envMapIntensity = 1.6; m.roughness = Math.min(m.roughness, 0.06); }
       return m;
     };
@@ -122,6 +123,7 @@ function prepare(key, scene) {
   });
   if (key === 'concept-race') inner.add(kabin());
   outer.updateMatrixWorld(true);
+  if (key === '1990s-sports-car') scene.traverse(o => { if (!o.isMesh || !/_body$/.test(o.name)) return; const P = o.geometry.attributes.position, v = new THREE.Vector3(), M = o.matrixWorld, I = M.clone().invert(); for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(M); if (v.z > 1.955 && Math.min(Math.hypot(v.x - 0.42, v.y - 0.24), Math.hypot(v.x - 0.3, v.y - 0.24)) < 0.0415) { v.y += 0.075; v.z -= 0.05; v.applyMatrix4(I); P.setXYZ(i, v.x, v.y, v.z); } } P.needsUpdate = true; }); // egzoz uçları tampona yaslanır, altında asılı durmaz
   // tekerlekler: dönme ekseni = arabanın yan ekseni (dış uzayda +x), her tekerleğin ebeveyn uzayına çevrilir
   const wheels = [];
   const parentQ = new THREE.Quaternion();

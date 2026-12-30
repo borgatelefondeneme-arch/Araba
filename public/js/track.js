@@ -309,6 +309,8 @@ export class TrackView {
       if (e.kind === 'traffic' && e.speed > 0 && e.alive) {
         if (!e.active && e.z - dist < 95) e.active = true;
         if (e.active) e.z += e.speed * dt;
+        if (e.sx === undefined && e.z - dist > 26 && !e.block) { const R = this.active.find(q => q.kind === 'ramp' && Math.abs(q.x - e.x) < 1.6 && q.z > e.z && q.z - e.z < 38); if (R) { const l = LANES.filter(x => Math.abs(x - e.x) > 1.6 && Math.abs(x - e.x) < 4.5 && !this.active.some(q => q !== e && q.alive && ['obst', 'traffic', 'crates', 'ramp'].includes(q.kind) && Math.abs(q.x - x) < 2 && Math.abs(q.z - e.z) < 16)); if (l.length) e.sx = l[0]; } }
+        if (e.sx !== undefined) { e.x += Math.max(-3 * dt, Math.min(3 * dt, e.sx - e.x)); o.position.x = e.x; } // rampanın önünü kapatmaz, yan şeride geçer
       }
       if (e.fly) { // çarpılınca savrulma
         if (e.type === 'snowman' && !e.uc) { e.uc = 1; kardanUcur(o); }
@@ -319,7 +321,7 @@ export class TrackView {
           if (F.y < yer) { F.y = yer; if (F.vy < -5) { F.vy *= -0.32; F.rx *= 0.5; F.rz *= 0.5; F.vx *= 0.6; F.vz *= 0.7; } else { const q = Math.pow(0.02, dt); F.vy = F.yat ? 0 : 1.5; F.yat = true; F.vx *= q; F.vz *= q; } }
           o.updateMatrix(); const m = o.matrix.elements;
           if (F.yat) { // en yakın düz yüzüne (tekerlek, yan ya da tavan) yatar, köşesinde dengede kalmaz
-            const i = Math.abs(m[5]) >= Math.abs(m[1]) ? 4 : 0, y = Math.sign(m[i + 1]) || 1; _yA.set(m[i], m[i + 1], m[i + 2]).multiplyScalar(y).normalize(); _yQ.setFromUnitVectors(_yA, _yB); _yI.identity().slerp(_yQ, 1 - Math.exp(-9 * dt)); o.quaternion.premultiply(_yI); o.updateMatrix(); } o.position.y = F.y + Math.abs(m[1]) * (e.hw || 0.6) + Math.abs(m[9]) * (e.hl || 0.6) - Math.min(0, m[5] * (e.h || 1));
+            const i = Math.abs(m[5]) >= Math.abs(m[1]) ? 4 : 0, y = (i === 4 && e.type === 'cones') || Math.sign(m[i + 1]) || 1; _yA.set(m[i], m[i + 1], m[i + 2]).multiplyScalar(y).normalize(); _yQ.setFromUnitVectors(_yA, _yB); _yI.identity().slerp(_yQ, 1 - Math.exp(-9 * dt)); o.quaternion.premultiply(_yI); o.updateMatrix(); } o.position.y = F.y + Math.abs(m[1]) * (e.hw || 0.6) + Math.abs(m[9]) * (e.hl || 0.6) - Math.min(0, m[5] * (e.h || 1));
         }
       } else if (e.collectT > 0) {
         e.collectT += dt; o.scale.setScalar(Math.max(0.01, 1 - e.collectT * 5)); o.position.y += dt * 5; o.position.z = -dist - 1.2; // arabayla birlikte gidip küçülerek kaybolur
