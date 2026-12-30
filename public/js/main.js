@@ -189,7 +189,7 @@ function openLevelCard(l) {
   $('lc-len').textContent = `${(l.length / 1000).toFixed(1)} km`;
   $('lc-reward').textContent = `★ ${l.reward} + topladıkların`;
   $('lc-mode').innerHTML = l.mode === 'police' ? '🚓 <b>Polis Kovalamacası</b> – Polislere yakalanmadan bitişe ulaş! Şok dalgası polisleri geri iter.' : '🏁 <b>Yarış</b> – 4 rakibi geçip birinci ol! Kıl payı geçişler kombo ve nitro kazandırır.';
-  $('lc-kam').textContent = !save.kamera && kameraModu() === 'film' && l.n <= 4 ? 'Başın dönerse: ❚❚ Duraklat → 🎥 Kamera: Sakin' : dokunmatik ? '💥 ŞOK düğmesi önünü açar · Havada yana kaydır: TAKLA! 🤸' : 'Havada ← ya da →: TAKLA! 🤸 · Esc: duraklat';
+  $('lc-kam').textContent = !save.kamera && kameraModu() === 'film' && (l.n <= 4 || l.n % 6 === 0) ? 'Başın dönerse: ❚❚ Duraklat → 🎥 Kamera: Sakin' : dokunmatik ? '💥 ŞOK düğmesi önünü açar · Havada yana kaydır: TAKLA! 🤸' : 'Havada ← ya da →: TAKLA! 🤸 · Esc: duraklat';
   kartAc('level-card');
 }
 $('lc-close').onclick = () => $('level-card').classList.add('hidden');
@@ -232,7 +232,7 @@ async function startRace(level, o) {
     level, carDef: car, color: carColor(car), custom: customOf(car), upg: upgOf(car), stats: carStats(car, save.upgrades[car.id]),
     seed: o.mp ? o.seed : level.seed, mp: o.mp, net, players, myId: net.id, countdown: 3.2, waitGo: !!o.waitGo,
     rivals, steerMode: save.steer || 'free', kamera: kameraModu(), final: !o.mp && level.n === LEVELS.length, acemi: !o.mp && level.n <= 3 && !save.levels[level.n], ogrendi: Object.keys(save.ipucu || {}), ogren: (k) => { (save.ipucu ||= {})[k] = 1; persist(); }, gazIpucu: Object.keys(save.levels).length < 3,
-    onEnd: (r) => raceEnded(r), onPause: () => togglePause(true), onResume: () => togglePause(false),
+    onEnd: (r) => raceEnded(r), onPause: () => togglePause(true), onCizgi: () => { if (!$('pause').classList.contains('hidden')) togglePause(false); }, onResume: () => togglePause(false),
     onDegrade: () => { if (save.quality === 'auto' || save.quality === 'medium' || save.quality === 'high') { save.quality = 'low'; persist(); toast('Akıcı oynanış için grafik kalitesi Düşük yapıldı'); } },
   });
   // gölgelendiricileri yükleme ekranındayken derle (yarış ortasında donma olmasın)

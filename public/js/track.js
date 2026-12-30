@@ -310,6 +310,7 @@ export class TrackView {
         if (!e.active && e.z - dist < 95) e.active = true;
         if (e.active) e.z += e.speed * dt;
         if (e.sx === undefined && e.z - dist > 26 && !e.block) { const R = this.active.find(q => q.kind === 'ramp' && Math.abs(q.x - e.x) < 1.6 && q.z > e.z && q.z - e.z < 38); if (R) { const l = LANES.filter(x => Math.abs(x - e.x) > 1.6 && Math.abs(x - e.x) < 4.5 && !this.active.some(q => q !== e && q.alive && ['obst', 'traffic', 'crates', 'ramp'].includes(q.kind) && Math.abs(q.x - x) < 2 && Math.abs(q.z - e.z) < 16)); if (l.length) e.sx = l[0]; } }
+        if (e.sx === undefined && e.z - dist > 22 && !e.block) { const K = this.active.find(q => q.kind === 'crates' && q.alive && Math.abs(q.x - e.x) < 1.6 && e.z - q.z > -3 && e.z - q.z < 34); if (K) { const l = LANES.filter(x => Math.abs(x - e.x) > 1.6 && Math.abs(x - e.x) < 4.5 && !this.active.some(q => q !== e && q.alive && ['obst', 'traffic', 'crates', 'ramp'].includes(q.kind) && Math.abs(q.x - x) < 2 && Math.abs(q.z - e.z) < 14)); if (l.length) e.sx = l[0]; } } // kutunun arkasına saklanmaz: kutu kıran oyuncu sürprizle karşılaşmaz
         if (e.sx !== undefined) { e.x += Math.max(-3 * dt, Math.min(3 * dt, e.sx - e.x)); o.position.x = e.x; } // rampanın önünü kapatmaz, yan şeride geçer
       }
       if (e.fly) { // çarpılınca savrulma
