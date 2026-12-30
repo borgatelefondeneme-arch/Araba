@@ -25,12 +25,14 @@ Sesler ve tasarım tarifleri (İngilizce istem):
 - Müzeyyen: Woman in her early sixties, crisp authoritative teacher's voice, exact, brisk, a warm heart under the sternness, slightly aged
 - Leman: Woman in her mid fifties, low-pitched cool velvety voice, steel under perfect manners, short calm sentences, speaks quietly, unhurried and unblinking
 - Uğur: A Turkish man, 40, soft mellow light baritone voice, bashful, respectful, hesitant, speaks like a shy pupil to his teacher, gentle, realistic drama acting, quiet room
-- Kadriye (Dolapta Kocam Var): A Turkish woman, 60, bossy apartment building manager, strong nasal medium-pitched voice, theatrical indignation, loud and self-important, comic timing, realistic comedy acting, quiet room
-- Melike (Dolapta Kocam Var): A Turkish woman, 32, warm natural medium-pitched alto voice, quick-witted and down-to-earth, friendly, a hint of irony, realistic comedy acting, quiet room
-- Engin (Dolapta Kocam Var): A Turkish man, 38, lazy mellow baritone voice, easygoing folk musician, a lopsided smile in the voice, charming excuses, natural comedy acting, quiet room
-- Nermin (Küpenin Teki): A Turkish woman, 58, retired seamstress, warm slightly husky medium-pitched voice, plain-spoken, wounded pride, everyday neighbourhood speech, realistic drama acting, quiet room
-- Şükran (Küpenin Teki): A Turkish woman, 64, calm low clear voice, proud and wounded, slow deliberate speech, long-held resentment under good manners, realistic drama acting, quiet room
-- Turgut (Küpenin Teki): Halil ile aynı ses
+- Kadriye: A Turkish woman, 60, bossy apartment building manager, strong nasal medium-pitched voice, theatrical indignation, loud and self-important, comic timing, realistic comedy acting, quiet room
+- Melike: A Turkish woman, 32, warm natural medium-pitched alto voice, quick-witted and down-to-earth, friendly, a hint of irony, realistic comedy acting, quiet room
+- Engin: A Turkish man, 38, lazy mellow baritone voice, easygoing folk musician, a lopsided smile in the voice, charming excuses, natural comedy acting, quiet room
+- NerminT: A Turkish woman, 58, retired seamstress, warm slightly husky medium-pitched voice, plain-spoken, wounded pride, everyday neighbourhood speech, realistic drama acting, quiet room
+- Şükran: A Turkish woman, 64, calm low clear voice, proud and wounded, slow deliberate speech, long-held resentment under good manners, realistic drama acting, quiet room
+- Nihal: A Turkish woman, 32, clear calm medium-pitched voice, precise and a little dry, observant craftswoman, warmth held back, realistic drama acting, quiet room
+- Sinan: A Turkish man, 35, rough low baritone voice, terse and impatient, clipped sentences, a wounded loner carpenter, realistic drama acting, quiet room
+- Selahattin: A Turkish man, 66, rich warm resonant deep voice, fatherly and generous on the surface, a quiet menace underneath, unhurried, realistic drama acting, quiet room
 
 Denetim (yalnız ölçüm, yayına girmez):
 Whisper large-v3-turbo (MIT), wav2vec2-xls-r-300m-cv8-turkish (Apache-2.0), WeSpeaker ResNet34-LM (CC-BY-4.0), UTMOS22 (MIT), DNSMOS (Microsoft DNS-Challenge)
