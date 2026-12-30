@@ -195,13 +195,25 @@ export function trafficSet(level) {
   while (out.length < 4) { const m = pool.splice(Math.floor(r() * pool.length), 1)[0]; out.push(m); }
   return out;
 }
+// Yıldızlar doğru yolu gösterir: dizi bir engele çıkıyorsa son yıldızlar boş şeride kıvrılır, engelin önü açık kalır
+function yolGoster(ents, hiz, L) {
+  const sabit = ents.filter(e => e.kind === 'obst' || (e.kind === 'traffic' && !e.speed)), D = Math.min(44, Math.max(30, hiz * 1.15));
+  const dolu = (l, a, b) => ents.some(e => e.lane === l && ((e.kind === 'obst' || (e.kind === 'traffic' && !e.speed)) ? e.z > a && e.z < b : e.kind === 'traffic' && e.z > a - 26 && e.z < b));
+  return ents.filter(s => {
+    if (s.kind !== 'star' || s.bas === undefined) return true;
+    const en = sabit.reduce((m, e) => e.lane === s.lane && e.z > s.z && e.z - s.z < D + 26 && (!m || e.z < m.z) ? e : m, null); if (!en || (en.rampali && en.rampali > s.z)) return true;
+    const t0 = Math.max(en.z - D, s.bas + 3), f = [0, 1, 2].filter(l => l !== s.lane && Math.abs(l - s.lane) * 13 < en.z - 11 - t0 && !dolu(l, t0 - 3, en.z + 9) && !(l !== 1 && s.lane !== 1 && dolu(1, t0 - 3, en.z - 4))).sort((a, b) => Math.abs(a - s.lane) - Math.abs(b - s.lane) || a - b)[0];
+    if (f === undefined) return s.z < Math.max(en.z - D, s.bas + 7);
+    const k = Math.min(1, Math.max(0, (s.z - t0) / (Math.abs(f - s.lane) * 13))); s.xx = LANES[s.lane] + (LANES[f] - LANES[s.lane]) * k * k * (3 - 2 * k); return true;
+  });
+}
 export function generateLevel(level, seed) {
   const TRAFFIC_TYPES = trafficSet(level), RAMP_TYPES = TRAFFIC_TYPES.filter(m => LOW_TRAFFIC.includes(m));
   const r = rng(seed), ents = [], L = level.length, d = (level.n - 1) / 39;
   let z = 90, prevFree = [0, 1, 2], trafficLanes = new Set(), lastRamp = -999, totalStars = 0;
   const themeObst = THEME_OBST[level.theme] || THEME_OBST.village;
   const pick = (a) => a[Math.floor(r() * a.length)];
-  const addStars = (lane, z0, z1, yFn) => { for (let s = z0; s < z1; s += 3.4) { ents.push({ kind: 'star', lane, z: s, y: yFn ? yFn(s) : 1.0 }); totalStars++; } };
+  const addStars = (lane, z0, z1, yFn) => { for (let s = z0; s < z1; s += 3.4) { ents.push({ kind: 'star', lane, z: s, y: yFn ? yFn(s) : 1.0, bas: z0 }); totalStars++; } };
   const reachable = (lane) => prevFree.some(p => Math.abs(p - lane) <= 1);
   while (z < L - 80) {
     const spacing = (46 - d * 18) * (0.85 + r() * 0.4) * (level.speed / 26);
@@ -212,7 +224,7 @@ export function generateLevel(level, seed) {
       const cand = [0, 1, 2].filter(reachable); const lane = pick(cand);
       ents.push({ kind: 'ramp', lane, z, len: 7, h: 1.3 });
       const carZ = z + 7 + 13;
-      ents.push({ kind: 'traffic', lane, z: carZ, speed: 0, ttype: pick(RAMP_TYPES), color: 'orig' });
+      ents.push({ kind: 'traffic', lane, z: carZ, speed: 0, ttype: pick(RAMP_TYPES), color: 'orig', rampali: z });
       const v = level.speed + 2;
       for (let i = 1; i <= 6; i++) { const t = i * 0.1; ents.push({ kind: i === 3 || i === 4 ? 'diamond' : 'star', lane, z: z + 7 + v * t, y: 1.3 + 11 * t - 15 * t * t + 0.9 }); if (!(i === 3 || i === 4)) totalStars++; }
       free = [0, 1, 2].filter(l => l !== lane); lastRamp = z;
@@ -252,9 +264,10 @@ export function generateLevel(level, seed) {
   // bitişe kadar yıldızlar
   addStars(1, L - 70, L - 10);
   ents.push({ kind: 'finish', lane: 1, z: L });
-  ents.sort((a, b) => a.z - b.z);
-  for (const e of ents) e.x = LANES[e.lane] + (e.block ? (e.lane - 1) * 0.55 : 0);
-  return { ents, totalStars };
+  const son = yolGoster(ents, level.speed, L); totalStars -= ents.length - son.length;
+  son.sort((a, b) => a.z - b.z);
+  for (const e of son) e.x = e.xx ?? LANES[e.lane] + (e.block ? (e.lane - 1) * 0.55 : 0);
+  return { ents: son, totalStars };
 }
 
 // ---------- Sahnede gösterme / havuz ----------
