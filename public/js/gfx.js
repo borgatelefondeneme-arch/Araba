@@ -249,6 +249,7 @@ export function patch(m, kind, theme, q) {
       s.fragmentShader = f; return; }
     Object.assign(s.uniforms, GU); const lv = kind === 'ground';
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;' + (lv ? '\nvarying float vLk; uniform vec4 uLk[ 2 ];\n' + LAKE_FN : '')).replace('#include <project_vertex>', '#include <project_vertex>\nvWP = ( modelMatrix * vec4( transformed, 1. ) ).xyz;' + (lv ? ' vLk = lakeR( vWP.x, - vWP.z );' : ''));
+    if (theme === 'city') f = f.replace('#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace('getPointLightInfo( pointLight, geometryPosition, directLight );', 'getPointLightInfo( pointLight, geometryPosition, directLight ); directLight.color *= .1;')); // arabayı aydınlatan dolgu ışığı ıslak yolda beyaz top gibi parlamasın
     f = f.replace('#include <common>', '#include <common>\n' + PARS + 'float tRg = 1., tFlat = 0.;')
       .replace('#include <map_fragment>', kind === 'road' ? ROAD_MAP : kind === 'ground' ? GROUND_MAP : LAKE_MAP)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp( tRg, .04, 1. );\n#ifdef USE_ROUGHNESSMAP\n roughnessFactor = clamp( tRg + ( texture2D( roughnessMap, vRoughnessMapUv ).g - .7 ) * .4 * ( 1. - tFlat ) * step( .12, tRg ), .04, 1. );\n#endif')

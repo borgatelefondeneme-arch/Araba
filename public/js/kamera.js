@@ -32,11 +32,11 @@ export class Kamera {
     if (ad === 'nitro') { this.kZ.vur(-13); this.kF.vur(-90); this.sonraYap({ t: 0.13, f: () => { this.kZ.vur(40); this.kF.vur(290); this.kR.vur(-0.35); } }); } // önce yaklaşır, sonra geriye fırlar
     else if (ad === 'hiz') { this.kZ.vur(11); this.kF.vur(120); }
     else if (ad === 'kilpayi') { this.kF.vur(120); this.kR.vur(v * 0.5); }
-    else if (ad === 'yakin') { this.kF.vur(-110); this.kR.vur(v * 0.7); this.kX.vur(-v * 13); this.kY.vur(-8); this.yavas(0.4, 0.42, 'yakin', 5); } // kıl payı: tam yanından geçerken yavaşlar
+    else if (ad === 'yakin') { this.kF.vur(-125); this.kR.vur(v * 0.7); this.kX.vur(-v * 15); this.kY.vur(-10); this.yavas(0.36, 0.6, 'yakin', 5); } // kıl payı: tam yanından geçerken yavaşlar
     else if (ad === 'gecis') { this.kF.vur(65); this.kR.vur(v * 0.35); }
     else if (ad === 'lider') { this.kF.vur(150); this.yavas(0.5, 0.3, 'lider', 8); }
     else if (ad === 'sok') { if (v > 0) this.cool = 0; this.kY.vur(15); this.kZ.vur(30); this.kF.vur(250); if (v > 0) { this.kL.vur(5); this.yavas(0.34, 0.6, 'sok', 6); } }
-    else if (ad === 'kardan') { this.kF.vur(-150); this.kL.vur(21); this.kR.vur(v * 0.3); this.yavas(0.36, 0.6, 'kardan', 6); } // kardan adam göğe uçar, kamera başını kaldırır
+    else if (ad === 'kardan') { this.kF.vur(-150); this.kL.vur(32); this.kR.vur(v * 0.3); this.yavas(0.36, 0.6, 'kardan', 6); } // kardan adam göğe uçar, kamera başını kaldırır
     else if (ad === 'carpma') { this.kF.vur(-160); this.kZ.vur(-11); this.kY.vur(-6); this.kX.vur(v * 9); this.kR.vur(v * 0.8); this.cool = 0; this.yavas(0.3, 0.3, 'carpma', 3); }
     else if (ad === 'kutu') { this.kF.vur(75); this.kR.vur(v * 0.3); }
     else if (ad === 'rampa') { this.big = true; this.side = this.r.x > 0.4 ? -1 : this.r.x < -0.4 ? 1 : (Math.random() < 0.5 ? -1 : 1); this.kF.vur(100); }
@@ -52,7 +52,7 @@ export class Kamera {
     const r = this.r, h = clamp(r.car.userData.height || 1.4, 1.2, 2.9), N = this.N, A = this.A, F = this.film;
     if (!F) return { p: [r.x * 0.75, (por ? 4.4 : 3.5) + Math.max(0, h - 1.7) + r.y * 0.6, por ? 8.8 : 7.6], l: [r.x * 0.85, 1 + r.y * 0.5, -9], fov: (por ? 74 : 60) + sp * 5 + N * 6 };
     const L = r.halfL || 2, boy = clamp((L - 2.2) * 1.2, 0, 2.4) + clamp(((r.car.userData.height || 1.4) - 1.75) * 1.1, 0, 1.6); // uzun ve yüksek araçta kamera geri çekilir
-    const back = boy + (por ? 7.9 - 0.7 * sp : 6.7 - 0.7 * sp) - 0.9 * N + clamp(this.acc * 0.045, -0.7, 1), up = boy * 0.32 + h + (por ? 2.15 : 1.35) - (por ? 0.6 : 0.42) * sp - (por ? 0.75 : 0.5) * N; // yere yakın: hızlandıkça ve nitroda daha da alçalır
+    const back = boy + (por ? 7.9 - 0.7 * sp : 6.7 - 0.7 * sp) - 0.9 * N + clamp(this.acc * 0.045, -0.7, 1), up = boy * 0.32 + h + (por ? 2.15 : 1.35) + clamp(h - 2.3, 0, 0.6) * 0.6 - (por ? 0.6 : 0.42) * sp - (por ? 0.75 : 0.5) * N; // yere yakın: hızlandıkça ve nitroda daha da alçalır
     const kan = r.kanatY ? (r.kanatY + 0.14) * (24 + back) / (24 + L * 0.8) : 0, lowUp = Math.max(0.75, 0.85 + r.y * 0.42), k = A * (por ? 0.7 : 0.85); // kan: kanadın üstünden yol görünsün
     return { p: [lerp(this.x + this.kay, r.x + this.side * (por ? 1.7 : 3.3), k), lerp(Math.max(kan, up - Math.abs(this.yan) * (por ? 0.15 : 0.32)) + r.y * 0.6, lowUp, k), back - (por ? 0.3 : 0.8) * k - Math.abs(this.yan) * 0.4], l: [lerp(this.lx, r.x, k) + this.look + this.yan * 0.5, lerp((por ? 1.25 : 1.0) + r.y * 0.5, r.y * 0.8 + 0.8, k), lerp(-10, por ? -1.5 : -2.8, k)], fov: (por ? 74 + 6 * sp + 9 * N : 60 + 9 * sp + 13 * N) - 5 * this.T };
   }
@@ -73,8 +73,8 @@ export class Kamera {
     return { p: [r.x + Math.sin(a) * z, 0.55 + (0.75 - 0.35 * q) * k + h * 0.1, -Math.cos(a) * z], l: [r.x, h * 0.55 + (por ? 0.5 : 0.25 - 0.17 * q), 0], fov: (por ? 60 : 47) - 3 * q };
   }
   sonra(dt, por) { // kaza / yakalanma: arabanın çevresinde yavaş dönüş
-    const c = this.takip(0, por), r = this.r; this.son += dt; const k = io(seg(this.son, 0, 1.8)), pol = por && r.police.length > 0, a = (pol ? 36 : 62) * D2R * k * this.side, R = lerp(c.p[2], (por ? 11 : 7.2) * clamp(this.pay, 1, 1.35), k);
-    return { p: [r.x + Math.sin(a) * R, lerp(c.p[1], 1.5, k), Math.cos(a) * R], l: [lerp(c.l[0], r.x, k), lerp(c.l[1], 0.7, k), lerp(c.l[2], pol ? -3 : 0, k)], fov: lerp(c.fov, por ? 62 : 50, k) };
+    const c = this.takip(0, por), r = this.r; this.son += dt; const k = io(seg(this.son, 0, 1.8)), pol = por && r.police.length > 0, a = (pol ? 30 : 62) * D2R * k * this.side, yk = io(seg(this.son, 1.1, 2.3)), R = lerp(c.p[2], (por ? (pol ? 12.8 : 11) : 7.2) * clamp(this.pay, 1, 1.35), k);
+    return { p: [r.x + Math.sin(a) * R, lerp(c.p[1], pol ? 2.2 : 1.2, k), Math.cos(a) * R], l: [lerp(c.l[0], r.x + (pol ? this.side * 0.5 : 0), k), lerp(c.l[1], 0.7, k), lerp(c.l[2], pol ? -3 : 0, k)], fov: lerp(c.fov, por ? 62 : 50, k) - (por ? 0 : 6 * yk) };
   }
 
   // yol boşken ve oyuncu şerit değiştirmezken kamera yana kayıp alçalır; ilk engelde ya da harekette hemen toparlar

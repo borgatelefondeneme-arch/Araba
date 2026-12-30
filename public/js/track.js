@@ -213,7 +213,7 @@ export function generateLevel(level, seed) {
       for (let i = 1; i <= 6; i++) { const t = i * 0.1; ents.push({ kind: i === 3 || i === 4 ? 'diamond' : 'star', lane, z: z + 7 + v * t, y: 1.3 + 11 * t - 15 * t * t + 0.9 }); if (!(i === 3 || i === 4)) totalStars++; }
       free = [0, 1, 2].filter(l => l !== lane); lastRamp = z;
       if (r() < 0.5) { const other = pick(free.filter(l => !trafficLanes.has(l))); if (other !== undefined && free.length > 1) { ents.push({ kind: 'obst', type: 'barrier', lane: other, z: carZ }); free = free.filter(l => l !== other); } }
-      z += 50; prevFree = free.length ? free : [lane]; trafficLanes = new Set();
+      z += 64; prevFree = free.length ? free : [lane]; // inişten sonra tepki verecek yol kalır trafficLanes = new Set();
       continue;
     }
     if (roll < 0.11 + level.density) {
@@ -254,6 +254,7 @@ export function generateLevel(level, seed) {
 }
 
 // ---------- Sahnede gösterme / havuz ----------
+const _yA = new THREE.Vector3(), _yB = new THREE.Vector3(0, 1, 0), _yQ = new THREE.Quaternion(), _yI = new THREE.Quaternion();
 export class TrackView {
   constructor(scene, level, seed) {
     this.scene = scene; this.level = level;
@@ -311,12 +312,14 @@ export class TrackView {
       }
       if (e.fly) { // çarpılınca savrulma
         if (e.type === 'snowman' && !e.uc) { e.uc = 1; kardanUcur(o); }
-        const F = e.fly; F.vy -= 25 * dt; o.position.x += F.vx * dt; o.position.z -= F.vz * dt; o.rotation.x += F.rx * dt; o.rotation.z += F.rz * dt;
+        const F = e.fly; F.vy -= 25 * dt; o.position.x += F.vx * dt; o.position.z -= F.vz * dt; if (!F.yat) { o.rotation.x += F.rx * dt; o.rotation.z += F.rz * dt; }
         if (e.type === 'snowman') o.position.y = Math.max(0, o.position.y + F.vy * dt);
         else { // yere değince bir kez seker, sonra kayarak durur; gövde zemine gömülmez
           const yer = Math.abs(o.position.x) > 7 && this.yerY ? this.yerY(o.position.x, o.position.z) : 0; F.y = (F.y ?? o.position.y) + F.vy * dt;
-          if (F.y < yer) { F.y = yer; if (F.vy < -5) { F.vy *= -0.32; F.rx *= 0.5; F.rz *= 0.5; F.vx *= 0.6; F.vz *= 0.7; } else { const q = Math.pow(0.02, dt); F.vy = 0; F.rx *= q; F.rz *= q; F.vx *= q; F.vz *= q; } }
-          o.updateMatrix(); const m = o.matrix.elements; o.position.y = F.y + Math.abs(m[1]) * (e.hw || 0.6) + Math.abs(m[9]) * (e.hl || 0.6) - Math.min(0, m[5] * (e.h || 1));
+          if (F.y < yer) { F.y = yer; if (F.vy < -5) { F.vy *= -0.32; F.rx *= 0.5; F.rz *= 0.5; F.vx *= 0.6; F.vz *= 0.7; } else { const q = Math.pow(0.02, dt); F.vy = F.yat ? 0 : 1.5; F.yat = true; F.vx *= q; F.vz *= q; } }
+          o.updateMatrix(); const m = o.matrix.elements;
+          if (F.yat) { // en yakın düz yüzüne (tekerlek, yan ya da tavan) yatar, köşesinde dengede kalmaz
+            const i = Math.abs(m[5]) >= Math.abs(m[1]) ? 4 : 0, y = Math.sign(m[i + 1]) || 1; _yA.set(m[i], m[i + 1], m[i + 2]).multiplyScalar(y).normalize(); _yQ.setFromUnitVectors(_yA, _yB); _yI.identity().slerp(_yQ, 1 - Math.exp(-9 * dt)); o.quaternion.premultiply(_yI); o.updateMatrix(); } o.position.y = F.y + Math.abs(m[1]) * (e.hw || 0.6) + Math.abs(m[9]) * (e.hl || 0.6) - Math.min(0, m[5] * (e.h || 1));
         }
       } else if (e.collectT > 0) {
         e.collectT += dt; o.scale.setScalar(Math.max(0.01, 1 - e.collectT * 5)); o.position.y += dt * 5; o.position.z = -dist - 1.2; // arabayla birlikte gidip küçülerek kaybolur

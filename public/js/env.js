@@ -78,6 +78,7 @@ function cityMaterial() {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vIsik;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vIsik;');
   }; return m;
 }
+const t0 = (parts) => { const b = new THREE.Box3(), q = new THREE.Box3(); for (const p of parts) { p.geometry.computeBoundingBox(); b.union(q.copy(p.geometry.boundingBox).applyMatrix4(p.local)); } return b.getCenter(new THREE.Vector3()); };
 function bakeSolids(parts, city) {
   const keep = [], solids = [];
   for (const p of parts) {
@@ -89,6 +90,7 @@ function bakeSolids(parts, city) {
     const geos = solids.map(p => {
       const g = toFloat(p.geometry); g.applyMatrix4(p.local); g.deleteAttribute('uv');
       if (!g.attributes.normal) g.computeVertexNormals();
+      if (city && /window_glass|win_glass|glass_blue/.test(p.material.name)) { const P = g.attributes.position, N = g.attributes.normal, u = city.y * 0.006; g.computeBoundingBox(); const m = t0(parts); for (let i = 0; i < P.count; i++) { const x = N.getX(i), z = N.getZ(i), y = x * (P.getX(i) - m.x) + z * (P.getZ(i) - m.z) < 0 ? -u : u; P.setX(i, P.getX(i) + x * y); P.setZ(i, P.getZ(i) + z * y); } } // cam duvarla aynı düzlemde kalıp yarım görünmesin
       const n = g.attributes.position.count, c = new Float32Array(n * 3), col = p.material.color || new THREE.Color(1, 1, 1);
       const cam = city && /window_glass|win_glass|glass_blue/.test(p.material.name), vitrin = city && /display_back/.test(p.material.name), P = g.attributes.position, hu = city ? city.y / (/apartment-b/.test(p.material.name) ? 14 : /shop/.test(p.material.name) ? 7 : 26) : 1;
       let grp = null; if (cam) { const ix = g.index ? g.index.array : null, nT = (ix ? ix.length : n) / 3, par = new Map(), key = (i) => `${Math.round(P.getX(i) / hu * 40)},${Math.round(P.getY(i) / hu * 40)},${Math.round(P.getZ(i) / hu * 40)}`, find = (a) => { while (par.get(a) !== a) { par.set(a, par.get(par.get(a))); a = par.get(a); } return a; }, ks = Array.from({ length: n }, (_, i) => key(i)); for (const k of ks) par.set(k, k); for (let t = 0; t < nT; t++) { const a = find(ks[ix ? ix[t * 3] : t * 3]), b = find(ks[ix ? ix[t * 3 + 1] : t * 3 + 1]), d = find(ks[ix ? ix[t * 3 + 2] : t * 3 + 2]); par.set(b, a); par.set(find(d), a); }

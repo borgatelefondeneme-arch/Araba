@@ -75,7 +75,7 @@ export class Showroom {
     const neon = custom.neon && custom.neon !== 'none';
     this.neonLight.intensity = neon ? 3 : 0; if (neon && custom.neon !== 'rainbow') this.neonLight.color.set(custom.neon);
     this.neonRainbow = custom.neon === 'rainbow';
-    if (highlight && mods?.userData.parts?.[highlight]) { this.pop = { obj: mods.userData.parts[highlight], t: 0 }; }
+    if (highlight && mods?.userData.parts?.[highlight]) { const o = mods.userData.parts[highlight], b = new THREE.Box3().setFromObject(o); this.pop = { obj: o, t: 0, p: o.position.clone(), c: b.isEmpty() ? new THREE.Vector3() : o.parent.worldToLocal(b.getCenter(new THREE.Vector3())) }; }
   }
   focus(f) { if (!f) return; const a0 = 0.35; let r = a0 - f.phi; while (r - this.rot > Math.PI) r -= Math.PI * 2; while (r - this.rot < -Math.PI) r += Math.PI * 2; this.target = { rot: r, el: f.el, zoom: f.zoom }; this.auto = false; this.idleT = 0; }
   resetView() { this.target = { rot: this.rot, el: 0.28, zoom: 1 }; this.auto = true; }
@@ -100,7 +100,7 @@ export class Showroom {
     this.turn.rotation.y = this.rot; this.blob.rotation.z = this.rot;
     if (this.car) animateMods(this.car, this.t);
     if (this.neonRainbow) this.neonLight.color.setHSL((this.t * 0.15) % 1, 1, 0.55);
-    if (this.pop) { this.pop.t += dt; const p = this.pop.t, s = p < 0.5 ? 1 + Math.sin(p / 0.5 * Math.PI) * 0.35 : 1; this.pop.obj.scale.setScalar(s); if (p > 0.5) { this.pop.obj.scale.setScalar(1); this.pop = null; } }
+    if (this.pop) { this.pop.t += dt; const p = this.pop.t, s = p < 0.5 ? 1 + Math.sin(p / 0.5 * Math.PI) * 0.35 : 1; this.pop.obj.scale.setScalar(s); this.pop.obj.position.copy(this.pop.p).sub(this.pop.c).multiplyScalar(s).add(this.pop.c); if (p > 0.5) { this.pop.obj.scale.setScalar(1); this.pop.obj.position.copy(this.pop.p); this.pop = null; } /* parça kendi ortasından büyür */ }
     // kamerayı arabayı "bölge" içinde büyük gösterecek şekilde yerleştir
     const cv = this.engine.renderer.domElement, cam = this.camera, W = cv.clientWidth || innerWidth, H = cv.clientHeight || innerHeight, z = this.zone;
     cam.aspect = W / H; cam.fov = 35; cam.updateProjectionMatrix();

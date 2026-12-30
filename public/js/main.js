@@ -94,7 +94,7 @@ function renderGarage(highlight) {
   act.appendChild(b);
   // sekmeler
   const tabs = $('g-tabs'); tabs.innerHTML = '';
-  for (const [id, label] of TABS) { const t = document.createElement('button'); t.className = 'tab' + (gtab === id ? ' on' : ''); t.textContent = label; t.onclick = () => { gtab = id; preview = {}; sfx.click(); showroom.focus(FOCUS[id === 'up' ? 'paint' : id]); renderGarage(); }; tabs.appendChild(t); if (gtab === id) requestAnimationFrame(() => { tabs.scrollLeft = t.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - t.offsetWidth) / 2; }); }
+  for (const [id, label] of TABS) { const t = document.createElement('button'); t.className = 'tab' + (gtab === id ? ' on' : ''); t.textContent = label; t.onclick = () => { gtab = id; preview = boyaKal(car, owned); sfx.click(); showroom.focus(FOCUS[id === 'up' ? 'paint' : id]); renderGarage(); }; tabs.appendChild(t); if (gtab === id) requestAnimationFrame(() => { tabs.scrollLeft = t.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - t.offsetWidth) / 2; }); }
   const body = $('g-body'); body.innerHTML = '';
   const fixed = car.colors.length === 1 && car.colors[0] === 'orig';
   if (gtab === 'up') {
@@ -142,7 +142,7 @@ function renderGarage(highlight) {
       el.onclick = () => {
         sfx.click(); showroom.focus(FOCUS[gtab]);
         if (has && owned) { (save.custom[car.id] ||= {})[gtab] = it.id; persist(); preview = {}; renderGarage(gtab); }
-        else { preview = { [gtab]: it.id }; renderGarage(gtab); showTry(car, gtab, it, owned); }
+        else { preview = { ...boyaKal(car, owned), [gtab]: it.id }; renderGarage(gtab); showTry(car, gtab, it, owned); }
       };
       grid.appendChild(el);
     }
@@ -150,6 +150,8 @@ function renderGarage(highlight) {
   if (!preview || !Object.keys(preview).length) $('g-try').classList.add('hidden');
   wallet();
 }
+// kilitli arabada denenen (ücretsiz) boya, sekme değişince de kalır
+function boyaKal(car, owned) { return !owned && preview.paint !== undefined ? { paint: preview.paint } : {}; }
 function arabaAl(car) {
   if (!canPay(car.price)) return; pay(car.price); save.owned[car.id] = true; save.car = car.id;
   for (const [k, v] of Object.entries(preview)) if (v !== undefined) { const i = ITEMS[k]?.find(i => i.id === v); if (k === 'paint' || (i && itemOwned(k, i))) { (save.custom[car.id] ||= {})[k] = v; delete preview[k]; } } // denenen ücretsiz boya ya da eldeki parça arabayla birlikte gelir
@@ -159,7 +161,7 @@ function arabaAl(car) {
 function showTry(car, field, it, owned) {
   const t = $('g-try'); t.classList.remove('hidden'); t.innerHTML = '';
   const cancel = document.createElement('button'); cancel.className = 'btn'; cancel.textContent = 'Vazgeç';
-  cancel.onclick = () => { preview = {}; renderGarage(); };
+  cancel.onclick = () => { preview = boyaKal(car, owned); renderGarage(); };
   const buy = document.createElement('button'); buy.className = 'btn primary';
   const has = itemOwned(field, it);
   if (!owned) { buy.innerHTML = `Önce arabayı al: ${costHtml(car.price)}${eksik(car.price)}`; buy.disabled = !canPay(car.price); }
@@ -198,7 +200,7 @@ function rivalsFor(level) {
   const pool = CARS.filter(c => c.id !== save.car && c.type !== 'concept' && c.id !== 'police' && c.id !== 'fire'), out = [];
   // renk ailesi: herkes ayrı renkte olsun, oyuncunun arabası hemen seçilsin ('orig' her modelde başka, o yüzden kullanılmaz)
   const aile = (h) => { const v = parseInt(String(h).slice(1), 16); if (!(v >= 0)) return 'kirmizi'; const r = v >> 16, g = (v >> 8) & 255, b = v & 255, M = Math.max(r, g, b), m = Math.min(r, g, b); if (M - m < 40) return M < 90 ? 'siyah' : 'beyaz'; const H = (M === r ? ((g - b) / (M - m) + 6) % 6 : M === g ? (b - r) / (M - m) + 2 : (r - g) / (M - m) + 4) * 60; return H < 18 || H > 345 ? 'kirmizi' : H < 35 ? 'turuncu' : H < 70 ? 'sari' : H < 170 ? 'yesil' : H < 250 ? 'mavi' : 'mor'; };
-  const me = carById(save.car), var_ = new Set([aile(customOf(me).paint)]), yedek = ['#1e88e5', '#fdd835', '#43a047', '#f5f5f5', '#ff7b1c', '#8e24aa', '#e53935'];
+  const me = carById(save.car), ORJ = { hatch: '#43a047', sport: '#1fa6a0', offroad: '#c79a3a', pickup: '#5f8fd0', muscle: '#dba53a', rally: '#6f9bd8', monster: '#8a72d8', police: '#1e3a8a', fire: '#e53935' }, var_ = new Set([aile(/^#/.test(customOf(me).paint) ? customOf(me).paint : ORJ[me.id])]), yedek = ['#1e88e5', '#fdd835', '#43a047', '#f5f5f5', '#ff7b1c', '#8e24aa', '#e53935'];
   for (let i = 0; i < 4; i++) {
     const c = pool[(level.n * 3 + i * 5) % pool.length], L = c.colors.filter(k => k !== 'orig'); let col = null;
     for (const k of [...L.slice((level.n + i) % L.length), ...L, ...yedek]) if (!var_.has(aile(k))) { col = k; break; }
@@ -252,7 +254,7 @@ function raceEnded(r) {
   $('r-body').innerHTML = `<div class="reward"><span><b class="ic star">★</b><b data-say="${r.stars + bonusStars}"></b></span><span><b class="ic dia">◆</b><b data-say="${r.diamonds + bonusDia}"></b></span></div>
     <p class="muted olc"><span>Puan: <b>${r.score}</b></span><span>Kıl payı: <b>${r.nearMisses}</b></span><span>${r.success ? `Süre: <b>${r.time.toFixed(1)} sn</b>` : `Yol: <b>%${Math.round(r.dist / l.length * 100)}</b>`}</span></p>
     ${r.standings ? `<ul class="results">${r.standings.map(x => `<li class="${x.me ? 'me' : ''}"><span>${x.place}. ${x.name}</span><span>${x.place === 1 ? '🏆' : x.place === 2 ? '🥈' : x.place === 3 ? '🥉' : ''}</span></li>`).join('')}</ul>` : ''}
-    ${r.success && l.n === LEVELS.length && r.place === 1 ? '<p class="hint">Köyden Gece Şehri\'ne bütün rakipleri geçtin. Sen bir şampiyonsun! 🎉</p>' : ''}${r.success && r.rating < 3 ? `<p class="hint">${r.mode === 'race' ? (r.foto?.onde ? `📸 ${r.foto.ad} ${r.foto.s.toFixed(1).replace('.', ',')} sn farkla geçti! Nitronu sona sakla 🔥` : '3 yıldız için birinci ol!') : r.mode === 'police' ? '3 yıldız için hiç can kaybetme! ❤️❤️❤️' : '3 yıldız için yıldızların %70\'ini topla ve hiç çarpma!'}</p>` : ''}${!r.success ? `<p class="hint">${r.dist / l.length > 0.7 ? 'Çok az kalmıştı! Bir daha dene 💪' : r.caught ? 'Polis yaklaşınca 🔥 NİTRO\'ya bas!' : 'Önün kapalıysa 💥 ŞOK\'a bas!'}</p>` : ''}`;
+    ${r.success && l.n === LEVELS.length && r.place === 1 ? '<p class="hint">Köyden Gece Şehri\'ne bütün rakipleri geçtin. Sen bir şampiyonsun! 🎉</p>' : ''}${r.success && r.rating < 3 ? `<p class="hint">${r.mode === 'race' ? (r.foto?.onde ? `📸 ${r.foto.ad} ${r.foto.s < 0.06 ? 'bir burun farkla' : r.foto.s.toFixed(1).replace('.', ',') + ' sn farkla'} geçti! ${r.foto.nitro ? 'Nitroya biraz daha erken bas' : 'Nitronu sona sakla'} 🔥` : '3 yıldız için birinci ol!') : r.mode === 'police' ? '3 yıldız için hiç can kaybetme! ❤️❤️❤️' : '3 yıldız için yıldızların %70\'ini topla ve hiç çarpma!'}</p>` : ''}${!r.success ? `<p class="hint">${r.dist / l.length > 0.7 ? 'Çok az kalmıştı! Bir daha dene 💪' : r.caught ? ({ gaz: '👆 Parmağını kaldırma, gaz hep açık kalsın!', sok: 'Polis yanına gelince 💥 ŞOK\'a bas!', nitro: 'Polis yaklaşınca 🔥 NİTRO\'ya bas!' }[r.neden] || 'Engellere çarpma, hızını koru! 🏎️') : (r.sokVar ? 'Önün kapalıysa 💥 ŞOK\'a bas!' : 'Engeli görünce yana kay! 👈👉')}</p>` : ''}`;
   const btns = $('r-buttons'); btns.innerHTML = '';
   const B = (t, cls, f) => { const b = document.createElement('button'); b.className = 'btn ' + cls; b.textContent = t; b.onclick = () => { sfx.click(); f(); }; btns.appendChild(b); };
   B('Harita', '', () => exitRace('map'));

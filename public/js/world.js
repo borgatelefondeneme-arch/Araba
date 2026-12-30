@@ -171,7 +171,7 @@ export class World {
     this.signDefs.forEach(([kind, text]) => {
       const t = makeSignTexture(kind, text), big = kind === 'name' || kind === 'dir';
       const w = big ? 2.4 : 1.25, h = big ? 1.2 : 1.25, g = new THREE.PlaneGeometry(w, h); g.translate(0, h / 2, 0);
-      const mat = new THREE.MeshStandardMaterial({ map: t, alphaTest: 0.5, roughness: 0.35, metalness: 0.1, side: THREE.DoubleSide, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: th === 'city' ? 0.35 : 0.06 });
+      const mat = new THREE.MeshStandardMaterial({ map: t, alphaTest: 0.5, roughness: 0.35, metalness: 0.1, side: THREE.DoubleSide, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: th === 'city' ? 0.35 : 0.06 }); mat.customProgramCacheKey = () => 'tk-tabela'; mat.onBeforeCompile = (h) => { h.fragmentShader = h.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n if ( ! gl_FrontFacing ) diffuseColor.rgb = vec3( .30, .32, .35 );').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n if ( ! gl_FrontFacing ) totalEmissiveRadiance = vec3( 0. );'); }; // arkası düz metal, yazı ters görünmez
       const im = new THREE.InstancedMesh(g, mat, 30); im.count = 0; im.castShadow = true; im.frustumCulled = false; S.add(im); this.signInst.push(im);
     });
   }
@@ -236,11 +236,11 @@ export class World {
     } else if (th === 'city') {
       for (const s of [-1, 1]) {
         let z = z0 - r() * 4;
-        while (z > z0 - CL) { const nm = pick(['shop-front', 'corner-shop', 'apartment-building', 'shop-front']); const h = nm === 'apartment-building' ? 24 : 11 + r() * 2; const adim = (16 + r() * 4) / Math.min(1, q * 1.5); P(nm, s * (15 + h * 0.18), z - 7, h, s > 0 ? -Math.PI / 2 : Math.PI / 2); for (let b = 17; b < adim - 6; b += 15.5) items.push({ block: 6 + Math.floor(r() * 3), x: s * (19.5 + r()), z: z - 7 - b, ry: Math.PI / 2 }); z -= adim; }
+        while (z > z0 - CL) { const nm = pick(['shop-front', 'corner-shop', 'apartment-building', 'shop-front']); const h = nm === 'apartment-building' ? 24 : 11 + r() * 2; const adim = (16 + r() * 4) / Math.min(1, q * 1.8); P(nm, s * (15 + h * 0.18), z - 7, h, s > 0 ? -Math.PI / 2 : Math.PI / 2); for (let b = 17; b < adim - 6; b += 15.5) items.push({ block: 6 + (this.sonB = ((this.sonB || 0) + 1 + Math.floor(r() * 2)) % 3), x: s * (19.5 + r()), z: z - 7 - b, ry: Math.PI / 2 }); z -= adim; }
         for (let j = 0; j < 2; j++) items.push({ block: 6 + Math.floor(r() * 3), x: s * (33 + r() * 4), z: z0 - 8 - j * 20 - r() * 4, ry: Math.PI / 2 }); // arka sıra: kulelerin dibi boş kalmasın
         if (r() < 0.6 * Math.min(1, q * 1.2)) P(pick(['office-tower', 'high-rise-apartment', 'skyscraper']), s * (40 + r() * 30), z0 - r() * CL, 40 + r() * 30, s > 0 ? -Math.PI / 2 : Math.PI / 2);
       }
-      if (r() < 0.5) { const s = side(); P(pick(['bus-stop-shelter', 'park-bench', 'fire-hydrant']), s * 8.4, z0 - r() * CL, 1, s > 0 ? -Math.PI / 2 : Math.PI / 2); }
+      if (r() < (this.engine.quality.lite ? 0.9 : 0.6)) { const s = side(); P(pick(['bus-stop-shelter', 'park-bench', 'fire-hydrant']), s * 8.4, z0 - r() * CL, 1, s > 0 ? -Math.PI / 2 : Math.PI / 2); }
       if (r() < 0.6) { const s = side(); P('oak-tree', s * (8.8 + r()), z0 - r() * CL, 6 + r() * 2); }
       // uzak ışıklı bloklar
       for (const s of [-1, 1]) { const v = Math.floor(r() * 6); items.push({ block: v, x: s * (90 + r() * 60), z: z0 - r() * CL, ry: Math.PI / 2 }); }

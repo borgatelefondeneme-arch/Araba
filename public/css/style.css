@@ -357,3 +357,6 @@ body:has(#ipucu.on) #hud-arka { opacity: 0; transition: none; }
 #r-body .hint { text-wrap: balance; }
 @media (orientation: landscape) { body:has(#garage:not(.hidden)) #toast { left: 25vw; bottom: calc(46px + var(--safe-b)); max-width: 44vw; } }
 body:has(#hud.nogas) #ipucu.on { opacity: 0; }
+
+/* --- 7. tur --- */
+body:has(#hud.nogas) #hud-arka { opacity: 0; transition: none; }
